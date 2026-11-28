@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gravity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cena em tela cheia; identificação discreta no topo esquerdo, leitura de estado no rodapé esquerdo, painel de controle à direita (folha inferior no celular). */
+:root {
+  --bg: #dedcd8;
+  --panel: rgba(249, 248, 246, 0.86);
+  --line: rgba(24, 25, 27, 0.10);
+  --line-strong: rgba(24, 25, 27, 0.22);
+  --fg: #18191b;
+  --muted: #6c6e72;
+  --track: rgba(24, 25, 27, 0.14);
+  --sans: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color-scheme: light;
+}
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); overflow: hidden; }
+body { font: 13px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; touch-action: none; }
+
+.brand {
+  position: fixed; z-index: 5; pointer-events: none;
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  left: calc(22px + env(safe-area-inset-left, 0px));
+}
+.brand h1 { margin: 0; font: 600 17px/1.1 var(--sans); letter-spacing: -0.01em; }
+.brand p { margin: 3px 0 0; font: 400 13px/1.2 var(--sans); color: var(--muted); }
+
+.foot {
+  position: fixed; z-index: 5; pointer-events: none;
+  left: calc(22px + env(safe-area-inset-left, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  max-width: min(560px, calc(100vw - 360px));
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hint { margin: 0; color: var(--muted); font-size: 12.5px; text-wrap: pretty; }
+.status { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 11.5px var(--mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+.status > span { white-space: nowrap; }
+.status i { font-style: normal; color: var(--muted); }
+
+.panel {
+  position: fixed; z-index: 6;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  width: 300px; box-sizing: border-box;
+  max-height: calc(100% - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  backdrop-filter: blur(20px) saturate(1.1); -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 40px -12px rgba(0,0,0,.18);
+}
+.ptoggle {
+  display: none; width: 100%; padding: 13px 16px; background: none; border: 0; color: var(--fg);
+  font: 500 13px var(--sans); text-align: left; cursor: pointer; justify-content: space-between; align-items: center;
+}
+.pbody { display: flex; flex-direction: column; }
+.sec { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec h2 { margin: 0; font: 500 11.5px var(--sans); color: var(--muted); }
+
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; gap: 2px; background: rgba(24,25,27,.06); border-radius: 8px; }
+.seg button {
+  padding: 7px 4px; border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+  font: 500 12px var(--sans); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s;
+}
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 0 0 0.5px rgba(0,0,0,.06); }
+
+.ctl { display: flex; flex-direction: column; gap: 6px; }
+.ctl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ctl-head label { font-size: 13px; }
+.ctl-head output { font: 400 12px var(--mono); font-variant-numeric: tabular-nums; }
+.scale { display: flex; justify-content: space-between; font: 400 10px var(--mono); color: var(--muted); }
+input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer;
+  --p: 50%;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--fg) 0 var(--p), var(--track) var(--p) 100%);
+}
+input[type=range].bipolar::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--track) 0 min(var(--p), 50%), var(--fg) min(var(--p), 50%) max(var(--p), 50%), var(--track) max(var(--p), 50%));
+}
+input[type=range]::-moz-range-track { height: 3px; border-radius: 3px; background: var(--track); }
+input[type=range]::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--fg); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%;
+  background: #fff; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.25);
+}
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.25); }
+
+.sw { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.sw small { grid-column: 1; color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.switch {
+  grid-row: 1 / span 2; grid-column: 2; position: relative; width: 36px; height: 21px; border-radius: 11px; border: 0; padding: 0;
+  background: var(--track); cursor: pointer; transition: background .2s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s;
+}
+.switch[aria-checked="true"] { background: var(--fg); }
+.switch[aria-checked="true"]::after { transform: translateX(15px); }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.btn {
+  padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 7px; background: #fff; color: var(--fg);
+  font: 500 12.5px var(--sans); cursor: pointer; text-align: center; transition: background .15s, border-color .15s;
+}
+.btn:hover { background: #f3f2ef; }
+.btn:active { background: #eae8e4; }
+.btn.primary { grid-column: 1 / -1; background: var(--fg); color: #fff; border-color: var(--fg); }
+.btn.primary:hover { background: #2c2d30; }
+.btn.full { grid-column: 1 / -1; }
+.keys { margin: 0; color: var(--muted); font: 400 10.5px/1.6 var(--mono); }
+
+button:focus-visible, input:focus-visible { outline: 2px solid #3a6df0; outline-offset: 2px; }
+
+.veil {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--bg);
+  font-size: 13px; color: var(--muted); transition: opacity .8s ease;
+}
+.veil.gone { opacity: 0; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .foot { max-width: none; right: calc(22px + env(safe-area-inset-right, 0px)); bottom: auto; top: calc(66px + env(safe-area-inset-top, 0px)); }
+  .hint { display: none; }
+  .panel {
+    top: auto; right: calc(10px + env(safe-area-inset-right, 0px)); left: calc(10px + env(safe-area-inset-left, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 58%;
+  }
+  .ptoggle { display: flex; }
+  .panel[data-open="false"] .pbody { display: none; }
+  .keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .veil, .switch, .switch::after { transition: none; } }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="brand">
+  <h1>The Gravity</h1>
+  <p>A World Without Rules</p>
+</header>
+
+<div class="foot">
+  <p class="hint" id="hint"></p>
+  <div class="status" aria-live="off">
+    <span><i>g</i> <span id="stG">−9,81 m/s²</span></span>
+    <span><i>tempo</i> <span id="stT">1,00×</span></span>
+    <span><i>corpos</i> <span id="stN">0</span></span>
+    <span><i>campos</i> <span id="stF">0</span></span>
+  </div>
+</div>
+
+<aside class="panel" id="panel" data-open="false">
+  <button class="ptoggle" id="ptoggle" aria-expanded="false" aria-controls="pbody">Controles <span id="ptoggleIcon">+</span></button>
+  <div class="pbody" id="pbody">
+    <div class="sec">
+      <h2>Ferramenta</h2>
+      <div class="seg" role="group" aria-label="Ferramenta">
+        <button data-tool="drag" aria-pressed="true">Mover</button>
+        <button data-tool="attract" aria-pressed="false">Atrair</button>
+        <button data-tool="repel" aria-pressed="false">Repelir</button>
+        <button data-tool="explode" aria-pressed="false">Explodir</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Ambiente</h2>
+      <div class="ctl">
+        <div class="ctl-head"><label for="g">Gravidade</label><output id="gOut">−9,81 m/s²</output></div>
+        <input type="range" id="g" class="bipolar" min="-2" max="2" step="0.01" value="-1">
+        <div class="scale"><span>−2 g</span><span>0</span><span>+2 g</span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="t">Velocidade do tempo</label><output id="tOut">1,00×</output></div>
+        <input type="range" id="t" min="0" max="3" step="0.01" value="1">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="p">Partículas</label><output id="pOut">60 %</output></div>
+        <input type="range" id="p" min="0" max="1" step="0.01" value="0.6">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="a">Força de atração</label><output id="aOut">1,00</output></div>
+        <input type="range" id="a" min="0" max="3" step="0.01" value="1">
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sw">
+        <span>Flutuação</span>
+        <button class="switch" id="levBtn" role="switch" aria-checked="true" aria-label="Flutuação"></button>
+        <small>Anula a gravidade e mantém cada objeto na sua altura</small>
+      </div>
+      <div class="sw">
+        <span>Atração mútua</span>
+        <button class="switch" id="mutBtn" role="switch" aria-checked="false" aria-label="Atração mútua"></button>
+        <small>Os objetos se atraem na proporção das massas</small>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="actions">
+        <button class="btn primary" id="invBtn">Inverter gravidade</button>
+        <button class="btn" id="rebBtn">Reconstruir</button>
+        <button class="btn" id="pauseBtn">Pausar</button>
+        <button class="btn full" id="clrBtn">Remover campos</button>
+      </div>
+      <p class="keys">1–4 ferramenta · G inverter<br>R reconstruir · F flutuação<br>M atração · espaço pausar</p>
+    </div>
+  </div>
+</aside>
+
+<div class="veil" id="veil">Carregando…</div>
+
+<script type="module">
+import * as THREE from 'three';
+import * as CANNON from 'cannon-es';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+/* ---------------- estado ---------------- */
+const G0 = 9.81;
+const ROOM = { hx: 12, hy: 9, hz: 12 };
+const H = 1 / 120;
+const FIELD_K = 55;
+const REBUILD_T = 2.6;
+const MAX_FRAGS = 260, MAX_FIELDS = 6;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isSmall = matchMedia('(max-width: 760px)').matches;
+const state = { g: -1, timeScale: 1, particles: 0.6, attraction: 1, levitate: true, mutual: false, tool: 'drag', savedTime: 1 };
+const $ = s => document.querySelector(s);
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const srand = mulberry32(1128);
+const R = (a, b) => a + (b - a) * srand();
+const r = (a, b) => a + (b - a) * Math.random();
+const nf = (v, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => (v > 0.0005 ? '+' : v < -0.0005 ? '−' : '') + nf(Math.abs(v), d);
+
+/* ---------------- renderer ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.getElementById('stage').appendChild(renderer.domElement);
+const canvas = renderer.domElement;
+RectAreaLightUniformsLib.init();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd9d7d3);
+
+const camera = new THREE.PerspectiveCamera(isSmall ? 58 : 42, innerWidth / innerHeight, 0.05, 100);
+camera.position.set(0, 3.4, 10.6);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 3.1, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minDistance = 3; controls.maxDistance = 10.8;
+controls.minPolarAngle = Math.PI * 0.34; controls.maxPolarAngle = Math.PI * 0.56;
+controls.rotateSpeed = 0.55;
+
+/* ---------------- texturas procedurais ---------------- */
+function noiseCanvas(size, base, spots, amp, seed = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), rnd = mulberry32(seed);
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < spots; i++) {
+    const x = rnd() * size, y = rnd() * size, rad = (0.02 + rnd() * 0.18) * size, l = rnd() < 0.5 ? 0 : 255;
+    const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+    grd.addColorStop(0, `rgba(${l},${l},${l},${amp * rnd()})`); grd.addColorStop(1, `rgba(${l},${l},${l},0)`);
+    g.fillStyle = grd; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  const img = g.getImageData(0, 0, size, size), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 10; d[i] += n; d[i+1] += n; d[i+2] += n; }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+function tex(canvasEl, rep, srgb = true) {
+  const t = new THREE.CanvasTexture(canvasEl);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+function roundSprite(soft) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(soft, 'rgba(255,255,255,.6)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function smokeSprite() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), rnd = mulberry32(9);
+  for (let i = 0; i < 26; i++) {
+    const x = 64 + (rnd() - 0.5) * 50, y = 64 + (rnd() - 0.5) * 50, rad = 18 + rnd() * 30;
+    const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+    grd.addColorStop(0, 'rgba(255,255,255,.22)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const dotTex = roundSprite(0.45), smokeTex = smokeSprite();
+
+/* ---------------- sala ---------------- */
+const plaster = noiseCanvas(512, '#e6e3de', 160, 0.05, 3);
+const wallMat = new THREE.MeshStandardMaterial({ map: tex(plaster, [3, 1.2]), roughness: 0.94, metalness: 0, side: THREE.BackSide, envMapIntensity: 0.4 });
+const ceilMat = new THREE.MeshStandardMaterial({ map: tex(plaster, [3, 3]), color: 0xf4f2ef, roughness: 0.96, side: THREE.BackSide, envMapIntensity: 0.3 });
+const hidden = new THREE.MeshBasicMaterial({ visible: false });
+const roomMesh = new THREE.Mesh(new THREE.BoxGeometry(ROOM.hx * 2, ROOM.hy, ROOM.hz * 2), [wallMat, wallMat, ceilMat, hidden, wallMat, wallMat]);
+roomMesh.position.y = ROOM.hy / 2; roomMesh.receiveShadow = true;
+scene.add(roomMesh);
+
+const concrete = noiseCanvas(1024, '#aeaba6', 900, 0.045, 7);
+const concreteRough = noiseCanvas(1024, '#6a6a6a', 600, 0.2, 8);
+const floorMat = new THREE.MeshStandardMaterial({
+  map: tex(concrete, [2, 2]), roughnessMap: tex(concreteRough, [2, 2], false),
+  roughness: 0.62, metalness: 0, envMapIntensity: 0.9,
+});
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.hx * 2, ROOM.hz * 2), floorMat);
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+scene.add(floor);
+
+// detalhes de arquitetura: juntas do piso, frisos das paredes, rodapé com sombra e moldura do painel de luz
+const seamMat = new THREE.MeshStandardMaterial({ color: 0x5d5b58, roughness: 0.9 });
+const gapMat = new THREE.MeshStandardMaterial({ color: 0x2c2b2a, roughness: 1 });
+function slab(w, h, d, x, y, z, mat) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z);
+  m.receiveShadow = true; scene.add(m); return m;
+}
+for (let i = -2; i <= 2; i++) {
+  if (i === 0) continue;
+  slab(ROOM.hx * 2, 0.004, 0.012, 0, 0.002, i * ROOM.hz / 3, seamMat);
+  slab(0.012, 0.004, ROOM.hz * 2, i * ROOM.hx / 3, 0.002, 0, seamMat);
+}
+slab(ROOM.hx * 2, 0.05, 0.02, 0, 0.025, -ROOM.hz + 0.01, gapMat); slab(ROOM.hx * 2, 0.05, 0.02, 0, 0.025, ROOM.hz - 0.01, gapMat);
+slab(0.02, 0.05, ROOM.hz * 2, -ROOM.hx + 0.01, 0.025, 0, gapMat); slab(0.02, 0.05, ROOM.hz * 2, ROOM.hx - 0.01, 0.025, 0, gapMat);
+for (let i = -3; i <= 3; i++) {
+  const x = i * ROOM.hx / 4;
+  slab(0.008, ROOM.hy, 0.006, x, ROOM.hy / 2, -ROOM.hz + 0.003, seamMat);
+  slab(0.006, ROOM.hy, 0.008, -ROOM.hx + 0.003, ROOM.hy / 2, x, seamMat);
+  slab(0.006, ROOM.hy, 0.008, ROOM.hx - 0.003, ROOM.hy / 2, x, seamMat);
+}
+const PANEL = 9;
+const lightPanel = new THREE.Mesh(new THREE.PlaneGeometry(PANEL, PANEL), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.88, 1.84) }));
+lightPanel.rotation.x = Math.PI / 2; lightPanel.position.y = ROOM.hy - 0.004; scene.add(lightPanel);
+const frameMat = new THREE.MeshStandardMaterial({ color: 0xcfccc7, roughness: 0.5, metalness: 0.4 });
+slab(PANEL + 0.12, 0.03, 0.06, 0, ROOM.hy - 0.015, -PANEL / 2, frameMat); slab(PANEL + 0.12, 0.03, 0.06, 0, ROOM.hy - 0.015, PANEL / 2, frameMat);
+slab(0.06, 0.03, PANEL, -PANEL / 2, ROOM.hy - 0.015, 0, frameMat); slab(0.06, 0.03, PANEL, PANEL / 2, ROOM.hy - 0.015, 0, frameMat);
+
+/* ---------------- luz ---------------- */
+scene.add(new THREE.HemisphereLight(0xf4f2ee, 0x8c8781, 0.55));
+const area = new THREE.RectAreaLight(0xfffaf3, 3.2, PANEL, PANEL);
+area.position.set(0, ROOM.hy - 0.01, 0); area.lookAt(0, 0, 0); scene.add(area);
+const sun = new THREE.DirectionalLight(0xfff6ec, 2.6);
+sun.position.set(1.8, ROOM.hy + 6, 1.2); sun.target.position.set(0, 0, 0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 30 });
+sun.shadow.radius = 6; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+const flashLight = new THREE.PointLight(0xffd2a1, 0, 9, 2); scene.add(flashLight);
+const fieldLights = Array.from({ length: MAX_FIELDS }, () => { const l = new THREE.PointLight(0xffffff, 0, 4, 2); scene.add(l); return l; });
+
+// reflexos reais: o ambiente é capturado da própria sala e filtrado para materiais ásperos
+const cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+const cubeCam = new THREE.CubeCamera(0.05, 60, cubeRT);
+cubeCam.position.set(0, 3.2, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envRT = null;
+const transient = [];
+function updateEnv() {
+  const vis = transient.map(o => o.visible);
+  for (const o of transient) o.visible = false;
+  cubeCam.update(renderer, scene);
+  const next = pmrem.fromCubemap(cubeRT.texture);
+  scene.environment = next.texture;
+  if (envRT) envRT.dispose();
+  envRT = next;
+  transient.forEach((o, i) => { o.visible = vis[i]; });
+}
+
+/* ---------------- física ---------------- */
+const world = new CANNON.World({ gravity: new CANNON.Vec3(0, state.g * G0, 0) });
+world.broadphase = new CANNON.SAPBroadphase(world);
+world.solver.iterations = 12;
+world.allowSleep = false;
+const matObj = new CANNON.Material('obj'), matRoom = new CANNON.Material('room');
+world.addContactMaterial(new CANNON.ContactMaterial(matObj, matObj, { friction: 0.3, restitution: 0.32 }));
+world.addContactMaterial(new CANNON.ContactMaterial(matObj, matRoom, { friction: 0.45, restitution: 0.38 }));
+function wall(hx, hy, hz, x, y, z) {
+  const b = new CANNON.Body({ mass: 0, material: matRoom, shape: new CANNON.Box(new CANNON.Vec3(hx, hy, hz)) });
+  b.position.set(x, y, z); world.addBody(b);
+}
+const T = 1;
+wall(ROOM.hx + T, T, ROOM.hz + T, 0, -T, 0);
+wall(ROOM.hx + T, T, ROOM.hz + T, 0, ROOM.hy + T, 0);
+wall(T, ROOM.hy / 2 + T, ROOM.hz + T, -ROOM.hx - T, ROOM.hy / 2, 0);
+wall(T, ROOM.hy / 2 + T, ROOM.hz + T, ROOM.hx + T, ROOM.hy / 2, 0);
+wall(ROOM.hx + T, ROOM.hy / 2 + T, T, 0, ROOM.hy / 2, -ROOM.hz - T);
+wall(ROOM.hx + T, ROOM.hy / 2 + T, T, 0, ROOM.hy / 2, ROOM.hz + T);
+
+/* ---------------- materiais reais ---------------- */
+// rho: densidade relativa (g/cm³); mag: resposta ao campo (o aço responde mais)
+const MATS = {
+  steel:    { m: new THREE.MeshPhysicalMaterial({ color: 0xc9cdd1, metalness: 1, roughness: 0.16 }), rho: 7.8, mag: 1.6, debris: 0x8f9396, spark: true },
+  aluminum: { m: new THREE.MeshPhysicalMaterial({ color: 0xdadcde, metalness: 1, roughness: 0.42 }), rho: 2.7, mag: 0.9, debris: 0xa9abad, spark: true },
+  anodized: { m: new THREE.MeshPhysicalMaterial({ color: 0x1f2023, metalness: 0.85, roughness: 0.46 }), rho: 2.7, mag: 0.9, debris: 0x2a2b2e, spark: true },
+  brass:    { m: new THREE.MeshPhysicalMaterial({ color: 0xc8a36b, metalness: 1, roughness: 0.3 }), rho: 8.5, mag: 0.9, debris: 0x9c7b4a, spark: true },
+  ceramic:  { m: new THREE.MeshPhysicalMaterial({ color: 0xefede9, metalness: 0, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.15 }), rho: 2.4, mag: 0.7, debris: 0xdcd9d3, spark: false },
+  stone:    { m: new THREE.MeshStandardMaterial({ color: 0x8a857e, metalness: 0, roughness: 0.88, map: tex(noiseCanvas(256, '#9d9890', 700, 0.08, 5), [1, 1]) }), rho: 2.6, mag: 0.7, debris: 0x6e6a64, spark: false },
+  glass:    { m: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transmission: 1, thickness: 0.7, ior: 1.5, attenuationColor: new THREE.Color(0xdcefe8), attenuationDistance: 2.5 }), rho: 2.5, mag: 0.7, debris: 0xe7efec, spark: false },
+};
+
+const objects = [];
+let frags = [], dynamic = [], pickMeshes = [];
+function refreshLists() {
+  dynamic = []; pickMeshes = [];
+  for (const o of objects) if (o.alive) { dynamic.push(o); pickMeshes.push(o.mesh); }
+  for (const f of frags) { dynamic.push(f); pickMeshes.push(f.mesh); }
+}
+function tagMesh(mesh, rec) { mesh.traverse(m => { m.userData.rec = rec; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
+function driftKick(b, s) {
+  b.velocity.set(r(-s, s), r(-s, s), r(-s, s));
+  b.angularVelocity.set(r(-0.3, 0.3), r(-0.3, 0.3), r(-0.3, 0.3));
+}
+
+function makeObject(def) {
+  const M = MATS[def.mat];
+  const body = new CANNON.Body({ mass: def.mass, material: matObj, linearDamping: 0.015, angularDamping: 0.05 });
+  let mesh;
+  if (def.type === 'sphere') {
+    body.addShape(new CANNON.Sphere(def.r));
+    mesh = new THREE.Mesh(new THREE.SphereGeometry(def.r, 64, 40), M.m);
+  } else if (def.type === 'box') {
+    body.addShape(new CANNON.Box(new CANNON.Vec3(def.x / 2, def.y / 2, def.z / 2)));
+    mesh = new THREE.Mesh(new RoundedBoxGeometry(def.x, def.y, def.z, 4, Math.min(def.x, def.y, def.z) * 0.04), M.m);
+  } else if (def.type === 'cylinder') {
+    body.addShape(new CANNON.Cylinder(def.r, def.r, def.h, 20));
+    mesh = new THREE.Mesh(new THREE.CylinderGeometry(def.r, def.r, def.h, 64), M.m);
+  } else if (def.type === 'dumbbell') {
+    const rb = def.r, L = def.L;
+    body.addShape(new CANNON.Sphere(rb), new CANNON.Vec3(0, L / 2, 0));
+    body.addShape(new CANNON.Sphere(rb), new CANNON.Vec3(0, -L / 2, 0));
+    body.addShape(new CANNON.Cylinder(rb * 0.26, rb * 0.26, L, 12));
+    mesh = new THREE.Group();
+    const a = new THREE.Mesh(new THREE.SphereGeometry(rb, 48, 32), M.m); a.position.y = L / 2;
+    const b = new THREE.Mesh(new THREE.SphereGeometry(rb, 48, 32), M.m); b.position.y = -L / 2;
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(rb * 0.26, rb * 0.26, L, 40), MATS.steel.m);
+    mesh.add(a, b, c);
+  }
+  body.position.set(def.p[0], def.p[1], def.p[2]);
+  body.quaternion.setFromEuler(def.e[0], def.e[1], def.e[2]);
+  const rec = { kind: 'object', def, body, mesh, M, size: def.size, alive: true, phase: R(0, Math.PI * 2), home: { p: body.position.clone(), q: body.quaternion.clone() } };
+  tagMesh(mesh, rec);
+  driftKick(body, 0.15);
+  world.addBody(body); scene.add(mesh);
+  objects.push(rec);
+}
+
+(function buildObjects() {
+  const defs = [];
+  const sph = (mat, a, b) => { const rr = R(a, b); defs.push({ type: 'sphere', r: rr, size: rr, mat, vol: 4.19 * rr ** 3 }); };
+  const box = (mat, x, y, z) => defs.push({ type: 'box', x, y, z, size: Math.hypot(x, y, z) / 2, mat, vol: x * y * z });
+  const cyl = (mat, rr, h) => defs.push({ type: 'cylinder', r: rr, h, size: Math.hypot(rr, h / 2), mat, vol: 3.14 * rr * rr * h });
+  for (let i = 0; i < 5; i++) sph('steel', 0.22, 0.55);
+  sph('ceramic', 0.45, 0.7); sph('ceramic', 0.3, 0.45); sph('ceramic', 0.35, 0.5);
+  sph('glass', 0.5, 0.6);
+  sph('brass', 0.3, 0.42);
+  for (let i = 0; i < 3; i++) { const s = R(0.5, 0.9); box('aluminum', s, s, s); }
+  box('anodized', 1.1, 0.35, 0.7); box('anodized', 0.6, 0.6, 0.6);
+  box('stone', 0.8, 0.8, 0.8); box('stone', 1.2, 0.4, 0.5);
+  box('glass', 0.9, 0.9, 0.18);
+  box('stone', 0.8, 2.4, 0.22);
+  cyl('brass', 0.28, 1.2); cyl('anodized', 0.4, 0.9); cyl('aluminum', 0.22, 1.6); cyl('steel', 0.5, 0.25);
+  defs.push({ type: 'dumbbell', r: 0.3, L: 1.2, size: 0.9, mat: 'anodized', vol: 0.3 });
+  defs.push({ type: 'dumbbell', r: 0.24, L: 1.0, size: 0.75, mat: 'steel', vol: 0.15 });
+
+  const placed = [];
+  for (const d of defs) {
+    let p;
+    for (let tries = 0; tries < 120; tries++) {
+      p = [R(-8, 8), R(1.4, 6.6), R(-8, 4.5)];
+      if (Math.hypot(p[0], p[2] - 5) < 2.2 && p[1] < 5) continue;
+      if (placed.every(q => Math.hypot(p[0] - q.p[0], p[1] - q.p[1], p[2] - q.p[2]) > d.size + q.size + 0.5)) break;
+    }
+    d.p = p; d.e = [R(0, 3), R(0, 3), R(0, 3)];
+    d.mass = Math.max(0.15, d.vol * MATS[d.mat].rho * 0.35);
+    placed.push(d);
+    makeObject(d);
+  }
+  refreshLists();
+})();
+
+/* ---------------- partículas ---------------- */
+// poeira em suspensão: aparece só onde a luz bate
+const DUST_MAX = isSmall ? 1600 : 3000;
+const dustPos = new Float32Array(DUST_MAX * 3), dustVel = new Float32Array(DUST_MAX * 3);
+for (let i = 0; i < DUST_MAX; i++) {
+  dustPos[i*3] = r(-ROOM.hx, ROOM.hx); dustPos[i*3+1] = r(0.1, ROOM.hy - 0.1); dustPos[i*3+2] = r(-ROOM.hz, ROOM.hz);
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({ size: 0.018, map: dotTex, color: 0xfff6ea, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.35 });
+const dust = new THREE.Points(dustGeo, dustMat); dust.frustumCulled = false; scene.add(dust);
+transient.push(dust);
+
+// estilhaços finos (grão) e faíscas curtas de metal
+function pointPool(max, mat) {
+  const pos = new Float32Array(max * 3).fill(-999), vel = new Float32Array(max * 3), col = new Float32Array(max * 3);
+  const life = new Float32Array(max), maxl = new Float32Array(max);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts); transient.push(pts);
+  return { max, pos, vel, col, life, maxl, geo, head: 0, base: new Float32Array(max * 3) };
+}
+const grit = pointPool(2600, new THREE.PointsMaterial({ size: 0.028, map: dotTex, vertexColors: true, transparent: true, alphaTest: 0.2 }));
+const sparks = pointPool(700, new THREE.PointsMaterial({ size: 0.035, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+function emit(pool, p, n, vmin, vmax, color, life, base) {
+  for (let k = 0; k < n; k++) {
+    const i = pool.head; pool.head = (pool.head + 1) % pool.max;
+    const u = r(-1, 1), th = r(0, Math.PI * 2), s = Math.sqrt(1 - u * u), sp = r(vmin, vmax);
+    pool.pos[i*3] = p.x + r(-0.1, 0.1); pool.pos[i*3+1] = p.y + r(-0.1, 0.1); pool.pos[i*3+2] = p.z + r(-0.1, 0.1);
+    pool.vel[i*3] = s * Math.cos(th) * sp + (base ? base.x : 0);
+    pool.vel[i*3+1] = u * sp + (base ? base.y : 0);
+    pool.vel[i*3+2] = s * Math.sin(th) * sp + (base ? base.z : 0);
+    const v = r(0.75, 1.1);
+    pool.base[i*3] = color.r * v; pool.base[i*3+1] = color.g * v; pool.base[i*3+2] = color.b * v;
+    pool.maxl[i] = pool.life[i] = r(life[0], life[1]);
+  }
+}
+// nuvem de pó da fratura
+const SMOKE_MAX = 70;
+const smokes = Array.from({ length: SMOKE_MAX }, () => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xd6d1ca, transparent: true, depthWrite: false, opacity: 0 }));
+  s.visible = false; scene.add(s); transient.push(s);
+  return { s, vel: new THREE.Vector3(), life: 0, max: 1, s0: 1, s1: 2, a: 0.5 };
+});
+let smokeHead = 0;
+function puff(p, n, size, tint) {
+  for (let k = 0; k < n; k++) {
+    const o = smokes[smokeHead]; smokeHead = (smokeHead + 1) % SMOKE_MAX;
+    o.s.position.set(p.x + r(-0.3, 0.3) * size, p.y + r(-0.3, 0.3) * size, p.z + r(-0.3, 0.3) * size);
+    o.vel.set(r(-1, 1), r(-0.4, 1), r(-1, 1)).multiplyScalar(r(0.6, 1.8));
+    o.max = o.life = r(1.6, 3.2); o.s0 = size * r(0.6, 1); o.s1 = size * r(2.2, 3.6); o.a = r(0.25, 0.5);
+    o.s.material.color.set(tint); o.s.material.rotation = r(0, 6.28); o.s.visible = true;
+  }
+}
+const shocks = [];
+
+/* ---------------- campos fictícios ---------------- */
+const fields = [];
+const orbGeo = new THREE.SphereGeometry(0.15, 48, 32);
+const bandGeo = new THREE.TorusGeometry(0.152, 0.008, 8, 96);
+const ringGeo = new THREE.TorusGeometry(0.32, 0.006, 8, 128);
+const orbMat = new THREE.MeshPhysicalMaterial({ color: 0x111214, metalness: 0.3, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+function addField(point, sign) {
+  if (fields.length >= MAX_FIELDS) removeField(fields[0]);
+  const tint = sign > 0 ? new THREE.Color(0xdfe8ff) : new THREE.Color(0xffb26a);
+  const group = new THREE.Group(); group.position.copy(point);
+  const orb = new THREE.Mesh(orbGeo, orbMat); orb.castShadow = true;
+  const band = new THREE.Mesh(bandGeo, new THREE.MeshBasicMaterial({ color: tint.clone().multiplyScalar(1.6) }));
+  const ring = new THREE.Mesh(ringGeo, MATS.steel.m); ring.castShadow = true;
+  band.rotation.x = Math.PI / 2;
+  group.add(orb, band, ring); scene.add(group);
+  const axis = new THREE.Vector3(r(-0.25, 0.25), 1, r(-0.25, 0.25)).normalize();
+  const f = { pos: point.clone(), sign, group, orb, band, ring, axis, tint, born: r(0, 6) };
+  orb.userData.field = f;
+  fields.push(f);
+  syncFieldLights();
+}
+function removeField(f) {
+  scene.remove(f.group); f.band.material.dispose();
+  fields.splice(fields.indexOf(f), 1);
+  syncFieldLights();
+}
+function syncFieldLights() {
+  fieldLights.forEach((l, i) => {
+    const f = fields[i];
+    if (f) { l.position.copy(f.pos); l.color.copy(f.tint); l.intensity = 2.2; } else l.intensity = 0;
+  });
+  $('#stF').textContent = fields.length;
+}
+
+/* ---------------- passo da física ---------------- */
+let simTime = 0, envDirty = true;
+const rebuild = { active: false, t: 0 };
+const tp = new CANNON.Vec3();
+let drag = null;
+
+function physicsStep(h) {
+  const gy = state.g * G0;
+  world.gravity.set(0, gy, 0);
+  const K = FIELD_K * state.attraction;
+
+  // campos: força ∝ massa / (r² + ε), com componente tangencial em espiral
+  if (!rebuild.active) for (const f of fields) {
+    const ax = f.axis.x, ay = f.axis.y, az = f.axis.z;
+    for (const o of dynamic) {
+      const b = o.body, m = b.mass * o.M.mag;
+      const dx = f.pos.x - b.position.x, dy = f.pos.y - b.position.y, dz = f.pos.z - b.position.z;
+      const r2 = dx*dx + dy*dy + dz*dz, rr = Math.sqrt(r2) + 1e-6;
+      let mag = K * f.sign * m / (r2 + 1.2);
+      const cap = 120 * m; if (mag > cap) mag = cap; else if (mag < -cap) mag = -cap;
+      const ux = dx / rr, uy = dy / rr, uz = dz / rr, sw = Math.abs(mag) * 0.28;
+      b.force.x += ux * mag + (uy * az - uz * ay) * sw;
+      b.force.y += uy * mag + (uz * ax - ux * az) * sw;
+      b.force.z += uz * mag + (ux * ay - uy * ax) * sw;
+      if (f.sign > 0 && rr < 1.6) { const d = (1 - rr / 1.6) * 3 * b.mass; b.force.x -= b.velocity.x * d; b.force.y -= b.velocity.y * d; b.force.z -= b.velocity.z * d; }
+    }
+  }
+
+  // atração gravitacional mútua
+  if (state.mutual && !rebuild.active) {
+    const Gm = 9 * state.attraction;
+    for (let i = 0; i < dynamic.length; i++) {
+      const A = dynamic[i]; if (A.kind !== 'object') continue;
+      const a = A.body;
+      for (let j = i + 1; j < dynamic.length; j++) {
+        const B = dynamic[j]; if (B.kind !== 'object') continue;
+        const b = B.body;
+        const dx = b.position.x - a.position.x, dy = b.position.y - a.position.y, dz = b.position.z - a.position.z;
+        const r2 = dx*dx + dy*dy + dz*dz, rr = Math.sqrt(r2) + 1e-6;
+        let F = Gm * a.mass * b.mass / (r2 + 0.8); F = Math.min(F, 60 * Math.min(a.mass, b.mass));
+        const fx = dx / rr * F, fy = dy / rr * F, fz = dz / rr * F;
+        a.force.x += fx; a.force.y += fy; a.force.z += fz;
+        b.force.x -= fx; b.force.y -= fy; b.force.z -= fz;
+      }
+    }
+  }
+
+  // flutuação
+  if (state.levitate && !rebuild.active) {
+    for (const o of dynamic) {
+      const b = o.body, m = b.mass;
+      b.force.y -= m * gy;
+      if (o.kind === 'object' && o !== drag?.rec) {
+        const ty = o.home.p.y + Math.sin(simTime * 0.55 + o.phase) * 0.22;
+        b.force.y += m * (3.5 * (ty - b.position.y) - 2.4 * b.velocity.y);
+        b.force.x -= m * 0.35 * b.velocity.x; b.force.z -= m * 0.35 * b.velocity.z;
+      } else {
+        b.force.x -= m * 0.5 * b.velocity.x; b.force.y -= m * 0.5 * b.velocity.y; b.force.z -= m * 0.5 * b.velocity.z;
+      }
+    }
+  }
+
+  // reconstrução: molas amortecidas de volta à origem
+  if (rebuild.active) {
+    rebuild.t += h;
+    const p = Math.min(1, rebuild.t / REBUILD_T), k = 30, c = 11;
+    for (const o of dynamic) {
+      const b = o.body, m = b.mass;
+      if (o.kind === 'object') tp.copy(o.home.p);
+      else { const hp = o.parent.home.p, s = 1 - p; tp.set(hp.x + o.offset.x * s, hp.y + o.offset.y * s, hp.z + o.offset.z * s); }
+      b.force.x += m * (k * (tp.x - b.position.x) - c * b.velocity.x);
+      b.force.y += m * (k * (tp.y - b.position.y) - c * b.velocity.y) - m * gy;
+      b.force.z += m * (k * (tp.z - b.position.z) - c * b.velocity.z);
+      if (p > 0.5) {
+        b.angularVelocity.scale(0.9, b.angularVelocity);
+        if (o.kind === 'object') b.quaternion.slerp(o.home.q, 0.06, b.quaternion);
+      }
+      if (o.kind === 'frag') o.mesh.scale.setScalar(Math.max(0.02, 1 - Math.max(0, p - 0.6) / 0.4));
+    }
+    if (p >= 1) { world.step(h); simTime += h; finishRebuild(); return; }
+  }
+
+  world.step(h);
+  simTime += h;
+
+  for (const o of dynamic) {
+    const b = o.body, v = b.velocity, s2 = v.lengthSquared();
+    if (s2 > 2500) v.scale(50 / Math.sqrt(s2), v);
+    const q = b.position;
+    if (Math.abs(q.x) > ROOM.hx + 2 || q.y < -2 || q.y > ROOM.hy + 2 || Math.abs(q.z) > ROOM.hz + 2) {
+      if (o.kind === 'object') { q.copy(o.home.p); v.set(0, 0, 0); } else q.set(0, ROOM.hy / 2, 0);
+    }
+  }
+}
+
+/* ---------------- fratura ---------------- */
+// cada fragmento é um poliedro convexo irregular com colisor idêntico ao visual
+function shard(radius) {
+  const pts = [], n = 9 + Math.floor(Math.random() * 6);
+  const sx = r(0.6, 1.3), sy = r(0.45, 1.05), sz = r(0.6, 1.3);
+  for (let i = 0; i < n; i++) {
+    const u = r(-1, 1), th = r(0, Math.PI * 2), s = Math.sqrt(1 - u * u), rr = radius * r(0.6, 1);
+    pts.push(new THREE.Vector3(s * Math.cos(th) * rr * sx, u * rr * sy, s * Math.sin(th) * rr * sz));
+  }
+  const geo = new ConvexGeometry(pts);
+  const pos = geo.attributes.position, c = new THREE.Vector3(), t = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) c.add(t.fromBufferAttribute(pos, i));
+  c.divideScalar(pos.count); geo.translate(-c.x, -c.y, -c.z);
+  const verts = [], faces = [], map = new Map();
+  for (let i = 0; i < pos.count; i += 3) {
+    const f = [];
+    for (let k = 0; k < 3; k++) {
+      const x = pos.getX(i + k), y = pos.getY(i + k), z = pos.getZ(i + k), kk = `${x.toFixed(4)},${y.toFixed(4)},${z.toFixed(4)}`;
+      let idx = map.get(kk);
+      if (idx === undefined) { idx = verts.length; verts.push(new CANNON.Vec3(x, y, z)); map.set(kk, idx); }
+      f.push(idx);
+    }
+    if (f[0] !== f[1] && f[1] !== f[2] && f[0] !== f[2]) faces.push(f);
+  }
+  const shape = new CANNON.ConvexPolyhedron({ vertices: verts, faces });
+  geo.computeBoundingSphere();
+  const vol = (4 / 3) * Math.PI * Math.pow(geo.boundingSphere.radius * 0.62, 3);
+  return { geo, shape, vol };
+}
+
+let shake = 0;
+function explode(rec) {
+  if (!rec || rec.kind !== 'object' || !rec.alive || rebuild.active) return;
+  if (drag && drag.rec === rec) endDrag();
+  const b = rec.body, p = b.position.clone(), v = b.velocity.clone();
+  world.removeBody(b); scene.remove(rec.mesh); rec.alive = false;
+
+  const I = state.particles, M = rec.M;
+  const n = Math.round(5 + I * 19), size = rec.size;
+  const pieceR = size * Math.cbrt(1 / n) * 1.05;
+  for (let i = 0; i < n; i++) {
+    const { geo, shape, vol } = shard(pieceR * r(0.8, 1.25));
+    const off = new CANNON.Vec3(r(-1, 1), r(-1, 1), r(-1, 1)); off.scale(size * 0.5, off);
+    const fb = new CANNON.Body({ mass: Math.max(0.02, vol * M.rho * 0.35), material: matObj, linearDamping: 0.02, angularDamping: 0.06 });
+    fb.addShape(shape);
+    fb.position.set(p.x + off.x, p.y + off.y, p.z + off.z);
+    fb.quaternion.setFromEuler(r(0, 3), r(0, 3), r(0, 3));
+    const dir = off.unit(), sp = r(2.5, 7) * (0.6 + I * 0.7);
+    fb.velocity.set(v.x + dir.x * sp, v.y + dir.y * sp + 1, v.z + dir.z * sp);
+    fb.angularVelocity.set(r(-9, 9), r(-9, 9), r(-9, 9));
+    const mesh = new THREE.Mesh(geo, M.m);
+    const frag = { kind: 'frag', body: fb, mesh, parent: rec, offset: off, M };
+    tagMesh(mesh, frag);
+    world.addBody(fb); scene.add(mesh); frags.push(frag);
+  }
+  while (frags.length > MAX_FRAGS) { const f = frags.shift(); world.removeBody(f.body); scene.remove(f.mesh); f.mesh.geometry.dispose(); }
+
+  // onda de choque: impulso radial real nos corpos vizinhos
+  for (const o of dynamic) {
+    const ob = o.body;
+    const dx = ob.position.x - p.x, dy = ob.position.y - p.y, dz = ob.position.z - p.z;
+    const d2 = dx*dx + dy*dy + dz*dz; if (d2 > 49) continue;
+    const d = Math.sqrt(d2) + 1e-6, J = (14 + 22 * I) * ob.mass / (1 + d2);
+    ob.applyImpulse(new CANNON.Vec3(dx / d * J, dy / d * J + J * 0.15, dz / d * J));
+  }
+  emit(grit, p, Math.round(60 + I * 520), 1.5, 7 + 5 * I, new THREE.Color(M.debris), [1.8, 4], v);
+  if (M.spark) { emit(sparks, p, Math.round(20 + I * 140), 4, 11, new THREE.Color(1.6, 1.05, 0.55), [0.12, 0.45], v); flashLight.intensity = 6 + 10 * I; }
+  flashLight.position.copy(p);
+  puff(p, Math.round(4 + I * 12), size, M === MATS.anodized ? 0xb9b4ad : 0xd8d3cc);
+  shocks.push({ x: p.x, y: p.y, z: p.z, t: 0, str: 4 + 6 * I });
+  shake = reduceMotion ? 0 : 0.08 + 0.12 * I;
+  refreshLists();
+  envDirty = true;
+}
+
+function startRebuild() {
+  if (rebuild.active) return;
+  if (drag) endDrag();
+  rebuild.active = true; rebuild.t = 0;
+  for (const o of dynamic) o.body.collisionResponse = false;
+}
+function finishRebuild() {
+  for (const f of frags) { world.removeBody(f.body); scene.remove(f.mesh); f.mesh.geometry.dispose(); }
+  frags = [];
+  for (const o of objects) {
+    const b = o.body;
+    if (!o.alive) { world.addBody(b); scene.add(o.mesh); o.alive = true; }
+    b.position.copy(o.home.p); b.quaternion.copy(o.home.q);
+    driftKick(b, 0.1);
+    b.collisionResponse = true;
+  }
+  rebuild.active = false;
+  refreshLists();
+  envDirty = true;
+}
+
+/* ---------------- interação ---------------- */
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const jointBody = new CANNON.Body({ mass: 0 });
+jointBody.collisionFilterGroup = 0; jointBody.collisionFilterMask = 0;
+world.addBody(jointBody);
+const dragLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+const dragLine = new THREE.Line(dragLineGeo, new THREE.LineBasicMaterial({ color: 0x18191b, transparent: true, opacity: 0.45 }));
+dragLine.visible = false; dragLine.frustumCulled = false; scene.add(dragLine); transient.push(dragLine);
+const dragDot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 8), new THREE.MeshBasicMaterial({ color: 0x18191b }));
+dragDot.visible = false; scene.add(dragDot); transient.push(dragDot);
+
+function setNdc(e) { const rc = canvas.getBoundingClientRect(); ndc.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1); raycaster.setFromCamera(ndc, camera); }
+function pickRec() { const hit = raycaster.intersectObjects(pickMeshes, true)[0]; return hit ? { rec: hit.object.userData.rec, point: hit.point } : null; }
+function pickField() { const hit = raycaster.intersectObjects(fields.map(f => f.orb), false)[0]; return hit ? hit.object.userData.field : null; }
+function clampRoom(v, m = 0.4) {
+  v.x = THREE.MathUtils.clamp(v.x, -ROOM.hx + m, ROOM.hx - m);
+  v.y = THREE.MathUtils.clamp(v.y, m, ROOM.hy - m);
+  v.z = THREE.MathUtils.clamp(v.z, -ROOM.hz + m, ROOM.hz - m);
+  return v;
+}
+function startDrag(hit) {
+  const b = hit.rec.body;
+  const local = new CANNON.Vec3(hit.point.x - b.position.x, hit.point.y - b.position.y, hit.point.z - b.position.z);
+  const pivot = b.quaternion.inverse().vmult(local);
+  jointBody.position.set(hit.point.x, hit.point.y, hit.point.z);
+  const constraint = new CANNON.PointToPointConstraint(b, pivot, jointBody, new CANNON.Vec3(0, 0, 0), 400 * b.mass + 40);
+  world.addConstraint(constraint);
+  const n = new THREE.Vector3(); camera.getWorldDirection(n);
+  drag = { rec: hit.rec, constraint, pivot, point: hit.point.clone(), plane: new THREE.Plane().setFromNormalAndCoplanarPoint(n, hit.point), damp: b.angularDamping };
+  b.angularDamping = 0.6;
+  dragLine.visible = dragDot.visible = true;
+  canvas.style.cursor = 'grabbing';
+}
+const tmpV = new THREE.Vector3();
+function moveDrag() {
+  if (!drag) return;
+  if (raycaster.ray.intersectPlane(drag.plane, tmpV)) { clampRoom(tmpV, 0.3); drag.point.copy(tmpV); jointBody.position.set(tmpV.x, tmpV.y, tmpV.z); }
+}
+function endDrag() {
+  if (!drag) return;
+  world.removeConstraint(drag.constraint);
+  drag.rec.body.angularDamping = drag.damp;
+  drag = null; dragLine.visible = dragDot.visible = false;
+  canvas.style.cursor = '';
+}
+function fieldPointFromRay() {
+  const n = new THREE.Vector3(); camera.getWorldDirection(n);
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, controls.target);
+  const p = new THREE.Vector3();
+  if (!raycaster.ray.intersectPlane(plane, p)) p.copy(controls.target);
+  return clampRoom(p, 0.8);
+}
+
+let down = null;
+document.addEventListener('pointerdown', e => {
+  if (e.target !== canvas || !e.isPrimary) return;
+  down = { x: e.clientX, y: e.clientY, t: performance.now() };
+  setNdc(e);
+  if (state.tool === 'drag' && !rebuild.active) {
+    const hit = pickRec();
+    if (hit) { startDrag(hit); controls.enabled = false; }
+  }
+}, true);
+addEventListener('pointermove', e => {
+  if (!e.isPrimary) return;
+  setNdc(e);
+  if (drag) { moveDrag(); return; }
+  if (e.target !== canvas || down) return;
+  const over = state.tool === 'drag' || state.tool === 'explode' ? pickRec() : null;
+  const overField = state.tool === 'attract' || state.tool === 'repel' ? pickField() : null;
+  canvas.style.cursor = over ? (state.tool === 'drag' ? 'grab' : 'crosshair') : overField ? 'pointer' : (state.tool === 'drag' ? '' : 'crosshair');
+});
+addEventListener('pointerup', e => {
+  if (!e.isPrimary) return;
+  if (drag) { endDrag(); controls.enabled = true; down = null; return; }
+  controls.enabled = true;
+  if (!down || e.target !== canvas) { down = null; return; }
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
+  down = null;
+  if (moved > 7 || dt > 500) return;
+  setNdc(e);
+  if (state.tool === 'attract' || state.tool === 'repel') {
+    const f = pickField();
+    if (f) removeField(f); else addField(fieldPointFromRay(), (state.tool === 'attract') !== e.shiftKey ? 1 : -1);
+  } else if (state.tool === 'explode') {
+    const hit = pickRec(); if (hit && hit.rec.kind === 'object') explode(hit.rec);
+  }
+});
+addEventListener('pointercancel', () => { endDrag(); controls.enabled = true; down = null; });
+canvas.addEventListener('wheel', e => {
+  if (!drag) return;
+  e.preventDefault(); e.stopPropagation();
+  drag.plane.constant += Math.sign(e.deltaY) * 0.5;
+  moveDrag();
+}, { passive: false, capture: true });
+
+/* ---------------- painel ---------------- */
+function setFill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+function renderG() {
+  const v = state.g, el = $('#g');
+  el.value = v; setFill(el);
+  const txt = Math.abs(v) < 0.005 ? '0,00 m/s²' : `${signed(v * G0)} m/s²`;
+  $('#gOut').textContent = txt; $('#stG').textContent = txt;
+}
+function renderT() {
+  const el = $('#t'); el.value = state.timeScale; setFill(el);
+  $('#tOut').textContent = nf(state.timeScale) + '×';
+  $('#stT').textContent = state.timeScale === 0 ? 'pausado' : nf(state.timeScale) + '×';
+  $('#pauseBtn').textContent = state.timeScale === 0 ? 'Retomar' : 'Pausar';
+}
+function setLevitate(on) { state.levitate = on; $('#levBtn').setAttribute('aria-checked', String(on)); }
+function setMutual(on) { state.mutual = on; $('#mutBtn').setAttribute('aria-checked', String(on)); }
+function invertGravity() { state.g = Math.abs(state.g) < 0.01 ? 1 : -state.g; setLevitate(false); renderG(); }
+function togglePause() {
+  if (state.timeScale > 0) { state.savedTime = state.timeScale; state.timeScale = 0; } else state.timeScale = state.savedTime || 1;
+  renderT();
+}
+const HINTS = {
+  drag: 'Segure um objeto para movê-lo e solte em movimento para arremessar. A roda do mouse afasta ou aproxima. Arraste o vazio para olhar em volta.',
+  attract: 'Clique no espaço para criar um campo que puxa os objetos em espiral; o aço responde mais. Clique na esfera do campo para removê-lo.',
+  repel: 'Clique no espaço para criar um campo que afasta os objetos. Clique na esfera do campo para removê-lo.',
+  explode: 'Clique em um objeto para fraturá-lo. Os fragmentos continuam sujeitos à gravidade e aos campos. Reconstruir remonta a sala.',
+};
+function setTool(t) {
+  state.tool = t;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
+  $('#hint').textContent = HINTS[t];
+  canvas.style.cursor = t === 'drag' ? '' : 'crosshair';
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+$('#g').addEventListener('input', e => { state.g = +e.target.value; if (Math.abs(state.g) < 0.04) state.g = 0; if (state.levitate) setLevitate(false); renderG(); });
+$('#t').addEventListener('input', e => { state.timeScale = +e.target.value; renderT(); });
+$('#p').addEventListener('input', e => { state.particles = +e.target.value; setFill(e.target); $('#pOut').textContent = Math.round(state.particles * 100) + ' %'; });
+$('#a').addEventListener('input', e => { state.attraction = +e.target.value; setFill(e.target); $('#aOut').textContent = nf(state.attraction); });
+$('#levBtn').addEventListener('click', () => setLevitate(!state.levitate));
+$('#mutBtn').addEventListener('click', () => setMutual(!state.mutual));
+$('#invBtn').addEventListener('click', invertGravity);
+$('#rebBtn').addEventListener('click', startRebuild);
+$('#clrBtn').addEventListener('click', () => { while (fields.length) removeField(fields[0]); });
+$('#pauseBtn').addEventListener('click', togglePause);
+const panel = $('#panel');
+$('#ptoggle').addEventListener('click', () => {
+  const open = panel.dataset.open !== 'true';
+  panel.dataset.open = String(open); $('#ptoggle').setAttribute('aria-expanded', String(open)); $('#ptoggleIcon').textContent = open ? '−' : '+';
+});
+if (!isSmall) panel.dataset.open = 'true';
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.key !== ' ') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === '1') setTool('drag'); else if (k === '2') setTool('attract'); else if (k === '3') setTool('repel'); else if (k === '4') setTool('explode');
+  else if (k === 'g') invertGravity(); else if (k === 'r') startRebuild(); else if (k === 'f') setLevitate(!state.levitate);
+  else if (k === 'm') setMutual(!state.mutual); else if (k === 'c') $('#clrBtn').click();
+  else if (k === ' ') { e.preventDefault(); togglePause(); }
+});
+['#p', '#a'].forEach(s => setFill($(s)));
+renderG(); renderT(); setTool('drag'); syncFieldLights();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------------- partículas: integração ---------------- */
+const acc3 = [0, 0, 0];
+function fieldAccel(x, y, z, scale) {
+  const K = FIELD_K * state.attraction * scale;
+  acc3[0] = acc3[1] = acc3[2] = 0;
+  for (const f of fields) {
+    const dx = f.pos.x - x, dy = f.pos.y - y, dz = f.pos.z - z;
+    const r2 = dx*dx + dy*dy + dz*dz, rr = Math.sqrt(r2) + 1e-6;
+    const a = K * f.sign / (r2 + 0.8), sw = Math.abs(a) * 1.3;
+    const ux = dx / rr, uy = dy / rr, uz = dz / rr;
+    acc3[0] += ux * a + (uy * f.axis.z - uz * f.axis.y) * sw;
+    acc3[1] += uy * a + (uz * f.axis.x - ux * f.axis.z) * sw;
+    acc3[2] += uz * a + (ux * f.axis.y - uy * f.axis.x) * sw;
+  }
+}
+function stepPool(pool, dt, gScale, drg, bounce, fade) {
+  const gy = state.levitate ? 0 : state.g * G0 * gScale;
+  for (let i = 0; i < pool.max; i++) {
+    if (pool.life[i] <= 0) continue;
+    const i3 = i * 3;
+    pool.life[i] -= dt;
+    if (pool.life[i] <= 0) { pool.pos[i3+1] = -999; continue; }
+    let vx = pool.vel[i3], vy = pool.vel[i3+1], vz = pool.vel[i3+2];
+    if (fields.length) { fieldAccel(pool.pos[i3], pool.pos[i3+1], pool.pos[i3+2], 0.25); vx += acc3[0] * dt; vy += acc3[1] * dt; vz += acc3[2] * dt; }
+    vy += gy * dt;
+    const d = 1 - Math.min(1, drg * dt); vx *= d; vy *= d; vz *= d;
+    let x = pool.pos[i3] + vx * dt, y = pool.pos[i3+1] + vy * dt, z = pool.pos[i3+2] + vz * dt;
+    if (y < 0.012) { y = 0.012; vy = Math.abs(vy) * bounce; vx *= 0.55; vz *= 0.55; }
+    if (y > ROOM.hy - 0.012) { y = ROOM.hy - 0.012; vy = -Math.abs(vy) * bounce; vx *= 0.55; vz *= 0.55; }
+    if (Math.abs(x) > ROOM.hx) { x = Math.sign(x) * ROOM.hx; vx *= -bounce; }
+    if (Math.abs(z) > ROOM.hz) { z = Math.sign(z) * ROOM.hz; vz *= -bounce; }
+    pool.pos[i3] = x; pool.pos[i3+1] = y; pool.pos[i3+2] = z;
+    pool.vel[i3] = vx; pool.vel[i3+1] = vy; pool.vel[i3+2] = vz;
+    const k = fade ? pool.life[i] / pool.maxl[i] : 1;
+    pool.col[i3] = pool.base[i3] * k; pool.col[i3+1] = pool.base[i3+1] * k; pool.col[i3+2] = pool.base[i3+2] * k;
+  }
+  pool.geo.attributes.position.needsUpdate = true; pool.geo.attributes.color.needsUpdate = true;
+}
+function updateParticles(dt) {
+  const count = Math.floor(DUST_MAX * state.particles);
+  dustGeo.setDrawRange(0, count);
+  dustMat.opacity = 0.15 + 0.35 * state.particles;
+  if (dt <= 0) return;
+  for (const s of shocks) s.t += dt;
+  for (let i = shocks.length - 1; i >= 0; i--) if (shocks[i].t > 1.2) shocks.splice(i, 1);
+  const gy = state.levitate ? 0 : state.g * G0 * 0.012;
+  for (let i = 0; i < count; i++) {
+    const i3 = i * 3;
+    let x = dustPos[i3], y = dustPos[i3+1], z = dustPos[i3+2];
+    let vx = dustVel[i3], vy = dustVel[i3+1], vz = dustVel[i3+2];
+    if (fields.length) { fieldAccel(x, y, z, 0.16); vx += acc3[0] * dt; vy += acc3[1] * dt; vz += acc3[2] * dt; }
+    vy += gy * dt;
+    for (const s of shocks) {
+      const dx = x - s.x, dy = y - s.y, dz = z - s.z, d = Math.sqrt(dx*dx + dy*dy + dz*dz) + 1e-6, front = s.t * 10;
+      if (Math.abs(d - front) < 1) { const k = s.str * dt * 5 / (1 + d * 0.4); vx += dx / d * k; vy += dy / d * k; vz += dz / d * k; }
+    }
+    const j = 0.1 * dt; vx += (Math.random() - 0.5) * j; vy += (Math.random() - 0.5) * j; vz += (Math.random() - 0.5) * j;
+    const damp = 1 - Math.min(1, 0.8 * dt); vx *= damp; vy *= damp; vz *= damp;
+    x += vx * dt; y += vy * dt; z += vz * dt;
+    if (y < 0.02) { y = 0.02; vy = Math.abs(vy) * 0.3; } else if (y > ROOM.hy - 0.02) { y = ROOM.hy - 0.02; vy = -Math.abs(vy) * 0.3; }
+    if (x < -ROOM.hx) { x = -ROOM.hx; vx = Math.abs(vx); } else if (x > ROOM.hx) { x = ROOM.hx; vx = -Math.abs(vx); }
+    if (z < -ROOM.hz) { z = -ROOM.hz; vz = Math.abs(vz); } else if (z > ROOM.hz) { z = ROOM.hz; vz = -Math.abs(vz); }
+    dustPos[i3] = x; dustPos[i3+1] = y; dustPos[i3+2] = z; dustVel[i3] = vx; dustVel[i3+1] = vy; dustVel[i3+2] = vz;
+  }
+  dustGeo.attributes.position.needsUpdate = true;
+  stepPool(grit, dt, 1, 0.4, 0.25, false);
+  stepPool(sparks, dt, 0.5, 1.2, 0.3, true);
+  for (const o of smokes) {
+    if (!o.s.visible) continue;
+    o.life -= dt;
+    if (o.life <= 0) { o.s.visible = false; continue; }
+    const k = 1 - o.life / o.max;
+    o.vel.multiplyScalar(1 - Math.min(1, 1.6 * dt));
+    if (fields.length) { fieldAccel(o.s.position.x, o.s.position.y, o.s.position.z, 0.05); o.vel.x += acc3[0] * dt; o.vel.y += acc3[1] * dt; o.vel.z += acc3[2] * dt; }
+    o.s.position.addScaledVector(o.vel, dt);
+    o.s.scale.setScalar(o.s0 + (o.s1 - o.s0) * (1 - Math.pow(1 - k, 2)));
+    o.s.material.opacity = o.a * Math.min(1, k * 8) * (1 - k);
+  }
+}
+
+/* ---------------- laço principal ---------------- */
+let last = performance.now(), acc = 0, envTimer = 0, statT = 0;
+const wp = new THREE.Vector3(), shakeOff = new THREE.Vector3(), zAxis = new THREE.Vector3(0, 0, 1);
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const sdt = dt * state.timeScale;
+
+  acc += sdt; let steps = 0;
+  while (acc >= H && steps < 14) { physicsStep(H); acc -= H; steps++; }
+  if (steps === 14) acc = 0;
+
+  for (const o of dynamic) { o.mesh.position.copy(o.body.position); o.mesh.quaternion.copy(o.body.quaternion); }
+  updateParticles(sdt);
+
+  for (const f of fields) {
+    f.ring.quaternion.setFromUnitVectors(zAxis, f.axis);
+    f.ring.rotateOnAxis(zAxis, (simTime * 0.9 + f.born) * f.sign);
+    f.band.rotation.y = simTime * 0.6 * f.sign;
+  }
+  if (drag) {
+    drag.rec.body.pointToWorldFrame(drag.pivot, wp);
+    const pos = dragLineGeo.attributes.position;
+    pos.setXYZ(0, wp.x, wp.y, wp.z); pos.setXYZ(1, drag.point.x, drag.point.y, drag.point.z); pos.needsUpdate = true;
+    dragDot.position.copy(drag.point);
+  }
+  flashLight.intensity *= Math.pow(0.0005, dt);
+
+  envTimer += dt;
+  if (envDirty || (envTimer > 1.5 && state.timeScale > 0)) { updateEnv(); envTimer = 0; envDirty = false; }
+
+  controls.update();
+  if (shake > 0.001) { shakeOff.set(r(-1, 1), r(-1, 1), r(-1, 1)).multiplyScalar(shake * 0.2); camera.position.add(shakeOff); shake *= Math.pow(0.002, dt); }
+  else shakeOff.set(0, 0, 0);
+  renderer.render(scene, camera);
+  camera.position.sub(shakeOff);
+
+  statT += dt;
+  if (statT > 0.4) { $('#stN').textContent = dynamic.length; statT = 0; }
+}
+requestAnimationFrame(t => { last = t; frame(t); setTimeout(() => $('#veil').classList.add('gone'), 200); });
+window.__gravity = { state, world, objects, explode, startRebuild, addField, invertGravity, rebuild, get frags() { return frags; }, get simTime() { return simTime; } };
+</script>
+<script>
+addEventListener('error', () => {
+  const v = document.getElementById('veil');
+  if (v && !v.classList.contains('gone')) v.textContent = 'Não foi possível iniciar a cena 3D. Verifique se o navegador tem WebGL ativo.';
+});
+</script>
+</body>
+</html>
