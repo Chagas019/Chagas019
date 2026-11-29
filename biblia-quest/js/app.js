@@ -6,7 +6,17 @@
   let telaAtual = 'inicio';
   let partidaAtiva = null; // impede duas partidas ao mesmo tempo
 
-  const LOGO = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f5c24c"/><stop offset="1" stop-color="#a8741a"/></linearGradient></defs><path d="M50 4 L90 18 V48 C90 72 72 88 50 96 C28 88 10 72 10 48 V18 Z" fill="#0e1a45" stroke="url(#lg)" stroke-width="5"/><path d="M28 36 C38 31 46 33 50 38 C54 33 62 31 72 36 V70 C62 65 54 67 50 72 C46 67 38 65 28 70 Z" fill="url(#lg)"/><path d="M50 38 V72" stroke="#0e1a45" stroke-width="2.5"/><path d="M50 14 V30 M43 21 H57" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+  /* Ícone próprio: livro aberto com "rosto" de controle (+ e botões) */
+  const BOOK = 'M8 34 Q8 21 21 19 Q38 17 50 28 Q62 17 79 19 Q92 21 92 34 V73 Q92 82 83 81 Q64 78 50 88 Q36 78 17 81 Q8 82 8 73 Z';
+  const DET = (c, w) => `<path d="M29 43 V61 M20 52 H38" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><circle cx="71" cy="45.5" r="3.6" fill="${c}"/><circle cx="71" cy="58.5" r="3.6" fill="${c}"/><circle cx="64.5" cy="52" r="3.6" fill="${c}"/><circle cx="77.5" cy="52" r="3.6" fill="${c}"/><path d="M50 30 V84" stroke="${c}" stroke-width="2.6"/><path d="M46.5 85 L50 93 L53.5 85" fill="${c}"/>`;
+  const icone = (corpo, det, gloss = '#ffffff') => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${BOOK}" fill="${corpo}"/><path d="M17 30 Q24 25.5 33 26" stroke="${gloss}" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".9"/>${DET(det, 5.5)}</svg>`;
+  const iconeLinha = (c) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${BOOK}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linejoin="round"/><path d="M17 30 Q24 25.5 33 26" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/>${DET(c, 5)}</svg>`;
+  const LOGO = icone('#0b0b0b', '#ea6a2f', '#ea6a2f');
+  const POSTER = (extra) => `<div class="poster">
+      <div class="panel p-main">${icone('#0b0b0b', '#ea6a2f', '#ea6a2f')}<div class="wordmark">BÍBLIA QUEST<sup>™</sup></div></div>
+      <div class="panel p-tag"><div class="icons">${iconeLinha('#0b0b0b')}${icone('#0b0b0b', '#ea6a2f', '#ea6a2f')}</div><p>Sua aventura pela Palavra começa agora</p></div>
+      <div class="panel p-play"><div class="lockup">${iconeLinha('#0b0b0b')}<span>BÍBLIA<br>QUEST</span></div>${extra}</div>
+    </div>`;
 
   /* ---------- utilidades de interface ---------- */
   function toast(msg) {
@@ -82,9 +92,7 @@
     const p = S.ativo(); const n = S.infoNivel(p.xp); const d = S.diario(p);
     const icTipo = { jogar: '🎮', pontos: '🎯', combo: '🔥' };
     v.innerHTML = `<section class="screen">
-      <div class="hero"><div class="logo">${LOGO}<div class="logo-txt">BÍBLIA</div><div class="logo-sub">QUEST</div></div>
-        <p class="tagline">Sua aventura pela Palavra começa agora</p>
-        <button class="btn btn-gold btn-big pulse" data-go="jogos">▶ JOGAR AGORA</button></div>
+      ${POSTER('<button class="btn btn-gold btn-big pulse" data-go="jogos">▶ Jogar agora</button>')}
       <h3 class="h-sec">🛡️ Seu perfil <small><button class="btn btn-ghost btn-sm" id="trocar">Trocar jogador</button></small></h3>
       <div class="card gold-edge"><div class="profile-card"><div class="avatar">${p.avatar}<span class="lv">${n.nivel}</span></div>
         <div class="grow"><div class="pname">${esc(p.nome)}</div><div class="ptitle">${n.titulo}${p.equipe ? ' · ' + esc(p.equipe) : ''}</div>
@@ -352,8 +360,8 @@
 
   /* ---------- inicialização ---------- */
   function boot() {
-    BQ.ceu(); BQ.fx.setup();
-    $('#brand').innerHTML = LOGO + '<span>BÍBLIA QUEST</span>';
+    BQ.fx.setup();
+    $('#brand').innerHTML = icone('#ea6a2f', '#0b0b0b', '#0b0b0b') + '<span>BÍBLIA QUEST<sup>™</sup></span>';
     $$('.bottomnav [data-go]').forEach(b => b.onclick = () => { BQ.som.clique(); ir(b.dataset.go); });
     $('#btn-som').onclick = () => { S.som = !S.som; atualizarTopo(); if (S.som) BQ.som.clique(); toast(S.som ? '🔊 Sons ligados' : '🔇 Sons desligados'); };
     $('#top-level').onclick = () => ir('perfil');
@@ -365,7 +373,7 @@
   }
   Telas.boasVindas = function (v) {
     document.body.classList.add('in-game');
-    v.innerHTML = `<section class="screen" style="min-height:80vh;display:grid;place-items:center"><div class="hero"><div class="logo">${LOGO}<div class="logo-txt">BÍBLIA</div><div class="logo-sub">QUEST</div></div><p class="tagline">Sua aventura pela Palavra começa agora</p><p class="muted" style="max-width:360px;margin:0 auto 20px">Seis desafios, centenas de descobertas. Ganhe XP, moedas e medalhas enquanto conhece melhor as Escrituras.</p><button class="btn btn-gold btn-big pulse" id="comecar">▶ JOGAR AGORA</button></div></section>`;
+    v.innerHTML = `<section class="screen" style="padding-top:8px">${POSTER('<button class="btn btn-gold btn-big pulse" id="comecar">▶ Jogar agora</button>')}<p class="tagline">Seis desafios, centenas de descobertas. Ganhe XP, moedas e medalhas enquanto conhece melhor as Escrituras.</p><div style="text-align:center;margin-top:18px"><span class="sticker" style="font-size:30px">desafios bíblicos<small>católicos · 73 livros</small></span></div></section>`;
     $('#comecar', v).onclick = () => { BQ.som.clique(); formPerfil(null, () => { document.body.classList.remove('in-game'); ir('inicio'); toast('🎉 Bem-vindo(a), ' + S.ativo().nome + '! Você ganhou 50 moedas.'); }); };
   };
 

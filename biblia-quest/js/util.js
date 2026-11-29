@@ -79,7 +79,7 @@ BQ.fx = (function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     parts.push(...novas); if (!rodando) { rodando = true; requestAnimationFrame(loop); }
   }
-  const cores = ['#f5c24c', '#ffe08a', '#ffffff', '#c9962b', '#7dd3fc', '#f9a8d4'];
+  const cores = ['#ea6a2f', '#dcff3c', '#f4efe6', '#0b0b0b', '#f07a3e', '#dcff3c'];
   return {
     setup,
     confete(qtd = 140) {
