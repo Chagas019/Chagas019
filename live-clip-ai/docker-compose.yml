@@ -1,0 +1,14 @@
+services:
+  liveclip:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "8080:8080"
+      - "19350-19399:19350-19399"   # RTMP (só se RTMP_ENABLED=true)
+    volumes:
+      - liveclip-data:/data
+    restart: unless-stopped
+volumes:
+  liveclip-data:
