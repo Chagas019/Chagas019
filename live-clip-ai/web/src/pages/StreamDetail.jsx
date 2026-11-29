@@ -5,6 +5,7 @@ import { usePoll, StatusPill, useToast, Empty } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { AreaChart } from '../components/Charts.jsx';
 import ClipCard from '../components/ClipCard.jsx';
+import BrowserCapture from '../components/BrowserCapture.jsx';
 import { hms, dateTime, KIND } from '../fmt.js';
 
 function Copy({ value }) {
@@ -61,13 +62,15 @@ export default function StreamDetail() {
           <p>{s.note}</p>
         </div>
         <div className="row">
-          {running && <button className="btn danger" onClick={stop} disabled={busy}><Icon name="stop" fill size={12} />Parar monitoramento</button>}
+          {running && s.kind !== 'browser' && <button className="btn danger" onClick={stop} disabled={busy}><Icon name="stop" fill size={12} />Parar monitoramento</button>}
           {!running && s.finalized && data.moments.some((m) => m.isTop && m.hasClip) && <button className="btn primary" onClick={exportTop} disabled={busy}><Icon name="download" />Exportar top {s.settings.topN} em 9:16</button>}
           {!running && <button className="btn ghost" onClick={remove}><Icon name="trash" />Excluir</button>}
         </div>
       </div>
 
-      {s.error && <div className="notice bad"><b>Problema na conexão:</b> {s.error}</div>}
+      {s.kind === 'browser' && running && <BrowserCapture stream={s} onChange={reload} />}
+      {s.error && <div className="notice bad"><b>Problema na conexão:</b> {s.error}
+        {/not a bot|Sign in to confirm/i.test(s.error) && <div style={{ marginTop: 8 }}>O YouTube bloqueia servidores em nuvem. Encerre este monitoramento e crie uma nova transmissão com <Link to="/nova">Captura pela aba</Link>.</div>}</div>}
       {!data.worker.alive && <div className="notice bad">O processador em segundo plano está offline — a captura está pausada até ele voltar.</div>}
 
       <div className="grid g-2-1">
@@ -124,7 +127,7 @@ export default function StreamDetail() {
       <div>
         <div className="card-h"><h2>Momentos encontrados ({data.moments.length})</h2><Link className="small" to={`/cortes?stream=${id}`}>Ver na central de cortes →</Link></div>
         {data.moments.length ? <div className="clips">{[...data.moments].sort((a, b) => b.score - a.score).map((m) => <ClipCard key={m.id} m={m} onGenerate={generate} />)}</div>
-          : <div className="card"><Empty title={running ? 'A IA está assistindo…' : 'Nenhum momento encontrado'}>{running ? 'Os momentos aparecem aqui assim que forem identificados. Você pode fechar esta página.' : 'Nada nesta transmissão atingiu a nota mínima.'}</Empty></div>}
+          : <div className="card"><Empty title={running ? 'A IA está assistindo…' : 'Nenhum momento encontrado'}>{running ? (s.kind === 'browser' ? 'Os momentos aparecem aqui assim que forem identificados. Mantenha esta aba e a aba da live abertas.' : 'Os momentos aparecem aqui assim que forem identificados. Você pode fechar esta página.') : 'Nada nesta transmissão atingiu a nota mínima.'}</Empty></div>}
       </div>
     </div>
   );

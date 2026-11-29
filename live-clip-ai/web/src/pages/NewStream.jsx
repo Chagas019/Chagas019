@@ -7,6 +7,7 @@ const SOURCES = [
   { id: 'youtube', icon: 'youtube', label: 'YouTube', hint: 'Link de uma live pública', placeholder: 'https://www.youtube.com/watch?v=…' },
   { id: 'twitch', icon: 'twitch', label: 'Twitch', hint: 'Canal ao vivo', placeholder: 'https://www.twitch.tv/seu_canal' },
   { id: 'url', icon: 'link', label: 'Fonte de vídeo', hint: 'HLS, MP4, SRT, RTSP ou arquivo', placeholder: 'https://…/playlist.m3u8' },
+  { id: 'browser', icon: 'live', label: 'Captura pela aba', hint: 'Qualquer live aberta no seu navegador', placeholder: 'https://www.youtube.com/watch?v=… (opcional)' },
   { id: 'rtmp', icon: 'rtmp', label: 'RTMP próprio', hint: 'Envie direto do OBS' },
 ];
 
@@ -46,7 +47,7 @@ export default function NewStream() {
         setProgress(0);
         s = await upload('/api/streams/upload', form, setProgress);
       } else {
-        s = await api('/api/streams', { method: 'POST', body: { kind: src === 'rtmp' ? 'rtmp' : undefined, url, title, rightsConfirmed: rights, settings } });
+        s = await api('/api/streams', { method: 'POST', body: { kind: src === 'rtmp' || src === 'browser' ? src : undefined, url, title, rightsConfirmed: rights, settings } });
       }
       nav(`/live/${s.id}`);
     } catch (x) { setErr(x.message); } finally { setBusy(false); setProgress(null); }
@@ -69,7 +70,14 @@ export default function NewStream() {
         </div>
 
         {integ && current && !current.ok && (
-          <div className="notice"><b>{current.name} não está ativa.</b><br />{current.fix} <Link to="/integracoes">Ver integrações</Link></div>
+          <div className="notice"><b>{current.name} não está disponível neste servidor.</b><br />{current.fix}{' '}
+            {['youtube', 'twitch'].includes(src) && integ.items.find((i) => i.id === 'browser')?.ok
+              ? <button type="button" className="btn sm" style={{ marginTop: 8 }} onClick={() => setSrc('browser')}>Usar captura pela aba</button>
+              : <Link to="/integracoes">Ver integrações</Link>}
+          </div>
+        )}
+        {src === 'browser' && (
+          <div className="notice info">O site grava a aba onde a live está tocando (vídeo e som), pela sua internet, e envia trechos de 30 s para a IA analisar. Funciona com YouTube, Twitch, Instagram ou qualquer site. Use Chrome ou Edge no computador e mantenha a aba aberta durante a live.</div>
         )}
 
         {src === 'url' && (
@@ -86,8 +94,8 @@ export default function NewStream() {
             <input ref={fileRef} type="file" accept="video/*,.mkv,.flv,.ts" hidden onChange={(e) => setFile(e.target.files[0] || null)} />
           </div>
         ) : (
-          <label className="field">Link da transmissão
-            <input className="input" type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder={SOURCES.find((s) => s.id === src).placeholder} />
+          <label className="field">{src === 'browser' ? 'Link da live (opcional, para abrir e dar nome)' : 'Link da transmissão'}
+            <input className="input" type="url" required={src !== 'browser'} value={url} onChange={(e) => setUrl(e.target.value)} placeholder={SOURCES.find((s) => s.id === src).placeholder} />
           </label>
         )}
 

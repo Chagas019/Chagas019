@@ -26,5 +26,5 @@ export const STATUS = {
   pending: ['Na fila', 'info'], connecting: ['Conectando', 'warn'], waiting: ['Aguardando sinal', 'warn'], live: ['Ao vivo', 'live'],
   ended: ['Finalizada', 'ok'], stopped: ['Encerrada', 'ok'], error: ['Erro', 'bad'],
 };
-export const KIND = { youtube: 'YouTube', twitch: 'Twitch', url: 'Fonte de vídeo', file: 'Gravação enviada', rtmp: 'RTMP próprio' };
+export const KIND = { youtube: 'YouTube', twitch: 'Twitch', url: 'Fonte de vídeo', file: 'Gravação enviada', rtmp: 'RTMP próprio', browser: 'Captura pela aba' };
 export const scoreColor = (s) => s >= 85 ? 'linear-gradient(135deg,#8b5cf6,#ec4899)' : s >= 70 ? 'linear-gradient(135deg,#7c3aed,#3b82f6)' : '#3a3a55';

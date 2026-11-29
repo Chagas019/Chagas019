@@ -7,12 +7,12 @@ import cookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import { config } from './lib/config.js';
-import { db, json, now, enqueue, kvGet } from './lib/db.js';
+import { db, json, now, enqueue, kvGet, kvSet } from './lib/db.js';
 import { hashPassword, verifyPassword, createSession, userFromToken, destroySession } from './lib/auth.js';
 import { integrationStatus } from './lib/integrations.js';
 import { detectKind } from './lib/sources.js';
 import { getStream, wallTime } from './lib/streams.js';
-import { isRemote, removeRefs } from './lib/files.js';
+import { isRemote, removeRefs, usingBlob } from './lib/files.js';
 import { PRESETS, FORMAT_TO_PRESET, sanitizeEdit } from './lib/media.js';
 import { wordsForMoment } from './lib/pipeline.js';
 import { id as newId } from './lib/util.js';
@@ -21,6 +21,9 @@ const app = Fastify({ logger: { level: 'warn' }, bodyLimit: 2 * 1024 * 1024, tru
 await app.register(cookie);
 await app.register(multipart, { limits: { fileSize: config.maxUploadMb * 1024 * 1024, files: 1 } });
 await app.register(fastifyStatic, { root: config.storageDir, serve: false });
+
+app.addContentTypeParser(['video/webm', 'video/mp4', 'application/octet-stream'], { parseAs: 'buffer', bodyLimit: 300 * 1024 * 1024 }, (req, body, done) => done(null, body));
+app.addContentTypeParser('image/jpeg', { parseAs: 'buffer', bodyLimit: 2 * 1024 * 1024 }, (req, body, done) => done(null, body));
 
 const COOKIE = 'lc_session';
 const httpError = (code, message) => Object.assign(new Error(message), { statusCode: code });
@@ -91,6 +94,7 @@ async function serializeStream(s) {
     capturedS: s.captured_s, analyzedS: s.analyzed_s, topic: s.topic, finalized: !!s.finalized, momentsCount: counts.n, clipsReady: ready,
     previewAt: s.preview_at, platform: meta.platform ? { title: meta.platform.title, channel: meta.platform.channel, isLive: meta.platform.isLive, id: meta.platform.id, webpage: meta.platform.webpage } : null,
     fileName: meta.fileName || null,
+    uploadMode: s.kind === 'browser' ? (usingBlob ? 'blob' : 'direct') : null,
     rtmp: s.kind === 'rtmp' ? { url: `rtmp://${config.rtmpPublicHost}:${s.rtmp_port}/live`, key: s.rtmp_key } : null,
   };
 }
@@ -179,6 +183,16 @@ app.post('/api/streams', { preHandler: auth }, async (req) => {
   if (!b.rightsConfirmed) throw httpError(400, 'Confirme que você é o titular da transmissão ou tem autorização para processá-la.');
   const integ = await integrationStatus();
   let kind = b.kind;
+  if (kind === 'browser') {
+    if (!integ.ok.browser) throw httpError(412, 'Captura pela aba indisponível: o servidor precisa do FFmpeg.');
+    const url = String(b.url || '').trim();
+    const s = await insertStream(req.user.id, {
+      kind, sourceUrl: /^https:\/\//.test(url) ? url : null, settings: parseSettings(b.settings),
+      title: String(b.title || '').trim().slice(0, 140) || (/youtu/.test(url) ? 'Live do YouTube' : /twitch/.test(url) ? 'Live da Twitch' : 'Captura pela aba'),
+    });
+    await db.run("UPDATE streams SET status='waiting', note='Aguardando você escolher a aba da live.' WHERE id=?", s.id);
+    return serializeStream(await getStream(s.id));
+  }
   if (kind !== 'rtmp') {
     if (!b.url) throw httpError(400, 'Informe o link da transmissão');
     const detected = detectKind(String(b.url).trim());
@@ -255,11 +269,63 @@ app.get('/api/streams/:id/preview.jpg', { preHandler: auth }, async (req, reply)
 app.post('/api/streams/:id/stop', { preHandler: auth }, async (req) => {
   const s = await ownStream(req);
   (await db.run("UPDATE streams SET desired='stop', updated_at=? WHERE id=?", now(), s.id));
-  if (['pending', 'connecting', 'waiting', 'error'].includes(s.status)) {
-    (await db.run("UPDATE streams SET status='stopped', ended_at=?, note='Monitoramento encerrado pelo usuário.' WHERE id=? AND status != 'live'", now(), s.id));
+  if (s.kind === 'browser' || ['pending', 'connecting', 'waiting', 'error'].includes(s.status)) {
+    (await db.run("UPDATE streams SET status='stopped', ended_at=?, note='Monitoramento encerrado pelo usuário.' WHERE id=? AND (status != 'live' OR kind = 'browser')", now(), s.id));
     await enqueue('finalize', s.id, {}, 3000);
   }
   return serializeStream(await getStream(s.id));
+});
+
+// ---------- Captura pela aba ----------
+async function ownBrowserStream(req) {
+  const s = await ownStream(req);
+  if (s.kind !== 'browser') throw httpError(400, 'Esta transmissão não usa captura pela aba');
+  if (s.desired !== 'run') throw httpError(409, 'O monitoramento desta transmissão já foi encerrado');
+  return s;
+}
+async function queueChunk(s, source, b) {
+  const index = Math.max(0, Math.floor(Number(b.index) || 0));
+  const offsetMs = Math.max(0, Number(b.offsetMs) || 0);
+  await enqueue('chunk', s.id, { source, index, offsetMs });
+  if (s.status === 'waiting') await db.run("UPDATE streams SET status='live', note='Recebendo a aba…', updated_at=? WHERE id=?", now(), s.id);
+}
+// Vercel Blob: o navegador envia o trecho direto ao armazenamento (sem o limite de 4,5 MB da requisição)
+app.post('/api/streams/:id/chunk-upload', { preHandler: auth }, async (req) => {
+  const s = await ownBrowserStream(req);
+  if (!usingBlob) throw httpError(400, 'Envio direto: use /chunk');
+  const { handleUpload } = await import('@vercel/blob/client');
+  return handleUpload({
+    body: req.body, request: req.raw,
+    onBeforeGenerateToken: async (pathname) => {
+      if (!pathname.startsWith(`chunks/${s.id}/`)) throw httpError(400, 'Caminho inválido');
+      return { allowedContentTypes: ['video/webm', 'video/mp4', 'video/x-matroska'], maximumSizeInBytes: 300 * 1024 * 1024, addRandomSuffix: true };
+    },
+  });
+});
+app.post('/api/streams/:id/chunks', { preHandler: auth }, async (req) => {
+  const s = await ownBrowserStream(req);
+  const url = String(req.body?.url || '');
+  if (!/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/chunks\//i.test(url) || !url.includes(`/chunks/${s.id}/`)) throw httpError(400, 'Endereço de trecho inválido');
+  await queueChunk(s, url, req.body);
+  return { ok: true };
+});
+// Servidor próprio: o trecho chega no corpo da requisição
+app.post('/api/streams/:id/chunk', { preHandler: auth }, async (req) => {
+  const s = await ownBrowserStream(req);
+  if (!Buffer.isBuffer(req.body) || req.body.length < 1000) throw httpError(400, 'Trecho vazio');
+  const dir = path.join(config.storageDir, 'chunks', s.id);
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${newId('c_')}.webm`);
+  fs.writeFileSync(file, req.body);
+  await queueChunk(s, path.relative(config.storageDir, file), req.query);
+  return { ok: true };
+});
+app.post('/api/streams/:id/frame', { preHandler: auth }, async (req) => {
+  const s = await ownStream(req);
+  if (!Buffer.isBuffer(req.body) || req.body.length > 1_500_000) throw httpError(400, 'Quadro inválido');
+  await kvSet(`preview:${s.id}`, req.body.toString('base64'));
+  await db.run('UPDATE streams SET preview_at=? WHERE id=?', now(), s.id);
+  return { ok: true };
 });
 
 app.post('/api/streams/:id/export-top', { preHandler: auth }, async (req) => {

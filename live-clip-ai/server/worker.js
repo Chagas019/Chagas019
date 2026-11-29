@@ -21,7 +21,7 @@ function killStale(stream) {
 }
 
 async function reconcile() {
-  const streams = await db.all("SELECT * FROM streams WHERE desired='run' AND status NOT IN ('ended','stopped','error')");
+  const streams = await db.all("SELECT * FROM streams WHERE desired='run' AND kind != 'browser' AND status NOT IN ('ended','stopped','error')");
   for (const s of streams) {
     if (active.has(s.id)) continue;
     if ((retryAt.get(s.id) || 0) > Date.now()) continue;

@@ -8,7 +8,7 @@ import { extractPcm, audioFeatures, wavFromPcm, detectAudioEvents } from './audi
 import { transcribeWav, transcriptionEnabled } from './transcribe.js';
 import { analyzeWindow, heuristicMoments, aiEnabled } from './analyze.js';
 import { extractFromSegments, thumbnail, videoSize, defaultEdit, sanitizeEdit, renderClip, storagePath, PRESETS } from './media.js';
-import { store, local } from './files.js';
+import { store, local, removeRefs, isRemote } from './files.js';
 import { id as newId, hms, run } from './util.js';
 
 export class Retry extends Error { constructor(msg, delayMs = 3000) { super(msg); this.delayMs = delayMs; } }
@@ -184,12 +184,44 @@ export async function renderExport(job) {
   }
 }
 
+// 0) Captura pela aba do navegador: cada trecho gravado (WebM) vira um segmento MP4 padronizado.
+export async function ingestChunk(job) {
+  const { ref: streamId } = job; const { source, index, offsetMs } = job.payload;
+  const stream = await getStream(streamId);
+  if (!stream) { await removeRefs([source]); return; }
+  const dir = segDir(streamId); fs.mkdirSync(dir, { recursive: true });
+  const input = isRemote(source) ? await local(source, path.join(cacheDir, 'chunks', `${streamId}-${index}.webm`)) : path.join(config.storageDir, source);
+  const out = path.join(dir, `b_${String(index).padStart(5, '0')}.mp4`);
+  let hasAudio = true;
+  try { const r = await run(config.ffprobe, ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', input], { timeoutMs: 30_000 }); hasAudio = !!r.stdout.trim(); } catch { hasAudio = false; }
+  const args = ['-hide_banner', '-loglevel', 'error', '-nostdin', '-y', '-fflags', '+genpts', '-i', input];
+  if (!hasAudio) args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest');
+  args.push('-map', '0:v:0', '-map', hasAudio ? '0:a:0' : '1:a:0', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-g', '60',
+    '-vf', `scale=-2:'min(${config.maxCaptureHeight},ih)',fps=30`, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', out);
+  await run(config.ffmpeg, args, { timeoutMs: 5 * 60_000 });
+  const { duration } = await videoSize(out);
+  if (!(duration > 0.5)) throw new Error('Trecho recebido sem vídeo utilizável');
+  const start = Number(offsetMs) / 1000;
+  const r = await db.run('INSERT INTO segments(stream_id, run, file, start_s, end_s, status, has_audio, created_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(stream_id, file) DO NOTHING RETURNING id',
+    streamId, 0, path.basename(out), start, start + duration, 'captured', hasAudio ? 1 : 0, now());
+  if (r.rows[0]) await enqueue('segment', String(r.rows[0].id));
+  const end = await capturedEnd(streamId);
+  const live = stream.desired === 'run';
+  await updateStream(streamId, {
+    ...(live ? { status: 'live', note: hasAudio ? 'Recebendo a aba e analisando em tempo real.' : 'A aba está chegando SEM som: no Chrome, marque "Compartilhar áudio da guia".' } : {}),
+    captured_s: end, preview_at: now(), started_at: stream.started_at || now(), error: null,
+  });
+  await removeRefs([source]);
+  if (!isRemote(source)) fs.rmSync(input, { force: true }); else fs.rmSync(input, { force: true });
+}
+
 // 5) Fim da live: escolhe os N melhores momentos e garante que todos tenham corte gerado
 export async function finalizeStream(job) {
   const stream = await getStream(job.ref);
   if (!stream) return;
   const pending = (await db.get(`SELECT COUNT(*) AS n FROM jobs j JOIN segments s ON CAST(s.id AS TEXT) = j.ref
-    WHERE j.type IN ('segment','analyze') AND j.status IN ('queued','running') AND s.stream_id=?`, stream.id)).n;
+    WHERE j.type IN ('segment','analyze') AND j.status IN ('queued','running') AND s.stream_id=?`, stream.id)).n
+    + (await db.get("SELECT COUNT(*) AS n FROM jobs WHERE type='chunk' AND ref=? AND status IN ('queued','running')", stream.id)).n;
   if (pending > 0) throw new Retry('aguardando análise terminar', 5000);
   const { topN } = streamSettings(stream);
   const top = await db.all("SELECT id, status FROM moments WHERE stream_id=? AND status != 'rejected' ORDER BY score DESC, start_s LIMIT ?", stream.id, topN);
@@ -203,5 +235,5 @@ export async function finalizeStream(job) {
   await updateStream(stream.id, { finalized: 1, note: total ? `Análise concluída: ${top.length} melhores momentos selecionados de ${total} detectados.` : 'Análise concluída: nenhum momento forte o suficiente foi encontrado.' });
 }
 
-export const handlers = { segment: processSegment, analyze: analyzeSegment, clip: generateClip, export: renderExport, finalize: finalizeStream };
+export const handlers = { chunk: ingestChunk, segment: processSegment, analyze: analyzeSegment, clip: generateClip, export: renderExport, finalize: finalizeStream };
 export { PRESETS };

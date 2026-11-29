@@ -33,6 +33,7 @@ export async function integrationStatus(force = false) {
     fonts(),
   ]);
   // a API (contêiner web) não recebe o token do worker; AI_VIA_GATEWAY=true informa que o worker usa o AI Gateway
+  const youtubeBlocked = process.env.YOUTUBE_SERVER_CAPTURE === 'false';
   const aiGateway = aiEnabled() || process.env.AI_VIA_GATEWAY === 'true';
   const items = [
     { id: 'ffmpeg', name: 'FFmpeg (captura, recorte e renderização)', ok: ffmpeg.ok && ffprobe.ok, detail: ffmpeg.ok ? ffmpeg.version : ffmpeg.error,
@@ -43,8 +44,13 @@ export async function integrationStatus(force = false) {
     { id: 'ai', name: 'IA de análise de momentos (Claude)', ok: !!config.anthropicKey || aiGateway,
       detail: config.anthropicKey ? `modelo ${config.aiModel}` : aiGateway ? `modelo ${config.aiModel} via Vercel AI Gateway` : 'sem chave configurada',
       fix: 'Defina ANTHROPIC_API_KEY (ou AI_GATEWAY_API_KEY na Vercel). Sem isso, os cortes são detectados apenas por picos de áudio (modo heurístico, sinalizado em cada corte).' },
-    { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
-      fix: 'Instale o yt-dlp (pip install yt-dlp) ou defina YTDLP_PATH. Use apenas em transmissões públicas que você tem direito de processar.' },
+    youtubeBlocked
+      ? { id: 'youtube', name: 'Lives do YouTube pelo servidor', ok: false, detail: 'o YouTube bloqueia servidores em nuvem ("Sign in to confirm you\'re not a bot")',
+        fix: 'Use a Captura pela aba: abra a live no Chrome ou Edge do computador e o site grava a aba com o som.' }
+      : { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
+        fix: 'Instale o yt-dlp (pip install yt-dlp) ou defina YTDLP_PATH. Use apenas em transmissões públicas que você tem direito de processar.' },
+    { id: 'browser', name: 'Captura pela aba do navegador (qualquer site, inclusive YouTube)', ok: ffmpeg.ok, detail: 'Chrome ou Edge no computador; a aba precisa ficar aberta',
+      fix: 'Requer FFmpeg no servidor.' },
     { id: 'twitch', name: 'Transmissões da Twitch', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
       fix: 'Mesmo requisito do YouTube (yt-dlp).' },
     { id: 'url', name: 'Fonte de vídeo direta (HLS .m3u8, MP4, RTMP/SRT remoto)', ok: ffmpeg.ok, detail: ffmpeg.ok ? 'pronto' : 'requer FFmpeg', fix: 'Requer FFmpeg.' },
