@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102B63">
+<title>54 Dias · Gincana Solidária PAFIES 2027</title>
+<meta name="description" content="Faltam 54 dias para o início das provas da 10ª edição da Gincana Solidária PAFIES 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;500;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#102B63; --vivid:#1769D2; --sky:#54B7F5; --orange:#FF8A32; --white:#FFFFFF;
+  --ink:#071737;
+  --mx:0; --my:0;           /* parallax -1..1 */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--white)}
+body{
+  font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+}
+.stage{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+
+/* ───────── CAMADA 1 · FUNDO ───────── */
+.bg{position:absolute;inset:-8%;z-index:0;
+  background:
+    radial-gradient(60% 55% at 50% 48%, #1d5fc4 0%, transparent 70%),
+    radial-gradient(45% 50% at 88% 95%, rgba(255,138,50,.55) 0%, transparent 70%),
+    radial-gradient(40% 40% at 6% 4%, rgba(84,183,245,.40) 0%, transparent 70%),
+    linear-gradient(160deg,#0b2152 0%,var(--deep) 38%,#0e3a86 70%,#0a1d48 100%);
+  opacity:0;transform:scale(1.12);
+  animation:bgIn 1.6s var(--ease) .05s forwards;
+}
+@keyframes bgIn{to{opacity:1;transform:scale(1)}}
+
+.aurora{position:absolute;inset:-20%;z-index:1;mix-blend-mode:screen;opacity:0;
+  animation:fade 2s ease .4s forwards;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.aurora .a1{width:55vmax;height:55vmax;left:-5%;top:-10%;background:radial-gradient(circle,rgba(23,105,210,.75),transparent 65%);animation:drift1 18s ease-in-out infinite alternate}
+.aurora .a2{width:45vmax;height:45vmax;right:-8%;bottom:-12%;background:radial-gradient(circle,rgba(255,138,50,.55),transparent 65%);animation:drift2 22s ease-in-out infinite alternate}
+.aurora .a3{width:35vmax;height:35vmax;left:40%;top:55%;background:radial-gradient(circle,rgba(84,183,245,.45),transparent 65%);animation:drift3 16s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(12vw,10vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-14vw,-8vh) scale(1.2)}}
+@keyframes drift3{to{transform:translate(-10vw,-14vh) scale(.85)}}
+@keyframes fade{to{opacity:1}}
+
+/* grade de perspectiva — "arena" */
+.floor{position:absolute;left:-50%;right:-50%;bottom:-8%;height:55%;z-index:1;
+  background-image:
+    linear-gradient(rgba(84,183,245,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(84,183,245,.22) 1px,transparent 1px);
+  background-size:70px 70px;
+  transform:perspective(500px) rotateX(68deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+          mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  opacity:0;animation:fadeTo .6 1.8s ease .6s forwards, floorMove 3.5s linear infinite;
+}
+@keyframes fadeTo{to{opacity:.6}}
+@keyframes floorMove{to{background-position:0 70px,0 0}}
+
+.grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(4,12,32,.75) 100%)}
+
+/* ───────── CAMADA 2 · DECORATIVOS ───────── */
+.layer{position:absolute;inset:0;pointer-events:none;will-change:transform;
+}
+.l-deco{z-index:2;transform:translate3d(calc(var(--mx)*-28px),calc(var(--my)*-22px),0)}
+.l-mid {z-index:3;transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-10px),0)}
+.l-hero{z-index:5;transform:translate3d(calc(var(--mx)*10px),calc(var(--my)*8px),0)}
+.l-front{z-index:6;transform:translate3d(calc(var(--mx)*22px),calc(var(--my)*16px),0)}
+
+.ghost{position:absolute;font-family:Unbounded,sans-serif;font-weight:900;line-height:.8;
+  color:transparent;-webkit-text-stroke:1.5px rgba(84,183,245,.18);letter-spacing:-.04em;
+  user-select:none;opacity:0;animation:ghostIn 2.4s var(--ease) forwards}
+.ghost.g1{font-size:clamp(180px,34vw,560px);left:-6vw;top:-4vh;animation-delay:.9s}
+.ghost.g2{font-size:clamp(120px,22vw,380px);right:-4vw;bottom:-3vh;-webkit-text-stroke-color:rgba(255,138,50,.22);animation-delay:1.1s}
+.ghost.g3{font-size:clamp(80px,12vw,200px);right:6vw;top:8vh;-webkit-text-stroke-color:rgba(255,255,255,.08);animation-delay:1.3s}
+@keyframes ghostIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* linhas de velocidade */
+.streaks{position:absolute;inset:0;overflow:hidden}
+.streaks span{position:absolute;height:2px;border-radius:2px;left:-40%;
+  background:linear-gradient(90deg,transparent,rgba(84,183,245,.9),#fff);
+  filter:drop-shadow(0 0 6px rgba(84,183,245,.8));
+  transform:rotate(-14deg);animation:streak linear infinite;opacity:0}
+.streaks span.o{background:linear-gradient(90deg,transparent,rgba(255,138,50,.9),#fff);filter:drop-shadow(0 0 6px rgba(255,138,50,.8))}
+@keyframes streak{0%{transform:translateX(0) rotate(-14deg);opacity:0}10%{opacity:1}70%{opacity:1}100%{transform:translateX(190vw) rotate(-14deg);opacity:0}}
+
+/* anéis orbitais atrás do número */
+.rings{position:absolute;left:50%;top:46%;width:min(118vmin,980px);aspect-ratio:1;
+  transform:translate(-50%,-50%);opacity:0;animation:ringsIn 2s var(--ease) 1s forwards}
+.rings svg{width:100%;height:100%;overflow:visible}
+.rings .r1{transform-origin:50% 50%;animation:spin 60s linear infinite}
+.rings .r2{transform-origin:50% 50%;animation:spin 38s linear infinite reverse}
+.rings .r3{transform-origin:50% 50%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ringsIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-30deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+
+/* halo de luz */
+.halo{position:absolute;left:50%;top:46%;width:min(90vmin,760px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(84,183,245,.55) 0%,rgba(23,105,210,.25) 35%,transparent 68%);
+  filter:blur(10px);opacity:0;animation:haloIn 1.8s var(--ease) .8s forwards, breathe 5s ease-in-out 2.6s infinite}
+@keyframes haloIn{to{opacity:1}}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.8}}
+
+canvas#fx{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+
+/* ───────── CAMADA 3 · CONTAGEM ───────── */
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));text-align:center}
+
+.badge{display:inline-flex;align-items:center;gap:.7em;margin-bottom:clamp(6px,2vh,22px);
+  padding:.62em 1.15em .62em .7em;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:clamp(9.5px,1.05vw,13px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);
+  opacity:0;transform:translateY(-16px);animation:dropIn 1s var(--ease) 2.9s forwards;
+  pointer-events:auto}
+.badge .seal{display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--orange),#ffb36b,var(--orange));color:var(--deep);
+  font-family:Unbounded,sans-serif;font-weight:900;font-size:1.05em;letter-spacing:0;
+  box-shadow:0 0 18px rgba(255,138,50,.6)}
+.badge b{color:var(--orange);font-weight:800}
+@keyframes dropIn{to{opacity:1;transform:none}}
+
+.count{position:relative;display:flex;align-items:flex-end;justify-content:center;line-height:.8;
+  pointer-events:auto;cursor:default}
+.num{position:relative;display:flex;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;
+  font-size:clamp(190px,min(46vw,52vh),640px);letter-spacing:-.035em;color:var(--white);
+  font-feature-settings:"tnum" 1;
+  text-shadow:0 2px 0 rgba(255,255,255,.4),0 30px 60px rgba(3,14,40,.55),0 0 80px rgba(84,183,245,.35);
+}
+.num .d{display:inline-block;opacity:0;transform:translateY(18%) scale(1.9);filter:blur(24px);
+  animation:digitIn 1.35s var(--ease) forwards;will-change:transform,filter}
+.num .d:nth-child(1){animation-delay:1.25s}
+.num .d:nth-child(2){animation-delay:1.42s}
+@keyframes digitIn{60%{filter:blur(0)}to{opacity:1;transform:none;filter:blur(0)}}
+/* brilho que atravessa o número */
+.num::after{content:"54";position:absolute;inset:0;letter-spacing:inherit;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,220,180,.95) 50%,rgba(255,255,255,0) 58%,transparent 65%);
+  background-size:250% 100%;background-position:150% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;animation:shine 6s var(--ease-io) 3s infinite;pointer-events:none}
+@keyframes shine{0%{background-position:150% 0}35%,100%{background-position:-60% 0}}
+
+.dias{font-family:Unbounded,sans-serif;font-weight:700;color:var(--orange);
+  font-size:clamp(22px,4.2vw,64px);letter-spacing:.12em;margin:0 0 .25em .35em;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  text-shadow:0 0 30px rgba(255,138,50,.55);
+  opacity:0;animation:revealUp 1s var(--ease) 2.05s forwards}
+@keyframes revealUp{from{opacity:0;translate:0 30px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+
+/* ───────── CAMADA 4 · INFORMAÇÕES ───────── */
+.tagline{margin-top:clamp(10px,2.2vh,26px);font-weight:800;text-transform:uppercase;
+  font-size:clamp(15px,2.3vw,30px);letter-spacing:.32em;padding-left:.32em;
+  display:flex;align-items:center;gap:.9em;white-space:nowrap}
+.tagline .rule{width:clamp(22px,6vw,90px);height:2px;background:linear-gradient(90deg,transparent,var(--orange));
+  transform:scaleX(0);animation:grow .9s var(--ease) 2.5s forwards}
+.tagline .rule.r{background:linear-gradient(-90deg,transparent,var(--orange));}
+@keyframes grow{to{transform:scaleX(1)}}
+.tagline .txt{display:inline-block;overflow:hidden}
+.tagline .txt span{display:inline-block;transform:translateY(110%);animation:slideUp 1s var(--ease) 2.2s forwards}
+@keyframes slideUp{to{transform:none}}
+
+.event{margin-top:clamp(14px,3.2vh,40px);display:flex;flex-direction:column;align-items:center;gap:.35em}
+.event .gs{font-family:Pacifico,cursive;font-size:clamp(22px,3.4vw,46px);line-height:1;
+  background:linear-gradient(90deg,#fff,var(--sky),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;filter:blur(10px);transform:translateY(12px);animation:soft 1.2s var(--ease) 2.7s forwards}
+.event .gs .g{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:.62em;letter-spacing:.28em;text-transform:uppercase;
+  -webkit-text-fill-color:#fff;vertical-align:.25em;margin-right:.35em}
+.event .pf{font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:.06em;
+  font-size:clamp(24px,4vw,58px);line-height:1;display:flex;gap:.08em}
+.event .pf .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-90deg);transform-origin:50% 100%;
+  animation:flipIn .9s var(--ease) forwards}
+.event .pf .yr{color:var(--orange);margin-left:.3em}
+@keyframes soft{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes flipIn{to{opacity:1;transform:none}}
+
+.motto{margin-top:clamp(12px,2.6vh,30px);font-size:clamp(13px,1.35vw,18px);font-weight:500;
+  color:rgba(255,255,255,.78);letter-spacing:.02em;max-width:34ch;
+  opacity:0;animation:soft 1.2s var(--ease) 3.6s forwards}
+
+/* Mensagem final */
+.finale{position:absolute;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));
+  display:flex;justify-content:center;padding:0 16px;z-index:7;pointer-events:none}
+.finale p{font-family:Unbounded,sans-serif;font-weight:700;text-transform:uppercase;text-align:center;
+  font-size:clamp(9.5px,1vw,13px);letter-spacing:.24em;line-height:1.7;color:rgba(255,255,255,.88);
+  opacity:0;animation:soft 1.4s var(--ease) 4.4s forwards}
+.finale p em{font-style:normal;color:var(--orange)}
+.finale .bar{display:block;margin:10px auto 0;width:min(240px,50vw);height:3px;border-radius:3px;overflow:hidden;
+  background:rgba(255,255,255,.12)}
+.finale .bar i{display:block;height:100%;width:30%;border-radius:inherit;
+  background:linear-gradient(90deg,var(--sky),var(--orange));animation:load 2.8s var(--ease-io) infinite}
+@keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+
+/* cantos tipo "broadcast" */
+.corner{position:absolute;z-index:7;font-size:clamp(9px,.85vw,11px);letter-spacing:.28em;text-transform:uppercase;
+  font-weight:600;color:rgba(255,255,255,.55);opacity:0;animation:fade 1s ease 3.8s forwards;pointer-events:none}
+.corner.tl{top:max(18px,env(safe-area-inset-top));left:20px}
+.corner.tr{top:max(18px,env(safe-area-inset-top));right:20px;text-align:right}
+.corner .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:.7em;
+  box-shadow:0 0 0 0 rgba(255,138,50,.7);animation:pulse 1.8s ease-out infinite;vertical-align:middle}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(255,138,50,0)}}
+
+/* flash de entrada */
+.flash{position:absolute;inset:0;z-index:10;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.9),rgba(84,183,245,.3) 30%,transparent 60%);
+  opacity:0;animation:flash 1.1s ease-out 1.35s forwards}
+@keyframes flash{0%{opacity:0}12%{opacity:.75}100%{opacity:0}}
+
+/* ripple de toque/clique */
+.ripple{position:absolute;z-index:6;width:12px;height:12px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,255,255,.85);transform:translate(-50%,-50%) scale(1);
+  animation:rip 1s var(--ease) forwards}
+.ripple.o{border-color:var(--orange)}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(22);opacity:0}}
+
+/* pulso do número ao toque */
+.num.bump{animation:bump .6s var(--ease)}
+@keyframes bump{30%{transform:scale(1.045)}}
+
+/* ───────── RESPONSIVO ───────── */
+@media (max-width:760px){
+  .count{flex-direction:column;align-items:center}
+  .num{font-size:clamp(170px,58vw,340px)}
+  .dias{writing-mode:horizontal-tb;transform:none;margin:.1em 0 0;font-size:clamp(26px,9vw,44px);letter-spacing:.38em;padding-left:.38em}
+  .tagline{letter-spacing:.2em;font-size:clamp(12px,3.9vw,17px);gap:.6em}
+  .tagline .rule{width:18px}
+  .corner{display:none}
+  .ghost.g3{display:none}
+  .floor{height:40%}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .num{font-size:min(58vh,40vw)}
+  .badge{display:none}
+  .motto{display:none}
+  .event{margin-top:8px}
+  .finale{display:none}
+}
+@media (min-width:1800px){ .num{font-size:min(36vw,54vh)} }
+
+/* ───────── MOVIMENTO REDUZIDO ───────── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .num::after,.streaks,.flash{display:none}
+  .layer{transform:none!important}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Contagem regressiva Gincana Solidária PAFIES 2027">
+  <!-- Camada 1 · Fundo -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <div class="floor" aria-hidden="true"></div>
+
+  <!-- Camada 2 · Decorativos -->
+  <div class="layer l-deco" aria-hidden="true">
+    <div class="ghost g1">10</div>
+    <div class="ghost g2">2027</div>
+    <div class="ghost g3">54</div>
+    <div class="streaks" id="streaks"></div>
+  </div>
+  <div class="layer l-mid" aria-hidden="true">
+    <div class="halo"></div>
+    <div class="rings">
+      <svg viewBox="0 0 400 400" fill="none">
+        <defs>
+          <linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A32"/><stop offset="1" stop-color="#FF8A32" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54B7F5"/><stop offset="1" stop-color="#54B7F5" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="r1"><circle cx="200" cy="200" r="190" stroke="rgba(255,255,255,.10)" stroke-width=".6" stroke-dasharray="1 5"/>
+          <circle cx="200" cy="200" r="190" stroke="url(#gO)" stroke-width="1.6" stroke-dasharray="180 1014" stroke-linecap="round"/>
+          <circle cx="390" cy="200" r="3.2" fill="#FF8A32"/></g>
+        <g class="r2"><circle cx="200" cy="200" r="160" stroke="url(#gB)" stroke-width="1" stroke-dasharray="260 745"/>
+          <circle cx="40" cy="200" r="2.4" fill="#54B7F5"/></g>
+        <g class="r3"><circle cx="200" cy="200" r="130" stroke="rgba(255,255,255,.07)" stroke-width="10" stroke-dasharray="2 14"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Camadas 3 e 4 · Contagem + Informações -->
+  <div class="layer l-hero">
+    <div class="center">
+      <div class="badge"><span class="seal">10</span><span><b>10ª Edição</b> — Uma história de solidariedade</span></div>
+
+      <h1 class="count" id="count" aria-label="54 dias">
+        <span class="num" id="num" aria-hidden="true"><span class="d">5</span><span class="d">4</span></span>
+        <span class="dias" aria-hidden="true">DIAS</span>
+      </h1>
+
+      <p class="tagline"><span class="rule"></span><span class="txt"><span>Para o início das provas</span></span><span class="rule r"></span></p>
+
+      <div class="event" aria-label="Gincana Solidária PAFIES 2027, 10ª edição">
+        <div class="gs"><span class="g">Gincana</span>Solidária</div>
+        <div class="pf" id="pf" aria-hidden="true"></div>
+      </div>
+
+      <p class="motto">Uma década de união, desafios e solidariedade.</p>
+    </div>
+  </div>
+
+  <div class="corner tl" aria-hidden="true"><span class="live"></span>Contagem oficial</div>
+  <div class="corner tr" aria-hidden="true">PAFIES · 10ª Edição</div>
+
+  <div class="finale">
+    <div>
+      <p>A gincana está chegando. <em>A solidariedade vai fazer história!</em></p>
+      <span class="bar" aria-hidden="true"><i></i></span>
+    </div>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  const root = document.documentElement;
+
+  /* ── PAFIES 2027 letra a letra ── */
+  const pf = document.getElementById('pf');
+  const word = 'PAFIES', year = '2027';
+  let delay = 3.0;
+  [...word].forEach(c => { const s = document.createElement('span'); s.className='ch'; s.textContent=c; s.style.animationDelay = (delay += .06)+'s'; pf.appendChild(s); });
+  const yr = document.createElement('span'); yr.className='yr'; yr.style.display='flex';
+  [...year].forEach(c => { const s = document.createElement('span'); s.className='ch'; s.textContent=c; s.style.animationDelay = (delay += .08)+'s'; yr.appendChild(s); });
+  pf.appendChild(yr);
+
+  /* ── Linhas de velocidade ── */
+  if (!reduce) {
+    const st = document.getElementById('streaks');
+    for (let i = 0; i < 9; i++) {
+      const s = document.createElement('span');
+      if (i % 3 === 0) s.className = 'o';
+      s.style.top = (8 + Math.random() * 84) + '%';
+      s.style.width = (12 + Math.random() * 22) + 'vw';
+      s.style.animationDuration = (4 + Math.random() * 5) + 's';
+      s.style.animationDelay = (1.8 + Math.random() * 6) + 's';
+      st.appendChild(s);
+    }
+  }
+
+  /* ── Parallax (mouse, toque e giroscópio) ── */
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  const setTarget = (x, y) => { tx = (x / innerWidth) * 2 - 1; ty = (y / innerHeight) * 2 - 1; };
+  addEventListener('pointermove', e => { setTarget(e.clientX, e.clientY); pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+  addEventListener('pointerleave', () => { tx = ty = 0; pointer.active = false; });
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 40) / 30));
+  }, { passive: true });
+
+  /* ── Canvas de partículas ── */
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  let W, H, DPR, parts = [], sparks = [];
+  const pointer = { x: -9999, y: -9999, active: false };
+  const COLORS = ['255,255,255', '84,183,245', '84,183,245', '255,138,50'];
+
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.round(Math.min(160, (W * H) / 9000));
+    parts = Array.from({ length: n }, () => mk(true));
+  }
+  function mk(any) {
+    const z = Math.random();               // profundidade
+    return {
+      x: Math.random() * W, y: any ? Math.random() * H : H + 10,
+      vx: (Math.random() - .5) * .15, vy: -(.12 + z * .55),
+      r: .4 + z * 2.2, z, c: COLORS[(Math.random() * COLORS.length) | 0],
+      a: .25 + z * .6, tw: Math.random() * Math.PI * 2, ox: 0, oy: 0
+    };
+  }
+  function spark(x, y, burst) {
+    const n = burst ? 26 : 1;
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2, sp = burst ? 1.5 + Math.random() * 5 : 0;
+      sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, s: burst ? 1 + Math.random() * 2.5 : 4 + Math.random() * 7,
+        c: Math.random() < .35 ? '255,138,50' : (Math.random() < .5 ? '84,183,245' : '255,255,255'), star: !burst });
+    }
+  }
+  function star(x, y, s, a, c) {
+    ctx.fillStyle = `rgba(${c},${a})`;
+    ctx.beginPath();
+    ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s);
+    ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill();
+  }
+
+  let last = performance.now(), born = last, sparkT = 0, running = true;
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(48, now - last) / 16.67; last = now;
+    // parallax suave
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    root.style.setProperty('--mx', cx.toFixed(4)); root.style.setProperty('--my', cy.toFixed(4));
+
+    ctx.clearRect(0, 0, W, H);
+    const fadeIn = Math.min(1, (now - born - 600) / 1400);
+    if (fadeIn > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of parts) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.tw += .03 * dt;
+        // repulsão do cursor/toque
+        if (pointer.active) {
+          const dx = p.x + p.ox - pointer.x, dy = p.y + p.oy - pointer.y, d2 = dx * dx + dy * dy, R = 140;
+          if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.2 * (.4 + p.z); p.ox += dx / d * f; p.oy += dy / d * f; }
+        }
+        p.ox *= .94; p.oy *= .94;
+        if (p.y < -10) Object.assign(p, mk(false));
+        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+        const px = p.x + p.ox - cx * 30 * p.z, py = p.y + p.oy - cy * 24 * p.z;
+        const a = p.a * (.6 + .4 * Math.sin(p.tw)) * fadeIn;
+        if (p.r > 1.8) { // partículas próximas com glow
+          const g = ctx.createRadialGradient(px, py, 0, px, py, p.r * 4);
+          g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, p.r * 4, 0, 7); ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${p.c},${a})`; ctx.beginPath(); ctx.arc(px, py, p.r, 0, 7); ctx.fill();
+        }
+      }
+      // brilhos aleatórios
+      sparkT -= dt;
+      if (sparkT <= 0 && now - born > 2500) { spark(Math.random() * W, Math.random() * H, false); sparkT = 25 + Math.random() * 60; }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= .95; s.vy = s.vy * .95 + .04 * dt;
+        s.life -= (s.star ? .012 : .022) * dt;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        if (s.star) { const k = Math.sin(s.life * Math.PI); star(s.x, s.y, s.s * k, .95 * k, s.c); }
+        else { ctx.fillStyle = `rgba(${s.c},${s.life})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.s * s.life, 0, 7); ctx.fill(); }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ── Toque / clique: ondas + explosão de brilhos + pulso no 54 ── */
+  const num = document.getElementById('num');
+  let o = false;
+  addEventListener('pointerdown', e => {
+    if (reduce) return;
+    const r = document.createElement('span');
+    r.className = 'ripple' + ((o = !o) ? ' o' : '');
+    r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    stage.appendChild(r); r.addEventListener('animationend', () => r.remove());
+    spark(e.clientX, e.clientY, true);
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+    num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+  });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pointer.active = false; });
+
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) { last = performance.now(); requestAnimationFrame(frame); }
+  });
+
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  resize();
+  if (!reduce) requestAnimationFrame(frame);
+  else { // estático e elegante
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) { ctx.fillStyle = `rgba(${p.c},${p.a * .7})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  }
+})();
+</script>
+</body>
+</html>
