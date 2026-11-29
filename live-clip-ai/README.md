@@ -79,6 +79,10 @@ O `render.yaml` na raiz do repositório já descreve o serviço `live-clip-ai` (
 
 Observações do Render: o plano precisa ser pago (*Starter* ou acima) por causa do disco; RTMP fica desativado (o Render só expõe HTTP); e o YouTube costuma bloquear downloads vindos de IPs de data center — para lives próprias prefira enviar a gravação ou usar uma fonte HLS/SRT.
 
+### Versão sem servidor (navegador)
+
+`standalone/index.html` é a mesma ideia rodando inteira no navegador, publicada como página do Claude: envia-se a gravação da live, a análise de áudio roda localmente, o Claude da página avalia cada momento a partir de quadros do vídeo e das métricas de áudio, e o corte final (formato, título, legenda digitada) é renderizado no próprio navegador. Limites: precisa da aba aberta, não captura links de YouTube/Twitch nem RTMP e não faz transcrição automática.
+
 ## Integrações — o que falta para ativar cada uma
 
 A página **Integrações** mostra o estado real do servidor. Resumo:
