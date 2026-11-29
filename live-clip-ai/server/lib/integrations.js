@@ -1,4 +1,5 @@
 import { config } from './config.js';
+import { usingBlob } from './files.js';
 import { run } from './util.js';
 
 let cache = null; let cacheAt = 0;
@@ -36,15 +37,16 @@ export async function integrationStatus(force = false) {
     { id: 'transcription', name: 'Transcrição de áudio (Whisper / API compatível)', ok: !!config.transcriptionKey,
       detail: config.transcriptionKey ? `${config.transcriptionModel} em ${config.transcriptionBaseUrl}` : 'sem chave configurada',
       fix: 'Defina OPENAI_API_KEY (ou TRANSCRIPTION_API_KEY + TRANSCRIPTION_BASE_URL para um servidor Whisper próprio). Sem isso não há legendas nem análise de frases.' },
-    { id: 'ai', name: 'IA de análise de momentos (Claude)', ok: !!config.anthropicKey,
-      detail: config.anthropicKey ? `modelo ${config.aiModel}` : 'sem chave configurada',
-      fix: 'Defina ANTHROPIC_API_KEY. Sem isso, os cortes são detectados apenas por picos de áudio (modo heurístico, sinalizado em cada corte).' },
+    { id: 'ai', name: 'IA de análise de momentos (Claude)', ok: !!(config.anthropicKey || config.aiGatewayKey),
+      detail: config.anthropicKey ? `modelo ${config.aiModel}` : config.aiGatewayKey ? `modelo ${config.aiModel} via Vercel AI Gateway` : 'sem chave configurada',
+      fix: 'Defina ANTHROPIC_API_KEY (ou AI_GATEWAY_API_KEY na Vercel). Sem isso, os cortes são detectados apenas por picos de áudio (modo heurístico, sinalizado em cada corte).' },
     { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
       fix: 'Instale o yt-dlp (pip install yt-dlp) ou defina YTDLP_PATH. Use apenas em transmissões públicas que você tem direito de processar.' },
     { id: 'twitch', name: 'Transmissões da Twitch', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
       fix: 'Mesmo requisito do YouTube (yt-dlp).' },
     { id: 'url', name: 'Fonte de vídeo direta (HLS .m3u8, MP4, RTMP/SRT remoto)', ok: ffmpeg.ok, detail: ffmpeg.ok ? 'pronto' : 'requer FFmpeg', fix: 'Requer FFmpeg.' },
-    { id: 'file', name: 'Envio de gravação (arquivo de vídeo)', ok: ffmpeg.ok, detail: ffmpeg.ok ? `até ${config.maxUploadMb} MB` : 'requer FFmpeg', fix: 'Requer FFmpeg.' },
+    { id: 'file', name: 'Envio de gravação (arquivo de vídeo)', ok: ffmpeg.ok && !usingBlob, detail: usingBlob ? 'indisponível na hospedagem Vercel (limite de envio de 4,5 MB por requisição)' : ffmpeg.ok ? `até ${config.maxUploadMb} MB` : 'requer FFmpeg',
+      fix: usingBlob ? 'Use um link (YouTube, Twitch, HLS ou MP4 público) ou rode a plataforma em um servidor próprio para enviar arquivos.' : 'Requer FFmpeg.' },
     { id: 'rtmp', name: 'Transmissão própria via RTMP (OBS)', ok: config.rtmpEnabled && ffmpeg.ok,
       detail: config.rtmpEnabled ? `portas ${config.rtmpPortStart}-${config.rtmpPortEnd} em ${config.rtmpPublicHost}` : 'desativado',
       fix: 'Defina RTMP_ENABLED=true, RTMP_PUBLIC_HOST (IP/domínio público) e libere a faixa RTMP_PORT_RANGE no firewall.' },

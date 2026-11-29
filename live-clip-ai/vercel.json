@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": { "root": "./", "runtime": "container" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "web" } }],
+  "daemons": {
+    "worker": {
+      "root": "./",
+      "entrypoint": "Dockerfile",
+      "command": ["node", "--disable-warning=ExperimentalWarning", "server/worker.js"],
+      "instances": { "iad1": 1 },
+      "resources": { "requests": { "memory": "2Gi" } },
+      "terminationGracePeriodSeconds": 30
+    }
+  }
+}

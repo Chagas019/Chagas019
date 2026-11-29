@@ -12,11 +12,13 @@ export function detectKind(url) {
   return null;
 }
 
+// YouTube exige um interpretador JavaScript; usamos o próprio Node.js do servidor.
+const YTDLP_BASE = ['--no-warnings', '--js-runtimes', 'node'];
 const BLOCKED_AVAILABILITY = new Set(['private', 'premium_only', 'subscriber_only', 'needs_auth']);
 
 // Consulta metadados públicos (título, se está ao vivo) sem baixar nada.
 export async function inspectPlatform(url) {
-  const r = await run(config.ytdlp, ['-J', '--no-playlist', '--no-warnings', '--skip-download', url], { timeoutMs: 60_000 });
+  const r = await run(config.ytdlp, ['-J', '--no-playlist', ...YTDLP_BASE, '--skip-download', url], { timeoutMs: 60_000 });
   const info = JSON.parse(r.stdout);
   if (info.availability && BLOCKED_AVAILABILITY.has(info.availability)) {
     throw new Error(`Esta transmissão não é pública (${info.availability}). Conteúdo privado ou restrito não é capturado.`);
@@ -35,7 +37,7 @@ export async function inspectPlatform(url) {
 
 // Resolve o endereço da mídia (manifesto HLS) para o FFmpeg ler.
 export async function resolveMediaUrl(url) {
-  const r = await run(config.ytdlp, ['-g', '--no-playlist', '--no-warnings', '-f', `best[height<=${config.maxCaptureHeight}]/best`, url], { timeoutMs: 60_000 });
+  const r = await run(config.ytdlp, ['-g', '--no-playlist', ...YTDLP_BASE, '-f', `best[height<=${config.maxCaptureHeight}]/best`, url], { timeoutMs: 60_000 });
   const lines = r.stdout.trim().split('\n').filter(Boolean);
   if (!lines.length) throw new Error('yt-dlp não retornou endereço de mídia');
   // Se vierem vídeo e áudio separados, usamos ambos

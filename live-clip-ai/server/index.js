@@ -11,7 +11,8 @@ import { db, json, now, enqueue, kvGet } from './lib/db.js';
 import { hashPassword, verifyPassword, createSession, userFromToken, destroySession } from './lib/auth.js';
 import { integrationStatus } from './lib/integrations.js';
 import { detectKind } from './lib/sources.js';
-import { getStream, streamDir, wallTime, segmentsFor } from './lib/streams.js';
+import { getStream, wallTime } from './lib/streams.js';
+import { isRemote, removeRefs } from './lib/files.js';
 import { PRESETS, FORMAT_TO_PRESET, sanitizeEdit } from './lib/media.js';
 import { wordsForMoment } from './lib/pipeline.js';
 import { id as newId } from './lib/util.js';
@@ -33,39 +34,39 @@ app.setErrorHandler((err, req, reply) => {
 // ---------- Autenticação ----------
 app.decorateRequest('user', null);
 app.addHook('onRequest', async (req) => {
-  req.user = userFromToken(req.cookies[COOKIE]);
+  req.user = await userFromToken(req.cookies[COOKIE]);
 });
 const auth = async (req) => { if (!req.user) throw httpError(401, 'Faça login para continuar'); };
 
-function setSession(reply, userId) {
-  const { token, expires } = createSession(userId);
+async function setSession(reply, userId) {
+  const { token, expires } = await createSession(userId);
   reply.setCookie(COOKIE, token, { path: '/', httpOnly: true, sameSite: 'lax', secure: config.secureCookies, expires: new Date(expires) });
 }
 
 app.get('/api/health', async () => ({ ok: true, time: now() }));
-app.get('/api/auth/config', async () => ({ allowSignup: config.allowSignup, hasUsers: db.prepare('SELECT COUNT(*) n FROM users').get().n > 0 }));
+app.get('/api/auth/config', async () => ({ allowSignup: config.allowSignup, hasUsers: (await db.get('SELECT COUNT(*) n FROM users')).n > 0 }));
 
 app.post('/api/auth/register', async (req, reply) => {
   const { name, email, password } = req.body || {};
-  const hasUsers = db.prepare('SELECT COUNT(*) n FROM users').get().n > 0;
+  const hasUsers = (await db.get('SELECT COUNT(*) n FROM users')).n > 0;
   if (!config.allowSignup && hasUsers) throw httpError(403, 'Cadastro desativado neste servidor');
   if (!name || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw httpError(400, 'Informe nome e e-mail válidos');
   if (!password || password.length < 8) throw httpError(400, 'A senha precisa ter pelo menos 8 caracteres');
-  if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email.toLowerCase())) throw httpError(409, 'Este e-mail já está cadastrado');
+  if ((await db.get('SELECT 1 FROM users WHERE email=?', email.toLowerCase()))) throw httpError(409, 'Este e-mail já está cadastrado');
   const uid = newId('u_');
-  db.prepare('INSERT INTO users(id,email,name,password_hash,created_at) VALUES(?,?,?,?,?)').run(uid, email.toLowerCase(), String(name).slice(0, 80), hashPassword(password), now());
-  setSession(reply, uid);
+  (await db.run('INSERT INTO users(id,email,name,password_hash,created_at) VALUES(?,?,?,?,?)', uid, email.toLowerCase(), String(name).slice(0, 80), hashPassword(password), now()));
+  await setSession(reply, uid);
   return { id: uid, name, email: email.toLowerCase() };
 });
 
 app.post('/api/auth/login', async (req, reply) => {
   const { email, password } = req.body || {};
-  const u = db.prepare('SELECT * FROM users WHERE email=?').get(String(email || '').toLowerCase());
+  const u = (await db.get('SELECT * FROM users WHERE email=?', String(email || '').toLowerCase()));
   if (!u || !verifyPassword(String(password || ''), u.password_hash)) throw httpError(401, 'E-mail ou senha incorretos');
-  setSession(reply, u.id);
+  await setSession(reply, u.id);
   return { id: u.id, name: u.name, email: u.email };
 });
-app.post('/api/auth/logout', async (req, reply) => { destroySession(req.cookies[COOKIE]); reply.clearCookie(COOKIE, { path: '/' }); return { ok: true }; });
+app.post('/api/auth/logout', async (req, reply) => { await destroySession(req.cookies[COOKIE]); reply.clearCookie(COOKIE, { path: '/' }); return { ok: true }; });
 app.get('/api/auth/me', { preHandler: auth }, async (req) => req.user);
 
 app.get('/api/integrations', { preHandler: auth }, async (req) => {
@@ -74,16 +75,16 @@ app.get('/api/integrations', { preHandler: auth }, async (req) => {
 });
 
 // ---------- Serialização ----------
-function workerStatus() {
-  const hb = kvGet('worker');
+async function workerStatus() {
+  const hb = await kvGet('worker');
   const alive = !!hb && Date.now() - new Date(hb.value.at).getTime() < 20_000;
   return { alive, ...(hb?.value || {}) };
 }
 
-function serializeStream(s) {
+async function serializeStream(s) {
   const meta = json(s.meta, {});
-  const counts = db.prepare('SELECT COUNT(*) n, SUM(score>=0) m FROM moments WHERE stream_id=?').get(s.id);
-  const ready = db.prepare("SELECT COUNT(*) n FROM moments WHERE stream_id=? AND status IN ('ready','approved')").get(s.id).n;
+  const counts = (await db.get('SELECT COUNT(*) n FROM moments WHERE stream_id=?', s.id));
+  const ready = (await db.get("SELECT COUNT(*) n FROM moments WHERE stream_id=? AND status IN ('ready','approved')", s.id)).n;
   return {
     id: s.id, kind: s.kind, title: s.title, sourceUrl: s.kind === 'file' ? null : s.source_url, status: s.status, desired: s.desired,
     error: s.error, note: s.note, settings: json(s.settings, {}), startedAt: s.started_at, endedAt: s.ended_at, createdAt: s.created_at,
@@ -94,8 +95,8 @@ function serializeStream(s) {
   };
 }
 
-function serializeMoment(m, stream) {
-  const st = stream || getStream(m.stream_id);
+async function serializeMoment(m, stream) {
+  const st = stream || await getStream(m.stream_id);
   return {
     id: m.id, streamId: m.stream_id, streamTitle: st?.title, startS: m.start_s, endS: m.end_s, duration: +(m.end_s - m.start_s).toFixed(1),
     score: m.score, category: m.category, title: m.title, description: m.description, reason: m.reason,
@@ -105,13 +106,13 @@ function serializeMoment(m, stream) {
   };
 }
 
-function ownStream(req) {
-  const s = getStream(req.params.id);
+async function ownStream(req) {
+  const s = await getStream(req.params.id);
   if (!s || s.user_id !== req.user.id) throw httpError(404, 'Transmissão não encontrada');
   return s;
 }
-function ownMoment(req) {
-  const m = db.prepare('SELECT * FROM moments WHERE id=?').get(req.params.id);
+async function ownMoment(req) {
+  const m = (await db.get('SELECT * FROM moments WHERE id=?', req.params.id));
   if (!m || m.user_id !== req.user.id) throw httpError(404, 'Corte não encontrado');
   return m;
 }
@@ -119,37 +120,39 @@ function ownMoment(req) {
 // ---------- Dashboard ----------
 app.get('/api/dashboard', { preHandler: auth }, async (req) => {
   const uid = req.user.id;
-  const one = (sql, ...a) => db.prepare(sql).get(uid, ...a);
-  const activeStreams = db.prepare("SELECT * FROM streams WHERE user_id=? AND status IN ('live','connecting','waiting','pending') ORDER BY created_at DESC").all(uid);
-  const stats = {
-    activeStreams: activeStreams.length,
-    totalStreams: one('SELECT COUNT(*) n FROM streams WHERE user_id=?').n,
-    capturedS: one('SELECT COALESCE(SUM(captured_s),0) t FROM streams WHERE user_id=?').t,
-    analyzedS: one('SELECT COALESCE(SUM(analyzed_s),0) t FROM streams WHERE user_id=?').t,
-    moments: one('SELECT COUNT(*) n FROM moments WHERE user_id=?').n,
-    pendingReview: one("SELECT COUNT(*) n FROM moments WHERE user_id=? AND status='ready'").n,
-    approved: one("SELECT COUNT(*) n FROM moments WHERE user_id=? AND status='approved'").n,
-    exported: one("SELECT COUNT(DISTINCT moment_id) n FROM exports WHERE user_id=? AND status='ready' AND is_preview=0").n,
-    exportFiles: one("SELECT COUNT(*) n FROM exports WHERE user_id=? AND status='ready' AND is_preview=0").n,
+  const one = (sql, ...a) => db.get(sql, uid, ...a);
+  const activeStreams = (await db.all("SELECT * FROM streams WHERE user_id=? AND status IN ('live','connecting','waiting','pending') ORDER BY created_at DESC", uid));
+  // consultas em paralelo: o banco pode estar em outra região
+  const q = {
+    totalStreams: 'SELECT COUNT(*) n FROM streams WHERE user_id=?',
+    capturedS: 'SELECT COALESCE(SUM(captured_s),0) n FROM streams WHERE user_id=?',
+    analyzedS: 'SELECT COALESCE(SUM(analyzed_s),0) n FROM streams WHERE user_id=?',
+    moments: 'SELECT COUNT(*) n FROM moments WHERE user_id=?',
+    pendingReview: "SELECT COUNT(*) n FROM moments WHERE user_id=? AND status='ready'",
+    approved: "SELECT COUNT(*) n FROM moments WHERE user_id=? AND status='approved'",
+    exported: "SELECT COUNT(DISTINCT moment_id) n FROM exports WHERE user_id=? AND status='ready' AND is_preview=0",
+    exportFiles: "SELECT COUNT(*) n FROM exports WHERE user_id=? AND status='ready' AND is_preview=0",
   };
-  const byCategory = db.prepare('SELECT category, COUNT(*) n FROM moments WHERE user_id=? GROUP BY category').all(uid);
-  const scoreBuckets = db.prepare('SELECT MIN(score/10,9) b, COUNT(*) n FROM moments WHERE user_id=? GROUP BY b').all(uid);
+  const vals = await Promise.all(Object.values(q).map((sql) => one(sql)));
+  const stats = { activeStreams: activeStreams.length, ...Object.fromEntries(Object.keys(q).map((k, i) => [k, vals[i].n])) };
+  const byCategory = (await db.all('SELECT category, COUNT(*) n FROM moments WHERE user_id=? GROUP BY category', uid));
+  const scoreBuckets = (await db.all('SELECT CASE WHEN score >= 90 THEN 9 ELSE score/10 END b, COUNT(*) n FROM moments WHERE user_id=? GROUP BY 1', uid));
   const since = new Date(Date.now() - 13 * 864e5).toISOString().slice(0, 10);
-  const daysMoments = db.prepare('SELECT substr(created_at,1,10) d, COUNT(*) n FROM moments WHERE user_id=? AND created_at >= ? GROUP BY d').all(uid, since);
-  const daysCaptured = db.prepare(`SELECT substr(s.created_at,1,10) d, SUM(s.end_s - s.start_s) t FROM segments s JOIN streams st ON st.id=s.stream_id
-    WHERE st.user_id=? AND s.created_at >= ? GROUP BY d`).all(uid, since);
+  const daysMoments = (await db.all('SELECT substr(created_at,1,10) d, COUNT(*) n FROM moments WHERE user_id=? AND created_at >= ? GROUP BY 1', uid, since));
+  const daysCaptured = (await db.all(`SELECT substr(s.created_at,1,10) d, SUM(s.end_s - s.start_s) t FROM segments s JOIN streams st ON st.id=s.stream_id
+    WHERE st.user_id=? AND s.created_at >= ? GROUP BY 1`, uid, since));
   const days = [];
   for (let i = 13; i >= 0; i--) {
     const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
     days.push({ day: d, moments: daysMoments.find((x) => x.d === d)?.n || 0, capturedMin: +((daysCaptured.find((x) => x.d === d)?.t || 0) / 60).toFixed(1) });
   }
-  const topMoments = db.prepare("SELECT * FROM moments WHERE user_id=? AND status IN ('ready','approved') ORDER BY score DESC, created_at DESC LIMIT 6").all(uid).map((m) => serializeMoment(m));
-  return { worker: workerStatus(), stats, byCategory, scoreBuckets, days, activeStreams: activeStreams.map(serializeStream), topMoments };
+  const topMoments = (await db.all("SELECT * FROM moments WHERE user_id=? AND status IN ('ready','approved') ORDER BY score DESC, created_at DESC LIMIT 6", uid));
+  return { worker: await workerStatus(), stats, byCategory, scoreBuckets, days, activeStreams: await Promise.all(activeStreams.map(serializeStream)), topMoments: await Promise.all(topMoments.map((m) => serializeMoment(m))) };
 });
 
 // ---------- Transmissões ----------
-function allocateRtmp() {
-  const used = new Set(db.prepare("SELECT rtmp_port p FROM streams WHERE kind='rtmp' AND status NOT IN ('ended','stopped','error')").all().map((r) => r.p));
+async function allocateRtmp() {
+  const used = new Set((await db.all("SELECT rtmp_port p FROM streams WHERE kind='rtmp' AND status NOT IN ('ended','stopped','error')"))   .map((r) => r.p));
   for (let p = config.rtmpPortStart; p <= config.rtmpPortEnd; p++) if (!used.has(p)) return p;
   throw httpError(503, 'Todas as portas RTMP estão em uso');
 }
@@ -163,12 +166,12 @@ function parseSettings(b = {}) {
   };
 }
 
-function insertStream(uid, fields) {
+async function insertStream(uid, fields) {
   const sid = newId('s_');
-  db.prepare(`INSERT INTO streams(id,user_id,kind,source_url,title,status,desired,rights_confirmed,settings,meta,rtmp_port,rtmp_key,created_at,updated_at)
-    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(sid, uid, fields.kind, fields.sourceUrl || null, fields.title, 'pending', 'run', 1,
-    JSON.stringify(fields.settings), JSON.stringify(fields.meta || {}), fields.rtmpPort || null, fields.rtmpKey || null, now(), now());
-  return getStream(sid);
+  (await db.run(`INSERT INTO streams(id,user_id,kind,source_url,title,status,desired,rights_confirmed,settings,meta,rtmp_port,rtmp_key,created_at,updated_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, sid, uid, fields.kind, fields.sourceUrl || null, fields.title, 'pending', 'run', 1,
+    JSON.stringify(fields.settings), JSON.stringify(fields.meta || {}), fields.rtmpPort || null, fields.rtmpKey || null, now(), now()));
+  return await getStream(sid);
 }
 
 app.post('/api/streams', { preHandler: auth }, async (req) => {
@@ -189,10 +192,10 @@ app.post('/api/streams', { preHandler: auth }, async (req) => {
   const settings = parseSettings(b.settings);
   const title = String(b.title || '').trim().slice(0, 140);
   if (kind === 'rtmp') {
-    const s = insertStream(req.user.id, { kind, title: title || 'Transmissão própria (RTMP)', settings, rtmpPort: allocateRtmp(), rtmpKey: crypto.randomBytes(12).toString('hex') });
+    const s = await insertStream(req.user.id, { kind, title: title || 'Transmissão própria (RTMP)', settings, rtmpPort: await allocateRtmp(), rtmpKey: crypto.randomBytes(12).toString('hex') });
     return serializeStream(s);
   }
-  const s = insertStream(req.user.id, { kind, sourceUrl: String(b.url).trim(), title: title || (kind === 'youtube' ? 'Live do YouTube' : kind === 'twitch' ? 'Live da Twitch' : 'Fonte de vídeo'), settings });
+  const s = await insertStream(req.user.id, { kind, sourceUrl: String(b.url).trim(), title: title || (kind === 'youtube' ? 'Live do YouTube' : kind === 'twitch' ? 'Live da Twitch' : 'Fonte de vídeo'), settings });
   return serializeStream(s);
 });
 
@@ -210,7 +213,7 @@ app.post('/api/streams/upload', { preHandler: auth }, async (req) => {
   const dest = path.join(dir, newId('f_') + ext);
   await pump(part.file, fs.createWriteStream(dest));
   if (part.file.truncated) { fs.rmSync(dest, { force: true }); throw httpError(413, `Arquivo maior que ${config.maxUploadMb} MB`); }
-  const s = insertStream(req.user.id, {
+  const s = await insertStream(req.user.id, {
     kind: 'file', sourceUrl: dest, title: String(fields.title || part.filename || 'Gravação').slice(0, 140),
     settings: parseSettings({ minScore: fields.minScore, topN: fields.topN, autoClip: fields.autoClip, language: fields.language }),
     meta: { fileName: part.filename },
@@ -219,16 +222,17 @@ app.post('/api/streams/upload', { preHandler: auth }, async (req) => {
 });
 
 app.get('/api/streams', { preHandler: auth }, async (req) => {
-  return db.prepare('SELECT * FROM streams WHERE user_id=? ORDER BY created_at DESC').all(req.user.id).map(serializeStream);
+  const list = await db.all('SELECT * FROM streams WHERE user_id=? ORDER BY created_at DESC', req.user.id);
+  return Promise.all(list.map(serializeStream));
 });
 
 app.get('/api/streams/:id', { preHandler: auth }, async (req) => {
-  const s = ownStream(req);
-  const segs = db.prepare('SELECT id, start_s, end_s, status, features, transcript, error FROM segments WHERE stream_id=? ORDER BY start_s DESC LIMIT 12').all(s.id);
-  const segCounts = db.prepare('SELECT status, COUNT(*) n FROM segments WHERE stream_id=? GROUP BY status').all(s.id);
-  const queue = db.prepare(`SELECT j.type, COUNT(*) n FROM jobs j LEFT JOIN segments sg ON j.type IN ('segment','analyze') AND sg.id = CAST(j.ref AS INTEGER)
+  const s = await ownStream(req);
+  const segs = (await db.all('SELECT id, start_s, end_s, status, features, transcript, error FROM segments WHERE stream_id=? ORDER BY start_s DESC LIMIT 12', s.id));
+  const segCounts = (await db.all('SELECT status, COUNT(*) n FROM segments WHERE stream_id=? GROUP BY status', s.id));
+  const queue = (await db.all(`SELECT j.type, COUNT(*) n FROM jobs j LEFT JOIN segments sg ON j.type IN ('segment','analyze') AND CAST(sg.id AS TEXT) = j.ref
     LEFT JOIN moments m ON j.type='clip' AND m.id=j.ref
-    WHERE j.status IN ('queued','running') AND (sg.stream_id=? OR m.stream_id=? OR (j.type='finalize' AND j.ref=?)) GROUP BY j.type`).all(s.id, s.id, s.id);
+    WHERE j.status IN ('queued','running') AND (sg.stream_id=? OR m.stream_id=? OR (j.type='finalize' AND j.ref=?)) GROUP BY j.type`, s.id, s.id, s.id));
   // Nível de áudio real dos últimos minutos (1 ponto por segundo)
   const level = [];
   for (const sg of [...segs].reverse()) {
@@ -236,47 +240,48 @@ app.get('/api/streams/:id', { preHandler: auth }, async (req) => {
     for (let i = 0; i < f.length; i += 2) level.push({ t: f[i].t, db: Math.max(f[i].db, f[i + 1]?.db ?? -90) });
   }
   const transcript = [...segs].reverse().flatMap((sg) => json(sg.transcript, null)?.segments || []).slice(-12);
-  const moments = db.prepare('SELECT * FROM moments WHERE stream_id=? ORDER BY start_s DESC').all(s.id).map((m) => serializeMoment(m, s));
-  return { stream: serializeStream(s), worker: workerStatus(), segCounts, queue, level: level.slice(-300), transcript, moments, integrations: (await integrationStatus()).ok };
+  const momentsRaw = (await db.all('SELECT * FROM moments WHERE stream_id=? ORDER BY start_s DESC', s.id));
+  return { stream: await serializeStream(s), worker: await workerStatus(), moments: await Promise.all(momentsRaw.map((m) => serializeMoment(m, s))), segCounts, queue, level: level.slice(-300), transcript, integrations: (await integrationStatus()).ok };
 });
 
 app.get('/api/streams/:id/preview.jpg', { preHandler: auth }, async (req, reply) => {
-  const s = ownStream(req);
-  const f = path.join(streamDir(s.id), 'preview.jpg');
-  if (!fs.existsSync(f)) throw httpError(404, 'Prévia ainda não disponível');
-  reply.header('Cache-Control', 'no-store');
-  return reply.sendFile(path.relative(config.storageDir, f));
+  const s = await ownStream(req);
+  const pv = await kvGet(`preview:${s.id}`);
+  if (!pv?.value) throw httpError(404, 'Prévia ainda não disponível');
+  reply.header('Cache-Control', 'no-store').type('image/jpeg');
+  return Buffer.from(pv.value, 'base64');
 });
 
 app.post('/api/streams/:id/stop', { preHandler: auth }, async (req) => {
-  const s = ownStream(req);
-  db.prepare("UPDATE streams SET desired='stop', updated_at=? WHERE id=?").run(now(), s.id);
+  const s = await ownStream(req);
+  (await db.run("UPDATE streams SET desired='stop', updated_at=? WHERE id=?", now(), s.id));
   if (['pending', 'connecting', 'waiting', 'error'].includes(s.status)) {
-    db.prepare("UPDATE streams SET status='stopped', ended_at=?, note='Monitoramento encerrado pelo usuário.' WHERE id=? AND status != 'live'").run(now(), s.id);
-    enqueue('finalize', s.id, {}, 3000);
+    (await db.run("UPDATE streams SET status='stopped', ended_at=?, note='Monitoramento encerrado pelo usuário.' WHERE id=? AND status != 'live'", now(), s.id));
+    await enqueue('finalize', s.id, {}, 3000);
   }
-  return serializeStream(getStream(s.id));
+  return serializeStream(await getStream(s.id));
 });
 
 app.post('/api/streams/:id/export-top', { preHandler: auth }, async (req) => {
-  const s = ownStream(req);
+  const s = await ownStream(req);
   const preset = PRESETS[req.body?.preset] ? req.body.preset : 'vertical';
-  const top = db.prepare("SELECT * FROM moments WHERE stream_id=? AND is_top=1 AND clip_path IS NOT NULL AND status != 'rejected'").all(s.id);
-  const ids = top.map((m) => createExport(m, preset, false, json(m.edit, {})));
+  const top = (await db.all("SELECT * FROM moments WHERE stream_id=? AND is_top=1 AND clip_path IS NOT NULL AND status != 'rejected'", s.id));
+  const ids = [];
+  for (const m of top) ids.push(await createExport(m, preset, false, json(m.edit, {})));
   return { queued: ids.length };
 });
 
 app.delete('/api/streams/:id', { preHandler: auth }, async (req) => {
-  const s = ownStream(req);
+  const s = await ownStream(req);
   if (['live', 'connecting', 'waiting', 'pending'].includes(s.status)) throw httpError(409, 'Pare o monitoramento antes de excluir');
-  const moments = db.prepare('SELECT id FROM moments WHERE stream_id=?').all(s.id);
-  for (const m of moments) {
-    fs.rmSync(path.join(config.storageDir, 'clips', m.id), { recursive: true, force: true });
-    fs.rmSync(path.join(config.storageDir, 'exports', m.id), { recursive: true, force: true });
-  }
-  fs.rmSync(streamDir(s.id), { recursive: true, force: true });
+  const moments = await db.all('SELECT id, clip_path, thumb_path FROM moments WHERE stream_id=?', s.id);
+  const refs = moments.flatMap((m) => [m.clip_path, m.thumb_path]);
+  for (const m of moments) refs.push(...(await db.all('SELECT path FROM exports WHERE moment_id=?', m.id)).map((e) => e.path));
+  await removeRefs(refs.filter(Boolean));
+  await db.run('DELETE FROM kv WHERE key=?', `preview:${s.id}`);
+  // os trechos brutos ficam no disco do worker e são limpos por ele
   if (s.kind === 'file' && s.source_url?.startsWith(config.storageDir)) fs.rmSync(s.source_url, { force: true });
-  db.prepare('DELETE FROM streams WHERE id=?').run(s.id);
+  (await db.run('DELETE FROM streams WHERE id=?', s.id));
   return { ok: true };
 });
 
@@ -289,93 +294,98 @@ app.get('/api/moments', { preHandler: auth }, async (req) => {
   if (top === '1') where.push('m.is_top = 1');
   if (['emocionante', 'engracado', 'impactante'].includes(sort)) { where.push('m.category = ?'); args.push(sort); }
   const order = sort === 'recent' ? 'm.created_at DESC' : 'm.score DESC, m.created_at DESC';
-  const rows = db.prepare(`SELECT m.* FROM moments m WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT 300`).all(...args);
+  const rows = (await db.all(`SELECT m.* FROM moments m WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT 300`, ...args));
   const cache = new Map();
-  return rows.map((m) => { if (!cache.has(m.stream_id)) cache.set(m.stream_id, getStream(m.stream_id)); return serializeMoment(m, cache.get(m.stream_id)); });
+  const out = [];
+  for (const m of rows) { if (!cache.has(m.stream_id)) cache.set(m.stream_id, await getStream(m.stream_id)); out.push(await serializeMoment(m, cache.get(m.stream_id))); }
+  return out;
 });
 
 app.get('/api/moments/:id', { preHandler: auth }, async (req) => {
-  const m = ownMoment(req);
-  const exports = db.prepare('SELECT * FROM exports WHERE moment_id=? ORDER BY created_at DESC LIMIT 20').all(m.id).map(serializeExport);
-  return { moment: serializeMoment(m), words: m.clip_path ? wordsForMoment(m) : [], exports };
+  const m = await ownMoment(req);
+  const exports = (await db.all('SELECT * FROM exports WHERE moment_id=? ORDER BY created_at DESC LIMIT 20', m.id)).map(serializeExport);
+  return { moment: await serializeMoment(m), words: m.clip_path ? await wordsForMoment(m) : [], exports };
 });
 
 app.patch('/api/moments/:id', { preHandler: auth }, async (req) => {
-  const m = ownMoment(req);
+  const m = await ownMoment(req);
   const b = req.body || {};
   if (b.edit) {
     if (!m.clip_path) throw httpError(409, 'O vídeo do corte ainda está sendo gerado');
     const edit = sanitizeEdit(b.edit, m.clip_src_end - m.clip_src_start);
-    db.prepare('UPDATE moments SET edit=?, updated_at=? WHERE id=?').run(JSON.stringify(edit), now(), m.id);
+    (await db.run('UPDATE moments SET edit=?, updated_at=? WHERE id=?', JSON.stringify(edit), now(), m.id));
   }
   if (b.status && ['approved', 'rejected', 'ready'].includes(b.status)) {
     if (b.status !== 'rejected' && !m.clip_path) throw httpError(409, 'O vídeo do corte ainda não foi gerado');
-    db.prepare('UPDATE moments SET status=?, updated_at=? WHERE id=?').run(b.status, now(), m.id);
+    (await db.run('UPDATE moments SET status=?, updated_at=? WHERE id=?', b.status, now(), m.id));
   }
-  if (typeof b.title === 'string' && b.title.trim()) db.prepare('UPDATE moments SET title=?, updated_at=? WHERE id=?').run(b.title.trim().slice(0, 90), now(), m.id);
-  return serializeMoment(db.prepare('SELECT * FROM moments WHERE id=?').get(m.id));
+  if (typeof b.title === 'string' && b.title.trim()) (await db.run('UPDATE moments SET title=?, updated_at=? WHERE id=?', b.title.trim().slice(0, 90), now(), m.id));
+  return serializeMoment((await db.get('SELECT * FROM moments WHERE id=?', m.id)));
 });
 
 app.post('/api/moments/:id/clip', { preHandler: auth }, async (req) => {
-  const m = ownMoment(req);
+  const m = await ownMoment(req);
   if (m.clip_path) return serializeMoment(m);
-  const pending = db.prepare("SELECT 1 FROM jobs WHERE type='clip' AND ref=? AND status IN ('queued','running')").get(m.id);
-  if (!pending) enqueue('clip', m.id);
-  db.prepare("UPDATE moments SET status='processing', error=NULL, updated_at=? WHERE id=?").run(now(), m.id);
-  return serializeMoment(db.prepare('SELECT * FROM moments WHERE id=?').get(m.id));
+  const pending = (await db.get("SELECT 1 FROM jobs WHERE type='clip' AND ref=? AND status IN ('queued','running')", m.id));
+  if (!pending) await enqueue('clip', m.id);
+  (await db.run("UPDATE moments SET status='processing', error=NULL, updated_at=? WHERE id=?", now(), m.id));
+  return serializeMoment((await db.get('SELECT * FROM moments WHERE id=?', m.id)));
 });
+
+// Arquivo local é servido daqui; arquivo no Vercel Blob redireciona para o endereço (não adivinhável) dele.
+const sendRef = (reply, ref) => (isRemote(ref) ? reply.redirect(ref) : reply.sendFile(ref));
 
 function serializeExport(e) {
   return { id: e.id, preset: e.preset, label: PRESETS[e.preset]?.label, width: e.width, height: e.height, isPreview: !!e.is_preview, status: e.status, bytes: e.bytes, error: e.error, createdAt: e.created_at, finishedAt: e.finished_at };
 }
 
-function createExport(m, preset, preview, edit) {
+async function createExport(m, preset, preview, edit) {
   const eid = newId('e_');
   const p = PRESETS[preset];
-  db.prepare('INSERT INTO exports(id,moment_id,user_id,preset,width,height,is_preview,status,edit,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
-    .run(eid, m.id, m.user_id, preset, p.width, p.height, preview ? 1 : 0, 'queued', JSON.stringify(edit), now());
-  enqueue('export', eid);
+  (await db.run('INSERT INTO exports(id,moment_id,user_id,preset,width,height,is_preview,status,edit,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)', eid, m.id, m.user_id, preset, p.width, p.height, preview ? 1 : 0, 'queued', JSON.stringify(edit), now()));
+  await enqueue('export', eid);
   return eid;
 }
 
 app.post('/api/moments/:id/render', { preHandler: auth }, async (req) => {
-  const m = ownMoment(req);
+  const m = await ownMoment(req);
   if (!m.clip_path) throw httpError(409, 'O vídeo do corte ainda não foi gerado');
   const b = req.body || {};
   const edit = sanitizeEdit(b.edit || json(m.edit, {}), m.clip_src_end - m.clip_src_start);
   const preset = PRESETS[b.preset] ? b.preset : FORMAT_TO_PRESET[edit.format] || 'vertical';
-  if (b.edit) db.prepare('UPDATE moments SET edit=?, updated_at=? WHERE id=?').run(JSON.stringify(edit), now(), m.id);
-  const eid = createExport(m, preset, !!b.preview, edit);
-  return serializeExport(db.prepare('SELECT * FROM exports WHERE id=?').get(eid));
+  if (b.edit) (await db.run('UPDATE moments SET edit=?, updated_at=? WHERE id=?', JSON.stringify(edit), now(), m.id));
+  const eid = await createExport(m, preset, !!b.preview, edit);
+  return serializeExport((await db.get('SELECT * FROM exports WHERE id=?', eid)));
 });
 
 app.get('/api/exports/:id', { preHandler: auth }, async (req) => {
-  const e = db.prepare('SELECT * FROM exports WHERE id=? AND user_id=?').get(req.params.id, req.user.id);
+  const e = (await db.get('SELECT * FROM exports WHERE id=? AND user_id=?', req.params.id, req.user.id));
   if (!e) throw httpError(404, 'Exportação não encontrada');
   return serializeExport(e);
 });
 
 app.get('/api/exports/:id/file', { preHandler: auth }, async (req, reply) => {
-  const e = db.prepare('SELECT * FROM exports WHERE id=? AND user_id=?').get(req.params.id, req.user.id);
+  const e = (await db.get('SELECT * FROM exports WHERE id=? AND user_id=?', req.params.id, req.user.id));
   if (!e || e.status !== 'ready') throw httpError(404, 'Arquivo não disponível');
   if (req.query.download === '1') {
-    const m = db.prepare('SELECT title FROM moments WHERE id=?').get(e.moment_id);
+    const m = (await db.get('SELECT title FROM moments WHERE id=?', e.moment_id));
     const name = `${(m?.title || 'corte').normalize('NFD').replace(/[^\w\- ]/g, '').trim().replace(/\s+/g, '-').slice(0, 60) || 'corte'}-${e.width}x${e.height}.mp4`;
+    if (isRemote(e.path)) return reply.redirect(`${e.path}?download=1`);
     reply.header('Content-Disposition', `attachment; filename="${name}"`);
   }
-  return reply.sendFile(e.path);
+  return sendRef(reply, e.path);
 });
 
 app.get('/api/moments/:id/source.mp4', { preHandler: auth }, async (req, reply) => {
-  const m = ownMoment(req);
+  const m = await ownMoment(req);
   if (!m.clip_path) throw httpError(404, 'Vídeo ainda não gerado');
-  return reply.sendFile(m.clip_path);
+  return sendRef(reply, m.clip_path);
 });
 app.get('/api/moments/:id/thumb.jpg', { preHandler: auth }, async (req, reply) => {
-  const m = ownMoment(req);
+  const m = await ownMoment(req);
   if (!m.thumb_path) throw httpError(404, 'Thumbnail ainda não gerada');
   reply.header('Cache-Control', 'private, max-age=3600');
-  return reply.sendFile(m.thumb_path);
+  return sendRef(reply, m.thumb_path);
 });
 
 // ---------- Frontend (build do React) ----------

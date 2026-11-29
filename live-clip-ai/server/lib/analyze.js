@@ -3,11 +3,14 @@ import { config } from './config.js';
 import { clamp } from './util.js';
 import { FRAME_S } from './audio.js';
 
-export const aiEnabled = () => !!config.anthropicKey;
+export const aiEnabled = () => !!(config.anthropicKey || config.aiGatewayKey);
+const viaGateway = () => !config.anthropicKey && !!config.aiGatewayKey;
 export const CATEGORIES = ['viral', 'emocionante', 'engracado', 'impactante'];
 
 let client = null;
-const getClient = () => (client ||= new Anthropic());
+const getClient = () => (client ||= viaGateway()
+  ? new Anthropic({ apiKey: config.aiGatewayKey, baseURL: 'https://ai-gateway.vercel.sh' })
+  : new Anthropic());
 
 const MOMENT_SCHEMA = {
   type: 'object',
@@ -55,7 +58,7 @@ function fmtTranscript(segments) {
 }
 
 // Analisa uma janela da live com Claude. Retorna momentos já normalizados.
-export async function analyzeWindow({ windowStart, windowEnd, transcriptSegments, audioEvents, previousTopic, streamTitle }) {
+export async function analyzeWindow({ windowStart, windowEnd, transcriptSegments, audioEvents, previousTopic, streamTitle, images = [] }) {
   const user = `Live: "${streamTitle}"
 Trecho: ${windowStart.toFixed(1)}s a ${windowEnd.toFixed(1)}s
 Assunto anterior: ${previousTopic || '(início da análise)'}
@@ -66,23 +69,28 @@ ${audioEvents.length ? audioEvents.map((e) => `- ${e.type} de ${e.start}s a ${e.
 Transcrição:
 ${transcriptSegments.length ? fmtTranscript(transcriptSegments) : '(sem fala transcrita neste trecho)'}`;
 
+  const gateway = viaGateway();
+  const text = images.length
+    ? `${user}\n\nAs imagens são quadros do trecho nos momentos de pico. Use-as só para entender o contexto visual; não invente falas.`
+    : user;
+  const content = [...images.map((data) => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } })), { type: 'text', text: gateway ? `${text}\n\nResponda SOMENTE com um objeto JSON neste formato (sem texto antes ou depois): ${JSON.stringify(MOMENT_SCHEMA)}` : text }];
   const params = {
-    model: config.aiModel,
+    model: gateway ? `anthropic/${config.aiModel}` : config.aiModel,
     max_tokens: 16000,
     system: SYSTEM,
-    messages: [{ role: 'user', content: user }],
-    output_config: { effort: config.aiEffort, format: { type: 'json_schema', schema: MOMENT_SCHEMA } },
+    messages: [{ role: 'user', content }],
+    ...(gateway ? {} : { output_config: { effort: config.aiEffort, format: { type: 'json_schema', schema: MOMENT_SCHEMA } } }),
   };
   const c = getClient();
-  const response = config.aiFallbacks
+  const response = config.aiFallbacks && !gateway
     ? await c.beta.messages.create({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
     : await c.messages.create(params);
 
   if (response.stop_reason === 'refusal') {
     return { topic: previousTopic, topicChanged: false, moments: [], refused: true };
   }
-  const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-  const parsed = JSON.parse(text);
+  const out = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const parsed = JSON.parse(gateway ? out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1) : out);
   const moments = (parsed.moments || [])
     .map((m) => normalizeMoment(m, windowStart, windowEnd))
     .filter((m) => m && m.score >= 50);

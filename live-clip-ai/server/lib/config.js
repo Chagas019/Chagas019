@@ -44,6 +44,8 @@ export const config = {
 
   // IA de análise (Claude)
   anthropicKey: env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN || '',
+  // Alternativa: Vercel AI Gateway (endpoint compatível com a API de Mensagens da Anthropic)
+  aiGatewayKey: env.AI_GATEWAY_API_KEY || '',
   aiModel: env.AI_MODEL || 'claude-opus-5-5',
   aiEffort: env.AI_EFFORT || 'medium',
   aiFallbacks: bool(env.AI_FALLBACKS, true),

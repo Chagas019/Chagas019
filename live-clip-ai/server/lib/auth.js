@@ -18,20 +18,20 @@ export function verifyPassword(password, stored) {
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
-export function createSession(userId) {
+export async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('base64url');
   const expires = new Date(Date.now() + SESSION_DAYS * 864e5).toISOString();
-  db.prepare('INSERT INTO sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)').run(sha(token), userId, now(), expires);
+  await db.run('INSERT INTO sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)', sha(token), userId, now(), expires);
   return { token, expires };
 }
 
-export function userFromToken(token) {
+export async function userFromToken(token) {
   if (!token) return null;
-  const row = db.prepare(`SELECT u.id, u.email, u.name FROM sessions s JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ? AND s.expires_at > ?`).get(sha(token), now());
+  const row = await db.get(`SELECT u.id, u.email, u.name FROM sessions s JOIN users u ON u.id = s.user_id
+    WHERE s.token_hash = ? AND s.expires_at > ?`, sha(token), now());
   return row || null;
 }
 
-export function destroySession(token) {
-  if (token) db.prepare('DELETE FROM sessions WHERE token_hash=?').run(sha(token));
+export async function destroySession(token) {
+  if (token) await db.run('DELETE FROM sessions WHERE token_hash=?', sha(token));
 }

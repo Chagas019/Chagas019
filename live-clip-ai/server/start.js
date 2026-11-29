@@ -15,8 +15,10 @@ function launch(name, file) {
     if (!shuttingDown) setTimeout(() => launch(name, file), 2000);
   });
 }
-launch('api', 'index.js');
-launch('worker', 'worker.js');
+// LIVECLIP_ROLE=api roda só a API (ex.: na Vercel, onde o worker é um processo contínuo separado).
+const role = process.env.LIVECLIP_ROLE || 'all';
+if (role !== 'worker') launch('api', 'index.js');
+if (role !== 'api') launch('worker', 'worker.js');
 for (const sig of ['SIGINT', 'SIGTERM']) {
   process.on(sig, () => {
     shuttingDown = true;
