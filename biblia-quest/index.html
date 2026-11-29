@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bíblia Quest</title>
+<meta name="description" content="Bíblia Quest — o universo dos desafios bíblicos. Seis minijogos católicos para jogar no navegador.">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-mini" id="brand"></div>
+    <div class="top-stats">
+      <button class="pill gold" id="top-level" aria-label="Nível">Nv 1</button>
+      <button class="pill" id="top-coins-pill" aria-label="Moedas">🪙 <span id="top-coins">0</span></button>
+      <button class="icon-btn" id="btn-som" aria-label="Ligar ou desligar sons">🔊</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="bottomnav"><div class="inner">
+  <button data-go="inicio"><span class="ic">🏠</span>Início</button>
+  <button data-go="jogos"><span class="ic">🎮</span>Jogos</button>
+  <button data-go="ranking"><span class="ic">🏆</span>Ranking</button>
+  <button data-go="amigos"><span class="ic">🤝</span>Amigos</button>
+  <button data-go="perfil"><span class="ic">🛡️</span>Perfil</button>
+</div></nav>
+<div class="toast-wrap" id="toasts"></div>
+<canvas id="fx-canvas"></canvas>
+<script src="config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/games.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
