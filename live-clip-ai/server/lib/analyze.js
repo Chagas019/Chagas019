@@ -1,16 +1,25 @@
+import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { config } from './config.js';
 import { clamp } from './util.js';
 import { FRAME_S } from './audio.js';
 
-export const aiEnabled = () => !!(config.anthropicKey || config.aiGatewayKey);
-const viaGateway = () => !config.anthropicKey && !!config.aiGatewayKey;
+// Na Vercel, processos contínuos recebem um token OIDC rotativo em arquivo, aceito pelo AI Gateway.
+const oidcFile = () => process.env.VERCEL_OIDC_TOKEN_FILE;
+function gatewayToken() {
+  if (config.aiGatewayKey) return config.aiGatewayKey;
+  try { if (oidcFile()) return fs.readFileSync(oidcFile(), 'utf8').trim(); } catch { /* sem arquivo */ }
+  return process.env.VERCEL_OIDC_TOKEN || '';
+}
+export const aiEnabled = () => !!(config.anthropicKey || gatewayToken());
+const viaGateway = () => !config.anthropicKey && !!gatewayToken();
 export const CATEGORIES = ['viral', 'emocionante', 'engracado', 'impactante'];
 
 let client = null;
-const getClient = () => (client ||= viaGateway()
-  ? new Anthropic({ apiKey: config.aiGatewayKey, baseURL: 'https://ai-gateway.vercel.sh' })
-  : new Anthropic());
+// o token OIDC muda com o tempo: um cliente novo por chamada no modo gateway
+const getClient = () => (viaGateway()
+  ? new Anthropic({ apiKey: gatewayToken(), baseURL: 'https://ai-gateway.vercel.sh' })
+  : (client ||= new Anthropic()));
 
 const MOMENT_SCHEMA = {
   type: 'object',

@@ -1,5 +1,6 @@
 import { config } from './config.js';
 import { usingBlob } from './files.js';
+import { aiEnabled } from './analyze.js';
 import { run } from './util.js';
 
 let cache = null; let cacheAt = 0;
@@ -31,14 +32,16 @@ export async function integrationStatus(force = false) {
     version(config.ytdlp, ['--version']),
     fonts(),
   ]);
+  // a API (contêiner web) não recebe o token do worker; AI_VIA_GATEWAY=true informa que o worker usa o AI Gateway
+  const aiGateway = aiEnabled() || process.env.AI_VIA_GATEWAY === 'true';
   const items = [
     { id: 'ffmpeg', name: 'FFmpeg (captura, recorte e renderização)', ok: ffmpeg.ok && ffprobe.ok, detail: ffmpeg.ok ? ffmpeg.version : ffmpeg.error,
       fix: 'Instale o FFmpeg (apt install ffmpeg) ou defina FFMPEG_PATH / FFPROBE_PATH.', required: true },
     { id: 'transcription', name: 'Transcrição de áudio (Whisper / API compatível)', ok: !!config.transcriptionKey,
       detail: config.transcriptionKey ? `${config.transcriptionModel} em ${config.transcriptionBaseUrl}` : 'sem chave configurada',
       fix: 'Defina OPENAI_API_KEY (ou TRANSCRIPTION_API_KEY + TRANSCRIPTION_BASE_URL para um servidor Whisper próprio). Sem isso não há legendas nem análise de frases.' },
-    { id: 'ai', name: 'IA de análise de momentos (Claude)', ok: !!(config.anthropicKey || config.aiGatewayKey),
-      detail: config.anthropicKey ? `modelo ${config.aiModel}` : config.aiGatewayKey ? `modelo ${config.aiModel} via Vercel AI Gateway` : 'sem chave configurada',
+    { id: 'ai', name: 'IA de análise de momentos (Claude)', ok: !!config.anthropicKey || aiGateway,
+      detail: config.anthropicKey ? `modelo ${config.aiModel}` : aiGateway ? `modelo ${config.aiModel} via Vercel AI Gateway` : 'sem chave configurada',
       fix: 'Defina ANTHROPIC_API_KEY (ou AI_GATEWAY_API_KEY na Vercel). Sem isso, os cortes são detectados apenas por picos de áudio (modo heurístico, sinalizado em cada corte).' },
     { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
       fix: 'Instale o yt-dlp (pip install yt-dlp) ou defina YTDLP_PATH. Use apenas em transmissões públicas que você tem direito de processar.' },
