@@ -112,11 +112,27 @@ export default function BrowserCapture({ stream, onChange }) {
     catch (e) { toast(e.message, true); }
   }
 
+  async function convert() {
+    try {
+      await api(`/api/streams/${stream.id}/stop`, { method: 'POST', body: {} });
+      if (!stream.sourceUrl) { location.href = '/nova'; return; }
+      const s = await api('/api/streams', { method: 'POST', body: { url: stream.sourceUrl, title: stream.title, rightsConfirmed: true, settings: stream.settings } });
+      location.href = `/live/${s.id}`;
+    } catch (e) {
+      toast(e.message, true);
+      if (/não está/.test(e.message)) setTimeout(() => (location.href = '/integracoes#youtube'), 1500);
+    }
+  }
+
   if (!supported) {
     return (
       <div className="notice">
-        <b>A captura pela aba funciona no computador, no Chrome ou no Edge.</b> Abra esta mesma página no computador para iniciar.
-        Celulares não permitem gravar outra aba.
+        <b>Esta transmissão usa a captura pela aba, que só funciona no computador (Chrome ou Edge).</b> O celular não permite que uma página grave outra.
+        <div style={{ marginTop: 8 }}>Para acompanhar pelo celular, encerre esta e crie uma nova transmissão pelo <b>link do YouTube</b>: o servidor capta sozinho, depois que o YouTube for desbloqueado em Integrações.</div>
+        <div className="row" style={{ marginTop: 10 }}>
+          <button className="btn sm" onClick={convert}>Encerrar e captar pelo link</button>
+          <a className="btn sm ghost" href="/integracoes#youtube">Desbloquear YouTube</a>
+        </div>
       </div>
     );
   }

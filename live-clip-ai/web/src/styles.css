@@ -25,6 +25,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
 body { background: radial-gradient(1200px 600px at 80% -10%, rgba(139,92,246,.12), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(59,130,246,.08), transparent 60%), var(--bg); min-height: 100vh; }
 a { color: var(--purple2); text-decoration: none; }
@@ -227,3 +228,7 @@ input[type=color] { width: 40px; height: 32px; border: 1px solid var(--line2); b
   .g4 { grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat { padding: 14px; }
 }
+
+/* textos longos (URLs, mensagens de erro) nunca alargam a página no celular */
+.notice, .card, .topbar, .clip .title, p { overflow-wrap: anywhere; }
+.grid > *, .stack > *, .row > * { min-width: 0; }

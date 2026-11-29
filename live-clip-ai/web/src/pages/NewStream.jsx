@@ -11,6 +11,8 @@ const SOURCES = [
   { id: 'rtmp', icon: 'rtmp', label: 'RTMP próprio', hint: 'Envie direto do OBS' },
 ];
 
+const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
 export default function NewStream() {
   const nav = useNavigate();
   const [integ, setInteg] = useState(null);
@@ -58,7 +60,7 @@ export default function NewStream() {
       <div className="topbar"><div><h1>Nova transmissão</h1><p>Conecte uma live. A IA acompanha em segundo plano — você pode fechar o navegador.</p></div></div>
       <form className="card stack fade-in" onSubmit={start}>
         <div className="source-tabs">
-          {SOURCES.map((s) => {
+          {SOURCES.filter((s) => !(isMobile && s.id === 'browser')).map((s) => {
             const it = integ?.items.find((i) => i.id === s.id);
             return (
               <button type="button" key={s.id} className={`source-tab ${src === s.id ? 'on' : ''} ${it && !it.ok && !(s.id === 'url') ? 'off' : ''}`} onClick={() => { setSrc(s.id); setErr(''); }}>
@@ -73,7 +75,7 @@ export default function NewStream() {
           <div className="notice"><b>{current.name} não está disponível neste servidor.</b><br />{current.fix}{' '}
             <div className="row" style={{ marginTop: 8 }}>
               <Link className="btn sm" to="/integracoes#youtube">Desbloquear o YouTube</Link>
-              {['youtube', 'twitch'].includes(src) && integ.items.find((i) => i.id === 'browser')?.ok && <button type="button" className="btn sm ghost" onClick={() => setSrc('browser')}>Usar captura pela aba (computador)</button>}
+              {!isMobile && ['youtube', 'twitch'].includes(src) && integ.items.find((i) => i.id === 'browser')?.ok && <button type="button" className="btn sm ghost" onClick={() => setSrc('browser')}>Usar captura pela aba (computador)</button>}
             </div>
           </div>
         )}

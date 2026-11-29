@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useToast } from '../components/ui.jsx';
 import { api } from '../api.js';
 import { usePoll } from '../components/ui.jsx';
@@ -8,6 +8,7 @@ export default function Integrations() {
   const [refresh, setRefresh] = useState(0);
   const { data, error, reload } = usePoll(() => api(`/api/integrations${refresh ? '?refresh=1' : ''}`), 0, [refresh]);
   const toast = useToast();
+  useEffect(() => { if (data && location.hash === '#youtube') document.getElementById('youtube')?.scrollIntoView({ behavior: 'smooth' }); }, [!!data]); // eslint-disable-line
   const [cookies, setCookies] = useState('');
   const [proxy, setProxy] = useState('');
   const [saving, setSaving] = useState(false);
