@@ -1,6 +1,7 @@
 import { config } from './config.js';
 import { usingBlob } from './files.js';
 import { aiEnabled } from './analyze.js';
+import { getYtAccess } from './ytaccess.js';
 import { run } from './util.js';
 
 let cache = null; let cacheAt = 0;
@@ -25,7 +26,7 @@ async function fonts() {
 
 // Diz, de forma honesta, o que está ativo e o que falta configurar.
 export async function integrationStatus(force = false) {
-  if (!force && cache && Date.now() - cacheAt < 60_000) return cache;
+  if (!force && cache && Date.now() - cacheAt < 60_000 && cache.ytStamp === (await getYtAccess()).updatedAt) return cache;
   const [ffmpeg, ffprobe, ytdlp, fontList] = await Promise.all([
     version(config.ffmpeg, ['-hide_banner', '-version']),
     version(config.ffprobe, ['-hide_banner', '-version']),
@@ -33,7 +34,9 @@ export async function integrationStatus(force = false) {
     fonts(),
   ]);
   // a API (contêiner web) não recebe o token do worker; AI_VIA_GATEWAY=true informa que o worker usa o AI Gateway
-  const youtubeBlocked = process.env.YOUTUBE_SERVER_CAPTURE === 'false';
+  const yt = await getYtAccess();
+  const ytUnlocked = !!(yt.cookies || yt.proxy);
+  const youtubeBlocked = process.env.YOUTUBE_SERVER_CAPTURE === 'false' && !ytUnlocked;
   const aiGateway = aiEnabled() || process.env.AI_VIA_GATEWAY === 'true';
   const items = [
     { id: 'ffmpeg', name: 'FFmpeg (captura, recorte e renderização)', ok: ffmpeg.ok && ffprobe.ok, detail: ffmpeg.ok ? ffmpeg.version : ffmpeg.error,
@@ -46,8 +49,8 @@ export async function integrationStatus(force = false) {
       fix: 'Defina ANTHROPIC_API_KEY (ou AI_GATEWAY_API_KEY na Vercel). Sem isso, os cortes são detectados apenas por picos de áudio (modo heurístico, sinalizado em cada corte).' },
     youtubeBlocked
       ? { id: 'youtube', name: 'Lives do YouTube pelo servidor', ok: false, detail: 'o YouTube bloqueia servidores em nuvem ("Sign in to confirm you\'re not a bot")',
-        fix: 'Use a Captura pela aba: abra a live no Chrome ou Edge do computador e o site grava a aba com o som.' }
-      : { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}` : `yt-dlp ${ytdlp.error}`,
+        fix: 'Cole cookies de uma conta do YouTube ou um proxy residencial em Integrações → Desbloquear YouTube. No computador, também dá para usar a Captura pela aba.' }
+      : { id: 'youtube', name: 'Lives do YouTube', ok: ytdlp.ok && ffmpeg.ok, detail: ytdlp.ok ? `yt-dlp ${ytdlp.version}${ytUnlocked ? ` · acesso por ${[yt.cookies && 'cookies', yt.proxy && 'proxy'].filter(Boolean).join(' + ')}` : ''}` : `yt-dlp ${ytdlp.error}`,
         fix: 'Instale o yt-dlp (pip install yt-dlp) ou defina YTDLP_PATH. Use apenas em transmissões públicas que você tem direito de processar.' },
     { id: 'browser', name: 'Captura pela aba do navegador (qualquer site, inclusive YouTube)', ok: ffmpeg.ok, detail: 'Chrome ou Edge no computador; a aba precisa ficar aberta',
       fix: 'Requer FFmpeg no servidor.' },
@@ -60,7 +63,7 @@ export async function integrationStatus(force = false) {
       detail: config.rtmpEnabled ? `portas ${config.rtmpPortStart}-${config.rtmpPortEnd} em ${config.rtmpPublicHost}` : 'desativado',
       fix: 'Defina RTMP_ENABLED=true, RTMP_PUBLIC_HOST (IP/domínio público) e libere a faixa RTMP_PORT_RANGE no firewall.' },
   ];
-  cache = { items, fonts: fontList, ok: Object.fromEntries(items.map((i) => [i.id, i.ok])) };
+  cache = { items, fonts: fontList, ok: Object.fromEntries(items.map((i) => [i.id, i.ok])), ytStamp: yt.updatedAt, ytAccess: { cookies: !!yt.cookies, proxy: yt.proxy ? yt.proxy.replace(/\/\/[^@/]*@/, '//***@') : '' } };
   cacheAt = Date.now();
   return cache;
 }

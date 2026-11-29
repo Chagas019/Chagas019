@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { db, json, now, enqueue, kvSet } from './db.js';
 import { getStream, updateStream, segDir, streamDir, capturedEnd } from './streams.js';
 import { resolveMediaUrl, inspectPlatform, probe } from './sources.js';
+import { ffmpegProxyArgs } from './ytaccess.js';
 
 // Capturas ativas neste processo worker: streamId -> estado
 export const active = new Map();
@@ -25,8 +26,8 @@ async function buildInputArgs(stream) {
     const genericTitle = ['Live do YouTube', 'Live da Twitch'].includes(stream.title);
     await updateStream(stream.id, { title: genericTitle ? info.title.slice(0, 140) : stream.title, meta: { ...meta, platform: info } });
     const args = [];
-    for (const u of urls) args.push(...httpOpts, ...net, '-i', u);
-    const pr = await probe(urls[0]).catch(() => null);
+    for (const u of urls) args.push(...httpOpts, ...net, ...(await ffmpegProxyArgs(u)), '-i', u);
+    const pr = await probe(urls[0], 30_000, await ffmpegProxyArgs(urls[0])).catch(() => null);
     return { args, inputs: urls.length, hasAudio: urls.length > 1 || pr?.hasAudio !== false };
   }
   if (stream.kind === 'url') {

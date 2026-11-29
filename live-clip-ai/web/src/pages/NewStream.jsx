@@ -71,9 +71,10 @@ export default function NewStream() {
 
         {integ && current && !current.ok && (
           <div className="notice"><b>{current.name} não está disponível neste servidor.</b><br />{current.fix}{' '}
-            {['youtube', 'twitch'].includes(src) && integ.items.find((i) => i.id === 'browser')?.ok
-              ? <button type="button" className="btn sm" style={{ marginTop: 8 }} onClick={() => setSrc('browser')}>Usar captura pela aba</button>
-              : <Link to="/integracoes">Ver integrações</Link>}
+            <div className="row" style={{ marginTop: 8 }}>
+              <Link className="btn sm" to="/integracoes#youtube">Desbloquear o YouTube</Link>
+              {['youtube', 'twitch'].includes(src) && integ.items.find((i) => i.id === 'browser')?.ok && <button type="button" className="btn sm ghost" onClick={() => setSrc('browser')}>Usar captura pela aba (computador)</button>}
+            </div>
           </div>
         )}
         {src === 'browser' && (

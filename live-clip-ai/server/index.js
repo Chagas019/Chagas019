@@ -16,6 +16,7 @@ import { isRemote, removeRefs, usingBlob } from './lib/files.js';
 import { PRESETS, FORMAT_TO_PRESET, sanitizeEdit } from './lib/media.js';
 import { wordsForMoment } from './lib/pipeline.js';
 import { id as newId } from './lib/util.js';
+import { setYtAccess, validProxy, validCookies } from './lib/ytaccess.js';
 
 const app = Fastify({ logger: { level: 'warn' }, bodyLimit: 2 * 1024 * 1024, trustProxy: true });
 await app.register(cookie);
@@ -74,7 +75,23 @@ app.get('/api/auth/me', { preHandler: auth }, async (req) => req.user);
 
 app.get('/api/integrations', { preHandler: auth }, async (req) => {
   const st = await integrationStatus(req.query.refresh === '1');
-  return { ...st, presets: PRESETS };
+  return { ...st, presets: PRESETS, isOwner: await isOwner(req) };
+});
+
+// Acesso ao YouTube pelo servidor (só o primeiro usuário, dono da instalação, pode alterar)
+async function isOwner(req) {
+  const first = await db.get('SELECT id FROM users ORDER BY created_at, id LIMIT 1');
+  return first?.id === req.user.id;
+}
+app.put('/api/settings/youtube', { preHandler: auth }, async (req) => {
+  if (!(await isOwner(req))) throw httpError(403, 'Só o dono da conta principal pode alterar o acesso ao YouTube');
+  const { cookies, proxy } = req.body || {};
+  if (proxy !== undefined && !validProxy(String(proxy).trim())) throw httpError(400, 'Proxy inválido. Use o formato http://usuario:senha@host:porta');
+  if (proxy && !/^http:\/\//i.test(String(proxy).trim())) throw httpError(400, 'Use um proxy HTTP (começando com http://): é o tipo que a captura de vídeo aceita');
+  if (cookies !== undefined && !validCookies(String(cookies))) throw httpError(400, 'Cookies inválidos. Cole o conteúdo do arquivo cookies.txt (formato Netscape) exportado do youtube.com');
+  const a = await setYtAccess({ cookies, proxy });
+  await integrationStatus(true);
+  return { cookies: !!a.cookies, proxy: a.proxy ? a.proxy.replace(/\/\/[^@/]*@/, '//***@') : '' };
 });
 
 // ---------- Serialização ----------
