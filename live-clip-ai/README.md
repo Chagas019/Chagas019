@@ -69,6 +69,17 @@ docker compose up -d --build
 
 O volume `liveclip-data` guarda banco e vídeos.
 
+### Vercel (nuvem)
+
+`vercel.json` publica dois pedaços a partir do mesmo `Dockerfile`:
+
+* **serviço `web`** (contêiner): API + painel, com `LIVECLIP_ROLE=api`;
+* **daemon `worker`** (processo contínuo, 2 GiB): captura com FFmpeg/yt-dlp, análise e renderização.
+
+Como os dois não compartilham disco, a Vercel usa **PostgreSQL** (`DATABASE_URL`, aqui um esquema `liveclip` com usuário próprio no Supabase) e **Vercel Blob** (`BLOB_READ_WRITE_TOKEN`) para cortes, thumbnails e exportações. A IA usa o **Vercel AI Gateway** com o token OIDC que a Vercel entrega ao worker (sem chave). Variáveis usadas: `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `LIVECLIP_ROLE=api`, `DATA_DIR=/tmp/liveclip`, `SEGMENT_RETAIN_SECONDS=2700`, `MAX_CAPTURE_HEIGHT=720`, `AI_VIA_GATEWAY=true`, `SECURE_COOKIES=true`.
+
+Limites na Vercel: sem envio de arquivo (limite de 4,5 MB por requisição) e sem RTMP (o worker não recebe conexões); trechos brutos com mais de 45 min são apagados do disco temporário do worker depois de analisados.
+
 ### Render (nuvem)
 
 O `render.yaml` na raiz do repositório já descreve o serviço `live-clip-ai` (Docker, disco persistente de 20 GB em `/data`, health check em `/api/health`).
