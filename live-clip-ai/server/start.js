@@ -8,7 +8,7 @@ const procs = {};
 let shuttingDown = false;
 
 function launch(name, file) {
-  const p = spawn(process.execPath, [path.join(here, file)], { stdio: 'inherit', env: process.env });
+  const p = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(here, file)], { stdio: 'inherit', env: process.env });
   procs[name] = p;
   p.on('exit', (code, sig) => {
     console.log(`[start] ${name} saiu (${code ?? sig})`);

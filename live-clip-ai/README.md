@@ -69,6 +69,16 @@ docker compose up -d --build
 
 O volume `liveclip-data` guarda banco e vídeos.
 
+### Render (nuvem)
+
+O `render.yaml` na raiz do repositório já descreve o serviço `live-clip-ai` (Docker, disco persistente de 20 GB em `/data`, health check em `/api/health`).
+
+1. Render → **New → Blueprint** → escolha este repositório (e o branch onde está o `live-clip-ai`).
+2. Selecione o serviço **live-clip-ai** e preencha `ANTHROPIC_API_KEY` e `OPENAI_API_KEY` quando pedir.
+3. Aguarde o build e abra a URL `*.onrender.com`. A primeira conta criada vira a sua.
+
+Observações do Render: o plano precisa ser pago (*Starter* ou acima) por causa do disco; RTMP fica desativado (o Render só expõe HTTP); e o YouTube costuma bloquear downloads vindos de IPs de data center — para lives próprias prefira enviar a gravação ou usar uma fonte HLS/SRT.
+
 ## Integrações — o que falta para ativar cada uma
 
 A página **Integrações** mostra o estado real do servidor. Resumo:
