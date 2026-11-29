@@ -1,0 +1,797 @@
+{
+  "version": 3,
+  "site": {
+    "brand": "CHAGAS CREATIVE",
+    "name": "Chagas",
+    "fullName": "Francisco das Chagas Cardoso",
+    "since": 2019,
+    "location": "Campinas e região — SP",
+    "email": "hh3356577@gmail.com",
+    "whatsapp": "5519989905361",
+    "whatsappDisplay": "+55 19 98990-5361",
+    "instagram": "chagas_catolico",
+    "instagramUrl": "https://www.instagram.com/chagas_catolico/",
+    "url": "",
+    "tagline": "Fotografia, audiovisual, design e comunicação digital. Transformando ideias em histórias visuais desde 2019.",
+    "heroPhoto": {
+      "src": "fotos/perfil/chagas-retrato-1150.webp",
+      "srcMobile": "fotos/perfil/chagas-retrato-640.webp",
+      "fallback": "fotos/perfil/chagas-retrato.png",
+      "alt": "Chagas segurando a aba de um boné azul bordado com a palavra Chagas",
+      "w": 1150,
+      "h": 1367
+    },
+    "role": "Fotógrafo, videomaker & motion designer"
+  },
+  "about": {
+    "paragraphs": [
+      "Sou Francisco, conhecido como Chagas. Minha trajetória na criatividade começou em 2019, através da paixão pela fotografia e pela comunicação.",
+      "Comecei usando o celular como ferramenta de criação e fui desenvolvendo minhas habilidades em fotografia, edição, audiovisual, design e produção de conteúdo. Com o tempo, essa paixão se transformou em projetos, experiências e oportunidades profissionais.",
+      "Hoje, trabalho conectando criatividade, tecnologia e comunicação para transformar ideias em experiências visuais.",
+      "Acredito que uma imagem não serve apenas para registrar momentos. Ela pode transmitir sentimentos, contar histórias e gerar conexões. Minha proposta é desenvolver trabalhos com identidade, propósito e atenção aos detalhes."
+    ],
+    "photo": {
+      "src": "fotos/perfil/chagas-retrato-1150.webp",
+      "alt": "Chagas segurando a aba de um boné azul bordado com a palavra Chagas",
+      "w": 1150,
+      "h": 1367
+    }
+  },
+  "areas": [
+    {
+      "id": "fotografia",
+      "label": "Fotografia",
+      "intro": "Cobertura de eventos e ensaios fotográficos, com cuidado na luz, no enquadramento e na edição final.",
+      "items": [
+        "Eventos",
+        "Aniversários e festas de 15 anos",
+        "Ensaios"
+      ]
+    },
+    {
+      "id": "audiovisual",
+      "label": "Audiovisual",
+      "intro": "Vídeos que contam uma história do começo ao fim: captação, edição, cor e finalização.",
+      "items": [
+        "Vídeos cinematográficos",
+        "Cobertura de eventos",
+        "Aftermovies",
+        "Reels",
+        "Vídeos institucionais",
+        "Vídeos promocionais",
+        "Produção para marcas",
+        "Storytelling visual"
+      ]
+    },
+    {
+      "id": "design-motion",
+      "label": "Design e Motion",
+      "intro": "Peças visuais e animações para redes sociais, eventos e marcas que precisam de uma cara própria.",
+      "items": [
+        "Artes para redes sociais",
+        "Identidade visual",
+        "Rebranding",
+        "Motion graphics",
+        "Animações tipográficas",
+        "Artes para eventos",
+        "Apresentações",
+        "Peças publicitárias"
+      ]
+    },
+    {
+      "id": "comunicacao-digital",
+      "label": "Comunicação Digital",
+      "intro": "Planejamento e produção de conteúdo com estratégia, inclusive para igrejas, pastorais e comunidades.",
+      "items": [
+        "Estratégia de conteúdo",
+        "Planejamento para Instagram",
+        "Roteiros",
+        "Campanhas",
+        "Criação de conteúdo",
+        "Consultoria criativa",
+        "Comunicação para igrejas e comunidades"
+      ]
+    },
+    {
+      "id": "produtos-digitais",
+      "label": "Produtos Digitais",
+      "intro": "Recursos de edição e materiais para quem cria conteúdo e quer ganhar tempo sem perder identidade.",
+      "items": [
+        "Presets para Lightroom",
+        "LUTs cinematográficas",
+        "Coleções de edição",
+        "Materiais educativos",
+        "Recursos para criadores"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Adobe Lightroom",
+      "uses": [
+        "Tratamento e cor de fotografias",
+        "Criação de presets"
+      ],
+      "context": "Fotografia"
+    },
+    {
+      "name": "CapCut",
+      "uses": [
+        "Edição de Reels e vídeos curtos",
+        "Legendas e cortes rápidos"
+      ],
+      "context": "Audiovisual"
+    },
+    {
+      "name": "VN Editor",
+      "uses": [
+        "Edição de vídeo no celular",
+        "Montagem e ajuste de ritmo"
+      ],
+      "context": "Audiovisual"
+    },
+    {
+      "name": "Blackmagic Camera",
+      "uses": [
+        "Captação de vídeo no celular com controles manuais",
+        "Gravação pensada para color grading e LUTs"
+      ],
+      "context": "Captação"
+    },
+    {
+      "name": "Adobe Express",
+      "uses": [
+        "Artes para redes sociais",
+        "Peças para eventos e campanhas"
+      ],
+      "context": "Design"
+    },
+    {
+      "name": "Remotion",
+      "uses": [
+        "Motion graphics e animações tipográficas feitas em código"
+      ],
+      "context": "Motion"
+    },
+    {
+      "name": "Claude Code",
+      "uses": [
+        "Apoio no desenvolvimento de sites e ferramentas digitais"
+      ],
+      "context": "Web e tecnologia"
+    },
+    {
+      "name": "Codex",
+      "uses": [
+        "Apoio no desenvolvimento de sites e automações"
+      ],
+      "context": "Web e tecnologia"
+    }
+  ],
+  "skills": [
+    "Fotografia",
+    "Edição de vídeo",
+    "Motion design",
+    "Color grading",
+    "Reels",
+    "Design para redes"
+  ],
+  "process": [
+    {
+      "title": "Briefing",
+      "text": "Entender o objetivo, o público e o que precisa ser entregue."
+    },
+    {
+      "title": "Roteiro e planejamento",
+      "text": "Definir ideia, roteiro, locais, horários e formato de cada peça."
+    },
+    {
+      "title": "Captação",
+      "text": "Fotografar e filmar com atenção à luz, ao enquadramento e aos detalhes."
+    },
+    {
+      "title": "Edição e finalização",
+      "text": "Seleção, tratamento de cor, montagem, motion e revisão."
+    },
+    {
+      "title": "Entrega",
+      "text": "Arquivos prontos para publicar, nos formatos combinados."
+    }
+  ],
+  "highlights": [
+    "festa-15-anos",
+    "pafies-2027",
+    "santa-teresa-acutis"
+  ],
+  "equipment": {
+    "note": "Equipamentos já utilizados ou explorados ao longo da trajetória.",
+    "items": [
+      {
+        "name": "iPhone 13 Pro Max",
+        "kind": "Smartphone"
+      },
+      {
+        "name": "iPhone 16 Pro Max",
+        "kind": "Smartphone"
+      },
+      {
+        "name": "Canon T3i + 18-55mm",
+        "kind": "Câmera DSLR"
+      },
+      {
+        "name": "Canon RP",
+        "kind": "Câmera mirrorless"
+      },
+      {
+        "name": "Canon R50",
+        "kind": "Câmera mirrorless"
+      }
+    ],
+    "knowledge": [
+      "Fotografia mobile",
+      "Composição",
+      "Iluminação",
+      "Enquadramento",
+      "Color grading",
+      "LUTs",
+      "Presets",
+      "Captação audiovisual",
+      "Edição e finalização"
+    ]
+  },
+  "timeline": [
+    {
+      "period": "2019",
+      "title": "O começo, com o celular",
+      "text": "A paixão pela fotografia e pela comunicação vira prática. O celular é a primeira ferramenta de criação."
+    },
+    {
+      "period": "Ao longo do caminho",
+      "title": "Edição, audiovisual e design",
+      "text": "Às fotos se somam edição, vídeo, design e produção de conteúdo, aprendidos na prática, projeto a projeto."
+    },
+    {
+      "period": "Comunidades",
+      "title": "Comunicação para igrejas e eventos",
+      "text": "Formação de equipes da PASCOM, liderança da comunicação do AVIVA 2 e cobertura de eventos como Lual Mariano e Retiro PAFIES."
+    },
+    {
+      "period": "Hoje",
+      "title": "CHAGAS CREATIVE",
+      "text": "Fotografia, audiovisual, design e comunicação digital reunidos em um só estúdio, em Campinas e região."
+    }
+  ],
+  "selected": [
+    {
+      "id": "pascom",
+      "title": "PASCOM",
+      "type": "realizado",
+      "status": null,
+      "year": null,
+      "role": "Formação e produção de conteúdo",
+      "summary": "Formação, comunicação e produção de conteúdo para equipes de comunicação da Igreja.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "aviva-2",
+      "title": "AVIVA 2",
+      "type": "realizado",
+      "status": null,
+      "year": null,
+      "role": "Liderança da comunicação",
+      "summary": "Atuação na liderança da comunicação do evento.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "gincana-solidaria-pafies",
+      "title": "Gincana Solidária PAFIES",
+      "type": "realizado",
+      "status": "previsto 2027",
+      "year": null,
+      "role": "Conteúdo, campanhas e divulgação",
+      "summary": "Conteúdo, campanhas, comunicação e divulgação da 10ª edição da gincana, prevista para 2027.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "lual-mariano",
+      "title": "Lual Mariano",
+      "type": "realizado",
+      "status": null,
+      "year": null,
+      "role": "Comunicação e cobertura",
+      "summary": "Comunicação e cobertura do evento.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "incendeia-campinas",
+      "title": "Incendeia Campinas",
+      "type": "realizado",
+      "status": null,
+      "year": null,
+      "role": "Comunicação e produção de conteúdo",
+      "summary": "Participação em projetos de comunicação e produção de conteúdo.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "retiro-pafies",
+      "title": "Retiro PAFIES",
+      "type": "realizado",
+      "status": null,
+      "year": null,
+      "role": "Registros e comunicação",
+      "summary": "Registros e comunicação dos eventos do retiro.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "semana-criativa",
+      "title": "Semana Criativa",
+      "type": "pessoal",
+      "status": null,
+      "year": null,
+      "role": "Criação de conteúdo",
+      "summary": "Conteúdo educativo com dicas de aplicativos, criatividade, fotografia e ferramentas digitais.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "catolicoemblocos",
+      "title": "CatolicoEmBlocos",
+      "type": "pessoal",
+      "status": null,
+      "year": null,
+      "role": "Criação de conteúdo",
+      "summary": "Conteúdo criativo com temática católica e estética LEGO.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "mediacatolica",
+      "title": "MediaCatolica",
+      "type": "pessoal",
+      "status": null,
+      "year": null,
+      "role": "Comunicação digital",
+      "summary": "Comunicação digital voltada ao universo católico.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "koinonia",
+      "title": "Koinonia",
+      "type": "conceitual",
+      "status": null,
+      "year": null,
+      "role": "Concepção do projeto",
+      "summary": "Conceito de plataforma de colaboração entre paróquias, comunidades, movimentos e voluntários.",
+      "slogan": "Talentos unidos. Uma só missão.",
+      "cover": null,
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "pascom-plus",
+      "title": "PASCOM+",
+      "type": "conceitual",
+      "status": null,
+      "year": null,
+      "role": "Concepção do projeto",
+      "summary": "Conceito de plataforma para organizar, planejar e formar equipes de comunicação paroquiais.",
+      "slogan": null,
+      "cover": null,
+      "media": [],
+      "links": []
+    }
+  ],
+  "products": [
+    {
+      "id": "emaus-collection",
+      "name": "Emaús Collection",
+      "kind": "Coleção de presets",
+      "description": "Coleção de presets para dar um tratamento de cor consistente às suas fotos.",
+      "application": "Adobe Lightroom",
+      "image": null,
+      "availability": "a confirmar"
+    },
+    {
+      "id": "la-creme",
+      "name": "La Creme",
+      "kind": "Presets",
+      "description": "Presets de edição para fotos, aplicáveis em poucos toques.",
+      "application": "Adobe Lightroom",
+      "image": null,
+      "availability": "a confirmar"
+    },
+    {
+      "id": "spider-presets",
+      "name": "Spider Presets",
+      "kind": "Presets",
+      "description": "Presets de edição com uma linguagem visual própria para suas fotos.",
+      "application": "Adobe Lightroom",
+      "image": null,
+      "availability": "a confirmar"
+    },
+    {
+      "id": "combos-presets",
+      "name": "Combos de presets",
+      "kind": "Pacote de presets",
+      "description": "Coleções de presets reunidas em um só pacote.",
+      "application": "Adobe Lightroom",
+      "image": null,
+      "availability": "a confirmar"
+    },
+    {
+      "id": "luts-blackmagic",
+      "name": "LUTs para Blackmagic Camera",
+      "kind": "LUTs cinematográficas",
+      "description": "LUTs para dar cor cinematográfica a vídeos gravados no celular.",
+      "application": "Blackmagic Camera e editores compatíveis com LUTs",
+      "image": null,
+      "availability": "a confirmar"
+    }
+  ],
+  "categories": [
+    {
+      "id": "eventos",
+      "label": "Eventos",
+      "intro": "Cobertura fotográfica de eventos: as pessoas, os detalhes e o clima de cada momento."
+    },
+    {
+      "id": "ensaios",
+      "label": "Ensaios",
+      "intro": "Ensaios fotográficos individuais e de casal, com direção leve e resultado natural."
+    },
+    {
+      "id": "audiovisual",
+      "label": "Audiovisual",
+      "intro": "Captação, edição e finalização de vídeo, do material bruto ao arquivo pronto para publicar."
+    },
+    {
+      "id": "reels",
+      "label": "Reels",
+      "intro": "Vídeos curtos e verticais pensados para prender a atenção nos primeiros segundos."
+    },
+    {
+      "id": "motion-design",
+      "label": "Motion",
+      "intro": "Efeitos, animação e composição para dar movimento e personalidade ao vídeo."
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "intro": "Artes para redes sociais, identidade visual e peças para eventos e campanhas."
+    },
+    {
+      "id": "web-design",
+      "label": "Web",
+      "intro": "Sites e projetos digitais em que imagem, texto e interação trabalham juntos."
+    }
+  ],
+  "projects": [
+    {
+      "id": "festa-15-anos",
+      "title": "Festa de 15 anos",
+      "category": "eventos",
+      "year": null,
+      "client": null,
+      "description": "Cobertura fotográfica de uma festa de 15 anos: a decoração em verde e dourado, os detalhes das lembrancinhas e os convidados diante do painel com o número em neon.",
+      "role": "Fotografia e edição",
+      "featured": true,
+      "cover": {
+        "src": "fotos/eventos/festa-15-anos-01.jpg",
+        "alt": "Decoração da festa: painel dourado com o número 15 em neon, arco de balões verdes e mesa de lembrancinhas",
+        "w": 1717,
+        "h": 2576
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "fotos/eventos/festa-15-anos-01.jpg",
+          "alt": "Painel dourado com o número 15 em neon, arco de balões verdes e estante de lembrancinhas em primeiro plano desfocado",
+          "w": 1717,
+          "h": 2576
+        },
+        {
+          "type": "image",
+          "src": "fotos/eventos/festa-15-anos-03.jpg",
+          "alt": "Dois convidados sorrindo diante do painel dourado com o número 15 em neon",
+          "w": 1549,
+          "h": 2466
+        },
+        {
+          "type": "image",
+          "src": "fotos/eventos/festa-15-anos-02.jpg",
+          "alt": "Lembrancinhas personalizadas embaladas com fitas verde e amarela, sobre uma estante de madeira",
+          "w": 1717,
+          "h": 2576
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "comunica-fe",
+      "title": "Comunica+Fé",
+      "category": "web-design",
+      "year": "2026",
+      "client": null,
+      "description": "Site para a Pastoral da Comunicação de uma paróquia, reunindo liturgia do dia, escala das missas, agenda e formação num só lugar. A abertura é uma sequência em rolagem com objetos 3D de comunicação sobre fundo escuro e laranja, adaptada para computador e celular.",
+      "role": "Design e desenvolvimento",
+      "featured": false,
+      "cover": {
+        "src": "../resultado/abertura-computador.jpg",
+        "alt": "Seis telas da abertura do site Comunica+Fé no computador, com tipografia grande branca e objetos 3D sobre fundo escuro e laranja",
+        "w": 1646,
+        "h": 1456
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/comunicafe-motion-720.mp4",
+          "poster": "media/portfolio-media-comunicafe-motion-720-poster.jpg",
+          "alt": "Gravação da rolagem do site Comunica+Fé: os objetos 3D se movem e as seções trocam em sequência",
+          "w": 1280,
+          "h": 720,
+          "silent": true,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "capturas/comunicafe-desktop.png",
+          "alt": "Abertura do site Comunica+Fé no computador, com o título grande e objetos 3D sobre fundo escuro e laranja",
+          "w": 1440,
+          "h": 900,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "capturas/comunicafe-mobile.png",
+          "alt": "Abertura do site Comunica+Fé no celular",
+          "w": 780,
+          "h": 1688,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "../resultado/abertura-computador.jpg",
+          "alt": "Sequência de telas da abertura do site Comunica+Fé na versão para computador",
+          "w": 1646,
+          "h": 1456
+        },
+        {
+          "type": "image",
+          "src": "../resultado/abertura-celular.jpg",
+          "alt": "Telas da abertura do site Comunica+Fé na versão para celular",
+          "w": 1678,
+          "h": 590
+        },
+        {
+          "type": "image",
+          "src": "../social/comunicafe-1200x630.jpg",
+          "alt": "Imagem de compartilhamento do site Comunica+Fé",
+          "w": 1200,
+          "h": 630
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "brabo-club",
+      "title": "Brabo Club",
+      "category": "web-design",
+      "year": "2026",
+      "client": null,
+      "description": "Site para uma barbearia em Campinas, com agendamento online, montagem do corte, apresentação dos barbeiros, tabela de preços e uma área para o dono acompanhar as reservas. A abertura é uma cena em rolagem com objetos de barbearia animados.",
+      "role": "Design e desenvolvimento",
+      "featured": false,
+      "cover": {
+        "src": "capturas/brabo-desktop.png",
+        "alt": "Abertura do site Brabo Club: título em serifa 'Corte de respeito. Estilo de brabo.' sobre fundo preto com poste de barbearia e ferramentas",
+        "w": 1440,
+        "h": 900
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/brabo-motion-720.mp4",
+          "poster": "media/portfolio-media-brabo-motion-720-poster.jpg",
+          "alt": "Gravação da rolagem do site Brabo Club mostrando a animação de abertura",
+          "w": 1280,
+          "h": 720,
+          "silent": true,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "capturas/brabo-desktop.png",
+          "alt": "Abertura do site Brabo Club no computador",
+          "w": 1440,
+          "h": 900,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "capturas/brabo-mobile.png",
+          "alt": "Abertura do site Brabo Club no celular",
+          "w": 780,
+          "h": 1688,
+          "fit": "contain"
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "pafies-2027",
+      "title": "PAFIES 2027 — Gincana Solidária",
+      "category": "motion-design",
+      "year": null,
+      "client": null,
+      "description": "Vídeos de divulgação da 10ª Gincana Solidária PAFIES: uma versão horizontal com narração, legendas e os números das edições anteriores em cartões animados, e uma versão vertical para chamar as inscrições nas redes.",
+      "role": "Motion design, roteiro e edição",
+      "featured": false,
+      "cover": {
+        "type": "video",
+        "src": "media/motion/pafies-2027-horizontal-720.mp4",
+        "alt": "Cartão animado com o selo da 10ª Gincana Solidária PAFIES 2027 sobre fundo azul estrelado",
+        "w": 1280,
+        "h": 720
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/motion/pafies-2027-horizontal-720.mp4",
+          "alt": "Vídeo horizontal da Gincana Solidária PAFIES 2027, com narração, legendas e cartões animados",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "type": "video",
+          "src": "media/motion/pafies-2027-inscricoes-720.mp4",
+          "alt": "Vídeo vertical chamando para as inscrições da Gincana PAFIES 2027, com tipografia grande e feixes de luz azul",
+          "w": 720,
+          "h": 1280
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "santa-teresa-acutis",
+      "title": "Santa Teresa de Ávila × Carlo Acutis",
+      "category": "reels",
+      "year": null,
+      "client": null,
+      "description": "Reels sobre a vida de Santa Teresa de Ávila, com tipografia animada em preto e creme, ritmo de cortes para o feed vertical e assinatura Acutis × Chagas.",
+      "role": "Roteiro, motion design e edição",
+      "featured": false,
+      "cover": {
+        "type": "video",
+        "src": "media/motion/santa-teresa-acutis-reels-720.mp4",
+        "alt": "Tipografia animada: 'Teresa de Ávila — na Espanha, entrou no Carmelo'",
+        "w": 720,
+        "h": 1280
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/motion/santa-teresa-acutis-reels-720.mp4",
+          "alt": "Reels sobre Santa Teresa de Ávila com tipografia animada",
+          "w": 720,
+          "h": 1280
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "gincana-novas-datas",
+      "title": "Gincana — novas datas",
+      "category": "motion-design",
+      "year": null,
+      "client": null,
+      "description": "Animação vertical para avisar as novas datas da gincana: as informações aparecem na tela de uma TV antiga, numa sala iluminada em tons quentes.",
+      "role": "Motion design",
+      "featured": false,
+      "cover": {
+        "type": "video",
+        "src": "media/motion/gincana-novas-datas-720.mp4",
+        "alt": "TV antiga numa sala escura mostrando o aviso de novas datas da gincana",
+        "w": 720,
+        "h": 1280,
+        "silent": true
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/motion/gincana-novas-datas-720.mp4",
+          "alt": "Animação de uma TV antiga exibindo as novas datas da gincana",
+          "w": 720,
+          "h": 1280,
+          "silent": true
+        }
+      ],
+      "status": "real"
+    },
+    {
+      "id": "disantos",
+      "title": "DiSantos — brand motion",
+      "category": "motion-design",
+      "year": null,
+      "client": null,
+      "description": "Prévia de motion para a marca DiSantos: texto em serifa, luz suave sobre azul profundo e a frase 'Algumas histórias nunca deixam de viver'.",
+      "role": "Motion design",
+      "featured": false,
+      "cover": {
+        "type": "video",
+        "src": "media/motion/disantos-brand-motion-540.mp4",
+        "alt": "Assinatura DiSantos em serifa sobre fundo azul escuro",
+        "w": 540,
+        "h": 960
+      },
+      "media": [
+        {
+          "type": "video",
+          "src": "media/motion/disantos-brand-motion-540.mp4",
+          "alt": "Prévia de brand motion DiSantos",
+          "w": 540,
+          "h": 960
+        }
+      ],
+      "status": "real"
+    }
+  ],
+  "missing": [
+    {
+      "category": "ensaios",
+      "note": "Sem ensaios. Pedir 3–6 ensaios (individual/casal), 8–15 fotos cada, com autorização de imagem."
+    },
+    {
+      "category": "audiovisual",
+      "note": "Sem vídeos autorais publicados. Pedir vídeos 1920×1080 (aftermovie, cinematográfico, institucional) com autorização."
+    },
+    {
+      "category": "design",
+      "note": "Nenhuma arte no repositório. Pedir 6–12 artes para redes/eventos (PNG/JPG ≥ 1080 px) e, se houver, uma identidade visual."
+    },
+    {
+      "category": "web-design",
+      "note": "Confirmar papel e autorização de divulgação do Comunica+Fé."
+    },
+    {
+      "category": "projetos-selecionados",
+      "note": "Nenhum projeto selecionado tem capa, mídia ou link. Pedir 1 imagem de capa (16:10, ≥ 1600 px) por projeto e links públicos, se existirem. Confirmar anos."
+    },
+    {
+      "category": "produtos",
+      "note": "Faltam imagens dos produtos, preços, disponibilidade e links de compra (se houver)."
+    },
+    {
+      "category": "perfil",
+      "note": "Falta foto de perfil (4:5, ≥ 1600 px). Domínio do site ainda não definido. Depoimentos só se reais e autorizados."
+    }
+  ],
+  "quote": {
+    "text": "Uma imagem não serve apenas para registrar momentos. Ela pode transmitir sentimentos, contar histórias e gerar conexões.",
+    "signature": "Chagas"
+  }
+}
