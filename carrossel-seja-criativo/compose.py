@@ -42,7 +42,7 @@ def bump(t,period,dur):
 S=int(sys.argv[1])
 img=load(f'c{S}.png'); ov=load(f'ov{S}.png'); ova=ov[...,3:4].astype(np.float32)/255; ovr=ov[...,:3].astype(np.float32)
 coin=None
-if S==1:
+if S in (1,6):
     B={'coin':(700,985,840,1188),'feather':(150,500,220,648),'cloud':(838,350,1012,498)}
     base=inpaint(img,B.values(),10)
     sp={k:Sprite(img,b,diff_alpha(img,base,b,18,55)) for k,b in B.items()}
