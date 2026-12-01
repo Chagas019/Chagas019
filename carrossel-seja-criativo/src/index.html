@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Px;src:url(pixelify.woff2) format('woff2');font-weight:400 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+#c{position:relative;width:1080px;height:1350px;overflow:hidden}
+#c>img.bg{position:absolute;left:0;width:1080px}
+.txt{position:absolute;font-family:Px;font-weight:700;color:#fff;letter-spacing:1px;
+ text-shadow:3px 0 #2a0d12,-3px 0 #2a0d12,0 3px #2a0d12,0 -3px #2a0d12,3px 3px #2a0d12,-3px 3px #2a0d12,3px -3px #2a0d12,-3px -3px #2a0d12,6px 7px rgba(0,0,0,.45)}
+.txt p{margin-bottom:.55em}
+.txt .h{color:#FFD43B}
+.txt .ch{visibility:hidden}
+.txt .ch.on{visibility:visible}
+.cur{display:inline-block;width:.5em;height:.9em;background:#FFD43B;vertical-align:-.08em;margin-left:2px}
+.coin{position:absolute;width:64px;height:80px;top:1230px}
+.coin.L{left:-32px}.coin.R{right:-32px}
+.spark{position:absolute;width:36px;height:36px}
+</style></head><body><div id="c"></div>
+<script>
+const S=+new URLSearchParams(location.search).get('s')||1;
+const coinSVG=`<svg viewBox="0 0 16 20" width="64" height="80" shape-rendering="crispEdges"><g>
+<rect x="4" y="0" width="8" height="2" fill="#3b2200"/><rect x="2" y="2" width="12" height="2" fill="#3b2200"/><rect x="0" y="4" width="16" height="12" fill="#3b2200"/><rect x="2" y="16" width="12" height="2" fill="#3b2200"/><rect x="4" y="18" width="8" height="2" fill="#3b2200"/>
+<rect x="4" y="2" width="8" height="2" fill="#FFD43B"/><rect x="2" y="4" width="12" height="12" fill="#FFB300"/><rect x="4" y="16" width="8" height="2" fill="#E08A00"/>
+<rect x="2" y="4" width="4" height="10" fill="#FFE36E"/><rect x="7" y="5" width="2" height="10" fill="#8a5200"/><rect x="9" y="5" width="1" height="10" fill="#FFE36E"/></g></svg>`;
+const sparkSVG=`<svg viewBox="0 0 9 9" width="36" height="36" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="9" fill="#fff"/><rect x="0" y="4" width="9" height="1" fill="#fff"/><rect x="3" y="3" width="3" height="3" fill="#FFF6B0"/></svg>`;
+// [src, scale-top-offset], text blocks: {x,y,w,size,align,html}
+const cfg={
+1:{img:'s1.png',top:-495.6,h:2341,texts:[],sparks:[[250,175],[840,330],[110,420],[700,120]]},
+2:{img:'s2.jpg',top:-400,h:1920,texts:[{x:44,y:70,w:360,size:35,align:'left',
+ html:`<p>Não existe problema em querer fazer algo <span class=h>bonito, profissional</span> e bem produzido.</p><p>Pelo contrário, devemos buscar <span class=h>excelência</span> naquilo que fazemos.</p><p>Mas precisamos entender que a qualidade do nosso trabalho não pode ser maior do que o <span class=h>propósito</span> que nos move.</p>`}],sparks:[[330,40],[60,900]]},
+3:{img:'s3.jpg',top:-200,h:1669.5,texts:[{x:30,y:1095,w:1020,size:41,align:'center',
+ html:`<p style="margin:0">A criatividade não precisa <span class=h>competir</span> com a fé.<br>Ela pode <span class=h>caminhar junto</span> com ela.</p>`}],sparks:[[150,180],[960,560]]},
+4:{img:'s4.jpg',top:-300,h:2160,texts:[{x:56,y:1078,w:968,size:35,align:'center',
+ html:`<p style="margin:0">E talvez seja justamente isso que precisamos compreender: <span class=h>Deus não nos deu talentos</span> apenas para construirmos algo para nós mesmos, mas também para colocarmos esses talentos <span class=h>a serviço de algo maior.</span></p>`}],sparks:[[520,820],[880,60]]},
+5:{img:'s5.jpg',top:-455,h:1804.5,texts:[{x:60,y:56,w:960,size:46,align:'left',
+ html:`<p>No fim, a pergunta não deveria ser apenas: <span class=h>O que eu consigo criar?</span></p><p>Mas também: <span class=h>O que Deus pode alcançar através daquilo que eu crio?</span></p><p style="margin:0">Porque quando a criatividade encontra um propósito, ela deixa de ser apenas expressão artística e passa a fazer parte de uma <span class=h>missão.</span></p>`}],sparks:[[930,640],[120,700]]}
+}[S];
+const c=document.getElementById('c');
+c.innerHTML=`<img class=bg src="${cfg.img}" style="top:${cfg.top}px;height:${cfg.h}px">`;
+// split coins at carousel seams (identical y on both sides)
+if(S>1)c.insertAdjacentHTML('beforeend',`<div class="coin L">${coinSVG}</div>`);
+if(S<5)c.insertAdjacentHTML('beforeend',`<div class="coin R">${coinSVG}</div>`);
+const sparks=cfg.sparks.map(([x,y])=>{const d=document.createElement('div');d.className='spark';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=sparkSVG;c.appendChild(d);return d});
+// text -> per-char spans
+let chars=[],blocks=[];
+for(const t of cfg.texts){const d=document.createElement('div');d.className='txt';
+ Object.assign(d.style,{left:t.x+'px',top:t.y+'px',width:t.w+'px',fontSize:t.size+'px',lineHeight:1.22,textAlign:t.align});
+ d.innerHTML=t.html;
+ const walk=n=>{for(const k of [...n.childNodes]){if(k.nodeType===3){const f=document.createDocumentFragment();
+   for(const ch of k.textContent){const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s);chars.push(s)}
+   k.replaceWith(f)}else walk(k)}};
+ walk(d);c.appendChild(d);blocks.push(d)}
+const cur=document.createElement('span');cur.className='cur';
+const CPS=75, T0=0.5;
+window.render=t=>{
+ const n=Math.floor(Math.max(0,t-T0)*CPS);
+ chars.forEach((s,i)=>s.classList.toggle('on',i<n));
+ if(chars.length){const last=chars[Math.min(n,chars.length)-1];
+  const done=n>=chars.length; cur.style.visibility=(done&&Math.floor(t*2.5)%2)?'hidden':'visible';
+  if(last)last.after(cur);else cur.remove()}
+ sparks.forEach((s,i)=>{const p=(t*1.1+i*0.47)%1.6;const k=p<0.8?Math.sin(p/0.8*Math.PI):0;
+  s.style.opacity=k;s.style.transform=`scale(${Math.round((0.4+k*0.8)*4)/4})`});
+};
+window.dur=chars.length? T0+chars.length/CPS+3 : 5;
+render(0);
+</script></body></html>
