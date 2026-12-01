@@ -79,6 +79,31 @@
   #s8 .paper{left:230px;right:230px;top:720px;padding:44px 48px 48px}
   #s8 .serif{font-size:38px}
   #s8 .serif p+p{margin-top:22px}
+
+  /* ---------- ANIMAÇÃO (loop 6s) ---------- */
+  .bgimg,.frame img{animation:kb 3s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
+  .float{animation:bob 3s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(-9px) rotate(-.5deg)}to{transform:translateY(9px) rotate(.5deg)}}
+  .prop{position:absolute;pointer-events:none}
+  .bobp{animation:bobp 1.5s ease-in-out infinite alternate}
+  @keyframes bobp{from{transform:translateY(-14px) rotate(-8deg)}to{transform:translateY(14px) rotate(8deg)}}
+  .spin{animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .twinkle{animation:tw 1.5s ease-in-out infinite alternate}
+  @keyframes tw{from{transform:scale(.4) rotate(0);opacity:.2}to{transform:scale(1) rotate(45deg);opacity:1}}
+  .fall{animation:fall 6s linear infinite}
+  @keyframes fall{from{transform:translate(0,-80px) rotate(0)}to{transform:translate(var(--dx),1480px) rotate(var(--r))}}
+  .fly{animation:fly 6s linear infinite}
+  @keyframes fly{from{transform:translate(-200px,0)}to{transform:translate(1350px,var(--dy))}}
+  .flap{animation:flap .3s ease-in-out infinite alternate;transform-origin:50% 60%}
+  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
+  .plane{animation:plane 6s ease-in-out infinite}
+  @keyframes plane{0%{transform:translate(-220px,120px) rotate(-12deg)}50%{transform:translate(560px,-40px) rotate(-4deg)}100%{transform:translate(1340px,60px) rotate(8deg)}}
+  .mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8e0 0%,rgba(255,230,170,.6) 40%,transparent 70%);animation:rise 6s linear infinite}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:var(--o)}100%{transform:translate(var(--dx),-160px);opacity:0}}
+  .flare{animation:flare 3s ease-in-out infinite alternate;mix-blend-mode:screen}
+  @keyframes flare{from{opacity:.35;transform:scale(.92)}to{opacity:.85;transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -102,7 +127,7 @@
 <section class="slide" id="s2">
   <img class="bgimg bgl" src="img/flor.jpg" alt=""><div class="full bgl" style="background:linear-gradient(180deg,rgba(10,30,80,.25),transparent 40%)"></div>
   <div class="abs kick wide shadow fg">Fomos criados à<br>imagem de um Deus<br>criador.</div>
-  <div class="blue fg"><div class="h">Criatividade faz parte de quem somos</div><div class="b">Quando organizamos ideias, resolvemos problemas e comunicamos verdades, expressamos algo que recebemos dele.</div></div>
+  <div class="blue fg float"><div class="h">Criatividade faz parte de quem somos</div><div class="b">Quando organizamos ideias, resolvemos problemas e comunicamos verdades, expressamos algo que recebemos dele.</div></div>
   <div class="pill fg">2/8</div>
   <div class="full grain bgl"></div>
 </section>
@@ -110,7 +135,7 @@
 <!-- 3 -->
 <section class="slide" id="s3">
   <img class="bgimg bgl" src="img/silhueta.jpg" alt="">
-  <div class="paper fg"><div class="serif">
+  <div class="paper fg float"><div class="serif">
     <p><u>Criatividade não pertence somente aos artistas.</u></p>
     <p>Ela pode <i>servir</i> ao <i>propósito</i> de Deus <u>por meio de cada pessoa.</u></p>
   </div></div>
@@ -138,7 +163,7 @@
 <section class="slide" id="s5">
   <div class="abs h fg"><u>O criativo é ponte,</u><br><u>não protagonista</u></div>
   <div class="frame bgl"><img src="img/campo.jpg" alt=""></div>
-  <div class="frame fg" style="background:none"><div class="box">
+  <div class="frame fg" style="background:none;overflow:visible"><div class="box float">
     <p>A criatividade no Reino não existe para colocar o criador no centro. Ela deve facilitar encontros, tornar a mensagem compreensível e <u>conduzir pessoas para mais perto de Cristo.</u></p>
     <p>Antes de criar, pergunte: Isso está servindo às pessoas e apontando para Deus ou apenas <u>chamando atenção para mim?</u></p>
   </div></div>
@@ -180,7 +205,7 @@
 <!-- 8 -->
 <section class="slide" id="s8">
   <img class="bgimg bgl" src="img/campo.jpg" alt="">
-  <div class="paper fg">
+  <div class="paper fg float">
     <div class="wide" style="font-size:44px">Criar também é obedecer</div>
     <div class="serif" style="margin-top:28px">
       <p><u>O mundo não precisa apenas de mais conteúdo.</u> Precisa de mensagens que tenham sentido, <u>verdade e intenção.</u></p>
@@ -192,5 +217,39 @@
   <div class="full grain bgl"></div>
 </section>
 
+
+<script>
+let seed=11; const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const daisy=(sz)=>{let p='';for(let i=0;i<14;i++)p+=`<ellipse cx="50" cy="22" rx="8" ry="22" fill="#f6c21a" stroke="#d99a08" stroke-width="1" transform="rotate(${i*360/14} 50 50)"/>`;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" style="filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))">${p}<circle cx="50" cy="50" r="13" fill="#3b2410"/><circle cx="46" cy="46" r="4" fill="#5e3a18"/></svg>`};
+const petal=()=>`<svg width="18" height="34" viewBox="0 0 18 34"><ellipse cx="9" cy="17" rx="7" ry="16" fill="#f6c21a" stroke="#d99a08"/></svg>`;
+const star=(c='#fff')=>`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 0 C21 15 25 19 40 20 C25 21 21 25 20 40 C19 25 15 21 0 20 C15 19 19 15 20 0Z" fill="${c}"/></svg>`;
+const bird=()=>`<svg class="flap" width="34" height="16" viewBox="0 0 34 16"><path d="M1 10 Q9 0 17 10 Q25 0 33 10" fill="none" stroke="#2b2b30" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const plane=()=>`<svg width="150" height="90" viewBox="0 0 150 90" style="filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))"><polygon points="0,40 150,0 60,52" fill="#f4f1f6"/><polygon points="60,52 150,0 72,86" fill="#d9d3e0"/><polygon points="60,52 72,86 58,62" fill="#b9b1c4"/></svg>`;
+function add(id,html,css,cls=''){const d=document.createElement('div');d.className='prop fg '+cls;d.style.cssText=css;d.innerHTML=html;const sl=document.getElementById(id);const first=d.innerHTML.includes('spin')?sl.querySelector('.pill'):sl.querySelector(':scope > .fg');sl.insertBefore(d,first);return d}
+function nest(id,outerCls,innerCls,html,css,vars=''){return add(id,`<div class="${innerCls}" style="${vars}">${html}</div>`,css,outerCls)}
+function motes(id,n,area='top:0;left:0;right:0;bottom:0'){for(let i=0;i<n;i++){const m=document.createElement('i');const z=4+R()*10;m.className='mote fg';m.style.cssText=`width:${z}px;height:${z}px;left:${R()*100}%;top:${20+R()*75}%;--o:${.3+R()*.6};--dx:${(R()-.5)*70}px;animation-delay:${-R()*6}s`;const sl=document.getElementById(id);sl.insertBefore(m,sl.querySelector(':scope > .fg'))}}
+function petals(id,n){for(let i=0;i<n;i++)add(id,`<div class="fall" style="--dx:${(R()-.3)*300}px;--r:${(R()-.5)*900}deg;animation-delay:${-R()*6}s">${petal()}</div>`,`left:${R()*95}%;top:0`)}
+function stars(id,list,c){list.forEach(([x,y,sz],i)=>add(id,`<div class="twinkle" style="animation-delay:${-i*.5}s;width:${sz}px;height:${sz}px">${star(c).replace(/40" height="40/,sz+'" height="'+sz)}</div>`,`left:${x}px;top:${y}px`))}
+function birds(id,y){[[0,0],[46,-14],[90,8]].forEach(([dx,dy],i)=>add(id,`<div class="fly" style="--dy:-60px;animation-delay:${-2-i*.12}s">${bird()}</div>`,`left:${dx}px;top:${y+dy}px`))}
+function flower(id,x,y,sz,d=0){add(id,`<div class="bobp" style="animation-delay:${d}s"><div class="spin">${daisy(sz)}</div></div>`,`left:${x}px;top:${y}px`)}
+
+// S1
+birds('s1',170); flower('s1',880,150,96); stars('s1',[[960,520,30],[110,690,22],[560,610,26]]); motes('s1',24);
+// S2
+birds('s2',260); petals('s2',10); stars('s2',[[205,290,34],[840,690,28],[880,330,22]]); flower('s2',800,560,70,-.7);
+// S3
+add('s3','<div class="flare" style="width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,210,140,.35) 35%,transparent 70%)"></div>','left:640px;top:240px'); motes('s3',30); stars('s3',[[150,600,24],[900,1150,30]],'#fff4dc');
+// S4
+add('s4',`<div class="plane">${plane()}</div>`,'left:0;top:120px'); motes('s4',22); stars('s4',[[820,980,26],[960,700,20]]);
+// S5
+flower('s5',900,110,90,-.4); flower('s5',60,1180,64,-1.1); stars('s5',[[980,290,26],[90,300,20]],'#2b4466');
+// S6
+petals('s6',12); flower('s6',870,150,80,-.9); stars('s6',[[160,170,28],[900,1100,24]]);
+// S7
+motes('s7',26); stars('s7',[[160,190,24],[880,1150,22],[900,180,18]]);
+// S8
+flower('s8',760,650,84,-.3); petals('s8',8); birds('s8',140); stars('s8',[[200,700,26],[840,1240,24]]);
+</script>
 </body>
 </html>
