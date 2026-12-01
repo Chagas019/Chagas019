@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criatividade é Missão</title>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@500;600&family=VT323&family=Barlow+Condensed:wght@800&family=Share+Tech+Mono&family=Archivo:wdth,wght@62..100,400..900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden}
+.slide img{position:absolute;display:block}
+.t{position:absolute}
+.v{writing-mode:vertical-rl}
+.v180{writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* teclas */
+.k{background:#d6d6d6;color:#111}
+.k .h{font:600 54px/1.08 'Inter',sans-serif;letter-spacing:-.025em;text-align:center}
+.k .b{font:400 26px/1.4 'JetBrains Mono',monospace;text-align:center;letter-spacing:-.01em}
+.k .leg{position:absolute;width:220px;margin-left:-110px;text-align:center;font:500 54px/1 'JetBrains Mono',monospace;color:#141414;letter-spacing:-.02em;transform:translateY(-50%)}
+.k .leg.w{font:500 56px/1 'Inter',sans-serif;color:#fff;letter-spacing:-.02em}
+.k .brand{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:500 15px 'JetBrains Mono';letter-spacing:.28em;color:#555}
+
+/* caps it */
+.c{background:#84b0fb;color:#000}
+.c .h{font:400 78px/0.9 'VT323',monospace;text-align:center;text-transform:uppercase}
+.c .b{font:400 38px/1.05 'VT323',monospace;text-align:center}
+.c .key{position:absolute;left:440px;top:600px;width:360px;font:400 104px/0.82 'VT323',monospace;text-transform:uppercase;color:#000}
+.c .brand{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:400 30px 'VT323';letter-spacing:.12em;text-transform:uppercase}
+
+/* cone */
+.o .lab{font:400 15px/1.35 'Share Tech Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#1c1c1c}
+.o .sign{font:800 60px/0.9 'Barlow Condensed',sans-serif;text-transform:uppercase;text-align:center;color:#f4f4f4}
+.o .b{font:400 19px/1.45 'Share Tech Mono',monospace;text-align:center;color:#1a1a1a;letter-spacing:.02em}
+
+/* adesivos */
+.s{background:#000;color:#fff}
+.s .h{font:800 54px/0.95 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.s .b{font:500 22px/1.35 'Archivo',sans-serif}
+.s .or{color:#ff5a1f}
+.s .lbl{font:500 13px 'JetBrains Mono';letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.85}
+.art{position:absolute;left:321px;top:0;width:1080px;height:1920px;transform:scale(.70278);transform-origin:0 0}
+.art img{left:0;top:0;width:1080px;height:1920px}
+.art .t{color:#0b0b0b;font-family:'Archivo',sans-serif}
+.cd{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.8}
+.ms{font:500 16px/1.25 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+
+/* amarelo */
+.y{background:#111;color:#111}
+.y .h{font:700 74px/0.95 'Tinos',serif;text-transform:uppercase;letter-spacing:-.01em}
+.y .b{font:400 25px/1.25 'Tinos',serif}
+.y .b p+p{margin-top:14px}
+.y .sm{position:absolute;font:400 16px/1.2 'Tinos',serif;text-transform:uppercase;color:#151515}
+
+.grp{position:absolute;inset:0}
+.bob{animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-14px) rotate(-.6deg)}to{transform:translateY(14px) rotate(.6deg)}}
+.zoom{animation:zoom 3s ease-in-out infinite alternate;transform-origin:50% 45%}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.03)}}
+
+.f{position:absolute}
+.art .f .t{white-space:nowrap}
+.f>img.sp{position:absolute;left:0;top:0;width:100%;height:100%}
+.fl{animation:fl 3s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(calc(var(--a,10px)*-1)) rotate(calc(var(--r,0.8deg)*-1))}to{transform:translateY(var(--a,10px)) rotate(var(--r,0.8deg))}}
+.fq{animation:fl 1.5s ease-in-out infinite alternate}
+.wob{animation:wob 3s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-14deg) scale(.95)}to{transform:rotate(14deg) scale(1.06)}}
+</style>
+</head>
+<body>
+
+<!-- 1 · AMARELO (capa) -->
+<section class="slide y" id="s1">
+  <div class="grp">
+  <img src="layers/am-plate.png" style="left:0;top:-45px;width:1080px;height:1440px" alt="">
+<div class="f fq" style="left:130.6px;top:76.8px;width:35.2px;height:35.2px;--a:8px;--r:0deg;animation-delay:0.00s"><img class="sp" src="layers/am-0.png" alt=""></div>
+<div class="f fl" style="left:161.4px;top:106.1px;width:124.7px;height:66.0px;--a:15px;--r:2deg;animation-delay:-0.41s"><img class="sp" src="layers/am-1.png" alt=""></div>
+<div class="f fl" style="left:548.8px;top:106.1px;width:126.2px;height:96.8px;--a:8px;--r:4deg;animation-delay:-0.82s"><img class="sp" src="layers/am-2.png" alt=""></div>
+<div class="f fq" style="left:789.5px;top:106.1px;width:66.0px;height:66.0px;--a:15px;--r:6deg;animation-delay:-1.23s"><img class="sp" src="layers/am-3.png" alt=""></div>
+<div class="f fl" style="left:429.9px;top:137.0px;width:36.7px;height:95.4px;--a:8px;--r:0deg;animation-delay:-1.64s"><img class="sp" src="layers/am-4.png" alt=""></div>
+<div class="f fl" style="left:849.6px;top:137.0px;width:95.4px;height:64.6px;--a:15px;--r:2deg;animation-delay:-2.05s"><img class="sp" src="layers/am-5.png" alt=""></div>
+<div class="f fq" style="left:309.6px;top:226.5px;width:36.7px;height:35.2px;--a:8px;--r:4deg;animation-delay:-2.46s"><img class="sp" src="layers/am-6.png" alt=""></div>
+<div class="f fl" style="left:429.9px;top:285.2px;width:96.8px;height:67.5px;--a:15px;--r:6deg;animation-delay:-2.87s"><img class="sp" src="layers/am-7.png" alt=""></div>
+<div class="f fl" style="left:159.9px;top:286.6px;width:36.7px;height:35.2px;--a:8px;--r:0deg;animation-delay:-3.28s"><img class="sp" src="layers/am-8.png" alt=""></div>
+<div class="f fq" style="left:729.3px;top:286.6px;width:35.2px;height:35.2px;--a:15px;--r:2deg;animation-delay:-3.69s"><img class="sp" src="layers/am-9.png" alt=""></div>
+<div class="f fl" style="left:818.8px;top:305.7px;width:126.2px;height:95.4px;--a:8px;--r:4deg;animation-delay:-4.10s"><img class="sp" src="layers/am-10.png" alt=""></div>
+<div class="f fl" style="left:280.3px;top:1189.1px;width:124.7px;height:95.4px;--a:15px;--r:6deg;animation-delay:-4.51s"><img class="sp" src="layers/am-11.png" alt=""></div>
+  <div class="t h" style="left:135px;top:615px;width:830px">Sua criatividade<br>também é missão</div>
+  <div class="t b" style="left:440px;top:880px;width:520px">Criar não é apenas produzir algo bonito. É usar aquilo que Deus colocou em suas mãos para servir pessoas e comunicar o Evangelho.</div>
+
+  </div>
+</section>
+
+<!-- 2 · TECLAS -->
+<section class="slide k" id="s2">
+  <div class="grp">
+  <img src="layers/teclas-plate.png" style="left:0;top:135px;width:1080px;height:1080px" alt="">
+<div class="f fl" style="left:148.5px;top:409.5px;width:263.7px;height:267.3px;--a:8px;--r:0.5deg;animation-delay:0.00s"><img class="sp" src="layers/tecla00.png" alt=""><div class="leg w" style="left:130.5px;top:132.5px">criado</div></div>
+<div class="f fl" style="left:410.4px;top:409.5px;width:259.2px;height:267.3px;--a:11px;--r:1.1deg;animation-delay:-0.47s"><img class="sp" src="layers/tecla01.png" alt=""><div class="leg" style="left:129.6px;top:132.5px">pra</div></div>
+<div class="f fl" style="left:667.8px;top:409.5px;width:264.6px;height:267.3px;--a:14px;--r:0.5deg;animation-delay:-0.94s"><img class="sp" src="layers/tecla02.png" alt=""><div class="leg" style="left:129.2px;top:132.5px">criar</div></div>
+<div class="f fl" style="left:148.5px;top:673.2px;width:263.7px;height:267.3px;--a:8px;--r:1.1deg;animation-delay:-1.41s"><img class="sp" src="layers/tecla10.png" alt=""></div>
+<div class="f fl" style="left:410.4px;top:673.2px;width:259.2px;height:267.3px;--a:11px;--r:0.5deg;animation-delay:-1.88s"><img class="sp" src="layers/tecla11.png" alt=""><div class="leg" style="left:129.6px;top:127.8px">com</div></div>
+<div class="f fl" style="left:667.8px;top:673.2px;width:264.6px;height:267.3px;--a:14px;--r:1.1deg;animation-delay:-2.35s"><img class="sp" src="layers/tecla12.png" alt=""><div class="leg" style="left:129.2px;top:127.8px">Deus</div></div>
+  
+  
+  
+  
+  
+  </div>
+  <div class="t h" style="left:90px;right:90px;top:150px">Fomos criados à imagem<br>de um Deus criador.</div>
+  <div class="t b" style="left:120px;right:120px;top:985px"><b style="font-weight:500">Criatividade faz parte de quem somos.</b> Quando organizamos ideias, resolvemos problemas e comunicamos verdades, expressamos algo que recebemos dele.</div>
+  <div class="brand">CHAGAS CATÓLICO</div>
+</section>
+
+<!-- 3 · CAPS IT -->
+<section class="slide c" id="s3">
+  <div class="grp">
+  <img src="layers/caps-plate.png" style="left:0;top:135px;width:1080px;height:1080px" alt=""><div class="f fl" style="left:248.8px;top:421.7px;width:582.5px;height:491.5px;--a:14px;--r:1.2deg"><img class="sp" src="layers/caps-badge.png" alt=""><div class="f wob" style="left:185.8px;top:67.9px;width:99.9px;height:104.9px"><img class="sp" src="layers/caps-ast.png" alt=""></div><div class="key" style="left:191.2px;top:178.3px">Todos<br>criam!</div></div>
+  
+  </div>
+  <div class="t h" style="left:90px;right:90px;top:150px">Criatividade não pertence<br>somente aos artistas.</div>
+  <div class="t b" style="left:150px;right:150px;top:1000px">Ela pode servir ao propósito de Deus por meio de cada pessoa.</div>
+  <div class="brand">Chagas Católico</div>
+</section>
+
+<!-- 4 · ADESIVOS -->
+<section class="slide s" id="s4">
+  <div class="grp">
+  <div class="art">
+<img src="layers/ad-plate.png" alt="">
+<div class="f fl" style="left:336px;top:148px;width:454px;height:116px;--a:9px;--r:0.35deg;animation-delay:0.0s"><img class="sp" src="layers/ad-banner.png" alt=""><div class="t" style="left:16.0px;top:12.0px;font:900 104px/1 'Archivo';color:#fff;letter-spacing:-.04em">CC</div><div class="t" style="left:184.0px;top:30.0px;font:800 27px/1 'Archivo';text-transform:uppercase;letter-spacing:-.01em">Chagas Católico</div><div class="t" style="left:184.0px;top:56.0px;font:900 42px/1 'Archivo';font-stretch:80%;text-transform:uppercase">Série missão</div></div>
+<div class="f fl" style="left:106px;top:296px;width:210px;height:1484px;--a:14px;--r:0.5deg;animation-delay:-0.6s"><img class="sp" src="layers/ad-s1.png" alt=""><div class="t v cd" style="left:22.0px;top:42.0px;width:170px;height:360px;font-size:212px">Aqui</div><div class="t v" style="left:44.0px;top:484.0px;height:440px;font:700 23px/1.12 'Archivo';text-transform:uppercase">No trabalho, na igreja,<br>nas conversas,<br>nas redes sociais,<br>nas tarefas comuns.</div><div class="t v180 cd" style="left:22.0px;top:1034.0px;width:170px;height:420px;font-size:212px">Hoje</div></div>
+<div class="f fl" style="left:330px;top:296px;width:206px;height:1484px;--a:9px;--r:0.6499999999999999deg;animation-delay:-1.2s"><img class="sp" src="layers/ad-s2.png" alt=""><div class="t v" style="left:148.0px;top:619.0px;font:500 22px 'Archivo'">Chagas Católico</div><div class="t v ms" style="left:112.0px;top:899.0px;color:#fff;font-size:15px">Projeto:<br>criatividade</div><div class="t v ms" style="left:46.0px;top:899.0px;color:#fff;font-size:15px">Data:<br>dez 2026</div><div class="t v ms" style="left:112.0px;top:1194.0px;color:#fff;font-size:15px">Lugar:<br>aqui</div><div class="t v ms" style="left:46.0px;top:1194.0px;color:#fff;font-size:15px">Usuário:<br>você</div></div>
+<div class="f fl" style="left:548px;top:296px;width:224px;height:1484px;--a:14px;--r:0.35deg;animation-delay:-1.8s"><img class="sp" src="layers/ad-s3.png" alt=""><div class="t v" style="left:80.0px;top:39.0px;font:900 112px/0.86 'Archivo';text-transform:uppercase;letter-spacing:-.02em">Missão</div><div class="t" style="left:52.0px;top:589.0px;width:130px;text-align:center;font:900 120px/1 'Archivo';color:#ff5a1f">✝</div><div class="t v" style="left:40.0px;top:1049.0px;font:900 80px/0.86 'Archivo';text-transform:uppercase;letter-spacing:-.02em">Começa</div></div>
+<div class="f fl" style="left:780px;top:296px;width:216px;height:1484px;--a:9px;--r:0.5deg;animation-delay:-2.4s"><img class="sp" src="layers/ad-s4.png" alt=""><div class="t v cd" style="left:26.0px;top:34.0px;font-size:172px">Você</div><div class="t v180" style="left:28.0px;top:449.0px;font:700 22px 'Archivo';text-transform:uppercase">Portão:</div><svg class="t" style="left:32.0px;top:592.0px" width="64" height="64" viewBox="0 0 64 64"><path d="M32 4v56M12 22h40" stroke="#0b0b0b" stroke-width="12"/></svg><div class="t" style="left:32.0px;top:707.0px;font:700 25px/1.05 'Archivo';text-transform:uppercase">Nome:<br>você</div><div class="t" style="left:32.0px;top:792.0px;font:700 25px/1 'Archivo';text-transform:uppercase">Portão:</div><div class="t" style="left:28.0px;top:816.0px;font:900 66px/1 'Archivo';text-transform:uppercase;letter-spacing:-.03em">Aqui</div><div class="t" style="left:32.0px;top:894.0px;font:700 25px/1 'Archivo';text-transform:uppercase">Assento:</div><div class="t" style="left:28.0px;top:922.0px;font:900 45px/1 'Archivo';text-transform:uppercase;letter-spacing:-.03em">Agora</div><div class="t v180" style="left:66.0px;top:1304.0px;font:500 17px/1.15 'Archivo';color:#fff;text-transform:uppercase">Dias: todos<br>Passo: próximo</div></div><div class="t v180" style="left:26px;top:1170px;height:580px;font:500 15px 'JetBrains Mono';color:#fff;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap">Projeto: chagas_católico &nbsp;&nbsp;&nbsp;&nbsp; Etapa: aprovado</div><div class="t v" style="left:1034px;top:205px;font:500 15px 'JetBrains Mono';color:#fff;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap">C.C. stickers · missão</div>
+</div>
+  <div class="t lbl" style="left:40px;top:60px">Chagas Católico</div>
+  <div class="t h" style="left:40px;top:110px;width:270px">A missão começa onde você <span class="or">está!</span></div>
+  <div class="t b" style="left:40px;top:470px;width:265px">Nem todo chamado começa em outro país, em um grande projeto ou no cenário ideal.</div>
+  <div class="t b" style="left:40px;top:640px;width:265px;font-weight:700">A missão também acontece:</div>
+  <div class="t b" style="left:40px;top:690px;width:265px;line-height:1.55"><span class="or">→</span> No trabalho.<br><span class="or">→</span> Na igreja.<br><span class="or">→</span> Nas conversas.<br><span class="or">→</span> Nas redes sociais.<br><span class="or">→</span> Nas tarefas comuns.</div>
+  <div class="t b" style="left:40px;top:1060px;width:265px;font-size:19px;opacity:.85">Antes de perguntar para onde Deus deseja enviá-lo, observe o que Ele já colocou ao seu redor.</div>
+
+  </div>
+</section>
+
+<!-- 5 · CONE -->
+<section class="slide o" id="s5">
+  <div class="grp">
+  <img src="layers/cone-plate.png" style="left:0;top:0;width:1080px;height:1350px" alt=""><div class="f fl" style="left:295px;top:312px;width:509px;height:600px;--a:12px;--r:1deg"><img class="sp" src="layers/cone-octa.png" alt=""><div class="f fq" style="left:140px;top:43px;width:230px;height:250px;--a:10px;--r:4deg;transform-origin:50% 100%"><img class="sp" src="layers/cone-cone.png" alt=""></div><div class="t sign" style="left:85.0px;width:340px;top:328.0px">O criativo<br>é ponte, não<br>protagonista.</div></div>
+  <div class="t lab" style="left:0;right:0;top:72px;text-align:center">→ Chagas Católico · Série criatividade &amp; missão</div>
+  
+  <div class="t b" style="left:110px;right:110px;top:950px">A criatividade no Reino não existe para colocar o criador no centro. Ela deve facilitar encontros, tornar a mensagem compreensível e conduzir pessoas para mais perto de Cristo. Antes de criar, pergunte: isso está servindo às pessoas e apontando para Deus ou apenas chamando atenção para mim?</div>
+  <div class="t lab" style="left:72px;top:1163px">Chagas Católico™</div>
+  <div class="t lab" style="left:385px;top:1163px">Criatividade &amp;<br>missão católica.<br>Est. 2026 / Brasil</div>
+  <svg class="t" style="left:875px;top:1158px" width="90" height="60" viewBox="0 0 90 60"><path d="M3 30 Q45 -8 87 30 Q45 68 3 30Z" fill="none" stroke="#1c1c1c" stroke-width="3"/><path d="M45 12v36M35 24h20" stroke="#1c1c1c" stroke-width="5"/></svg>
+
+  </div>
+</section>
+
+<!-- 6 · AMARELO -->
+<section class="slide y" id="s6">
+  <div class="grp">
+  <img src="layers/am-plate.png" style="left:0;top:-45px;width:1080px;height:1440px" alt="">
+<div class="f fq" style="left:130.6px;top:76.8px;width:35.2px;height:35.2px;--a:8px;--r:0deg;animation-delay:0.00s"><img class="sp" src="layers/am-0.png" alt=""></div>
+<div class="f fl" style="left:161.4px;top:106.1px;width:124.7px;height:66.0px;--a:15px;--r:2deg;animation-delay:-0.41s"><img class="sp" src="layers/am-1.png" alt=""></div>
+<div class="f fl" style="left:548.8px;top:106.1px;width:126.2px;height:96.8px;--a:8px;--r:4deg;animation-delay:-0.82s"><img class="sp" src="layers/am-2.png" alt=""></div>
+<div class="f fq" style="left:789.5px;top:106.1px;width:66.0px;height:66.0px;--a:15px;--r:6deg;animation-delay:-1.23s"><img class="sp" src="layers/am-3.png" alt=""></div>
+<div class="f fl" style="left:429.9px;top:137.0px;width:36.7px;height:95.4px;--a:8px;--r:0deg;animation-delay:-1.64s"><img class="sp" src="layers/am-4.png" alt=""></div>
+<div class="f fl" style="left:849.6px;top:137.0px;width:95.4px;height:64.6px;--a:15px;--r:2deg;animation-delay:-2.05s"><img class="sp" src="layers/am-5.png" alt=""></div>
+<div class="f fq" style="left:309.6px;top:226.5px;width:36.7px;height:35.2px;--a:8px;--r:4deg;animation-delay:-2.46s"><img class="sp" src="layers/am-6.png" alt=""></div>
+<div class="f fl" style="left:429.9px;top:285.2px;width:96.8px;height:67.5px;--a:15px;--r:6deg;animation-delay:-2.87s"><img class="sp" src="layers/am-7.png" alt=""></div>
+<div class="f fl" style="left:159.9px;top:286.6px;width:36.7px;height:35.2px;--a:8px;--r:0deg;animation-delay:-3.28s"><img class="sp" src="layers/am-8.png" alt=""></div>
+<div class="f fq" style="left:729.3px;top:286.6px;width:35.2px;height:35.2px;--a:15px;--r:2deg;animation-delay:-3.69s"><img class="sp" src="layers/am-9.png" alt=""></div>
+<div class="f fl" style="left:818.8px;top:305.7px;width:126.2px;height:95.4px;--a:8px;--r:4deg;animation-delay:-4.10s"><img class="sp" src="layers/am-10.png" alt=""></div>
+<div class="f fl" style="left:280.3px;top:1189.1px;width:124.7px;height:95.4px;--a:15px;--r:6deg;animation-delay:-4.51s"><img class="sp" src="layers/am-11.png" alt=""></div>
+  <div class="t h" style="left:135px;top:615px;width:830px;font-size:66px">Comece com<br>o que você tem</div>
+  <div class="t b" style="left:440px;top:765px;width:520px;font-size:22px">
+    <p>Esperar pela câmera perfeita, pelo equipamento ideal ou por mais conhecimento pode se tornar uma desculpa para não começar.</p>
+    <p>Deus pode usar um celular, uma ideia simples e um coração disponível.</p>
+    <p>A excelência é construída durante o caminho. A obediência começa com o próximo passo possível.</p>
+  </div>
+
+  </div>
+</section>
+
+<!-- 7 · CAPS IT -->
+<section class="slide c" id="s7">
+  <div class="grp">
+  <img src="layers/caps-plate.png" style="left:0;top:135px;width:1080px;height:1080px" alt=""><div class="f fl" style="left:248.8px;top:421.7px;width:582.5px;height:491.5px;--a:14px;--r:1.2deg"><img class="sp" src="layers/caps-badge.png" alt=""><div class="f wob" style="left:185.8px;top:67.9px;width:99.9px;height:104.9px"><img class="sp" src="layers/caps-ast.png" alt=""></div><div class="key" style="left:191.2px;top:178.3px">Descanse<br>também!</div></div>
+  
+  </div>
+  <div class="t h" style="left:90px;right:90px;top:150px">Criar também<br>exige descanso</div>
+  <div class="t b" style="left:120px;right:120px;top:960px;font-size:32px">Produzir sem parar não prova que você está vivendo seu chamado. Comparação, cobrança e dependência de números podem transformar criatividade em peso. Descansar não significa abandonar a missão. Significa proteger o coração para continuar criando com saúde, verdade e propósito.</div>
+  <div class="brand">Chagas Católico</div>
+</section>
+
+<!-- 8 · TECLAS -->
+<section class="slide k" id="s8">
+  <div class="grp">
+  <img src="layers/teclas-plate.png" style="left:0;top:135px;width:1080px;height:1080px" alt="">
+<div class="f fl" style="left:148.5px;top:409.5px;width:263.7px;height:267.3px;--a:8px;--r:0.5deg;animation-delay:0.00s"><img class="sp" src="layers/tecla00.png" alt=""><div class="leg w" style="left:130.5px;top:132.5px">crie</div></div>
+<div class="f fl" style="left:410.4px;top:409.5px;width:259.2px;height:267.3px;--a:11px;--r:1.1deg;animation-delay:-0.47s"><img class="sp" src="layers/tecla01.png" alt=""><div class="leg" style="left:129.6px;top:132.5px">com</div></div>
+<div class="f fl" style="left:667.8px;top:409.5px;width:264.6px;height:267.3px;--a:14px;--r:0.5deg;animation-delay:-0.94s"><img class="sp" src="layers/tecla02.png" alt=""><div class="leg" style="left:129.2px;top:132.5px">fé</div></div>
+<div class="f fl" style="left:148.5px;top:673.2px;width:263.7px;height:267.3px;--a:8px;--r:1.1deg;animation-delay:-1.41s"><img class="sp" src="layers/tecla10.png" alt=""></div>
+<div class="f fl" style="left:410.4px;top:673.2px;width:259.2px;height:267.3px;--a:11px;--r:0.5deg;animation-delay:-1.88s"><img class="sp" src="layers/tecla11.png" alt=""><div class="leg" style="left:129.6px;top:127.8px">sirva</div></div>
+<div class="f fl" style="left:667.8px;top:673.2px;width:264.6px;height:267.3px;--a:14px;--r:1.1deg;animation-delay:-2.35s"><img class="sp" src="layers/tecla12.png" alt=""><div class="leg" style="left:129.2px;top:127.8px">já</div></div>
+  
+  
+  
+  
+  
+  </div>
+  <div class="t h" style="left:90px;right:90px;top:150px">Criar também<br>é obedecer</div>
+  <div class="t b" style="left:120px;right:120px;top:975px">O mundo não precisa apenas de mais conteúdo. Precisa de mensagens que tenham sentido, verdade e intenção. Crie com o que você tem. Sirva quem Deus colocou diante de você.<br><b style="font-weight:500">Use sua criatividade para tornar Jesus conhecido.</b></div>
+  <div class="brand">CHAGAS CATÓLICO</div>
+</section>
+
+</body>
+</html>
