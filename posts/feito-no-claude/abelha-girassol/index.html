@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Abelha no Girassol</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e8e6;--ink:#2a2a2a;--soft:#4a4a4a;--accent:#f47b20;--dark:#0d0b09}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:Outfit,Inter,sans-serif;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;border-radius:0;
+ background:
+  radial-gradient(ellipse at 50% 38%,#f7f7f5 0%,#e6e6e3 55%,#cfcfcc 100%);}
+.slide::before{content:"";position:absolute;inset:0;
+ background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);
+ background-size:54px 54px;}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 50% 74%,transparent 0 300px,rgba(0,0,0,.05) 301px,transparent 303px),
+            radial-gradient(circle at 50% 74%,transparent 0 470px,rgba(0,0,0,.04) 471px,transparent 473px),
+            linear-gradient(45deg,transparent 49.9%,rgba(0,0,0,.04) 50%,transparent 50.1%),
+            linear-gradient(-45deg,transparent 49.9%,rgba(0,0,0,.04) 50%,transparent 50.1%);}
+.pill{position:absolute;top:74px;left:50%;transform:translateX(-50%);border:3px solid #3a3a3a;border-radius:40px;
+ padding:8px 30px;font-size:34px;font-weight:400;color:#333;letter-spacing:1px;z-index:3}
+.head{position:absolute;top:175px;left:0;right:0;text-align:center;z-index:3;line-height:1.02}
+.h1{font-size:92px;font-weight:600;color:var(--ink);letter-spacing:-2px}
+.h2{font-size:108px;font-weight:800;color:var(--accent);letter-spacing:-3px}
+.h3{font-size:52px;font-weight:300;color:var(--soft);margin-top:14px;letter-spacing:-.5px}
+.stage{position:absolute;left:0;right:0;bottom:0;top:560px;z-index:2}
+.card{position:absolute;width:420px;height:525px;border-radius:26px;background:#111;padding:12px;
+ box-shadow:0 40px 60px -20px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.25)}
+.card .scr{width:100%;height:100%;border-radius:16px;overflow:hidden;position:relative;background:var(--dark)}
+.card .bar{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:13px;color:rgba(255,255,255,.55);z-index:2;letter-spacing:.5px}
+.card svg{width:100%;height:100%;display:block}
+.c-left{left:110px;top:120px;transform:rotate(-9deg)}
+.c-right{right:110px;top:120px;transform:rotate(9deg)}
+.c-mid{left:50%;top:60px;width:470px;height:588px;transform:translateX(-50%);z-index:2}
+.tag{position:absolute;bottom:-58px;left:50%;transform:translateX(-50%);background:#2a2a2a;color:#fff;font-size:24px;
+ padding:8px 22px;border-radius:30px;white-space:nowrap;font-weight:600}
+.full{width:1080px;height:1350px}
+.slide.full::before,.slide.full::after{display:none}
+.full svg{width:100%;height:100%;display:block}
+.prompt{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:860px;background:#fff;border-radius:28px;
+ padding:40px 44px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);font-size:36px;color:#333;line-height:1.35}
+.prompt b{color:var(--accent)}
+.prompt .lbl{font-size:22px;letter-spacing:3px;color:#999;margin-bottom:16px;font-weight:600}
+.send{position:absolute;right:34px;bottom:30px;width:64px;height:64px;border-radius:50%;background:var(--accent);
+ display:grid;place-items:center;color:#fff;font-size:34px;font-weight:800}
+.cta{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:var(--accent);color:#fff;
+ font-size:46px;font-weight:800;padding:24px 56px;border-radius:60px;white-space:nowrap;box-shadow:0 20px 40px -10px rgba(244,123,32,.6);z-index:4}
+</style></head><body>
+
+<!-- 01 CAPA -->
+<section class="slide" id="s1">
+ <div class="pill">01 / 06</div>
+ <div class="head"><div class="h1">Esse post foi feito</div><div class="h2">100% no Claude.</div><div class="h3">sem Photoshop, sem banco de imagem.</div></div>
+ <div class="stage">
+  <div class="card c-left"><div class="scr" data-art="bg,word"></div></div>
+  <div class="card c-right"><div class="scr" data-art="flower,bee,dark"></div></div>
+  <div class="card c-mid"><div class="bar">post feito no Claude</div><div class="scr" data-art="all"></div></div>
+ </div>
+</section>
+
+<!-- 02 ARTE -->
+<section class="slide full" id="s2"><div class="full" data-art="all,sign"></div></section>
+
+<!-- 03 FUNDO -->
+<section class="slide" id="s3">
+ <div class="pill">03 / 06</div>
+ <div class="head"><div class="h1">Comecei pelo</div><div class="h2">fundo escuro,</div><div class="h3">com o CLAUDE gigante atrás.</div></div>
+ <div class="stage"><div class="card c-mid"><div class="scr" data-art="bg,word"></div><div class="tag">camada 1 · fundo + tipografia</div></div></div>
+</section>
+
+<!-- 04 CAMADAS -->
+<section class="slide" id="s4">
+ <div class="pill">04 / 06</div>
+ <div class="head"><div class="h1">Depois veio o</div><div class="h2">girassol + abelha,</div><div class="h3">uma camada de cada vez.</div></div>
+ <div class="stage">
+  <div class="card c-left"><div class="scr" data-art="bg,word"></div></div>
+  <div class="card c-right"><div class="scr" data-art="flower,dark"></div></div>
+  <div class="card c-mid"><div class="scr" data-art="all"></div><div class="tag">camadas juntas = post pronto</div></div>
+ </div>
+</section>
+
+<!-- 05 PROMPT -->
+<section class="slide" id="s5">
+ <div class="pill">05 / 06</div>
+ <div class="head"><div class="h1">Um prompt.</div><div class="h2">Um estilo.</div><div class="h3">e o Claude monta o resto.</div></div>
+ <div class="stage">
+  <div class="prompt"><div class="lbl">PROMPT</div>
+   "Faz uma <b>abelha pousada num girassol</b>, <b>fundo escuro</b> e <b>CLAUDE gigante</b> atrás dela. No meu estilo, em slides."
+   <div style="height:70px"></div><div class="send">↑</div></div>
+  <div class="card" style="left:50%;top:400px;width:280px;height:350px;transform:translateX(-50%) rotate(-4deg)"><div class="scr" data-art="all"></div></div>
+ </div>
+</section>
+
+<!-- 06 CTA -->
+<section class="slide" id="s6">
+ <div class="pill">06 / 06</div>
+ <div class="head"><div class="h1">Quer o prompt?</div><div class="h2">Comenta "CLAUDE"</div><div class="h3">que eu te mando no direct.</div></div>
+ <div class="stage">
+  <div class="card c-left"><div class="scr" data-art="bg,word"></div></div>
+  <div class="card c-right"><div class="scr" data-art="flower,bee,dark"></div></div>
+  <div class="card c-mid"><div class="scr" data-art="all"></div></div>
+ </div>
+ <div class="cta">Comenta "CLAUDE" 🐝</div>
+</section>
+
+<script>
+function art(flags){
+ const f=new Set(flags.split(','));const all=f.has('all');
+ const has=k=>all||f.has(k);
+ let s=`<svg viewBox="0 0 1000 1250" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
+ <radialGradient id="glow" cx="50%" cy="52%" r="60%"><stop offset="0" stop-color="#3a2210"/><stop offset=".45" stop-color="#170f09"/><stop offset="1" stop-color="#070605"/></radialGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a5d"/><stop offset="1" stop-color="#9c4526"/></linearGradient>
+ <linearGradient id="pet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".6" stop-color="#ffb81c"/><stop offset="1" stop-color="#e07b06"/></linearGradient>
+ <linearGradient id="pet2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c638"/><stop offset="1" stop-color="#b85d05"/></linearGradient>
+ <radialGradient id="disk" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#6b3f14"/><stop offset=".7" stop-color="#3a1f08"/><stop offset="1" stop-color="#1f1004"/></radialGradient>
+ <linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#2f5a1c"/><stop offset=".5" stop-color="#5b8f2f"/><stop offset="1" stop-color="#244814"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fa33a"/><stop offset="1" stop-color="#2a5216"/></linearGradient>
+ <linearGradient id="abd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#c98a06"/></linearGradient>
+ <radialGradient id="tho" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c99a3a"/><stop offset="1" stop-color="#4a3210"/></radialGradient>
+ <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".65"/><stop offset="1" stop-color="#bfe3ff" stop-opacity=".18"/></linearGradient>
+ <clipPath id="abdc"><ellipse cx="0" cy="0" rx="78" ry="54"/></clipPath>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".6"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+ </defs>`;
+ if(has('bg')||has('dark')) s+=`<rect width="1000" height="1250" fill="${has('bg')?'url(#glow)':'#0d0b09'}"/>`;
+ if(has('bg')) s+=`<circle cx="500" cy="640" r="330" fill="#ff9a2e" opacity=".10" filter="url(#soft)"/>`;
+ if(has('word')) s+=`<text x="500" y="610" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="900" font-size="330" textLength="960" lengthAdjust="spacingAndGlyphs" fill="url(#word)">CLAUDE</text>
+  <text x="500" y="610" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="900" font-size="330" textLength="960" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#ffb48c" stroke-opacity=".18" stroke-width="2">CLAUDE</text>`;
+ if(has('flower')){
+  const cx=500,cy=700;
+  s+=`<g filter="url(#sh)">`;
+  s+=`<path d="M488 800 C470 950 520 1080 505 1260 L535 1260 C548 1080 500 950 518 800 Z" fill="url(#stem)"/>`;
+  s+=`<path d="M508 1010 C600 930 720 930 800 980 C720 1040 600 1060 508 1010 Z" fill="url(#leaf)"/><path d="M508 1010 C620 985 700 980 800 980" stroke="#2a5216" stroke-width="3" fill="none"/>`;
+  s+=`<path d="M500 1110 C410 1030 290 1040 210 1090 C300 1150 420 1160 500 1110 Z" fill="url(#leaf)"/><path d="M500 1110 C390 1085 300 1085 210 1090" stroke="#2a5216" stroke-width="3" fill="none"/>`;
+  for(let ring=0;ring<2;ring++){const n=22;for(let i=0;i<n;i++){const a=360/n*i+(ring?360/n/2:0);
+   s+=`<g transform="translate(${cx} ${cy}) rotate(${a})"><path d="M0 -${ring?105:115} C${ring?30:36} -${ring?150:170} ${ring?26:32} -${ring?230:260} 0 -${ring?262:295} C-${ring?26:32} -${ring?230:260} -${ring?30:36} -${ring?150:170} 0 -${ring?105:115}Z" fill="url(#${ring?'pet':'pet2'})" stroke="#a85a04" stroke-opacity=".35" stroke-width="2"/>
+   <path d="M0 -${ring?120:130} L0 -${ring?240:270}" stroke="#c97a08" stroke-opacity=".35" stroke-width="2"/></g>`;}}
+  s+=`<circle cx="${cx}" cy="${cy}" r="130" fill="url(#disk)"/>`;
+  const g=137.508*Math.PI/180;for(let i=1;i<420;i++){const r=6.1*Math.sqrt(i);if(r>124)break;const t=i*g;
+   s+=`<circle cx="${(cx+r*Math.cos(t)).toFixed(1)}" cy="${(cy+r*Math.sin(t)).toFixed(1)}" r="${(2.2+r/60).toFixed(1)}" fill="${i%3?'#2a1405':'#8a5a1e'}" opacity=".85"/>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="130" fill="none" stroke="#e2a10d" stroke-opacity=".35" stroke-width="5"/></g>`;
+ }
+ if(has('bee')){
+  s+=`<g transform="translate(530 640) rotate(-14) scale(1.05)" filter="url(#sh)">
+   <g stroke="#1a1208" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-60 30 L-80 80 L-95 92"/><path d="M-30 34 L-30 88 L-42 100"/><path d="M0 40 L20 86 L12 100"/></g>
+   <g transform="translate(-10 -48) rotate(-25)"><ellipse cx="40" cy="-40" rx="95" ry="38" fill="url(#wing)" stroke="#e9f6ff" stroke-opacity=".7" stroke-width="2"/></g>
+   <g transform="translate(-20 -40) rotate(-55)"><ellipse cx="30" cy="-30" rx="70" ry="28" fill="url(#wing)" stroke="#e9f6ff" stroke-opacity=".6" stroke-width="2"/></g>
+   <g transform="translate(40 8)"><ellipse rx="78" ry="54" fill="url(#abd)"/>
+    <g clip-path="url(#abdc)" fill="#1a1208"><rect x="-22" y="-60" width="20" height="120" transform="rotate(8)"/><rect x="16" y="-60" width="22" height="120" transform="rotate(8)"/><rect x="54" y="-60" width="30" height="120" transform="rotate(8)"/></g>
+    <ellipse cx="-10" cy="-26" rx="40" ry="12" fill="#fff" opacity=".25"/><path d="M76 10 L96 16 L76 20Z" fill="#1a1208"/></g>
+   <circle cx="-55" cy="0" r="44" fill="url(#tho)"/>
+   <circle cx="-110" cy="10" r="32" fill="#1f160a"/><ellipse cx="-122" cy="2" rx="11" ry="15" fill="#000"/><circle cx="-126" cy="-3" r="4" fill="#fff" opacity=".8"/>
+   <g stroke="#1a1208" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-118 -18 C-135 -55 -150 -70 -170 -72"/><path d="M-104 -20 C-110 -60 -120 -80 -138 -92"/></g>
+   <circle cx="-170" cy="-72" r="6" fill="#1a1208"/><circle cx="-138" cy="-92" r="6" fill="#1a1208"/>
+   <g transform="translate(-10 -48) rotate(-25)"><ellipse cx="40" cy="-40" rx="95" ry="38" fill="url(#wing)" opacity=".55"/></g>
+  </g>`;
+ }
+ if(f.has('sign')) s+=`<text x="500" y="1190" text-anchor="middle" font-family="Outfit,sans-serif" font-size="26" letter-spacing="8" fill="#f0c9b4" opacity=".6">POST FEITO NO CLAUDE</text>
+  <text x="500" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-size="24" letter-spacing="6" fill="#f0c9b4" opacity=".5">02 / 06</text>`;
+ return s+`</svg>`;
+}
+document.querySelectorAll('[data-art]').forEach(el=>el.insertAdjacentHTML('beforeend',art(el.dataset.art)));
+</script></body></html>
