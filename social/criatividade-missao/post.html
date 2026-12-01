@@ -104,6 +104,15 @@
   @keyframes rise{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:var(--o)}100%{transform:translate(var(--dx),-160px);opacity:0}}
   .flare{animation:flare 3s ease-in-out infinite alternate;mix-blend-mode:screen}
   @keyframes flare{from{opacity:.35;transform:scale(.92)}to{opacity:.85;transform:scale(1.08)}}
+
+  .sway{animation:sway 1.5s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:translateX(-10px) rotate(-14deg)}to{transform:translateX(10px) rotate(14deg)}}
+  .drift{animation:drift 6s linear infinite}
+  @keyframes drift{0%{transform:translate(0,0);opacity:0}15%,85%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+  .orb{border-radius:50%;mix-blend-mode:screen;animation:orb 6s ease-in-out infinite}
+  @keyframes orb{0%{transform:translate(0,0) scale(.8);opacity:0}30%,70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+  .leak{position:absolute;inset:0;mix-blend-mode:screen;animation:leak 3s ease-in-out infinite alternate}
+  @keyframes leak{from{opacity:.25;transform:translateX(-40px)}to{opacity:.8;transform:translateX(40px)}}
 </style>
 </head>
 <body>
@@ -119,7 +128,6 @@
   <div class="abs handles fg">Comunica+Fé &nbsp;·&nbsp; Série Missão</div>
   <div class="abs lead wide shadow fg">Criar não é apenas produzir algo bonito.</div>
   <div class="abs side serif shadow fg"><u>É usar aquilo que Deus colocou em suas mãos para servir pessoas e comunicar o Evangelho.</u></div>
-  <div class="pill fg">1/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -128,7 +136,6 @@
   <img class="bgimg bgl" src="img/flor.jpg" alt=""><div class="full bgl" style="background:linear-gradient(180deg,rgba(10,30,80,.25),transparent 40%)"></div>
   <div class="abs kick wide shadow fg">Fomos criados à<br>imagem de um Deus<br>criador.</div>
   <div class="blue fg float"><div class="h">Criatividade faz parte de quem somos</div><div class="b">Quando organizamos ideias, resolvemos problemas e comunicamos verdades, expressamos algo que recebemos dele.</div></div>
-  <div class="pill fg">2/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -139,7 +146,6 @@
     <p><u>Criatividade não pertence somente aos artistas.</u></p>
     <p>Ela pode <i>servir</i> ao <i>propósito</i> de Deus <u>por meio de cada pessoa.</u></p>
   </div></div>
-  <div class="pill fg">3/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -155,7 +161,6 @@
     </div>
     <div style="font:500 24px/1.15 'Archivo';margin-top:44px;width:430px">Antes de perguntar para onde Deus deseja enviá-lo, observe o que Ele já colocou ao seu redor.</div>
   </div>
-  <div class="pill fg">4/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -167,7 +172,6 @@
     <p>A criatividade no Reino não existe para colocar o criador no centro. Ela deve facilitar encontros, tornar a mensagem compreensível e <u>conduzir pessoas para mais perto de Cristo.</u></p>
     <p>Antes de criar, pergunte: Isso está servindo às pessoas e apontando para Deus ou apenas <u>chamando atenção para mim?</u></p>
   </div></div>
-  <div class="pill fg">5/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -182,7 +186,6 @@
       <p><u>A excelência é construída durante o caminho.</u> A obediência começa com o próximo passo possível.</p>
     </div>
   </div>
-  <div class="pill fg">6/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -198,7 +201,6 @@
       <p>Significa proteger o coração para continuar criando com saúde, verdade e propósito.</p>
     </div>
   </div>
-  <div class="pill fg">7/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -213,7 +215,6 @@
       <p style="margin-top:34px"><u>Use sua criatividade para tornar Jesus conhecido.</u></p>
     </div>
   </div>
-  <div class="pill fg">8/8</div>
   <div class="full grain bgl"></div>
 </section>
 
@@ -234,22 +235,35 @@ function stars(id,list,c){list.forEach(([x,y,sz],i)=>add(id,`<div class="twinkle
 function birds(id,y){[[0,0],[46,-14],[90,8]].forEach(([dx,dy],i)=>add(id,`<div class="fly" style="--dy:-60px;animation-delay:${-2-i*.12}s">${bird()}</div>`,`left:${dx}px;top:${y+dy}px`))}
 function flower(id,x,y,sz,d=0){add(id,`<div class="bobp" style="animation-delay:${d}s"><div class="spin">${daisy(sz)}</div></div>`,`left:${x}px;top:${y}px`)}
 
-// S1
-birds('s1',170); flower('s1',880,150,96); stars('s1',[[960,520,30],[110,690,22],[560,610,26]]); motes('s1',24);
-// S2
-birds('s2',260); petals('s2',10); stars('s2',[[205,290,34],[840,690,28],[880,330,22]]); flower('s2',800,560,70,-.7);
-// S3
-add('s3','<div class="flare" style="width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,210,140,.35) 35%,transparent 70%)"></div>','left:640px;top:240px'); motes('s3',30); stars('s3',[[150,600,24],[900,1150,30]],'#fff4dc');
-// S4
-add('s4',`<div class="plane">${plane()}</div>`,'left:0;top:120px'); motes('s4',22); stars('s4',[[820,980,26],[960,700,20]]);
-// S5
-flower('s5',900,110,90,-.4); flower('s5',60,1180,64,-1.1); stars('s5',[[980,290,26],[90,300,20]],'#2b4466');
-// S6
-petals('s6',12); flower('s6',870,150,80,-.9); stars('s6',[[160,170,28],[900,1100,24]]);
-// S7
-motes('s7',26); stars('s7',[[160,190,24],[880,1150,22],[900,180,18]]);
-// S8
-flower('s8',760,650,84,-.3); petals('s8',8); birds('s8',140); stars('s8',[[200,700,26],[840,1240,24]]);
+
+const softPetal=(w)=>`<svg width="${w}" height="${w*1.9}" viewBox="0 0 20 38"><defs><radialGradient id="pg" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe27a"/><stop offset=".7" stop-color="#f2b81c"/><stop offset="1" stop-color="#d08d0a"/></radialGradient></defs><path d="M10 1 C18 8 19 24 10 37 C1 24 2 8 10 1Z" fill="url(#pg)"/><path d="M10 4 L10 33" stroke="rgba(160,100,0,.35)" stroke-width=".8"/></svg>`;
+const seedSvg=(w)=>{let l='';for(let i=0;i<22;i++){const a=-160+i*(140/21);const r=a*Math.PI/180;l+=`<line x1="30" y1="30" x2="${30+26*Math.cos(r)}" y2="${30+26*Math.sin(r)}" stroke="rgba(255,255,255,.85)" stroke-width=".7"/><circle cx="${30+26*Math.cos(r)}" cy="${30+26*Math.sin(r)}" r="1.1" fill="#fff"/>`}
+  return `<svg width="${w}" height="${w*1.6}" viewBox="0 0 60 96" style="filter:drop-shadow(0 0 4px rgba(255,255,255,.6))">${l}<line x1="30" y1="30" x2="30" y2="80" stroke="rgba(255,255,255,.9)" stroke-width="1"/><ellipse cx="30" cy="84" rx="2.2" ry="5" fill="#d9cdb4"/></svg>`};
+function fallingPetals(id,n){for(let i=0;i<n;i++){const z=R();const w=10+z*22;const blur=z>.75?`filter:blur(${2+z*3}px);`:'';
+  add(id,`<div class="fall" style="--dx:${(R()-.3)*320}px;--r:${(R()-.5)*720}deg;animation-delay:${-R()*6}s;${blur}opacity:${.75+z*.25}"><div class="sway">${softPetal(w)}</div></div>`,`left:${R()*95}%;top:0`)}}
+function seeds(id,n){for(let i=0;i<n;i++){const z=R();const w=26+z*34;const blur=z>.7?`filter:blur(${1.5+z*2.5}px);`:'';
+  add(id,`<div class="drift" style="--dx:${300+R()*500}px;--dy:${-(60+R()*220)}px;animation-delay:${-R()*6}s;${blur}"><div class="sway">${seedSvg(w)}</div></div>`,`left:${-10+R()*60}%;top:${30+R()*60}%`)}}
+function bokeh(id,n,col='255,236,200'){for(let i=0;i<n;i++){const z=40+R()*130;
+  add(id,`<div class="orb" style="width:${z}px;height:${z}px;background:radial-gradient(circle,rgba(${col},.55) 0%,rgba(${col},.25) 45%,transparent 70%);--dx:${(R()-.5)*120}px;--dy:${-(40+R()*120)}px;animation-delay:${-R()*6}s"></div>`,`left:${R()*90}%;top:${R()*90}%`)}}
+function leak(id,col='255,190,120'){add(id,`<div class="leak" style="background:radial-gradient(60% 50% at 30% 20%,rgba(${col},.55),transparent 70%)"></div>`,'inset:0')}
+function glints(id,list,c='#fff'){list.forEach(([x,y,sz],i)=>add(id,`<div class="twinkle" style="animation-delay:${-i*.5}s;filter:drop-shadow(0 0 8px ${c}) drop-shadow(0 0 18px rgba(255,255,255,.6))">${star(c).replace(/40" height="40/,sz+'" height="'+sz)}</div>`,`left:${x}px;top:${y}px`))}
+
+// S1 — campo
+leak('s1'); birds('s1',170); seeds('s1',9); bokeh('s1',7); glints('s1',[[960,520,22],[560,610,18]]);
+// S2 — flor
+leak('s2','255,240,200'); birds('s2',240); fallingPetals('s2',12); bokeh('s2',5,'255,255,255'); glints('s2',[[205,290,26],[880,330,18]]);
+// S3 — silhueta ao sol
+add('s3','<div class="flare" style="width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,210,140,.35) 35%,transparent 70%)"></div>','left:600px;top:200px'); bokeh('s3',9); motes('s3',26);
+// S4 — missão
+add('s4',`<div class="plane">${plane()}</div>`,'left:0;top:120px'); motes('s4',22); bokeh('s4',5,'220,240,220');
+// S5 — ponte
+seeds('s5',6); glints('s5',[[980,290,22],[90,300,18]],'#2b4466');
+// S6 — comece
+fallingPetals('s6',12); bokeh('s6',6,'240,230,255'); glints('s6',[[160,170,22],[900,1100,20]]);
+// S7 — descanso
+motes('s7',24); bokeh('s7',8,'235,225,255');
+// S8 — obedecer
+leak('s8'); birds('s8',140); seeds('s8',9); bokeh('s8',6); glints('s8',[[200,700,22],[840,1240,20]]);
 </script>
 </body>
 </html>
