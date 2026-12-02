@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — Disponibilidade</title>
+<style>
+@font-face{font-family:Silk;src:url(fonts/Silkscreen-Regular.ttf);font-weight:400}
+@font-face{font-family:Silk;src:url(fonts/Silkscreen-Bold.ttf);font-weight:700}
+@font-face{font-family:Pix;src:url(fonts/PixelifySans-Regular.ttf);font-weight:400}
+@font-face{font-family:Pix;src:url(fonts/PixelifySans-Bold.ttf);font-weight:700}
+:root{--gold:#FFD23F;--ink:#2a1608;--box:rgba(28,16,8,.82);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;}
+#strip{position:relative;width:7560px;height:1350px;overflow:hidden;background:#000}
+img,.px{image-rendering:pixelated}
+
+/* ---------- fundos ---------- */
+.bgp{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+.bgi{position:absolute;inset:0;background-size:1080px 1350px;animation:kb 4s ease-in-out infinite alternate}
+.ext{position:absolute;top:0;width:70px;height:1350px;z-index:5;background-size:1080px 1350px;transform:scaleX(-1)}
+.ext.r{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
+.ext.l{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.035)}}
+.sky6{background:linear-gradient(#3f8be8 0%,#6cb2f5 45%,#b9defc 100%)}
+
+/* ---------- camadas de cada slide ---------- */
+.s{position:absolute;top:0;width:1080px;height:1350px;z-index:20}
+.hud{position:absolute;top:34px;left:48px;right:48px;display:flex;justify-content:space-between;
+  font:700 26px Silk;color:#fff;letter-spacing:2px;text-shadow:3px 3px 0 var(--ink)}
+.hud b{color:var(--gold)}
+.t{position:absolute;text-transform:uppercase;font-family:Silk;font-weight:700;color:#fff;line-height:.98;letter-spacing:1px;
+  text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),
+  4px 4px 0 var(--ink),-4px 4px 0 var(--ink),4px -4px 0 var(--ink),-4px -4px 0 var(--ink),0 12px 0 rgba(0,0,0,.28)}
+.t .l{display:block;white-space:nowrap}
+.g{color:var(--gold)}
+.t .g{animation:shine 2s steps(2) infinite}
+@keyframes shine{0%,100%{color:var(--gold)}50%{color:#FFE98A}}
+.box{position:absolute;background:var(--box);color:#fff;font:400 34px/1.32 Pix;padding:26px 32px;
+  box-shadow:0 -6px 0 #fff,0 6px 0 #fff,-6px 0 0 #fff,6px 0 0 #fff,0 -12px 0 var(--ink),0 12px 0 var(--ink),-12px 0 0 var(--ink),12px 0 0 var(--ink),6px 6px 0 #fff,-6px 6px 0 #fff,6px -6px 0 #fff,-6px -6px 0 #fff,0 22px 0 rgba(0,0,0,.25)}
+.box b{color:var(--gold);font-weight:700}
+.box .tri{position:absolute;right:26px;bottom:14px;font:700 22px Silk;color:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bob{animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.spin{animation:spin 1s steps(8) infinite}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+.tw{animation:tw 1s steps(2) infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+
+/* chão de tijolos contínuo */
+#ground{position:absolute;left:0;bottom:0;width:7560px;height:44px;z-index:30}
+.seamcoin{position:absolute;z-index:31;width:48px;height:72px;margin-left:-24px}
+</style>
+</head>
+<body>
+<div id="strip">
+
+  <!-- FUNDOS -->
+  <div class="bgp" style="left:0"><div class="bgi" style="background-image:url(assets/bg1.jpg)"></div></div>
+  <div class="bgp" style="left:1080px"><div class="bgi" style="background-image:url(assets/bg2.jpg)"></div></div>
+  <div class="bgp" style="left:2160px"><div class="bgi" style="background-image:url(assets/bg3.jpg)"></div></div>
+  <div class="bgp" style="left:3240px"><div class="bgi" style="background-image:url(assets/bg4.jpg)"></div></div>
+  <div class="bgp" style="left:4320px"><div class="bgi" style="background-image:url(assets/bg5.jpg)"></div></div>
+  <div class="bgp sky6" style="left:5400px" id="scene6"></div>
+  <div class="bgp" style="left:6480px"><div class="bgi" style="background-image:url(assets/bg7.jpg)"></div></div>
+  <!-- emendas (bordas espelhadas que se misturam com o slide vizinho) -->
+  <div id="exts"></div>
+
+  <!-- SLIDE 01 — CAPA -->
+  <section class="s" style="left:0">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-1</b></span></div>
+    <h1 class="t" style="left:50px;top:92px;width:980px;text-align:center">
+      <span class="l fit" style="font-size:48px">Talvez você esteja</span>
+      <span class="l fit" style="font-size:48px;margin-top:8px">esperando um</span>
+      <span class="l fit g" style="font-size:90px;margin-top:8px">sinal de Deus,</span>
+      <span class="l fit" style="font-size:40px;margin-top:12px">enquanto Ele espera a sua</span>
+    </h1>
+    <div class="t fit g" style="left:40px;top:362px;width:1000px;text-align:center;font-size:80px;white-space:nowrap">disponibilidade.</div>
+    <div class="box" style="right:52px;bottom:96px;padding:16px 24px;font:700 28px Silk">ARRASTE <span class="g" style="animation:blink 1s steps(1) infinite">►►</span></div>
+  </section>
+
+  <!-- SLIDE 02 — A PERGUNTA -->
+  <section class="s" style="left:1080px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-2</b></span></div>
+    <h2 class="t" style="left:56px;top:110px;width:968px">
+      <span class="l fit" style="font-size:66px">Quantas vezes</span>
+      <span class="l fit" style="font-size:66px;margin-top:10px">você pediu a <span class="g">Deus</span></span>
+      <span class="l fit g" style="font-size:66px;margin-top:10px">uma resposta?</span>
+    </h2>
+    <div class="box" style="left:68px;top:388px;width:944px;font-size:32px">
+      Pediu uma <b>direção</b>, uma <b>confirmação</b>, uma <b>oportunidade</b> ou até mesmo um <b>sinal</b> de que estava no caminho certo.
+    </div>
+    <img class="px tw" data-sprite="spark" style="position:absolute;left:840px;top:600px;width:40px">
+    <img class="px tw" data-sprite="spark" style="position:absolute;left:960px;top:690px;width:28px;animation-delay:-.5s">
+  </section>
+
+  <!-- SLIDE 03 — A REFLEXÃO -->
+  <section class="s" style="left:2160px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-3</b></span></div>
+    <h2 class="t" style="left:48px;top:86px;width:984px">
+      <span class="l fit" style="font-size:54px">Mas e quando a</span>
+      <span class="l fit g" style="font-size:54px;margin-top:8px">oportunidade chega?</span>
+    </h2>
+    <div class="box" style="left:40px;top:300px;width:350px;font-size:30px;padding:24px 24px">
+      Quando aparece a oportunidade de <b>servir</b>, <b>evangelizar</b>, <b>ajudar alguém</b> ou dar o <b>primeiro passo</b>, será que estamos realmente <b>disponíveis?</b>
+    </div>
+    <div class="t bob" style="left:940px;top:250px;font-size:110px;color:var(--gold)">!</div>
+  </section>
+
+  <!-- SLIDE 04 — A VIRADA -->
+  <section class="s" style="left:3240px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-4</b></span></div>
+    <h2 class="t" style="left:56px;top:104px;width:968px">
+      <span class="l fit" style="font-size:52px">Nem sempre precisamos</span>
+      <span class="l fit" style="font-size:52px;margin-top:8px">de outro sinal.</span>
+      <span class="l fit g" style="font-size:52px;margin-top:22px">Às vezes, precisamos</span>
+      <span class="l fit g" style="font-size:70px;margin-top:8px">tomar uma atitude.</span>
+    </h2>
+    <div class="box" style="left:430px;top:500px;width:600px;font-size:30px">
+      Podemos passar tanto tempo esperando uma confirmação que esquecemos de viver as <b>oportunidades que já estão diante de nós.</b>
+    </div>
+  </section>
+
+  <!-- SLIDE 05 — O EXEMPLO -->
+  <section class="s" style="left:4320px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-5</b></span></div>
+    <h2 class="t" style="left:56px;top:104px;width:968px">
+      <span class="l fit" style="font-size:50px">Maria não tinha todas</span>
+      <span class="l fit" style="font-size:50px;margin-top:8px">as respostas.</span>
+      <span class="l fit" style="font-size:50px;margin-top:22px">Mas tinha</span>
+      <span class="l fit g" style="font-size:80px;margin-top:8px">disponibilidade.</span>
+    </h2>
+    <div class="box" style="left:56px;top:470px;width:600px;font-size:30px;padding:20px 26px">
+      Diante do chamado de Deus, ela respondeu com confiança:
+    </div>
+    <div class="box" style="left:44px;top:1078px;width:520px;padding:20px 26px">
+      <div style="font:700 34px/1.22 Pix">“Eis aqui a <b>serva do Senhor</b>.”</div>
+      <div style="font:700 22px Silk;margin-top:10px;color:#e9d9c0">— LUCAS 1,38</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 06 — A APLICAÇÃO (cena construída em pixel art) -->
+  <section class="s" style="left:5400px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-6</b></span></div>
+    <h2 class="t" style="left:56px;top:104px;width:968px;text-align:center">
+      <span class="l fit" style="font-size:62px">Deus pode usar</span>
+      <span class="l fit" style="font-size:62px;margin-top:8px">aquilo que você</span>
+      <span class="l fit g" style="font-size:104px;margin-top:10px">já tem.</span>
+    </h2>
+    <div id="blocks"></div>
+    <div class="box" style="left:68px;top:930px;width:944px;font-size:31px">
+      Seu talento, sua voz, suas mãos, sua criatividade e até as pequenas atitudes podem se tornar <b>instrumentos de evangelização.</b>
+    </div>
+  </section>
+
+  <!-- SLIDE 07 — ENCERRAMENTO -->
+  <section class="s" style="left:6480px">
+    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-7</b></span></div>
+    <h2 class="t" style="left:56px;top:100px;width:968px;text-align:center">
+      <span class="l fit" style="font-size:46px">Talvez Deus não esteja</span>
+      <span class="l fit" style="font-size:46px;margin-top:8px">esperando que você</span>
+      <span class="l fit" style="font-size:46px;margin-top:8px">saiba tudo.</span>
+      <span class="l fit" style="font-size:40px;margin-top:30px">Talvez esteja esperando</span>
+      <span class="l fit" style="font-size:40px;margin-top:8px">apenas o seu</span>
+    </h2>
+    <div class="t g" id="sim" style="left:0;width:1080px;top:470px;text-align:center;font-size:190px;letter-spacing:8px">SIM</div>
+    <div class="box" style="left:50%;transform:translateX(-50%);top:700px;white-space:nowrap;font:700 40px Silk;padding:20px 34px">
+      Você está <span class="g">disponível?</span>
+    </div>
+  </section>
+
+  <div id="ground"></div>
+  <div id="coins"></div>
+</div>
+
+<script>
+/* ---------- sprites em pixel art (desenhados aqui, sem assets externos) ---------- */
+const PAL={K:'#2a1608',Y:'#FFC12E',O:'#D9781A',W:'#FFF6C8',B:'#8B4A12',L:'#FFE7A0',R:'#C8461B',r:'#9a3212',G:'#56c13a',g:'#2f8a22',w:'#ffffff',c:'#d6ecff',S:'#FFD23F'};
+const MAPS={
+coin:["..KKKK..",".KYYYYK.","KYWYYYOK","KYWYYYOK","KYWYOYOK","KYWYOYOK","KYWYOYOK","KYWYOYOK","KYWYYYOK","KYYYYOOK",".KYOOOK.","..KKKK.."],
+spark:["...w...","...w...","..www..","wwwSwww","..www..","...w...","...w..."],
+star:["....KK....","...KSSK...","...KSSK...","KKKKSSKKKK","KSSSSSSSSK",".KSSKSKSK.","..KSSSSK..",".KSSKKSSK.",".KSK..KSK.",".KK....KK."],
+qblock:["KKKKKKKKKKKKKKKK","KLLLLLLLLLLLLLLK","KLOYYYYYYYYYYOBK","KLYYYYKKKKYYYYBK","KLYYYKWWWWKYYYBK","KLYYYKWKKWWKYYBK","KLYYYYKYYKWKYYBK","KLYYYYYYKWWKYYBK","KLYYYYYKWWKYYYBK","KLYYYYYKWKYYYYBK","KLYYYYYYKYYYYYBK","KLYYYYYKWKYYYYBK","KLYYYYYKWKYYYYBK","KLOYYYYYKYYYYOBK","KBBBBBBBBBBBBBBK","KKKKKKKKKKKKKKKK"],
+cloud:["......wwww........","....wwwwwwww......","...wwwwwwwwww.www.","..wwwwwwwwwwwwwwww",".wwwwwwwwwwwwwwwww","wwwwwwwwwwwwwwwwww","cwwwwwwwwwwwwwwwwc",".ccwwwwccwwwwwwcc.","...cccc..cccccc..."],
+brick:["RRRRRRRrRRRRRRRr","RRRRRRRrRRRRRRRr","RRRRRRRrRRRRRRRr","rrrrrrrrrrrrrrrr","RRRrRRRRRRRrRRRR","RRRrRRRRRRRrRRRR","RRRrRRRRRRRrRRRR","rrrrrrrrrrrrrrrr"],
+bush:["......GGGG......","....GGGGGGGG....","...GGGGGGGGGG...","..GGGgGGGGgGGG..",".GGGGGGGGGGGGGG.","GGGGgGGGGGGGgGGG","GGGGGGGGGGGGGGGG"]
+};
+function sprite(name){const m=MAPS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(i,j,1,1)}}));return c.toDataURL()}
+const SP={};Object.keys(MAPS).forEach(k=>SP[k]=sprite(k));
+document.querySelectorAll('[data-sprite]').forEach(i=>i.src=SP[i.dataset.sprite]);
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+
+/* chão de tijolos */
+const gr=document.getElementById('ground');gr.style.background=`url(${SP.brick}) 0 0/88px 44px repeat-x`;gr.style.imageRendering='pixelated';
+gr.style.boxShadow='0 -5px 0 #2a1608';
+
+/* moedas nas emendas (metade de cada lado = continuidade entre slides) */
+const coins=document.getElementById('coins');
+for(let i=1;i<7;i++){coins.appendChild(el(`<img class="seamcoin px spin" src="${SP.coin}" style="left:${i*1080}px;top:${1200}px;animation-delay:-${i*0.12}s">`));}
+
+/* emendas: borda espelhada de cada imagem invade suavemente o slide vizinho */
+const bgs=['bg1','bg2','bg3','bg4','bg5',null,'bg7'],ex=document.getElementById('exts');
+bgs.forEach((b,i)=>{const L=i*1080;const bg=b?`background-image:url(assets/${b}.jpg);`:'background:linear-gradient(#3f8be8 0%,#6cb2f5 45%,#b9defc 100%);';
+  if(i<6) ex.appendChild(el(`<div class="ext r" style="left:${L+1080}px;${bg}background-position:-1010px 0"></div>`));
+  if(i>0) ex.appendChild(el(`<div class="ext l" style="left:${L-70}px;${bg}background-position:0 0"></div>`));});
+
+/* cena do slide 6 */
+const s6=document.getElementById('scene6');
+[[90,420,240,0],[640,470,200,-1.3],[380,250,150,-2.1]].forEach(([x,y,w,d])=>s6.appendChild(el(`<img class="px" src="${SP.cloud}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;animation:drift 4s ease-in-out infinite alternate;animation-delay:${d}s">`)));
+s6.appendChild(el(`<div style="position:absolute;left:0;right:0;top:1180px;bottom:0;background:#56c13a;box-shadow:0 -10px 0 #2f8a22"></div>`));
+[[40,1100,160],[820,1110,140],[470,1124,110]].forEach(([x,y,w])=>s6.appendChild(el(`<img class="px" src="${SP.bush}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`)));
+const st=document.createElement('style');st.textContent='@keyframes drift{from{transform:translateX(0)}to{transform:translateX(60px)}}';document.head.appendChild(st);
+const blocks=document.getElementById('blocks');
+['TALENTO','VOZ','MÃOS','CRIATIVIDADE'].forEach((t,i)=>{const x=60+i*250;
+  blocks.appendChild(el(`<div style="position:absolute;left:${x}px;top:520px;width:210px;text-align:center">
+    <div class="bob" style="animation-delay:-${i*0.25}s"><img class="px" src="${SP.star}" style="width:70px"><div class="t" style="position:relative;font-size:${t.length>8?24:30}px;margin-top:8px">${t}</div></div>
+    <img class="px" src="${SP.qblock}" style="width:120px;margin-top:22px">
+  </div>`));});
+
+/* pulo do SIM */
+document.getElementById('sim').animate([{transform:'translateY(0)'},{transform:'translateY(-26px)'},{transform:'translateY(0)'}],{duration:1000,iterations:Infinity,easing:'ease-in-out'});
+
+/* auto-ajuste: nenhuma linha ultrapassa a largura */
+document.fonts.ready.then(()=>{
+  document.querySelectorAll('.fit').forEach(e=>{const max=(e.parentElement.classList.contains('t')?e.parentElement:e).clientWidth||1000;
+    let fs=parseFloat(getComputedStyle(e).fontSize);e.style.display=e.style.display||'block';
+    while(e.scrollWidth>max+1&&fs>16){fs-=1;e.style.fontSize=fs+'px'}});
+  window.READY=true;});
+</script>
+</body>
+</html>
