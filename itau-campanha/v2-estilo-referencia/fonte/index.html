@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Itaú — motion</title>
+<style>
+@font-face{font-family:Outfit;font-weight:500;src:url(node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:700;src:url(node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:800;src:url(node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2)}
+:root{--ink:#26262b;--or1:#EC7000;--or2:#FF9A2E}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Outfit,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 70% at 50% 42%,#fbfaf8 0%,#f3f1ed 55%,#e7e4df 100%)}
+.scene{position:absolute;inset:0;will-change:transform,filter,opacity}
+.acc{background:linear-gradient(95deg,var(--or1) 10%,var(--or2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{display:inline-block;white-space:pre}
+/* S1 */
+#s1{background:radial-gradient(90% 60% at 75% 35%,#ff9b33 0%,#f07a00 40%,#d55a00 100%)}
+#s1 .big{position:absolute;top:560px;left:0;white-space:nowrap;font-weight:800;font-size:330px;line-height:.92;color:#fff;letter-spacing:-.03em}
+/* headlines */
+.hl{position:absolute;left:90px;right:60px;font-weight:700;font-size:150px;line-height:.98;letter-spacing:-.035em}
+/* phone */
+.phone{position:absolute;width:540px;height:1110px;border-radius:86px;padding:16px;
+  background:linear-gradient(145deg,#3a3b42,#0d0d10 45%,#2b2c33);box-shadow:inset 0 0 0 3px #55565e,inset 0 0 0 7px #121216}
+.screen{position:relative;width:100%;height:100%;border-radius:72px;overflow:hidden;background:#f6f5f3}
+.island{position:absolute;top:22px;left:50%;width:150px;height:44px;margin-left:-75px;border-radius:22px;background:#050506;z-index:5}
+.app-h{height:470px;background:linear-gradient(160deg,#ff8a1f 0%,#ec7000 55%,#d35f00 100%);color:#fff;padding:78px 40px 0;position:relative}
+.status{position:absolute;top:28px;left:48px;right:44px;display:flex;justify-content:space-between;font-weight:600;font-size:24px}
+.app-h .hi{font-size:30px;font-weight:500;opacity:.9;margin-top:20px}
+.app-h .lbl{font-size:24px;opacity:.85;margin-top:34px}
+.app-h .bal{font-size:62px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.qa{display:flex;gap:22px;margin-top:30px}
+.qa div{flex:1;text-align:center;font-size:20px;font-weight:500}
+.qa i{display:block;width:76px;height:76px;margin:0 auto 10px;border-radius:24px;background:rgba(255,255,255,.95);position:relative}
+.qa i:after{content:"";position:absolute;inset:24px;border:5px solid #ec7000;border-radius:7px}
+.qa div:nth-child(1) i:after{transform:rotate(45deg);border-radius:5px}
+.qa div:nth-child(3) i:after{border-radius:50%}
+.app-b{padding:26px 30px}
+.tile{background:#fff;border-radius:30px;padding:24px 28px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.tile .t{font-size:22px;color:#7a7a82;font-weight:500}.tile .v{font-size:36px;font-weight:700;margin-top:4px}
+.bar{height:12px;border-radius:6px;background:#eee;margin-top:14px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#ec7000,#ff9a2e)}
+/* cards */
+.card{position:absolute;display:flex;align-items:center;gap:26px;width:640px;padding:30px 34px;border-radius:36px;background:rgba(255,255,255,.96);
+  box-shadow:0 30px 60px rgba(40,30,10,.13),0 4px 12px rgba(40,30,10,.06)}
+.card .ic{flex:none;width:84px;height:84px;border-radius:26px;background:linear-gradient(140deg,#ff9a2e,#ec7000);display:grid;place-items:center;color:#fff;font-size:44px;font-weight:700}
+.card .tx{flex:1}.card .a{font-size:34px;font-weight:600;letter-spacing:-.01em}.card .b{font-size:25px;color:#85858c;margin-top:4px}
+.card .m{font-size:34px;font-weight:700;color:#ec7000;white-space:nowrap}
+.chk{width:84px;height:84px;border-radius:50%;background:linear-gradient(140deg,#ff9a2e,#ec7000);flex:none;position:relative}
+.chk:after{content:"";position:absolute;left:28px;top:20px;width:20px;height:36px;border:solid #fff;border-width:0 8px 8px 0;transform:rotate(45deg)}
+/* floating tiles s2 */
+.ft{position:absolute;width:130px;height:130px;border-radius:36px;background:#fff;box-shadow:0 24px 50px rgba(40,30,10,.12);display:grid;place-items:center}
+.ft b{width:46px;height:46px;background:linear-gradient(140deg,#ff9a2e,#ec7000);border-radius:12px}
+#agora{position:absolute;top:560px;left:0;right:0;text-align:center;font-weight:800;font-size:300px;letter-spacing:-.04em;line-height:1}
+#agora .w{background:linear-gradient(180deg,#ff9a2e 0%,#ec7000 70%,#d45c00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 2px}
+#sub{position:absolute;top:900px;left:90px;right:90px;text-align:center;font-size:62px;font-weight:500;color:#55555c;line-height:1.15}
+#abre{position:absolute;top:640px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px;font-weight:700;font-size:140px;letter-spacing:-.03em}
+#abre img{width:230px;height:230px;border-radius:40px;box-shadow:0 20px 50px rgba(1,32,123,.25)}
+#gl{position:absolute;inset:0;pointer-events:none;z-index:50}
+#grain{position:absolute;inset:-200px;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:multiply}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:55}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="hb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="hbv" stdDeviation="0 0"/></filter>
+ <filter id="hb2" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="hbv2" stdDeviation="0 0"/></filter>
+ <filter id="vb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur id="vbv" stdDeviation="0 0"/></filter>
+</defs></svg>
+<div id="stage">
+  <div class="scene" id="s1"><div class="big" id="s1t"><span class="w">Você</span> <span class="w">corre</span> <span class="w">por</span> <span class="w">tudo</span></div></div>
+
+  <div class="scene" id="s2">
+    <div class="hl" id="h2" style="top:250px;font-size:170px">o mês<br><span class="acc">inteiro.</span></div>
+    <div class="ft" id="ft1" style="left:70px;top:1020px"><b></b></div>
+    <div class="ft" id="ft2" style="left:880px;top:830px;width:100px;height:100px;border-radius:28px"><b style="transform:rotate(45deg);width:36px;height:36px"></b></div>
+    <div id="p2wrap" style="position:absolute;left:270px;top:880px;transform-origin:50% 100%"></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="hl" id="h3a" style="top:250px">Pagou<br><span class="acc">conta.</span></div>
+    <div class="hl" id="h3b" style="top:250px">Bateu<br><span class="acc">meta.</span></div>
+    <div class="hl" id="h3c" style="top:250px">Juntou cada<br><span class="acc">real.</span></div>
+    <div id="p3persp" style="position:absolute;inset:0;perspective:2200px"><div id="p3wrap" style="position:absolute;left:110px;top:690px;transform-style:preserve-3d"></div></div>
+    <div class="card" id="c1" style="left:360px;top:1240px"><div class="ic">⚡</div><div class="tx"><div class="a">Conta de luz paga</div><div class="b">Débito automático</div></div><div class="m">R$ 187,40</div></div>
+    <div class="card" id="c2" style="left:360px;top:1420px"><div class="ic" style="font-size:40px">≡</div><div class="tx"><div class="a">Internet paga</div><div class="b">Pix agendado</div></div><div class="m">R$ 99,90</div></div>
+    <div class="card" id="m1" style="left:360px;top:1160px"><div class="chk"></div><div class="tx"><div class="a">Reserva de emergência</div><div class="b">Meta concluída</div></div></div>
+    <div class="card" id="m2" style="left:360px;top:1340px"><div class="chk"></div><div class="tx"><div class="a">Viagem de férias</div><div class="b">Meta concluída</div></div></div>
+    <div class="card" id="m3" style="left:360px;top:1520px"><div class="chk"></div><div class="tx"><div class="a">Curso de inglês</div><div class="b">Meta concluída</div></div></div>
+    <div class="card" id="j1" style="left:360px;top:1160px"><div class="ic">+</div><div class="tx"><div class="a">Guardado</div><div class="b">Arredondamento</div></div><div class="m">R$ 12,60</div></div>
+    <div class="card" id="j2" style="left:360px;top:1340px"><div class="ic">+</div><div class="tx"><div class="a">Guardado</div><div class="b">Cofrinho</div></div><div class="m">R$ 50,00</div></div>
+    <div class="card" id="j3" style="left:360px;top:1520px"><div class="ic">+</div><div class="tx"><div class="a">Guardado</div><div class="b">Sobra do mês</div></div><div class="m">R$ 320,00</div></div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div id="agora"><span class="w">A</span><span class="w">g</span><span class="w">o</span><span class="w">r</span><span class="w">a</span></div>
+    <div id="sub"></div>
+  </div>
+  <div class="scene" id="s7"><div id="abre"><span id="abreT">Abre o</span><img id="abreL" src="logo.jpg"></div></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="fx"></div>
+  <canvas id="grain" width="740" height="1160"></canvas>
+</div>
+<template id="phoneT">
+  <div class="phone"><div class="screen"><div class="island"></div>
+    <div class="app-h"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <div class="hi">Olá, Ana</div><div class="lbl">Saldo em conta</div><div class="bal">R$ 2.450,00</div>
+      <div class="qa"><div><i></i>Pix</div><div><i></i>Pagar</div><div><i></i>Cartões</div><div><i></i>Investir</div></div></div>
+    <div class="app-b">
+      <div class="tile"><div class="t">Cartão de crédito</div><div class="v">R$ 812,30</div><div class="t" style="font-size:19px;margin-top:4px">Fatura atual · vence dia 10</div></div>
+      <div class="tile"><div class="t">Meta: viagem</div><div class="v">72%</div><div class="bar"><b style="width:72%"></b></div></div>
+      <div class="tile"><div class="t">Investimentos</div><div class="v">R$ 5.380,15</div></div>
+    </div></div></div>
+</template>
+<script type="module" src="./main.js"></script>
+</body></html>
