@@ -47,6 +47,19 @@ img,.px{image-rendering:pixelated}
 .tw{animation:tw 1s steps(2) infinite}
 @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
 
+
+/* personagens animados */
+.cut{position:absolute;display:block}
+@keyframes read{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-12px) rotate(1deg)}}
+@keyframes feather{0%{transform:translate(0,0) rotate(-18deg)}100%{transform:translate(26px,18px) rotate(18deg)}}
+@keyframes breathe{from{transform:scale(1,1) rotate(-.6deg)}to{transform:scale(1.012,1.03) rotate(.8deg)}}
+@keyframes peek{0%,55%,100%{transform:translateX(0)}22%{transform:translateX(-10px) rotate(-1.5deg)}72%,82%{transform:translateX(-40px)}}
+@keyframes hop{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-60px) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(-40px,-50px)}50%{transform:translate(20px,-90px)}75%{transform:translate(60px,-30px)}100%{transform:translate(0,0)}}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes wave{from{transform:skewY(-10deg) scaleX(1)}to{transform:skewY(8deg) scaleX(.86)}}
+@keyframes cloud{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
 /* chão de tijolos contínuo */
 #ground{position:absolute;left:0;bottom:0;width:7560px;height:44px;z-index:30}
 .seamcoin{position:absolute;z-index:31;width:48px;height:72px;margin-left:-24px}
@@ -56,19 +69,19 @@ img,.px{image-rendering:pixelated}
 <div id="strip">
 
   <!-- FUNDOS -->
-  <div class="bgp" style="left:0"><div class="bgi" style="background-image:url(assets/bg1.jpg)"></div></div>
-  <div class="bgp" style="left:1080px"><div class="bgi" style="background-image:url(assets/bg2.jpg)"></div></div>
-  <div class="bgp" style="left:2160px"><div class="bgi" style="background-image:url(assets/bg3.jpg)"></div></div>
-  <div class="bgp" style="left:3240px"><div class="bgi" style="background-image:url(assets/bg4.jpg)"></div></div>
-  <div class="bgp" style="left:4320px"><div class="bgi" style="background-image:url(assets/bg5.jpg)"></div></div>
+  <div class="bgp" style="left:0"><div class="bgi" id="bgi1" style="background-image:url(assets/bg1_clean.jpg)"></div></div>
+  <div class="bgp" style="left:1080px"><div class="bgi" id="bgi2" style="background-image:url(assets/bg2_clean.jpg)"></div></div>
+  <div class="bgp" style="left:2160px"><div class="bgi" id="bgi3" style="background-image:url(assets/bg3_clean.jpg)"></div></div>
+  <div class="bgp" style="left:3240px"><div class="bgi" id="bgi4" style="background-image:url(assets/bg4_clean.jpg)"></div></div>
+  <div class="bgp" style="left:4320px"><div class="bgi" id="bgi5" style="background-image:url(assets/bg5_clean.jpg)"></div></div>
   <div class="bgp sky6" style="left:5400px" id="scene6"></div>
-  <div class="bgp" style="left:6480px"><div class="bgi" style="background-image:url(assets/bg7.jpg)"></div></div>
+  <div class="bgp" style="left:6480px"><div class="bgi" id="bgi7" style="background-image:url(assets/bg7_clean.jpg)"></div></div>
   <!-- emendas (bordas espelhadas que se misturam com o slide vizinho) -->
   <div id="exts"></div>
 
   <!-- SLIDE 01 — CAPA -->
   <section class="s" style="left:0">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-1</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h1 class="t" style="left:50px;top:92px;width:980px;text-align:center">
       <span class="l fit" style="font-size:48px">Talvez você esteja</span>
       <span class="l fit" style="font-size:48px;margin-top:8px">esperando um</span>
@@ -81,7 +94,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 02 — A PERGUNTA -->
   <section class="s" style="left:1080px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-2</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:56px;top:110px;width:968px">
       <span class="l fit" style="font-size:66px">Quantas vezes</span>
       <span class="l fit" style="font-size:66px;margin-top:10px">você pediu a <span class="g">Deus</span></span>
@@ -96,7 +109,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 03 — A REFLEXÃO -->
   <section class="s" style="left:2160px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-3</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:48px;top:86px;width:984px">
       <span class="l fit" style="font-size:54px">Mas e quando a</span>
       <span class="l fit g" style="font-size:54px;margin-top:8px">oportunidade chega?</span>
@@ -109,7 +122,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 04 — A VIRADA -->
   <section class="s" style="left:3240px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-4</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:56px;top:104px;width:968px">
       <span class="l fit" style="font-size:52px">Nem sempre precisamos</span>
       <span class="l fit" style="font-size:52px;margin-top:8px">de outro sinal.</span>
@@ -123,7 +136,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 05 — O EXEMPLO -->
   <section class="s" style="left:4320px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-5</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:56px;top:104px;width:968px">
       <span class="l fit" style="font-size:50px">Maria não tinha todas</span>
       <span class="l fit" style="font-size:50px;margin-top:8px">as respostas.</span>
@@ -141,7 +154,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 06 — A APLICAÇÃO (cena construída em pixel art) -->
   <section class="s" style="left:5400px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-6</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:56px;top:104px;width:968px;text-align:center">
       <span class="l fit" style="font-size:62px">Deus pode usar</span>
       <span class="l fit" style="font-size:62px;margin-top:8px">aquilo que você</span>
@@ -155,7 +168,7 @@ img,.px{image-rendering:pixelated}
 
   <!-- SLIDE 07 — ENCERRAMENTO -->
   <section class="s" style="left:6480px">
-    <div class="hud"><span>CHAGAS CATÓLICO</span><span>MUNDO <b>1-7</b></span></div>
+    <div class="hud"><span>CHAGAS CATÓLICO</span></div>
     <h2 class="t" style="left:56px;top:100px;width:968px;text-align:center">
       <span class="l fit" style="font-size:46px">Talvez Deus não esteja</span>
       <span class="l fit" style="font-size:46px;margin-top:8px">esperando que você</span>
@@ -190,6 +203,14 @@ function sprite(name){const m=MAPS[name],h=m.length,w=m[0].length,c=document.cre
 const SP={};Object.keys(MAPS).forEach(k=>SP[k]=sprite(k));
 document.querySelectorAll('[data-sprite]').forEach(i=>i.src=SP[i.dataset.sprite]);
 const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+
+
+/* personagens recortados e animados */
+const CUTS={"m1": [1, 360, 430, 370, 475, "read 1s ease-in-out infinite alternate;transform-origin:50% 100%"], "feather": [1, 140, 495, 85, 155, "feather 2s ease-in-out infinite alternate;transform-origin:50% 0"], "coin": [1, 695, 985, 155, 205, "spin 1s steps(8) infinite"], "m2": [2, 230, 480, 710, 870, "breathe 2s ease-in-out infinite alternate;transform-origin:50% 100%"], "m3": [3, 415, 150, 585, 890, ""], "m4": [4, 105, 595, 315, 367, "hop 1s ease-in-out infinite;transform-origin:50% 100%"], "m5": [5, 415, 770, 210, 305, "sway 2s ease-in-out infinite alternate;transform-origin:50% 95%"], "butterfly": [5, 600, 750, 105, 85, ""], "qb": [5, 848, 818, 154, 150, "bob 1s ease-in-out infinite alternate"], "flag": [7, 88, 776, 58, 64, "wave .5s ease-in-out infinite alternate;transform-origin:100% 0"], "cl1": [7, 232, 768, 120, 94, "cloud 4s ease-in-out infinite alternate"], "cl2": [7, 822, 968, 126, 94, "cloud 4s ease-in-out infinite alternate-reverse"]};
+Object.entries(CUTS).forEach(([k,[h,x,y,w,hh,an]])=>{const host=document.getElementById('bgi'+h);
+  if(k==='m3'){host.appendChild(el(`<div style="position:absolute;left:415px;top:${y}px;width:665px;height:${hh}px;overflow:hidden"><img class="cut" src="assets/cut/m3.png" style="left:0;top:0;width:${w}px;height:${hh}px;animation:peek 4s ease-in-out infinite;-webkit-mask-image:linear-gradient(#000 88%,transparent)"></div>`));return;}
+  if(k==='butterfly'){host.appendChild(el(`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;animation:fly 4s ease-in-out infinite"><img class="cut" src="assets/cut/butterfly.png" style="left:0;top:0;width:${w}px;animation:flap .25s steps(2) infinite"></div>`));return;}
+  host.appendChild(el(`<img class="cut" src="assets/cut/${k}.png" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;animation:${an}">`));});
 
 /* chão de tijolos */
 const gr=document.getElementById('ground');gr.style.background=`url(${SP.brick}) 0 0/88px 44px repeat-x`;gr.style.imageRendering='pixelated';
