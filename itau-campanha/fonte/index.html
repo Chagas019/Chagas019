@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Itaú — O futuro começa com você</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #stage canvas { position: absolute; inset: 0; display: block; }
+  .txt { position: absolute; left: 70px; right: 70px; text-align: center; color: #fff;
+         font-family: "Inter Display", Inter, sans-serif; font-weight: 700; font-size: 86px;
+         line-height: 1.08; letter-spacing: -0.025em;
+         text-shadow: 0 6px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35); }
+  .txt .w { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+  .txt em { font-style: normal; color: #FF8A1F; }
+  .small { font-size: 64px; font-weight: 600; letter-spacing: -0.015em; }
+  .ovl { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  #flash { background: radial-gradient(circle at 50% 46%, #fff7ea 0%, #ffb35c 28%, #ec7000 62%, #7a2a00 100%); mix-blend-mode: screen; }
+  #black { background: #000; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="t1" class="txt" style="top:1150px">O futuro <em>não espera.</em></div>
+  <div id="t2" class="txt" style="top:1390px">Ele começa com suas <em>escolhas.</em></div>
+  <div id="t3a" class="txt" style="top:1330px">Mais <em>possibilidades.</em></div>
+  <div id="t3b" class="txt" style="top:1430px">Mais <em>conexões.</em></div>
+  <div id="t4" class="txt" style="top:1300px">Seu futuro tem novas <em>possibilidades.</em></div>
+  <div id="t5" class="txt small" style="top:1330px">O futuro começa com <em>você.</em></div>
+  <div id="flash" class="ovl"></div>
+  <div id="black" class="ovl"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
