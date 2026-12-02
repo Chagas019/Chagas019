@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nubank — Seu mundo. Suas possibilidades.</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ui{position:absolute;inset:0;pointer-events:none;font-family:Inter,sans-serif;color:#fff}
+.t{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:82px;line-height:1.06;letter-spacing:-0.035em;
+   text-shadow:0 0 42px rgba(60,0,110,.8),0 6px 26px rgba(10,0,25,.6)}
+.w{display:inline-block;white-space:pre;opacity:0}
+.hl{color:#e4ccff;text-shadow:0 0 30px rgba(170,80,255,.9),0 4px 22px rgba(20,0,40,.6)}
+.kick{font-weight:500;font-size:34px;letter-spacing:.55em;color:#d9c2ff;text-shadow:0 0 24px rgba(150,60,255,.8)}
+#line{position:absolute;left:50%;top:1330px;height:3px;width:0;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#c58bff,#fff,#c58bff,transparent);box-shadow:0 0 18px #a64dff}
+#fx{position:absolute;inset:0;opacity:0}
+</style>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui">
+  <div class="t" id="t1" style="top:1300px"></div>
+  <div class="t" id="t2" style="top:1395px;font-size:78px"></div>
+  <div class="t" id="t3a" style="top:1235px"></div>
+  <div class="t" id="t3b" style="top:1325px"></div>
+  <div class="t" id="t3c" style="top:1415px"></div>
+  <div class="t" id="t4" style="top:1400px;font-size:80px"></div>
+  <div class="t kick" id="t5k" style="top:1065px"></div>
+  <div class="t" id="t5" style="top:1135px;font-size:76px"></div>
+  <div id="line"></div>
+  <div id="fx"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
