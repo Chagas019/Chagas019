@@ -14,11 +14,11 @@ const tx = (texto, x, y, tam, o = {}) => ({ tipo: 'texto', texto, x, y, tam, fon
 // caixa centrada num ponto (cx, cy): o texto fica no centro dela, e o giro é em volta do centro
 const caixa = (html, cx, cy, w, h, tam, o = {}) => tx(`<div style="width:${w}px;height:${h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;white-space:nowrap">${html}</div>`, Math.round(cx - w / 2), Math.round(cy - h / 2), tam, { w, ...o });
 const NAVY = '#0b1b33';
-const wave = (h) => `<span style="color:#000;-webkit-text-stroke:20px #fff;paint-order:stroke fill;filter:drop-shadow(5px 0 0 #000) drop-shadow(-5px 0 0 #000) drop-shadow(0 5px 0 #000) drop-shadow(0 -5px 0 #000)">${h}</span>`;
+const wave = (h) => `<span style="color:#000;-webkit-text-stroke:26px #fff;word-spacing:0.12em;paint-order:stroke fill;filter:drop-shadow(5px 0 0 #000) drop-shadow(-5px 0 0 #000) drop-shadow(0 5px 0 #000) drop-shadow(0 -5px 0 #000)">${h}</span>`;
 const algo = (h, d = 18) => `<span style="color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:${Array.from({ length: d }, (_, i) => `${Math.round(i * 0.3)}px ${i + 2}px 0 #000`).join(',')}">${h}</span>`;
 const estica = (t, sx, sy) => `<span style="display:inline-block;transform:scale(${sx},${sy})">${t}</span>`;
 // Nokia (ref 08, x 1,4674): tela centrada em (546, 671); teclas com o topo em 986, Menu a partir de 183, Back terminando em 902
-const tela = (h) => caixa(h, 546, 671, 760, 560, 68, { fonte: 'Handjet', peso: 500, cor: '#141414', altura: 1.08 });
+const tela = (h) => caixa(h, 546, 671, 780, 560, 74, { fonte: 'Handjet', peso: 500, cor: '#141414', altura: 1.08 });
 const teclaE = (t) => tx(t, 183, 978, 46, { fonte: 'Fira Sans Condensed', peso: 800, cor: '#141414' });
 const teclaD = (t) => tx(t, 602, 978, 46, { fonte: 'Fira Sans Condensed', peso: 800, cor: '#141414', w: 300, alinha: 'direita' });
 const arrobaNokia = tx('@CHAGAS_CATOLICO', 730, 1306, 20, { fonte: 'Poppins', peso: 500, w: 300, alinha: 'direita' });
@@ -35,9 +35,9 @@ window.CARROSSEL = {
     { tipo: 'capa-editorial', elementos: [
       fundo('base-wave.png'),
       caixa(wave('NEM TODA<br>PORTA<br>FECHADA'), 436, 463, 800, 420, 134, { fonte: 'Luckiest Guy', peso: 400, altura: 1.0 }),
-      tx('é uma derrota.', 493, 712, 34),
-      tx('arrasta ➜', 612, 769, 34),
-      caixa('PRA VOCÊ<br>QUE ESPERA', 702, 992, 330, 160, 52, { fonte: 'Luckiest Guy', peso: 400, cor: '#000', altura: 1.0 }),
+      tx('pra você que', 493, 712, 34),
+      tx('espera ➜', 640, 769, 34),
+      caixa('É UMA<br>DERROTA.', 702, 990, 330, 170, 66, { fonte: 'Luckiest Guy', peso: 400, cor: '#000', altura: 1.0 }),
       tx('@chagas_catolico', 531, 1092, 30, { peso: 500 }),
     ] },
     // 2. Nokia
@@ -49,15 +49,15 @@ window.CARROSSEL = {
     // 3. Telefone (x 3,303, corte 73 em cima): frases amarelas no lugar e no giro das originais; tela centrada em (700, 819), giro 25.
     { tipo: 'capa-editorial', elementos: [
       fundo('base-telefone.png'),
-      caixa('dói quando ela não abre!', 355, 52, 460, 60, 44, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: 8 }),
-      caixa('mas pode ser proteção ;)', 332, 462, 460, 60, 44, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: -14 }),
+      caixa('dói quando não abre!', 330, 52, 400, 60, 42, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: 8 }),
+      caixa('mas pode ser cuidado ;)', 318, 462, 400, 60, 42, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: -14 }),
       caixa('o “não”<br>de Deus<br>protege', 700, 815, 360, 300, 92, { fonte: 'Barlow Condensed', peso: 800, cor: '#1c1712', altura: 0.92, rot: 25 }),
     ] },
     // 4. The Algorithm: linha pequena no lugar do "The" (centro 500, 598) e a grande no do "Algorithm" (centro 545, 700), giro -4.
     { tipo: 'capa-editorial', elementos: [
       fundo('base-algoritmo.png'),
-      caixa(algo('o “não” de hoje', 12), 505, 596, 760, 110, 82, { fonte: 'Gabarito', peso: 900, rot: -4, espaco: '-0.02em' }),
-      caixa(algo('abre o sim'), 545, 702, 940, 190, 168, { fonte: 'Gabarito', peso: 900, rot: -4, espaco: '-0.03em' }),
+      caixa(algo('o não de hoje', 12), 470, 616, 700, 110, 80, { fonte: 'Gabarito', peso: 900, rot: -4, espaco: '-0.02em' }),
+      caixa(algo('abre o sim'), 540, 722, 900, 190, 160, { fonte: 'Gabarito', peso: 900, rot: -4, espaco: '-0.03em' }),
     ] },
     // 5. The Mistake: uma palavra em cada faixa da sola, esticada como THE / MIS / TAKE; pé no lugar dos ícones e do site.
     { tipo: 'capa-editorial', elementos: [
@@ -72,11 +72,11 @@ window.CARROSSEL = {
     { tipo: 'capa-editorial', elementos: [
       fundo('base-hackathon.png'),
       tx('ANTES DE DESISTIR,', 115, 398, 40, { fonte: 'Inter Tight', peso: 800, cor: '#1d4fd8', espaco: '-0.04em' }),
-      tx('PERGUNTE', 108, 512, 154, { fonte: 'Inter Tight', peso: 800, cor: NAVY, espaco: '-0.04em', altura: 1 }),
+      tx('PERGUNTE', 106, 512, 154, { fonte: 'Inter Tight', peso: 800, cor: NAVY, espaco: '-0.04em', altura: 1 }),
       tx('O QUE ESSA PORTA<br>ME ENSINOU?', 140, 712, 31, { fonte: 'Inter Tight', peso: 700, cor: NAVY, altura: 1.08 }),
-      tx('PARA ONDE DEUS<br>ESTÁ ME LEVANDO?', 650, 695, 22, { fonte: 'Inter Tight', peso: 700, cor: NAVY, w: 300, alinha: 'direita', altura: 1.05 }),
-      tx('ESTOU CONFIANDO<br>OU SÓ ESPERANDO?', 115, 834, 22, { fonte: 'Inter Tight', peso: 700, cor: NAVY, altura: 1.05 }),
-      tx('DEUS NÃO TE DEIXA<br>DO LADO DE FORA.', 650, 834, 22, { fonte: 'Inter Tight', peso: 700, cor: NAVY, w: 300, alinha: 'direita', altura: 1.05 }),
+      tx('PARA ONDE DEUS<br>ESTÁ ME LEVANDO?', 600, 700, 26, { fonte: 'Inter Tight', peso: 700, cor: NAVY, w: 350, alinha: 'direita', altura: 1.05 }),
+      tx('ESTOU CONFIANDO<br>OU SÓ ESPERANDO?', 115, 826, 26, { fonte: 'Inter Tight', peso: 700, cor: NAVY, altura: 1.05 }),
+      tx('DEUS NÃO TE<br>DEIXA DE FORA.', 600, 826, 26, { fonte: 'Inter Tight', peso: 800, cor: '#1d4fd8', w: 350, alinha: 'direita', altura: 1.05 }),
     ] },
     // 7. Nokia
     { tipo: 'capa-editorial', elementos: [

@@ -10,14 +10,7 @@
   7
  ],
  "erros": [],
- "avisos": [
-  {
-   "nivel": "aviso",
-   "slide": 1,
-   "id": "medida-nao-confere",
-   "texto": "a tinta de \"NEM TODA / PORTA / FECHADA\" fica 15 px fora de onde o modelo mede pela fonte (comum em fonte com tamanho óptico): o que o modelo alinha a ela (frase de apoio, largura pedida) sai até 15 px fora. Olhe o alinhamento; as margens daqui já usam a medida da imagem"
-  }
- ],
+ "avisos": [],
  "travessias": [],
  "medidas": [
   {
@@ -83,11 +76,11 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 121,
+      "x": 127.5,
       "y": 260,
-      "x2": 740.6,
+      "x2": 748.6,
       "y2": 626,
-      "w": 619.6,
+      "w": 621.1,
       "h": 366
      },
      "linhas": [
@@ -96,16 +89,12 @@
        "tam": 134,
        "fonte": "Luckiest Guy",
        "caixa": {
-        "x": 121,
+        "x": 127.5,
         "y": 260,
-        "x2": 740.6,
+        "x2": 748.6,
         "y2": 358,
-        "w": 619.6,
+        "w": 621.1,
         "h": 98
-       },
-       "ajuste": {
-        "esquerda": -14.5,
-        "direita": 0
        }
       },
       {
@@ -113,16 +102,12 @@
        "tam": 134,
        "fonte": "Luckiest Guy",
        "caixa": {
-        "x": 227,
+        "x": 241.9,
         "y": 394,
         "x2": 635.2,
         "y2": 491,
-        "w": 408.2,
+        "w": 393.2,
         "h": 97
-       },
-       "ajuste": {
-        "esquerda": -15,
-        "direita": 0
        }
       },
       {
@@ -130,31 +115,23 @@
        "tam": 134,
        "fonte": "Luckiest Guy",
        "caixa": {
-        "x": 162,
+        "x": 176.5,
         "y": 528,
         "x2": 699.6,
         "y2": 626,
-        "w": 537.6,
+        "w": 523.1,
         "h": 98
-       },
-       "ajuste": {
-        "esquerda": -14.5,
-        "direita": 0
        }
       }
      ],
      "margens": {
-      "esquerda": 121,
-      "direita": 339.4,
+      "esquerda": 127.5,
+      "direita": 331.4,
       "cima": 260,
       "baixo": 724
      },
      "visivel": true,
      "sobre": [],
-     "ajuste": {
-      "esquerda": -14.5,
-      "direita": 0
-     },
      "cobertura": 0,
      "contraste": {
       "c": 1,
@@ -165,7 +142,7 @@
      "id": "t2",
      "papel": "texto",
      "classe": "ed-el",
-     "texto": "é uma derrota.",
+     "texto": "pra você que",
      "tam": 34,
      "fonte": "Poppins",
      "opacidade": 1,
@@ -174,82 +151,33 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 494,
-      "y": 714,
-      "x2": 748.8,
-      "y2": 743,
-      "w": 254.8,
-      "h": 29
+      "x": 495,
+      "y": 715,
+      "x2": 718.1,
+      "y2": 751,
+      "w": 223.1,
+      "h": 36
      },
      "linhas": [
       {
-       "texto": "é uma derrota.",
+       "texto": "pra você que",
        "tam": 34,
        "fonte": "Poppins",
        "caixa": {
-        "x": 494,
-        "y": 714,
-        "x2": 748.8,
-        "y2": 743,
-        "w": 254.8,
-        "h": 29
+        "x": 495,
+        "y": 715,
+        "x2": 718.1,
+        "y2": 751,
+        "w": 223.1,
+        "h": 36
        }
       }
      ],
      "margens": {
-      "esquerda": 494,
-      "direita": 331.2,
-      "cima": 714,
-      "baixo": 607
-     },
-     "visivel": true,
-     "sobre": [],
-     "cobertura": 0,
-     "contraste": {
-      "c": 20.99,
-      "de": 100
-     }
-    },
-    {
-     "id": "t3",
-     "papel": "texto",
-     "classe": "ed-el",
-     "texto": "arrasta ➜",
-     "tam": 34,
-     "fonte": "Poppins",
-     "opacidade": 1,
-     "desfoque": 0,
-     "girado": false,
-     "decorativo": false,
-     "naCaixa": null,
-     "caixa": {
-      "x": 613,
-      "y": 775,
-      "x2": 775.4,
-      "y2": 800,
-      "w": 162.4,
-      "h": 25
-     },
-     "linhas": [
-      {
-       "texto": "arrasta ➜",
-       "tam": 34,
-       "fonte": "Poppins",
-       "caixa": {
-        "x": 613,
-        "y": 775,
-        "x2": 775.4,
-        "y2": 800,
-        "w": 162.4,
-        "h": 25
-       }
-      }
-     ],
-     "margens": {
-      "esquerda": 613,
-      "direita": 304.6,
-      "cima": 775,
-      "baixo": 550
+      "esquerda": 495,
+      "direita": 361.9,
+      "cima": 715,
+      "baixo": 599
      },
      "visivel": true,
      "sobre": [],
@@ -260,11 +188,60 @@
      }
     },
     {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "espera ➜",
+     "tam": 34,
+     "fonte": "Poppins",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 641,
+      "y": 779,
+      "x2": 795.4,
+      "y2": 808,
+      "w": 154.4,
+      "h": 29
+     },
+     "linhas": [
+      {
+       "texto": "espera ➜",
+       "tam": 34,
+       "fonte": "Poppins",
+       "caixa": {
+        "x": 641,
+        "y": 779,
+        "x2": 795.4,
+        "y2": 808,
+        "w": 154.4,
+        "h": 29
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 641,
+      "direita": 284.6,
+      "cima": 779,
+      "baixo": 542
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 20.99,
+      "de": 100
+     }
+    },
+    {
      "id": "t4",
      "papel": "texto",
      "classe": "div",
-     "texto": "PRA VOCÊ / QUE ESPERA",
-     "tam": 52,
+     "texto": "É UMA / DERROTA.",
+     "tam": 66,
      "fonte": "Luckiest Guy",
      "opacidade": 1,
      "desfoque": 0,
@@ -272,46 +249,46 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 564.1,
-      "y": 928,
-      "x2": 841.4,
-      "y2": 1034,
-      "w": 277.3,
-      "h": 106
+      "x": 563.1,
+      "y": 905,
+      "x2": 842.2,
+      "y2": 1037,
+      "w": 279.1,
+      "h": 132
      },
      "linhas": [
       {
-       "texto": "PRA VOCÊ",
-       "tam": 52,
+       "texto": "É UMA",
+       "tam": 66,
        "fonte": "Luckiest Guy",
        "caixa": {
-        "x": 592.8,
-        "y": 928,
-        "x2": 813.2,
-        "y2": 978,
-        "w": 220.4,
-        "h": 50
+        "x": 613.7,
+        "y": 905,
+        "x2": 793,
+        "y2": 972,
+        "w": 179.3,
+        "h": 67
        }
       },
       {
-       "texto": "QUE ESPERA",
-       "tam": 52,
+       "texto": "DERROTA.",
+       "tam": 66,
        "fonte": "Luckiest Guy",
        "caixa": {
-        "x": 564.1,
-        "y": 991,
-        "x2": 841.4,
-        "y2": 1034,
-        "w": 277.3,
-        "h": 43
+        "x": 563.1,
+        "y": 988,
+        "x2": 842.2,
+        "y2": 1037,
+        "w": 279.1,
+        "h": 49
        }
       }
      ],
      "margens": {
-      "esquerda": 564.1,
-      "direita": 238.6,
-      "cima": 928,
-      "baixo": 316
+      "esquerda": 563.1,
+      "direita": 237.8,
+      "cima": 905,
+      "baixo": 313
      },
      "visivel": true,
      "sobre": [],
@@ -505,7 +482,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "Você bateu, esperou, / insistiu... e a porta / continuou fechada.",
-     "tam": 68,
+     "tam": 74,
      "fonte": "Handjet",
      "opacidade": 1,
      "desfoque": 0,
@@ -513,59 +490,59 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 312,
-      "y": 569.8,
-      "x2": 778,
-      "y2": 766.7,
-      "w": 466,
-      "h": 196.9
+      "x": 291.3,
+      "y": 561.1,
+      "x2": 798.7,
+      "y2": 775,
+      "w": 507.4,
+      "h": 213.8
      },
      "linhas": [
       {
        "texto": "Você bateu, esperou,",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 312,
-        "y": 569.8,
-        "x2": 778,
-        "y2": 631.8,
-        "w": 466,
-        "h": 62
+        "x": 291.3,
+        "y": 561.1,
+        "x2": 798.7,
+        "y2": 628.1,
+        "w": 507.4,
+        "h": 67
        }
       },
       {
        "texto": "insistiu... e a porta",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 341,
-        "y": 647.3,
-        "x2": 751,
-        "y2": 705.3,
-        "w": 410,
-        "h": 58
+        "x": 322.6,
+        "y": 645,
+        "x2": 769,
+        "y2": 708,
+        "w": 446.4,
+        "h": 63
        }
       },
       {
        "texto": "continuou fechada.",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 335,
-        "y": 716.7,
-        "x2": 757,
-        "y2": 766.7,
-        "w": 422,
-        "h": 50
+        "x": 316.1,
+        "y": 721,
+        "x2": 775.8,
+        "y2": 775,
+        "w": 459.7,
+        "h": 54
        }
       }
      ],
      "margens": {
-      "esquerda": 312,
-      "direita": 302,
-      "cima": 569.8,
-      "baixo": 583.3
+      "esquerda": 291.3,
+      "direita": 281.3,
+      "cima": 561.1,
+      "baixo": 575
      },
      "visivel": true,
      "sobre": [],
@@ -856,8 +833,8 @@
      "id": "t1",
      "papel": "texto",
      "classe": "div",
-     "texto": "dói quando ela não abre!",
-     "tam": 44,
+     "texto": "dói quando não abre!",
+     "tam": 42,
      "fonte": "Barlow Condensed",
      "opacidade": 1,
      "desfoque": 0,
@@ -865,48 +842,48 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 162.7,
-      "y": -1.5,
-      "x2": 547.4,
-      "y2": 104.1,
-      "w": 384.7,
-      "h": 105.5
+      "x": 172.5,
+      "y": 5.5,
+      "x2": 487.5,
+      "y2": 98.3,
+      "w": 315.1,
+      "h": 92.8
      },
      "linhas": [
       {
-       "texto": "dói quando ela não abre!",
-       "tam": 44,
+       "texto": "dói quando não abre!",
+       "tam": 42,
        "fonte": "Barlow Condensed",
        "caixa": {
-        "x": 162.7,
-        "y": -1.5,
-        "x2": 547.4,
-        "y2": 104.1,
-        "w": 384.7,
-        "h": 105.5
+        "x": 172.5,
+        "y": 5.5,
+        "x2": 487.5,
+        "y2": 98.3,
+        "w": 315.1,
+        "h": 92.8
        }
       }
      ],
      "margens": {
-      "esquerda": 162.7,
-      "direita": 532.6,
-      "cima": -1.5,
-      "baixo": 1245.9
+      "esquerda": 172.5,
+      "direita": 592.5,
+      "cima": 5.5,
+      "baixo": 1251.7
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 4.6,
-      "de": 163
+      "c": 5.19,
+      "de": 170
      }
     },
     {
      "id": "t2",
      "papel": "texto",
      "classe": "div",
-     "texto": "mas pode ser proteção ;)",
-     "tam": 44,
+     "texto": "mas pode ser cuidado ;)",
+     "tam": 42,
      "fonte": "Barlow Condensed",
      "opacidade": 1,
      "desfoque": 0,
@@ -914,40 +891,40 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 137.5,
-      "y": 388.8,
-      "x2": 526.2,
-      "y2": 533.9,
-      "w": 388.7,
-      "h": 145.1
+      "x": 140,
+      "y": 394.8,
+      "x2": 495.9,
+      "y2": 529,
+      "w": 355.9,
+      "h": 134.2
      },
      "linhas": [
       {
-       "texto": "mas pode ser proteção ;)",
-       "tam": 44,
+       "texto": "mas pode ser cuidado ;)",
+       "tam": 42,
        "fonte": "Barlow Condensed",
        "caixa": {
-        "x": 137.5,
-        "y": 388.8,
-        "x2": 526.2,
-        "y2": 533.9,
-        "w": 388.7,
-        "h": 145.1
+        "x": 140,
+        "y": 394.8,
+        "x2": 495.9,
+        "y2": 529,
+        "w": 355.9,
+        "h": 134.2
        }
       }
      ],
      "margens": {
-      "esquerda": 137.5,
-      "direita": 553.8,
-      "cima": 388.8,
-      "baixo": 816.1
+      "esquerda": 140,
+      "direita": 584.1,
+      "cima": 394.8,
+      "baixo": 821
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 3.88,
-      "de": 155
+      "c": 5.15,
+      "de": 166
      }
     },
     {
@@ -1133,8 +1110,8 @@
      "id": "t1",
      "papel": "texto",
      "classe": "span",
-     "texto": "o “não” de hoje",
-     "tam": 82,
+     "texto": "o não de hoje",
+     "tam": 80,
      "fonte": "Gabarito",
      "opacidade": 1,
      "desfoque": 0,
@@ -1142,39 +1119,39 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 223.6,
-      "y": 527.6,
-      "x2": 786.4,
-      "y2": 664.2,
-      "w": 562.8,
-      "h": 136.6
+      "x": 238.6,
+      "y": 552.2,
+      "x2": 701.4,
+      "y2": 679.8,
+      "w": 462.7,
+      "h": 127.7
      },
      "linhas": [
       {
-       "texto": "o “não” de hoje",
-       "tam": 82,
+       "texto": "o não de hoje",
+       "tam": 80,
        "fonte": "Gabarito",
        "caixa": {
-        "x": 223.6,
-        "y": 527.6,
-        "x2": 786.4,
-        "y2": 664.2,
-        "w": 562.8,
-        "h": 136.6
+        "x": 238.6,
+        "y": 552.2,
+        "x2": 701.4,
+        "y2": 679.8,
+        "w": 462.7,
+        "h": 127.7
        }
       }
      ],
      "margens": {
-      "esquerda": 223.6,
-      "direita": 293.6,
-      "cima": 527.6,
-      "baixo": 685.8
+      "esquerda": 238.6,
+      "direita": 378.6,
+      "cima": 552.2,
+      "baixo": 670.2
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 1.18,
+      "c": 1.22,
       "de": 57
      }
     },
@@ -1183,7 +1160,7 @@
      "papel": "texto",
      "classe": "span",
      "texto": "abre o sim",
-     "tam": 168,
+     "tam": 160,
      "fonte": "Gabarito",
      "opacidade": 1,
      "desfoque": 0,
@@ -1191,33 +1168,33 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 174.7,
-      "y": 575.4,
-      "x2": 915.3,
-      "y2": 827.7,
-      "w": 740.6,
-      "h": 252.3
+      "x": 187.3,
+      "y": 602,
+      "x2": 892.6,
+      "y2": 842,
+      "w": 705.3,
+      "h": 239.9
      },
      "linhas": [
       {
        "texto": "abre o sim",
-       "tam": 168,
+       "tam": 160,
        "fonte": "Gabarito",
        "caixa": {
-        "x": 174.7,
-        "y": 575.4,
-        "x2": 915.3,
-        "y2": 827.7,
-        "w": 740.6,
-        "h": 252.3
+        "x": 187.3,
+        "y": 602,
+        "x2": 892.6,
+        "y2": 842,
+        "w": 705.3,
+        "h": 239.9
        }
       }
      ],
      "margens": {
-      "esquerda": 174.7,
-      "direita": 164.7,
-      "cima": 575.4,
-      "baixo": 522.3
+      "esquerda": 187.3,
+      "direita": 187.4,
+      "cima": 602,
+      "baixo": 508
      },
      "visivel": true,
      "sobre": [],
@@ -1807,9 +1784,9 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 114,
+      "x": 112,
       "y": 531,
-      "x2": 863.3,
+      "x2": 861.3,
       "y2": 647,
       "w": 749.3,
       "h": 116
@@ -1820,9 +1797,9 @@
        "tam": 154,
        "fonte": "Inter Tight",
        "caixa": {
-        "x": 114,
+        "x": 112,
         "y": 531,
-        "x2": 863.3,
+        "x2": 861.3,
         "y2": 647,
         "w": 749.3,
         "h": 116
@@ -1830,8 +1807,8 @@
       }
      ],
      "margens": {
-      "esquerda": 114,
-      "direita": 216.7,
+      "esquerda": 112,
+      "direita": 218.7,
       "cima": 531,
       "baixo": 703
      },
@@ -1910,7 +1887,7 @@
      "papel": "texto",
      "classe": "ed-el",
      "texto": "PARA ONDE DEUS / ESTÁ ME LEVANDO?",
-     "tam": 22,
+     "tam": 26,
      "fonte": "Inter Tight",
      "opacidade": 1,
      "desfoque": 0,
@@ -1918,46 +1895,46 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 743.1,
-      "y": 697,
-      "x2": 950.3,
-      "y2": 738.1,
-      "w": 207.3,
-      "h": 41.1
+      "x": 705.3,
+      "y": 703,
+      "x2": 949.8,
+      "y2": 751.3,
+      "w": 244.6,
+      "h": 48.3
      },
      "linhas": [
       {
        "texto": "PARA ONDE DEUS",
-       "tam": 22,
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
-        "x": 768.4,
-        "y": 697,
-        "x2": 950.3,
-        "y2": 715,
-        "w": 181.9,
-        "h": 18
+        "x": 735.2,
+        "y": 703,
+        "x2": 949.8,
+        "y2": 724,
+        "w": 214.6,
+        "h": 21
        }
       },
       {
        "texto": "ESTÁ ME LEVANDO?",
-       "tam": 22,
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
-        "x": 743.1,
-        "y": 716.1,
-        "x2": 949.3,
-        "y2": 738.1,
-        "w": 206.3,
-        "h": 22
+        "x": 705.3,
+        "y": 725.3,
+        "x2": 949.2,
+        "y2": 751.3,
+        "w": 243.9,
+        "h": 26
        }
       }
      ],
      "margens": {
-      "esquerda": 743.1,
-      "direita": 129.7,
-      "cima": 697,
-      "baixo": 611.9
+      "esquerda": 705.3,
+      "direita": 130.2,
+      "cima": 703,
+      "baixo": 598.7
      },
      "visivel": true,
      "sobre": [],
@@ -1972,7 +1949,7 @@
      "papel": "texto",
      "classe": "ed-el",
      "texto": "ESTOU CONFIANDO / OU SÓ ESPERANDO?",
-     "tam": 22,
+     "tam": 26,
      "fonte": "Inter Tight",
      "opacidade": 1,
      "desfoque": 0,
@@ -1981,45 +1958,45 @@
      "naCaixa": null,
      "caixa": {
       "x": 115,
-      "y": 836,
-      "x2": 326.1,
-      "y2": 877.1,
-      "w": 211.1,
-      "h": 41.1
+      "y": 829,
+      "x2": 364.5,
+      "y2": 877.3,
+      "w": 249.5,
+      "h": 48.3
      },
      "linhas": [
       {
        "texto": "ESTOU CONFIANDO",
-       "tam": 22,
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
         "x": 116,
-        "y": 836,
-        "x2": 318.7,
-        "y2": 854,
-        "w": 202.7,
-        "h": 18
+        "y": 829,
+        "x2": 355.8,
+        "y2": 850,
+        "w": 239.8,
+        "h": 21
        }
       },
       {
        "texto": "OU SÓ ESPERANDO?",
-       "tam": 22,
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
         "x": 115,
-        "y": 855.1,
-        "x2": 326.1,
-        "y2": 877.1,
-        "w": 211.1,
-        "h": 22
+        "y": 851.3,
+        "x2": 364.5,
+        "y2": 877.3,
+        "w": 249.5,
+        "h": 26
        }
       }
      ],
      "margens": {
       "esquerda": 115,
-      "direita": 753.9,
-      "cima": 836,
-      "baixo": 472.9
+      "direita": 715.5,
+      "cima": 829,
+      "baixo": 472.7
      },
      "visivel": true,
      "sobre": [],
@@ -2033,8 +2010,8 @@
      "id": "t6",
      "papel": "texto",
      "classe": "ed-el",
-     "texto": "DEUS NÃO TE DEIXA / DO LADO DE FORA.",
-     "tam": 22,
+     "texto": "DEUS NÃO TE / DEIXA DE FORA.",
+     "tam": 26,
      "fonte": "Inter Tight",
      "opacidade": 1,
      "desfoque": 0,
@@ -2042,53 +2019,53 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 743.1,
-      "y": 832,
-      "x2": 950.3,
-      "y2": 877.1,
-      "w": 207.2,
-      "h": 45.1
+      "x": 751.1,
+      "y": 824,
+      "x2": 949.7,
+      "y2": 877.3,
+      "w": 198.6,
+      "h": 53.3
      },
      "linhas": [
       {
-       "texto": "DEUS NÃO TE DEIXA",
-       "tam": 22,
+       "texto": "DEUS NÃO TE",
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
-        "x": 743.1,
-        "y": 832,
-        "x2": 950.3,
-        "y2": 854,
-        "w": 207.2,
-        "h": 22
+        "x": 784.6,
+        "y": 824,
+        "x2": 949.7,
+        "y2": 850,
+        "w": 165.1,
+        "h": 26
        }
       },
       {
-       "texto": "DO LADO DE FORA.",
-       "tam": 22,
+       "texto": "DEIXA DE FORA.",
+       "tam": 26,
        "fonte": "Inter Tight",
        "caixa": {
-        "x": 753.6,
-        "y": 859.1,
-        "x2": 949.3,
-        "y2": 877.1,
-        "w": 195.7,
-        "h": 18
+        "x": 751.1,
+        "y": 856.3,
+        "x2": 948.5,
+        "y2": 877.3,
+        "w": 197.4,
+        "h": 21
        }
       }
      ],
      "margens": {
-      "esquerda": 743.1,
-      "direita": 129.7,
-      "cima": 832,
-      "baixo": 472.9
+      "esquerda": 751.1,
+      "direita": 130.3,
+      "cima": 824,
+      "baixo": 472.7
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 16.22,
-      "de": 90
+      "c": 6.25,
+      "de": 101
      }
     }
    ],
@@ -2226,7 +2203,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "“Eis que pus diante de ti / uma porta aberta, que / ninguém pode fechar.” / Ap 3,8",
-     "tam": 68,
+     "tam": 74,
      "fonte": "Handjet",
      "opacidade": 1,
      "desfoque": 0,
@@ -2234,72 +2211,72 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 280,
-      "y": 496.4,
-      "x2": 808,
-      "y2": 852.2,
-      "w": 528,
-      "h": 355.8
+      "x": 256.6,
+      "y": 481.2,
+      "x2": 831.3,
+      "y2": 867.9,
+      "w": 574.7,
+      "h": 386.6
      },
      "linhas": [
       {
        "texto": "“Eis que pus diante de ti",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 280,
-        "y": 496.4,
-        "x2": 808,
-        "y2": 558.4,
-        "w": 528,
-        "h": 62
+        "x": 256.6,
+        "y": 481.2,
+        "x2": 831.3,
+        "y2": 548.2,
+        "w": 574.7,
+        "h": 67
        }
       },
       {
        "texto": "uma porta aberta, que",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 299,
-        "y": 569.8,
-        "x2": 795,
-        "y2": 631.8,
-        "w": 496,
-        "h": 62
+        "x": 276.9,
+        "y": 561.1,
+        "x2": 816.8,
+        "y2": 628.1,
+        "w": 539.8,
+        "h": 67
        }
       },
       {
        "texto": "ninguém pode fechar.”",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 297,
-        "y": 643.3,
-        "x2": 799,
-        "y2": 705.3,
-        "w": 502,
-        "h": 62
+        "x": 274.8,
+        "y": 641,
+        "x2": 820.8,
+        "y2": 708,
+        "w": 546.1,
+        "h": 67
        }
       },
       {
        "texto": "Ap 3,8",
-       "tam": 68,
+       "tam": 74,
        "fonte": "Handjet",
        "caixa": {
-        "x": 481,
-        "y": 794.2,
-        "x2": 611,
-        "y2": 852.2,
-        "w": 130,
-        "h": 58
+        "x": 475,
+        "y": 804.9,
+        "x2": 616.5,
+        "y2": 867.9,
+        "w": 141.5,
+        "h": 63
        }
       }
      ],
      "margens": {
-      "esquerda": 280,
-      "direita": 272,
-      "cima": 496.4,
-      "baixo": 497.8
+      "esquerda": 256.6,
+      "direita": 248.7,
+      "cima": 481.2,
+      "baixo": 482.1
      },
      "visivel": true,
      "sobre": [],
