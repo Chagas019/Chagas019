@@ -29,6 +29,9 @@ recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/vis
 
 | Perfil | O que Chagas_catolico gosta | O que o Claude viu |
 | --- | --- | --- |
+| @beatrizmartinsch | a criatividade | ainda não lido (precisa do Chrome conectado, receita 02) |
+| @use.mariae | a criatividade (é parceira do cupom CHAGAS) | ainda não lido |
+| @cambraiadsgn | a criatividade | ainda não lido |
 
 ## O post que mais deu certo
 
