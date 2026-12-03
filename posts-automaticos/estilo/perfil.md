@@ -23,7 +23,7 @@ recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/vis
 
 | Palavra | Material | Como entrega | Já existe? |
 | --- | --- | --- | --- |
-| (a confirmar, pergunta 6) | | | |
+| (nenhum por enquanto) | Não tem material grátis. A chamada final pede comentário e repost, sem "comenta PALAVRA para receber" | - | não |
 
 ## Perfis de referência
 
