@@ -1,0 +1,2149 @@
+<title>Editor do carrossel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout, como um editor de imagem: em cima a barra de opções (muda com o que está selecionado) e, à direita dela, os
+   botões fixos; à esquerda, a barra estreita de ferramentas; no meio, a tela; à direita, as propriedades e as camadas
+   (recolhíveis); embaixo, a tira de cards e a linha de estado. No celular: a tela em cima, e embaixo dela a linha de
+   estado, a tira de cards, as opções e as ferramentas; as propriedades numa gaveta que sobe. */
+:root {
+  --fundo: #ece8e1;
+  --painel: #fbfaf7;
+  --painel-2: #f1ede6;
+  --linha: #d8d1c6;
+  --texto: #23201b;
+  --texto-2: #6a6359;
+  --mesa: #cbc5bb;
+  --sel: #1d74db;
+  --ref: #e2560b;
+  --alerta: #c25400;
+  --perigo: #c8321f;
+  --tinta-acento: #ffffff;
+  --grade: rgba(0, 150, 170, 0.85);
+  --guia: #e5199b;
+  --rabisco: #ff2a1f;
+  --ok: #23804a;
+  --sombra: 0 8px 28px rgba(40, 30, 15, 0.18);
+  --sombra-borda: rgba(40, 30, 15, 0.28);
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #1b1a18; --painel: #262420; --painel-2: #302d28; --linha: #423d36; --texto: #f2eee7; --texto-2: #aaa296;
+    --mesa: #0f0e0d; --sel: #4da2ff; --ref: #ff8a3d; --alerta: #ffa04d; --perigo: #ff7a66; --grade: rgba(60, 215, 230, 0.8); --guia: #ff4fc0;
+    --ok: #6fd391; --sombra: 0 10px 30px rgba(0, 0, 0, 0.5); --sombra-borda: rgba(0, 0, 0, 0.6); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #1b1a18; --painel: #262420; --painel-2: #302d28; --linha: #423d36; --texto: #f2eee7; --texto-2: #aaa296;
+  --mesa: #0f0e0d; --sel: #4da2ff; --ref: #ff8a3d; --alerta: #ffa04d; --perigo: #ff7a66; --grade: rgba(60, 215, 230, 0.8); --guia: #ff4fc0;
+  --ok: #6fd391; --sombra: 0 10px 30px rgba(0, 0, 0, 0.5); --sombra-borda: rgba(0, 0, 0, 0.6); color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--fundo); color: var(--texto); font-family: var(--fonte); font-size: 14px; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.app { height: 100%; display: grid; position: relative;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "topo topo topo" "ferr mesa lat" "tira tira tira" "estado estado estado"; }
+.app.sem-lateral .lateral { display: none; }
+/* ---- botões */
+button, select, input { font: inherit; color: var(--texto); }
+button, select { background: var(--painel-2); border: 1px solid var(--linha); border-radius: 9px; min-height: 36px; min-width: 36px; padding: 0 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; touch-action: manipulation; white-space: nowrap; }
+select { padding-right: 6px; }
+button:hover { border-color: var(--texto-2); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+button:disabled { opacity: 0.42; cursor: default; }
+button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: var(--tinta-acento); }
+button.principal { background: var(--ref); border-color: var(--ref); color: var(--tinta-acento); font-weight: 650; }
+button.leve { background: transparent; border-color: transparent; }
+button.so-icone { padding: 0; }
+svg.ico { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.curto { display: none; }
+/* Balãozinho com o nome (e o atalho) nos botões só de ícone. */
+[data-dica] { position: relative; }
+@media (hover: hover) {
+  [data-dica]:hover::after { content: attr(data-dica); position: absolute; z-index: 30; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); padding: 5px 8px; border-radius: 6px; background: var(--texto); color: var(--fundo); font-size: 12px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+  .ferramentas [data-dica]:hover::after { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+}
+.sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--linha); flex: none; }
+.rola { overflow-x: auto; scrollbar-width: none; }
+.rola::-webkit-scrollbar { display: none; }
+.rola.mais-dir { box-shadow: inset -18px 0 14px -12px var(--sombra-borda); }
+.rola.mais-esq { box-shadow: inset 18px 0 14px -12px var(--sombra-borda); }
+.rola.mais-dir.mais-esq { box-shadow: inset -18px 0 14px -12px var(--sombra-borda), inset 18px 0 14px -12px var(--sombra-borda); }
+/* ---- em cima: opções e botões fixos */
+.topo { grid-area: topo; display: flex; align-items: center; gap: 6px; min-width: 0; background: var(--painel); border-bottom: 1px solid var(--linha); padding-block: 6px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+.opcoes { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; min-height: 40px; }
+.opcoes .grupo { display: flex; align-items: center; gap: 4px; flex: none; }
+.opcoes .rotulo-op { font-size: 12px; color: var(--texto-2); margin: 0 2px 0 4px; white-space: nowrap; }
+.fixos { display: flex; align-items: center; gap: 4px; flex: none; }
+/* ---- esquerda: ferramentas */
+.ferramentas { grid-area: ferr; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; background: var(--painel); border-right: 1px solid var(--linha); min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.ferramentas button { width: 40px; height: 40px; padding: 0; }
+.ferramentas .nome-f { display: none; }
+.ferramentas .vao { flex: 1 0 8px; }
+.ferramentas .sep-h { height: 1px; width: 28px; background: var(--linha); margin: 4px 0; flex: none; }
+.ferramentas.mais-baixo { box-shadow: inset 0 -18px 14px -12px var(--sombra-borda); }
+.ferramentas.mais-cima { box-shadow: inset 0 18px 14px -12px var(--sombra-borda); }
+.ferramentas.mais-cima.mais-baixo { box-shadow: inset 0 -18px 14px -12px var(--sombra-borda), inset 0 18px 14px -12px var(--sombra-borda); }
+/* Tela baixa: a coluna das ferramentas compacta (botões menores) para caber até uns 560 px de altura; abaixo disso, rola com sombra. */
+@media (min-width: 761px) and (max-height: 760px) {
+  .ferramentas { gap: 2px; padding: 5px 0; }
+  .ferramentas button { width: 34px; height: 34px; min-height: 34px; min-width: 34px; }
+  .ferramentas svg.ico { width: 17px; height: 17px; }
+  .ferramentas .sep-h { margin: 2px 0; }
+  .ferramentas .vao { flex-basis: 4px; }
+}
+@media (min-width: 761px) and (max-height: 600px) {
+  .ferramentas button { width: 30px; height: 30px; min-height: 30px; min-width: 30px; }
+  .ferramentas svg.ico { width: 16px; height: 16px; }
+  .tira { padding-block: 4px; }
+  .mini-card { width: 36px; height: 45px; }
+}
+.so-celular { display: none !important; }
+/* ---- meio: a tela */
+.mesa { grid-area: mesa; position: relative; min-height: 0; min-width: 0; overflow: hidden; touch-action: none; background: var(--mesa); cursor: default; outline: none; }
+.mesa.mao { cursor: grab; }
+.mesa.arrastando { cursor: grabbing; }
+.mesa.rabiscando { cursor: crosshair; }
+.mesa.zoom { cursor: zoom-in; }
+.mesa.notando { cursor: copy; }
+.tela { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; contain: layout style; }
+.tela.movendo { will-change: transform; }
+.tela img { position: absolute; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.tela img.bloco.movendo { will-change: transform; }
+.tela img.fora, .tela img.escondido, .tela img.removido { visibility: hidden; }
+.tela.original img.bloco { transform: none !important; }
+.tela.original img.bloco.escondido, .tela.original img.bloco.removido { visibility: visible; }
+.mesa.vendo-antes canvas.camada { visibility: hidden; }
+canvas.camada { position: absolute; left: 0; top: 0; pointer-events: none; }
+.selo-antes { position: absolute; z-index: 4; left: 50%; top: 12px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: var(--texto); color: var(--fundo); font-weight: 650; font-size: 13px; pointer-events: none; }
+.aviso { position: absolute; z-index: 7; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 9px 14px; border-radius: 10px; background: var(--painel); border: 1px solid var(--linha); box-shadow: var(--sombra); font-size: 13px; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+.carregando { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: var(--mesa); color: var(--texto-2); text-align: center; padding: 0 24px; font-size: 15px; }
+.carregando .barrinha { width: 220px; height: 6px; border-radius: 3px; background: var(--linha); margin: 12px auto 0; overflow: hidden; }
+.carregando .barrinha i { display: block; height: 100%; width: 0; background: var(--sel); transition: width 0.2s; }
+/* ---- direita: propriedades e camadas */
+.lateral { grid-area: lat; width: 268px; display: flex; flex-direction: column; min-height: 0; background: var(--painel); border-left: 1px solid var(--linha); overflow-y: auto; }
+.lateral header { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--linha); position: sticky; top: 0; background: var(--painel); z-index: 1; }
+.lateral h2 { font-size: 13px; margin: 0; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-2); }
+.lateral section { padding: 10px 14px 12px; border-bottom: 1px solid var(--linha); }
+.lateral h3 { font-size: 12px; margin: 0 0 8px; font-weight: 600; color: var(--texto-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.p-nome { font-size: 15px; font-weight: 650; margin: 0 0 10px; overflow-wrap: anywhere; }
+.p-vazio { color: var(--texto-2); font-size: 14px; line-height: 1.45; margin: 0; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.campo { display: flex; align-items: center; gap: 6px; background: var(--painel-2); border: 1px solid var(--linha); border-radius: 8px; padding: 0 8px; min-height: 36px; }
+.campo span { font-size: 12px; color: var(--texto-2); flex: none; min-width: 14px; }
+.campo input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 6px 0; font-variant-numeric: tabular-nums; -moz-appearance: textfield; -webkit-user-select: text; user-select: text; }
+.campo input::-webkit-outer-spin-button, .campo input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.campo input:focus { outline: none; }
+.campo:focus-within { outline: 2px solid var(--sel); outline-offset: 1px; }
+.campo .un { color: var(--texto-2); font-size: 12px; }
+.botoes-p { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lateral textarea { width: 100%; box-sizing: border-box; min-height: 60px; resize: vertical; background: var(--painel-2); color: var(--texto); border: 1px solid var(--linha); border-radius: 8px; padding: 8px; font: inherit; -webkit-user-select: text; user-select: text; }
+.pedido-atual { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.pedido-atual .tit { font-size: 13px; font-weight: 600; color: var(--alerta); }
+.camadas-lista { list-style: none; margin: 0; padding: 0; }
+.camadas-lista li { display: flex; align-items: center; gap: 2px; border-radius: 8px; }
+.camadas-lista li.sel { background: color-mix(in srgb, var(--sel) 16%, transparent); }
+.camadas-lista li.ref { box-shadow: inset 3px 0 0 var(--ref); }
+.camadas-lista .nome-bloco { flex: 1; justify-content: flex-start; background: transparent; border-color: transparent; min-width: 0; overflow: hidden; font-size: 13px; padding: 0 6px; }
+.camadas-lista .nome-bloco span { overflow: hidden; text-overflow: ellipsis; }
+.camadas-lista button.mini { background: transparent; border-color: transparent; color: var(--texto-2); }
+.camadas-lista button.mini[aria-pressed="true"] { background: var(--painel-2); color: var(--texto); border-color: var(--linha); }
+/* ---- embaixo: a tira de cards e o estado */
+.tira { grid-area: tira; display: flex; gap: 8px; align-items: center; padding-block: 6px; padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); background: var(--painel); border-top: 1px solid var(--linha); }
+.mini-card { position: relative; padding: 0; width: 44px; height: 55px; min-height: 0; min-width: 0; border-radius: 6px; overflow: visible; background: var(--mesa); border: 2px solid transparent; }
+.mini-card canvas { width: 100%; height: 100%; border-radius: 4px; display: block; }
+.mini-card.atual { border-color: var(--sel); }
+.mini-card .n { position: absolute; left: 3px; bottom: 2px; font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+.mini-card .ponto { position: absolute; right: -4px; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--ref); border: 2px solid var(--painel); }
+.mini-card .qtd-notas { position: absolute; right: -6px; bottom: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--texto); color: var(--fundo); font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 3px; box-sizing: border-box; }
+.estado { grid-area: estado; display: flex; align-items: center; gap: 10px; min-height: 30px; padding-block: 3px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); background: var(--painel); border-top: 1px solid var(--linha); font-size: 13px; color: var(--texto-2); }
+.estado .nome { font-weight: 600; color: var(--texto); white-space: nowrap; max-width: 34%; overflow: hidden; text-overflow: ellipsis; }
+.estado .txt-estado { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
+.estado.alerta .txt-estado { color: var(--alerta); font-weight: 600; white-space: normal; }
+.estado.ok .txt-estado { color: var(--ok); }
+.estado.erro .txt-estado { color: var(--perigo); }
+.estado button { min-height: 28px; font-size: 13px; }
+/* ---- painéis de centro */
+.veu { position: fixed; inset: 0; z-index: 20; background: rgba(15, 12, 8, 0.45); }
+.painel { position: fixed; z-index: 21; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; box-shadow: var(--sombra); padding: 16px; }
+.centro { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); box-sizing: border-box; overflow-y: auto; }
+.painel h2 { font-size: 17px; margin: 0 0 8px; font-weight: 650; text-wrap: balance; }
+.painel p { margin: 0 0 10px; color: var(--texto-2); font-size: 14px; line-height: 1.45; }
+.painel textarea { width: 100%; box-sizing: border-box; min-height: 70px; resize: vertical; background: var(--painel-2); color: var(--texto); border: 1px solid var(--linha); border-radius: 10px; padding: 9px; font: inherit; -webkit-user-select: text; user-select: text; }
+.painel label { display: block; font-size: 13px; color: var(--texto-2); margin: 12px 0 6px; }
+.linha-botoes { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.linha-botoes .esq { margin-right: auto; }
+.passos { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 12px; }
+.passos li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
+.passos li span.n { width: 30px; height: 30px; border-radius: 50%; background: var(--ref); color: var(--tinta-acento); display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.atalhos { margin-top: 14px; border-top: 1px solid var(--linha); padding-top: 12px; }
+.atalhos h3 { font-size: 13px; margin: 0 0 8px; color: var(--texto-2); }
+.atalhos dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+.atalhos dt { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--painel-2); border: 1px solid var(--linha); border-radius: 5px; padding: 1px 6px; justify-self: start; }
+.atalhos dd { margin: 0; color: var(--texto-2); }
+.resumo { font-size: 15px; color: var(--texto); font-weight: 600; margin: 0 0 8px; }
+.lista-mudancas { list-style: none; margin: 0; padding: 0; max-height: 34vh; overflow-y: auto; border: 1px solid var(--linha); border-radius: 10px; }
+.lista-mudancas li { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 10px; border-bottom: 1px solid var(--linha); }
+.lista-mudancas li:last-child { border-bottom: 0; }
+.lista-mudancas .o-que { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+.lista-mudancas .o-que b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-mudancas .o-que span { color: var(--texto-2); }
+.lista-mudancas li.pedido .o-que span { color: var(--alerta); }
+.lista-mudancas button { min-height: 32px; font-size: 12px; padding: 0 8px; }
+.lista-vazia { color: var(--texto-2); font-size: 14px; margin: 0; }
+.mensagem-manual { min-height: 140px !important; font-family: ui-monospace, Consolas, monospace; font-size: 12px !important; }
+/* ---- ver no celular */
+.celular { position: fixed; inset: 0; z-index: 25; background: rgba(10, 9, 7, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; box-sizing: border-box; }
+.celular .aparelho { position: relative; width: min(375px, calc(100vw - 32px)); aspect-ratio: 375 / 600; max-height: calc(100vh - 140px); background: #000; border-radius: 28px; border: 8px solid #2b2925; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); overflow: hidden; display: flex; flex-direction: column; justify-content: center; touch-action: pan-y; }
+.celular canvas { width: 100%; display: block; }
+.celular .barra-cel { display: flex; gap: 8px; align-items: center; color: #f2eee7; font-size: 14px; flex-wrap: wrap; justify-content: center; }
+.celular .barra-cel button { background: #2b2925; color: #f2eee7; border-color: #45403a; }
+.celular .barra-cel button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); }
+
+#al-com { max-width: 150px; }
+/* ---- tablet e notebook estreito: os botões fixos ficam só com o ícone (o nome no balão), para caberem as opções */
+@media (min-width: 761px) and (max-width: 1180px) {
+  #b-desfazer span, #b-refazer span, #b-antes span { display: none; }
+  #b-desfazer, #b-refazer, #b-antes { padding: 0; }
+  .opcoes .rotulo-op { display: none; }
+  #al-com { max-width: 120px; }
+}
+/* ---- celular */
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas: "fixos" "mesa" "estado" "tira" "opcoes" "ferr"; }
+  .topo { display: contents; }
+  .fixos { grid-area: fixos; background: var(--painel); border-bottom: 1px solid var(--linha); padding-block: 6px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); display: grid; grid-auto-flow: column; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 4px; }
+  .opcoes { grid-area: opcoes; background: var(--painel-2); border-top: 1px solid var(--linha); padding: 5px 8px; min-height: 46px; box-sizing: border-box; }
+  .opcoes .rotulo-op { display: none; }
+  .ferramentas { grid-area: ferr; flex-direction: row; border-right: 0; border-top: 1px solid var(--linha); padding: 5px 8px max(5px, env(safe-area-inset-bottom, 0px)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; overflow: visible; }
+  .ferramentas button { width: 100%; height: auto; min-height: 48px; flex-direction: column; gap: 1px; font-size: 11px; line-height: 1.1; padding: 4px 1px; }
+  .ferramentas .nome-f { display: inline; }
+  .ferramentas .vao, .ferramentas .sep-h, .so-computador { display: none !important; }
+  .so-celular { display: inline-flex !important; }
+  .fixos button { flex-direction: column; gap: 1px; font-size: 11px; line-height: 1.1; padding: 4px 1px; min-height: 46px; width: 100%; min-width: 0; }
+  .fixos button.principal { font-size: 13px; }
+  .fixos .sep { display: none; }
+  .longo { display: none; }
+  .curto { display: inline; }
+  .tira { padding-block: 5px; gap: 7px; }
+  .mini-card { width: 36px; height: 45px; }
+  .estado .nome { display: none; }
+  .lateral { position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-height: 72vh; z-index: 19; border-left: 0; border-top: 1px solid var(--linha); border-radius: 16px 16px 0 0; box-shadow: var(--sombra); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .app.sem-lateral .lateral { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app sem-lateral" id="app">
+  <div class="topo" id="topo">
+    <div class="opcoes rola" id="opcoes" role="toolbar">
+      <div class="grupo" id="op-nada">
+        <button id="b-varios" data-ico="varios" aria-pressed="false" data-td="variosDica"><span data-t="varios"></span></button>
+        <button id="b-tudo-card" data-ico="selecionar" data-td="tudoCardDica"><span data-t="tudoCard"></span></button>
+        <select id="ir-card"></select>
+      </div>
+      <div class="grupo" id="op-rabisco" hidden>
+        <button id="b-rab-desfazer" data-ico="desfazer"><span data-t="rabApagar"></span></button>
+        <button id="b-rab-limpar" data-ico="lixo"><span data-t="rabLimpar"></span></button>
+        <button id="b-rab-nota" data-ico="nota"><span data-t="rabNota"></span></button>
+      </div>
+      <div class="grupo" id="op-alinhar" hidden>
+        <span class="rotulo-op" data-t="alinhar"></span>
+        <button id="al-esq" class="alinha" data-ico="al-esq" data-td="alEsq"><span class="curto" data-t="alEsqCurto"></span></button>
+        <button id="al-ch" class="alinha" data-ico="al-ch" data-td="alCentro"><span class="curto" data-t="alCentroCurto"></span></button>
+        <button id="al-dir" class="alinha" data-ico="al-dir" data-td="alDir"><span class="curto" data-t="alDirCurto"></span></button>
+        <button id="al-topo" class="alinha" data-ico="al-topo" data-td="alTopo"><span class="curto" data-t="alTopo"></span></button>
+        <button id="al-meio" class="alinha" data-ico="al-meio" data-td="alMeio"><span class="curto" data-t="alMeio"></span></button>
+        <button id="al-base" class="alinha" data-ico="al-base" data-td="alBase"><span class="curto" data-t="alBase"></span></button>
+        <button id="al-centralizar" data-ico="centralizar"><span data-t="centralizar"></span></button>
+        <span id="op-varios" style="display:contents">
+          <span class="sep"></span>
+          <span class="rotulo-op" data-t="alCom"></span>
+          <select id="al-com" data-td="alCom">
+            <option value="selecao" data-t="alSelecao"></option>
+            <option value="ultimo" data-t="alUltimo"></option>
+            <option value="card" data-t="alCard"></option>
+          </select>
+          <button id="al-dist-h" data-ico="dist-h" data-td="distH"><span class="curto" data-t="distHCurto"></span></button>
+          <button id="al-dist-v" data-ico="dist-v" data-td="distV"><span class="curto" data-t="distVCurto"></span></button>
+          <button id="al-igualar" data-ico="igualar" data-td="igualarDica"><span data-t="igualar"></span></button>
+        </span>
+      </div>
+      <span class="sep"></span>
+      <div class="grupo">
+        <button id="b-grade" data-ico="grade" aria-pressed="false" data-td="gradeDica"><span data-t="grade"></span></button>
+        <button id="b-ima" data-ico="ima" aria-pressed="true" data-td="imaDica"><span data-t="ima"></span></button>
+      </div>
+    </div>
+    <div class="fixos" id="fixos" role="toolbar">
+      <button id="b-desfazer" data-ico="desfazer" data-td="desfazerDica"><span data-t="desfazer"></span></button>
+      <button id="b-refazer" data-ico="refazer" data-td="refazerDica"><span data-t="refazer"></span></button>
+      <button id="b-antes" data-ico="olho" data-td="antesDica"><span class="longo" data-t="antes"></span><span class="curto" data-t="antesCurto"></span></button>
+      <button id="b-ajuda-cel" class="so-celular" data-ico="ajuda"><span data-t="ajuda"></span></button>
+      <span class="sep"></span>
+      <button id="b-terminei" class="principal" data-ico="pronto"><span data-t="terminei"></span></button>
+    </div>
+  </div>
+
+  <nav class="ferramentas" id="ferramentas" role="toolbar">
+    <button id="f-mover" class="ferr" data-f="mover" data-ico="mover" aria-pressed="true" data-td="fMover"><span class="nome-f" data-t="fMoverCurto"></span></button>
+    <button id="f-mao" class="ferr" data-f="mao" data-ico="mao" aria-pressed="false" data-td="fMao"><span class="nome-f" data-t="fMaoCurto"></span></button>
+    <button id="f-rabisco" class="ferr" data-f="rabisco" data-ico="rabisco" aria-pressed="false" data-td="fRabisco"><span class="nome-f" data-t="fRabiscoCurto"></span></button>
+    <button id="f-nota" class="ferr" data-f="nota" data-ico="nota" aria-pressed="false" data-td="fNota"><span class="nome-f" data-t="fNotaCurto"></span></button>
+    <button id="f-zoom" class="ferr so-computador" data-f="zoom" data-ico="lupa" aria-pressed="false" data-td="fZoom"><span class="nome-f" data-t="fZoomCurto"></span></button>
+    <span class="sep-h"></span>
+    <button id="b-mais" class="so-computador" data-ico="mais" data-td="aproximar"></button>
+    <button id="b-menos" class="so-computador" data-ico="menos" data-td="afastar"></button>
+    <button id="b-tudo" class="so-computador" data-ico="tudo" data-td="verTudo"></button>
+    <span class="vao"></span>
+    <button id="b-celular" class="so-computador" data-ico="celular" data-td="verCelular"></button>
+    <button id="b-ajuda" class="so-computador" data-ico="ajuda" data-td="ajuda"></button>
+    <button id="b-lateral" data-ico="propriedades" aria-pressed="false" data-td="propriedades"><span class="nome-f" data-t="propriedadesCurto"></span></button>
+  </nav>
+
+  <div class="mesa mao" id="mesa" tabindex="0">
+    <div class="tela" id="tela"></div>
+    <canvas class="camada" id="tinta" aria-hidden="true"></canvas>
+    <canvas class="camada" id="guias" aria-hidden="true"></canvas>
+    <div class="selo-antes" id="selo-antes" data-t="seloAntes" hidden></div>
+    <div class="carregando" id="carregando"><div><div id="carregando-texto"></div><div class="barrinha"><i id="carregando-barra"></i></div></div></div>
+    <div class="aviso" id="aviso" hidden></div>
+  </div>
+
+  <aside class="lateral" id="lateral">
+    <header><h2 data-t="propriedades"></h2><button id="lateral-fechar" class="leve" data-ico="fechar" data-td="fechar"></button></header>
+    <section id="props-vazio"><p class="p-vazio" data-t="propsVazio"></p></section>
+    <section id="props-sel" hidden>
+      <div class="p-nome" id="p-nome"></div>
+      <div class="campos">
+        <label class="campo"><span>X</span><input id="p-x" type="number" inputmode="decimal" step="1"><span class="un">px</span></label>
+        <label class="campo"><span>Y</span><input id="p-y" type="number" inputmode="decimal" step="1"><span class="un">px</span></label>
+        <label class="campo"><span data-t="tamCurto"></span><input id="p-s" type="number" inputmode="decimal" step="1" min="5"><span class="un">%</span></label>
+        <label class="campo"><span data-t="giroCurto"></span><input id="p-r" type="number" inputmode="decimal" step="1"><span class="un">°</span></label>
+      </div>
+      <div class="botoes-p">
+        <button id="p-inverter" data-ico="inverter"><span data-t="inverter"></span></button>
+        <button id="p-travar" data-ico="cadeado" aria-pressed="false"><span data-t="travar"></span></button>
+        <button id="p-voltar" data-ico="voltar"><span data-t="voltar"></span></button>
+        <button id="p-detras" data-ico="detras" hidden><span data-t="detras"></span></button>
+      </div>
+    </section>
+    <section id="p-nota-sec" hidden>
+      <h3><label for="p-nota" data-t="notaTitulo"></label></h3>
+      <textarea id="p-nota" data-t-placeholder="notaPlaceholder"></textarea>
+    </section>
+    <section id="p-pedido-sec" hidden>
+      <h3 data-t="pedirTitulo"></h3>
+      <div class="botoes-p" style="margin-top:0">
+        <button id="p-ped-texto" data-ico="texto"><span data-t="pedTexto"></span></button>
+        <button id="p-ped-imagem" data-ico="imagem"><span data-t="pedImagem"></span></button>
+        <button id="p-ped-remover" data-ico="lixo"><span data-t="pedRemover"></span></button>
+      </div>
+      <div class="pedido-atual" id="p-pedido-atual" hidden>
+        <div class="tit" id="p-pedido-tit"></div>
+        <textarea id="p-pedido-valor"></textarea>
+        <div><button id="p-pedido-cancelar" data-ico="fechar"><span data-t="pedCancelar"></span></button></div>
+      </div>
+    </section>
+    <section>
+      <h3 id="cam-titulo"></h3>
+      <ul class="camadas-lista" id="lista-camadas"></ul>
+    </section>
+  </aside>
+
+  <div class="tira rola" id="tira" role="tablist"></div>
+  <div class="estado" id="estado" role="status" aria-live="polite">
+    <span class="nome" id="nome-carrossel"></span>
+    <span class="txt-estado" id="txt-estado"></span>
+    <button id="b-mudancas" class="leve" data-ico="lista"><span id="b-mudancas-txt"></span></button>
+  </div>
+</div>
+
+<div class="veu" id="veu" hidden></div>
+
+<div class="painel centro" id="painel-guia" hidden role="dialog">
+  <h2 data-t="guiaTitulo"></h2>
+  <ol class="passos">
+    <li><span class="n">1</span><span data-t="guia1"></span></li>
+    <li><span class="n">2</span><span data-t="guia2"></span></li>
+    <li><span class="n">3</span><span data-t="guia3"></span></li>
+  </ol>
+  <div class="atalhos so-computador" id="atalhos">
+    <h3 data-t="atalhosTitulo"></h3>
+    <dl id="lista-atalhos"></dl>
+  </div>
+  <div class="linha-botoes"><button id="guia-ok" class="principal" data-t="entendi"></button></div>
+</div>
+
+<div class="painel centro" id="painel-rascunho" hidden role="dialog">
+  <h2 data-t="rascunhoTitulo"></h2>
+  <p id="rascunho-quando"></p>
+  <div class="linha-botoes">
+    <button id="r-zero" data-t="comecarZero"></button>
+    <button id="r-continuar" class="principal" data-t="continuar"></button>
+  </div>
+</div>
+
+<div class="painel centro" id="painel-confirmar" hidden role="dialog">
+  <h2 data-t="desfazerTudoTitulo"></h2>
+  <p data-t="desfazerTudoTexto"></p>
+  <div class="linha-botoes">
+    <button id="c-cancelar" data-t="cancelar"></button>
+    <button id="c-ok" class="principal" data-t="desfazerTudo"></button>
+  </div>
+</div>
+
+<div class="painel centro" id="painel-rabnota" hidden role="dialog">
+  <h2 data-t="rabNotaTitulo"></h2>
+  <p data-t="rabNotaAjuda"></p>
+  <textarea id="rabnota-texto"></textarea>
+  <div class="linha-botoes"><button id="rabnota-ok" class="principal" data-t="pronto"></button></div>
+</div>
+
+<div class="painel centro" id="painel-fim" hidden role="dialog" aria-live="polite">
+  <div id="fim-revisar">
+    <h2 data-t="revisarTitulo"></h2>
+    <p class="resumo" id="fim-resumo"></p>
+    <ul class="lista-mudancas" id="fim-lista"></ul>
+    <p class="lista-vazia" id="fim-lista-vazia" data-t="listaVazia" hidden></p>
+    <label for="fim-recado" data-t="recadoTitulo"></label>
+    <textarea id="fim-recado" data-t-placeholder="recadoAjuda"></textarea>
+    <div class="linha-botoes">
+      <button id="fim-desfazer-tudo" class="leve esq" data-ico="voltar"><span data-t="desfazerTudo"></span></button>
+      <button id="fim-fechar" data-t="continuarMexendo"></button>
+      <button id="fim-enviar" class="principal" data-ico="enviar"><span id="fim-enviar-txt"></span></button>
+    </div>
+  </div>
+  <div id="fim-resultado" hidden>
+    <h2 id="fim-titulo"></h2>
+    <p class="resumo" id="fim-resumo-2"></p>
+    <p id="fim-texto"></p>
+    <textarea id="fim-mensagem" class="mensagem-manual" readonly hidden></textarea>
+    <div class="linha-botoes">
+      <button id="fim-baixar" class="leve esq" data-ico="baixar" hidden><span data-t="baixarArquivo"></span></button>
+      <button id="fim-copiar" data-ico="copiar" hidden><span data-t="copiarDeNovo"></span></button>
+      <button id="fim-de-novo" data-ico="enviar" hidden><span data-t="tentarDeNovo"></span></button>
+      <button id="fim-ok" class="principal" data-t="continuarMexendo"></button>
+    </div>
+  </div>
+</div>
+
+<div class="celular" id="celular" hidden role="dialog">
+  <div class="aparelho" id="aparelho"><canvas id="cel-tela"></canvas></div>
+  <div class="barra-cel">
+    <button id="cel-ant" data-ico="anterior" data-td="anterior"></button>
+    <span id="cel-qual"></span>
+    <button id="cel-prox" data-ico="proximo" data-td="proximo"></button>
+    <button id="cel-recorte" aria-pressed="false"><span data-t="recortePerfil"></span></button>
+    <button id="cel-fechar" data-ico="fechar"><span data-t="fechar"></span></button>
+  </div>
+</div>
+
+<script src="dados.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+
+  // ---------------------------------------------------------------- textos (todos aqui, em português e inglês)
+  const TEXTOS = {
+    pt: {
+      desfazer: 'Desfazer', desfazerDica: 'Desfazer (Ctrl+Z)', refazer: 'Refazer', refazerDica: 'Refazer (Ctrl+Shift+Z)',
+      antes: 'Ver como estava', antesCurto: 'Antes', antesDica: 'Segure para ver como estava (ou segure Shift+V)', seloAntes: 'Como estava antes',
+      ajuda: 'Ajuda', terminei: 'Terminei', propriedades: 'Propriedades', propriedadesCurto: 'Propriedades',
+      fMover: 'Mover e selecionar (V)', fMoverCurto: 'Mover', fMao: 'Mão: andar pela tira (H ou segure Espaço)', fMaoCurto: 'Mão',
+      fRabisco: 'Rabisco (B)', fRabiscoCurto: 'Rabisco', fNota: 'Nota: toque num bloco e escreva (N)', fNotaCurto: 'Nota', fZoom: 'Zoom: clique aproxima, Alt + clique afasta (Z)', fZoomCurto: 'Zoom',
+      aproximar: 'Aproximar (Ctrl +)', afastar: 'Afastar (Ctrl −)', verTudo: 'Ver o carrossel inteiro (0)', verCelular: 'Ver no celular', fechar: 'Fechar',
+      varios: 'Vários', variosDica: 'Cada toque soma um bloco à seleção', tudoCard: 'Tudo do card', tudoCardDica: 'Selecionar todos os blocos do card (Ctrl+A)',
+      grade: 'Grade', gradeDica: 'Mostra a divisão dos cards, a área segura e os centros (G)', ima: 'Ímã', imaDica: 'Gruda nas linhas e nos outros blocos ao arrastar (Alt solta)',
+      irPara: 'Ir para o card…', card: 'Card {n}', cardDe: 'Card {n} de {t}',
+      rabApagar: 'Apagar traço', rabLimpar: 'Apagar todos', rabNota: 'Nota do desenho',
+      alinhar: 'Alinhar', alEsq: 'Alinhar à esquerda', alCentro: 'Centralizar na horizontal', alDir: 'Alinhar à direita', alTopo: 'Topo', alMeio: 'Meio', alBase: 'Base',
+      alEsqCurto: 'Esq.', alCentroCurto: 'Centro', alDirCurto: 'Dir.', centralizar: 'Centralizar no card', alCom: 'Alinhar com',
+      alSelecao: 'a seleção', alUltimo: 'o último selecionado', alCard: 'o card',
+      distH: 'Distribuir por igual na horizontal', distV: 'Distribuir por igual na vertical', distHCurto: 'Distribuir ↔', distVCurto: 'Distribuir ↕',
+      igualar: 'Igualar tamanho', igualarDica: 'Deixa todos na largura do último selecionado',
+      propsVazio: 'Toque num texto ou numa imagem para ver e mudar a posição, o tamanho e o giro. Ele também ganha uma nota e um pedido.',
+      selVarios: '{n} blocos selecionados', ref: 'referência: {nome}', tamCurto: 'Tam.', giroCurto: 'Giro',
+      inverter: 'Inverter', travar: 'Travar', voltar: 'Voltar ao que era', detras: 'Pegar o de trás',
+      notaTitulo: 'Nota', notaPlaceholder: 'Por que mexeu aqui? (opcional)',
+      pedirTitulo: 'Pedir ao Claude', pedTexto: 'Trocar o texto', pedImagem: 'Trocar a imagem', pedRemover: 'Remover', pedCancelar: 'Cancelar o pedido',
+      pedTextoTit: 'Pedido: trocar o texto por', pedImagemTit: 'Pedido: trocar a imagem por', pedRemoverTit: 'Pedido: remover este bloco',
+      pedTextoPh: 'Escreva o texto novo', pedImagemPh: 'Descreva a imagem nova', pedRemoverPh: 'Por que remover? (opcional)',
+      camadasDoCard: 'Camadas do card {n}', esconder: 'Esconder enquanto edita', travarDica: 'Travar: não sai do lugar pelo toque',
+      dicaSemSel: 'Toque num texto ou numa imagem para mexer.',
+      nada: 'Nada mexido ainda.', blocos1: '1 bloco mexido', blocosN: '{n} blocos mexidos', notas1: '1 nota', notasN: '{n} notas',
+      pedidos1: '1 pedido', pedidosN: '{n} pedidos', rabiscos1: '1 rabisco', rabiscosN: '{n} rabiscos', comRecado: 'recado',
+      mudancas: 'Mudanças ({n})', mudancasZero: 'Mudanças', salvo: 'Salvo neste aparelho.',
+      avisoFora: 'Atenção: {nome} saiu da área segura do card.', avisoCoberto: 'Atenção: {nome} ficou por baixo de {outro}.',
+      dicaUm: 'Com um bloco só, ele se alinha ao card.', dicaDist: 'Distribuir pede três blocos ou mais.',
+      rabNotaTitulo: 'O que o desenho quer dizer?', rabNotaAjuda: 'Ex.: quero esta imagem com essa forma, encostando no título.', pronto: 'Pronto',
+      rascunhoTitulo: 'Você tem ajustes que não terminou', rascunhoQuando: 'Ficaram guardados neste aparelho em {data} às {hora}.', rascunhoAqui: 'Ficaram guardados neste aparelho.',
+      comecarZero: 'Começar do zero', continuar: 'Continuar de onde parei',
+      carregando: 'Carregando as imagens… {a} de {b}', semDados: 'Não achei os dados do carrossel. O arquivo dados.js precisa estar na mesma pasta que esta página. Gere de novo com o gerador.',
+      falhaImagens: 'Algumas imagens não carregaram. Feche e abra a página de novo.',
+      guiaTitulo: 'Como funciona', guia1: 'Arraste o fundo para andar pelos cards.',
+      guia2: 'Toque num texto ou numa imagem e arraste. As opções de alinhar e as propriedades aparecem sozinhas.', guia3: 'Quando acabar, toque em Terminei.', entendi: 'Entendi',
+      atalhosTitulo: 'Atalhos',
+      at: [['V', 'Mover e selecionar'], ['H ou Espaço', 'Mão (andar pela tira)'], ['B', 'Rabisco'], ['N', 'Nota'], ['Z', 'Zoom'], ['Ctrl+Z', 'Desfazer'], ['Ctrl+Shift+Z', 'Refazer'],
+        ['Setas', 'Mover 1 px (Shift: 10 px)'], ['[ e ]', 'Girar 1 grau'], ['+ e −', 'Maior e menor'], ['Tab', 'Próximo bloco do card'], ['Ctrl+A', 'Tudo do card'], ['Esc', 'Soltar a seleção'],
+        ['G', 'Grade'], ['Alt', 'Arrastar sem ímã'], ['Shift+V (segure)', 'Ver como estava'], ['Ctrl + / −', 'Zoom']],
+      destravado: 'Destravado. Agora dá para mexer em {nome}.', travadoAviso: 'Esta imagem está travada para não sair do lugar sem querer. Toque no cadeado no canto do card para destravar.', travadosLista: '{n} blocos travados neste card. Destrave o que quiser no cadeado da lista de camadas.',
+      desfazerTudo: 'Desfazer tudo', desfazerTudoTitulo: 'Desfazer tudo?', desfazerTudoTexto: 'Todos os blocos voltam para onde estavam, os rabiscos somem e os pedidos são cancelados. As notas ficam. Dá para voltar com Desfazer.', cancelar: 'Cancelar',
+      revisarTitulo: 'Revisar e mandar para o Claude', listaVazia: 'Você ainda não mexeu em nada. Pode mandar só um recado, se quiser.',
+      recadoTitulo: 'Recado geral para o Claude (opcional)', recadoAjuda: 'O que quiser explicar sobre o carrossel inteiro.',
+      irLa: 'Ir até lá', desfazerEsta: 'Desfazer esta', enviarClaude: 'Enviar para o Claude', copiarMensagem: 'Copiar a mensagem',
+      mAndou: 'andou {x}, {y} px', mTam: 'tamanho {p}%', mGiro: 'girou {g}°', mInvertido: 'invertido', mNota: 'nota: “{t}”',
+      mPedTexto: 'pedido: trocar o texto por “{t}”', mPedImagem: 'pedido: trocar a imagem ({t})', mPedRemover: 'pedido: remover', mRabiscos: '{n} rabisco(s) por cima',
+      fimEnviando: 'Enviando…', fimEnviadoTitulo: 'Pronto. Avise o Claude no chat.', fimEnviadoTexto: 'Os ajustes chegaram para ele. Escreva no chat que terminou e ele aplica.',
+      fimCopiadoTitulo: 'Mensagem copiada.', fimCopiadoTexto: 'Volte para o Claude e cole. Ele aplica e te mostra o antes e o depois.',
+      fimNaoCopiouTitulo: 'Copie a mensagem abaixo', fimNaoCopiouTexto: 'O navegador não deixou copiar sozinho. Toque no texto, selecione tudo, copie e cole no chat do Claude.',
+      fimErroTitulo: 'Não deu para enviar.', fimErroTexto: 'Confira a internet e toque em Tentar de novo. Se não der, copie a mensagem e cole no chat do Claude.',
+      tentarDeNovo: 'Tentar de novo', copiarDeNovo: 'Copiar de novo', baixarArquivo: 'Baixar o arquivo', continuarMexendo: 'Continuar mexendo',
+      baixado: 'Arquivo {arq} baixado. Mande para o Claude.',
+      mensagem: 'Aplique estes ajustes do Editor do carrossel no carrossel "{nome}" e me mostre o antes e o depois.', mensagemPedidos: 'Pedidos que o editor não faz sozinho:',
+      somado: 'Bloco somado à seleção ({n}).', tirado: 'Bloco tirado da seleção.', tudoSel: '{n} blocos do card {k} selecionados.', nadaCard: 'Nada para selecionar no card {k}.',
+      variosLigado: 'Vários: cada toque soma um bloco à seleção. Arrastar no vazio faz uma caixa.', imaLigado: 'Ímã ligado: as bordas e os centros grudam nas linhas.', imaDesligado: 'Ímã desligado.',
+      rabiscoLigado: 'Rabisco: desenhe com o dedo ou o mouse. Dois dedos movem a tela.', notaLigada: 'Nota: toque num bloco e escreva do lado.', trocou: 'Agora: {nome}. Toque de novo no mesmo lugar para pegar o de trás.',
+      fundo: 'fundo', imagem: 'imagem', vidro: 'aviso', texto: 'texto', iguais: 'espaços iguais',
+      semConta: 'Para enviar direto ao Claude, entre na sua conta. Enquanto isso, o Terminei copia a mensagem.',
+      anterior: 'Card anterior', proximo: 'Próximo card', recortePerfil: 'Recorte do perfil (3:4)',
+    },
+    en: {
+      desfazer: 'Undo', desfazerDica: 'Undo (Ctrl+Z)', refazer: 'Redo', refazerDica: 'Redo (Ctrl+Shift+Z)',
+      antes: 'See how it was', antesCurto: 'Before', antesDica: 'Hold to see how it was (or hold Shift+V)', seloAntes: 'How it was before',
+      ajuda: 'Help', terminei: 'Done', propriedades: 'Properties', propriedadesCurto: 'Properties',
+      fMover: 'Move and select (V)', fMoverCurto: 'Move', fMao: 'Hand: move across the strip (H or hold Space)', fMaoCurto: 'Hand',
+      fRabisco: 'Draw (B)', fRabiscoCurto: 'Draw', fNota: 'Note: tap a block and write (N)', fNotaCurto: 'Note', fZoom: 'Zoom: click zooms in, Alt + click zooms out (Z)', fZoomCurto: 'Zoom',
+      aproximar: 'Zoom in (Ctrl +)', afastar: 'Zoom out (Ctrl −)', verTudo: 'See the whole carousel (0)', verCelular: 'See on a phone', fechar: 'Close',
+      varios: 'Multiple', variosDica: 'Each tap adds a block to the selection', tudoCard: 'Whole card', tudoCardDica: 'Select every block of the card (Ctrl+A)',
+      grade: 'Grid', gradeDica: 'Shows the card edges, the safe area and the centers (G)', ima: 'Snap', imaDica: 'Sticks to the lines and to other blocks while dragging (hold Alt to release)',
+      irPara: 'Go to card…', card: 'Card {n}', cardDe: 'Card {n} of {t}',
+      rabApagar: 'Erase stroke', rabLimpar: 'Erase all', rabNota: 'Drawing note',
+      alinhar: 'Align', alEsq: 'Align left', alCentro: 'Center horizontally', alDir: 'Align right', alTopo: 'Top', alMeio: 'Middle', alBase: 'Bottom',
+      alEsqCurto: 'Left', alCentroCurto: 'Center', alDirCurto: 'Right', centralizar: 'Center on card', alCom: 'Align to',
+      alSelecao: 'the selection', alUltimo: 'the last one selected', alCard: 'the card',
+      distH: 'Spread evenly, horizontally', distV: 'Spread evenly, vertically', distHCurto: 'Spread ↔', distVCurto: 'Spread ↕',
+      igualar: 'Match size', igualarDica: 'Makes all of them as wide as the last one selected',
+      propsVazio: 'Tap a text or an image to see and change its position, size and rotation. You can also add a note and a request.',
+      selVarios: '{n} blocks selected', ref: 'reference: {nome}', tamCurto: 'Size', giroCurto: 'Rot.',
+      inverter: 'Flip', travar: 'Lock', voltar: 'Back to original', detras: 'Pick the one behind',
+      notaTitulo: 'Note', notaPlaceholder: 'Why did you move it? (optional)',
+      pedirTitulo: 'Ask Claude', pedTexto: 'Change the text', pedImagem: 'Change the image', pedRemover: 'Remove', pedCancelar: 'Cancel the request',
+      pedTextoTit: 'Request: change the text to', pedImagemTit: 'Request: change the image to', pedRemoverTit: 'Request: remove this block',
+      pedTextoPh: 'Write the new text', pedImagemPh: 'Describe the new image', pedRemoverPh: 'Why remove it? (optional)',
+      camadasDoCard: 'Layers of card {n}', esconder: 'Hide while editing', travarDica: 'Lock: a tap does not move it',
+      dicaSemSel: 'Tap a text or an image to move it.',
+      nada: 'Nothing changed yet.', blocos1: '1 block changed', blocosN: '{n} blocks changed', notas1: '1 note', notasN: '{n} notes',
+      pedidos1: '1 request', pedidosN: '{n} requests', rabiscos1: '1 drawing', rabiscosN: '{n} drawings', comRecado: 'message',
+      mudancas: 'Changes ({n})', mudancasZero: 'Changes', salvo: 'Saved on this device.',
+      avisoFora: 'Heads up: {nome} left the safe area of the card.', avisoCoberto: 'Heads up: {nome} is now under {outro}.',
+      dicaUm: 'A single block aligns to the card.', dicaDist: 'Spreading needs three blocks or more.',
+      rabNotaTitulo: 'What does the drawing mean?', rabNotaAjuda: 'E.g.: I want this image in this shape, touching the title.', pronto: 'Done',
+      rascunhoTitulo: 'You have changes you did not finish', rascunhoQuando: 'They were saved on this device on {data} at {hora}.', rascunhoAqui: 'They were saved on this device.',
+      comecarZero: 'Start over', continuar: 'Pick up where I left off',
+      carregando: 'Loading the images… {a} of {b}', semDados: 'The carousel data is missing. The dados.js file must be in the same folder as this page. Generate it again.',
+      falhaImagens: 'Some images did not load. Close and open the page again.',
+      guiaTitulo: 'How it works', guia1: 'Drag the background to move across the cards.',
+      guia2: 'Tap a text or an image and drag it. The align options and the properties show up by themselves.', guia3: 'When you finish, tap Done.', entendi: 'Got it',
+      atalhosTitulo: 'Shortcuts',
+      at: [['V', 'Move and select'], ['H or Space', 'Hand (move across)'], ['B', 'Draw'], ['N', 'Note'], ['Z', 'Zoom'], ['Ctrl+Z', 'Undo'], ['Ctrl+Shift+Z', 'Redo'],
+        ['Arrows', 'Move 1 px (Shift: 10 px)'], ['[ and ]', 'Rotate 1 degree'], ['+ and −', 'Bigger and smaller'], ['Tab', 'Next block of the card'], ['Ctrl+A', 'Whole card'], ['Esc', 'Drop the selection'],
+        ['G', 'Grid'], ['Alt', 'Drag without snapping'], ['Shift+V (hold)', 'See how it was'], ['Ctrl + / −', 'Zoom']],
+      destravado: 'Unlocked. You can now move {nome}.', travadoAviso: 'This image is locked so it does not move by accident. Tap the lock in the corner of the card to unlock it.', travadosLista: '{n} locked blocks on this card. Unlock the one you want with its lock in the layers list.',
+      desfazerTudo: 'Undo everything', desfazerTudoTitulo: 'Undo everything?', desfazerTudoTexto: 'Every block goes back to where it was, the drawings disappear and the requests are canceled. Notes stay. You can bring it back with Undo.', cancelar: 'Cancel',
+      revisarTitulo: 'Review and send to Claude', listaVazia: 'You have not changed anything yet. You can send just a message if you want.',
+      recadoTitulo: 'Message to Claude (optional)', recadoAjuda: 'Anything you want to explain about the whole carousel.',
+      irLa: 'Go there', desfazerEsta: 'Undo this', enviarClaude: 'Send to Claude', copiarMensagem: 'Copy the message',
+      mAndou: 'moved {x}, {y} px', mTam: 'size {p}%', mGiro: 'rotated {g}°', mInvertido: 'flipped', mNota: 'note: “{t}”',
+      mPedTexto: 'request: change the text to “{t}”', mPedImagem: 'request: change the image ({t})', mPedRemover: 'request: remove', mRabiscos: '{n} drawing(s) on top',
+      fimEnviando: 'Sending…', fimEnviadoTitulo: 'Done. Let Claude know in the chat.', fimEnviadoTexto: 'Your changes reached Claude. Say in the chat that you finished and it will apply them.',
+      fimCopiadoTitulo: 'Message copied.', fimCopiadoTexto: 'Go back to Claude and paste it. It applies the changes and shows you the before and after.',
+      fimNaoCopiouTitulo: 'Copy the message below', fimNaoCopiouTexto: 'The browser did not let the page copy it. Tap the text, select all, copy it and paste it in the Claude chat.',
+      fimErroTitulo: 'Could not send.', fimErroTexto: 'Check your connection and tap Try again. If it still fails, copy the message and paste it in the Claude chat.',
+      tentarDeNovo: 'Try again', copiarDeNovo: 'Copy again', baixarArquivo: 'Download the file', continuarMexendo: 'Keep editing',
+      baixado: 'File {arq} downloaded. Send it to Claude.',
+      mensagem: 'Apply these Carousel Editor changes to the carousel "{nome}" and show me the before and after.', mensagemPedidos: 'Requests the editor cannot do by itself:',
+      somado: 'Block added to the selection ({n}).', tirado: 'Block removed from the selection.', tudoSel: '{n} blocks of card {k} selected.', nadaCard: 'Nothing to select on card {k}.',
+      variosLigado: 'Multiple: each tap adds a block. Dragging on an empty spot draws a box.', imaLigado: 'Snap on: edges and centers stick to the lines.', imaDesligado: 'Snap off.',
+      rabiscoLigado: 'Draw: use your finger or the mouse. Two fingers move the view.', notaLigada: 'Note: tap a block and write on the side.', trocou: 'Now: {nome}. Tap the same spot again to pick the one behind.',
+      fundo: 'background', imagem: 'image', vidro: 'notice', texto: 'text', iguais: 'equal gaps',
+      semConta: 'To send it straight to Claude, sign in. Meanwhile, Done copies the message.',
+      anterior: 'Previous card', proximo: 'Next card', recortePerfil: 'Profile crop (3:4)',
+    },
+  };
+  const D = window.EDITOR;
+  const navLingua = String((navigator.languages && navigator.languages[0]) || navigator.language || 'pt').toLowerCase();
+  const IDIOMA = D && TEXTOS[D.idioma] ? D.idioma : navLingua.startsWith('pt') ? 'pt' : 'en';
+  const T = TEXTOS[IDIOMA];
+  const t = (chave, vars) => String(T[chave] ?? TEXTOS.pt[chave] ?? chave).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : m));
+  document.documentElement.lang = IDIOMA === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.tPlaceholder); });
+  // Os botões só de ícone ganham o nome no balão (e para quem usa leitor de tela).
+  document.querySelectorAll('[data-td]').forEach((el) => { el.dataset.dica = t(el.dataset.td); el.setAttribute('aria-label', t(el.dataset.td)); });
+  $('lista-atalhos').innerHTML = T.at.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+
+  // ---------------------------------------------------------------- ícones (traço, 24 x 24)
+  const ICO = {
+    desfazer: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11', refazer: 'm15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
+    olho: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+    ajuda: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.3', pronto: 'M5 12.5l4.5 4.5L19 7.5',
+    mover: 'M5 3l13 6-5.5 1.8L10.7 16zM13 13l5 5', mao: 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.6 0-4-1.3-5.5-3.5L3.8 13a1.4 1.4 0 0 1 2.2-1.7L8 13',
+    lupa: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21M8 10.5h5M10.5 8v5', celular: 'M7 2h10v20H7zM11 18.5h2',
+    propriedades: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4', lista: 'M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5',
+    varios: 'M3 9h9v9H3zM9 3h12v12h-3', grade: 'M4 4h16v16H4zM12 4v16M4 12h16', ima: 'M6 3v8a6 6 0 0 0 12 0V3M6 7h4M14 7h4M10 3v8a2 2 0 0 0 4 0V3',
+    rabisco: 'M4 20c3-1 4-4 7-4s3 3 6 2M14.5 4.5l5 5L10 19H5v-5z', lixo: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+    nota: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5', menos: 'M5 12h14', mais: 'M12 5v14M5 12h14', tudo: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+    inverter: 'M12 3v18M9 7 4 12l5 5zM15 7l5 5-5 5z', voltar: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5', detras: 'M8 8h12v12H8zM4 16V4h12',
+    cadeado: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', selecionar: 'M4 4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 8v4M9 9h6v6H9z', fechar: 'M6 6l12 12M18 6 6 18',
+    copiar: 'M9 9h11v11H9zM5 15H4V4h11v1', baixar: 'M12 4v11M7 10l5 5 5-5M5 20h14', enviar: 'M4 12 20 4l-6 16-3-7z',
+    texto: 'M5 6V4h14v2M12 4v16M9 20h6', imagem: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.5', anterior: 'M15 5l-7 7 7 7', proximo: 'M9 5l7 7-7 7',
+    centralizar: 'M12 3v4M12 17v4M3 12h4M17 12h4M8 8h8v8H8z', igualar: 'M4 7h16M4 17h16M7 4l-3 3 3 3M17 14l3 3-3 3',
+    'al-esq': 'M4 3v18M8 7h12v4H8zM8 14h7v4H8z', 'al-ch': 'M12 3v18M6 7h12v4H6zM8.5 14h7v4h-7z', 'al-dir': 'M20 3v18M4 7h12v4H4zM9 14h7v4H9z',
+    'al-topo': 'M3 4h18M7 8h4v12H7zM14 8h4v7h-4z', 'al-meio': 'M3 12h18M7 6h4v12H7zM14 8.5h4v7h-4z', 'al-base': 'M3 20h18M7 4h4v12H7zM14 9h4v7h-4z',
+    'dist-h': 'M4 4v16M20 4v16M9 8h6v8H9z', 'dist-v': 'M4 4h16M4 20h16M8 9h8v6H8z',
+  };
+  document.querySelectorAll('[data-ico]').forEach((b) => {
+    const d = ICO[b.dataset.ico];
+    if (d) b.insertAdjacentHTML('afterbegin', `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`);
+  });
+
+  // ---------------------------------------------------------------- dados
+  if (!D || !Array.isArray(D.blocos) || !Array.isArray(D.cards)) {
+    $('carregando-texto').textContent = t('semDados');
+    $('carregando').querySelector('.barrinha').hidden = true;
+    return;
+  }
+  const W = D.tela.largura, H = D.tela.altura, G = D.grade || {}, CARD = G.card || 1080;
+  const MOLDURA = G.moldura || 0, MX = (G.margem && G.margem.x) || 100, MY = (G.margem && G.margem.y) || 150;
+  const N = D.cards.length;
+  const RAD = Math.PI / 180;
+  const BL = D.blocos.map((b, i) => ({ ...b, i, px: b.caixa.x + b.caixa.w / 2, py: b.caixa.y + b.caixa.h / 2 }));
+  const POR = new Map(BL.map((b) => [b.id, b]));
+  const palavras = (s, max = 26) => { s = String(s || '').trim(); if (s.length <= max) return s; const c = s.slice(0, max); return `${c.slice(0, c.lastIndexOf(' ') > 8 ? c.lastIndexOf(' ') : max).trim()}…`; };
+  function curto(b) {
+    if (b.tipo === 'texto') return b.texto ? `“${palavras(b.texto)}”` : t('texto');
+    if (b.item && b.item.fundo) return t('fundo');
+    if (b.vidro && !b.rotulo) return t('vidro');
+    return b.rotulo || t('imagem');
+  }
+  const nomeDe = (b) => `${t('card', { n: b.card })} · ${curto(b)}`;
+  const tituloCarrossel = D.titulo || D.nome || '';
+  $('nome-carrossel').textContent = tituloCarrossel;
+  $('nome-carrossel').title = D.nome || '';
+
+  // ---------------------------------------------------------------- estado
+  const ZERO = Object.freeze({ dx: 0, dy: 0, s: 1, r: 0, f: 1 });
+  const novo = () => ({ g: {}, notas: {}, rabiscos: [], notaRabisco: '', recado: '', pedidos: {} });
+  let est = novo();
+  const geo = (id) => est.g[id] || ZERO;
+  const igualZero = (g) => Math.abs(g.dx) < 0.05 && Math.abs(g.dy) < 0.05 && Math.abs(g.s - 1) < 0.0005 && Math.abs(g.r) < 0.01 && g.f === 1;
+  const ocultos = new Set();
+  const travados = new Set(BL.filter((b) => b.travado || (b.caixa.w * b.caixa.h) / (CARD * H) > 0.6).map((b) => b.id));
+  let sel = [];
+  const ref = () => sel[sel.length - 1];
+  const removido = (id) => !!(est.pedidos[id] && est.pedidos[id].tipo === 'remover');
+
+  let passado = [], futuro = [];
+  const foto = () => ({ g: JSON.parse(JSON.stringify(est.g)), rab: est.rabiscos.map((x) => ({ p: x.p.slice() })), ped: JSON.parse(JSON.stringify(est.pedidos)) });
+  function guardar(f) { passado.push(f || foto()); if (passado.length > 120) passado.shift(); futuro = []; }
+  function voltarPara(f) { est.g = f.g; est.rabiscos = f.rab; est.pedidos = f.ped || {}; pintarTodos(); marcarRemovidos(); sujar(true, true); depoisDeMudar(); atualizarTiraDepois(true); montarPropriedades(); }
+  function desfazer() { if (!passado.length) return; futuro.push(foto()); voltarPara(passado.pop()); }
+  function refazer() { if (!futuro.length) return; passado.push(foto()); voltarPara(futuro.pop()); }
+
+  // ---------------------------------------------------------------- geometria
+  // Cada bloco gira, aumenta e espelha em volta do centro da caixa dele (px, py) e anda dx, dy, na tela real.
+  function mapa(b, g, x, y) {
+    const c = Math.cos(g.r * RAD), s = Math.sin(g.r * RAD);
+    const vx = (x - b.px) * g.s * g.f, vy = (y - b.py) * g.s;
+    return [b.px + g.dx + vx * c - vy * s, b.py + g.dy + vx * s + vy * c];
+  }
+  function inverso(b, g, x, y) {
+    const c = Math.cos(g.r * RAD), s = Math.sin(g.r * RAD);
+    const ux = x - b.px - g.dx, uy = y - b.py - g.dy;
+    return [b.px + (ux * c + uy * s) / (g.s * g.f), b.py + (-ux * s + uy * c) / g.s];
+  }
+  function cantos(b, g = geo(b.id)) { const { x, y, w, h } = b.caixa; return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([a, c]) => mapa(b, g, a, c)); }
+  function caixaDe(b, g = geo(b.id)) {
+    const p = cantos(b, g);
+    const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+    return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+  }
+  const uniao = (cs) => cs.reduce((a, c) => ({ x0: Math.min(a.x0, c.x0), y0: Math.min(a.y0, c.y0), x1: Math.max(a.x1, c.x1), y1: Math.max(a.y1, c.y1) }), { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+  const cardDeX = (x) => Math.min(Math.max(Math.floor(x / CARD), 0), N - 1);
+  const segura = (k) => ({ x0: k * CARD + MX, x1: (k + 1) * CARD - MX, y0: MY, y1: H - MY });
+  function compor(b, g0, P, a, k, espelha, tr) {
+    const cx = b.px + g0.dx, cy = b.py + g0.dy;
+    let vx = cx - P[0];
+    const vy = cy - P[1];
+    let r = g0.r, f = g0.f;
+    if (espelha) { vx = -vx; r = -r; f = -f; }
+    const c = Math.cos(a * RAD), s = Math.sin(a * RAD);
+    const nx = P[0] + (vx * c - vy * s) * k + tr[0], ny = P[1] + (vx * s + vy * c) * k + tr[1];
+    return { dx: nx - b.px, dy: ny - b.py, s: Math.min(20, Math.max(0.05, g0.s * k)), r: normal(r + a), f };
+  }
+  const normal = (g) => { g = (((g + 180) % 360) + 360) % 360 - 180; return Math.abs(g) < 0.01 ? 0 : g; };
+
+  // ---------------------------------------------------------------- a tela (DOM)
+  const mesa = $('mesa'), tela = $('tela'), app = $('app');
+  tela.style.width = W + 'px'; tela.style.height = H + 'px';
+  const imgsBase = D.cards.map((c, k) => {
+    const im = new Image();
+    im.decoding = 'async'; im.alt = t('card', { n: k + 1 }); im.className = 'base';
+    Object.assign(im.style, { left: k * CARD + 'px', top: '0px', width: CARD + 'px', height: H + 'px' });
+    im.src = c.base;
+    tela.appendChild(im);
+    return im;
+  });
+  const els = new Map();
+  BL.forEach((b) => {
+    const im = new Image();
+    im.decoding = 'async'; im.alt = nomeDe(b); im.className = 'bloco';
+    Object.assign(im.style, { left: b.img.x + 'px', top: b.img.y + 'px', width: b.img.w + 'px', height: b.img.h + 'px', transformOrigin: `${b.px - b.img.x}px ${b.py - b.img.y}px` });
+    im.src = b.img.src;
+    tela.appendChild(im);
+    els.set(b.id, im);
+  });
+  function pintar(id) {
+    const g = geo(id), el = els.get(id);
+    el.style.transform = igualZero(g) ? '' : `translate(${g.dx}px,${g.dy}px) rotate(${g.r}deg) scale(${g.s * g.f},${g.s})`;
+  }
+  function pintarTodos() { BL.forEach((b) => pintar(b.id)); }
+  function marcarRemovidos() { BL.forEach((b) => els.get(b.id).classList.toggle('removido', removido(b.id))); }
+  let faixa = '';
+  function recortar() {
+    const a = cardDeX((-cam.x) / cam.s) - 1, z = cardDeX((mesaW - cam.x) / cam.s) + 1;
+    const f = `${a}:${z}`;
+    if (f === faixa) return;
+    faixa = f;
+    imgsBase.forEach((im, k) => im.classList.toggle('fora', k < a || k > z));
+    BL.forEach((b) => { const k = b.card - 1; els.get(b.id).classList.toggle('fora', k < a - 1 || k > z + 1); });
+  }
+
+  // ---------------------------------------------------------------- câmera
+  let cam = { s: 0.5, x: 0, y: 0 }, mesaW = 1, mesaH = 1, mesaL = 0, mesaT = 0, dpr = 1;
+  let camSuja = true;
+  const minS = () => Math.min((mesaW - 24) / W, (mesaH - 24) / H) * 0.9;
+  function limitarCam() {
+    const lw = W * cam.s, lh = H * cam.s, folga = 120;
+    cam.x = lw + 2 * folga < mesaW ? (mesaW - lw) / 2 : Math.min(folga, Math.max(mesaW - lw - folga, cam.x));
+    cam.y = lh + 2 * folga < mesaH ? (mesaH - lh) / 2 : Math.min(folga, Math.max(mesaH - lh - folga, cam.y));
+  }
+  function mudarCam() { camSuja = true; sujar(true, true); }
+  const paraTela = (x, y) => [x * cam.s + cam.x, y * cam.s + cam.y];
+  const paraMundo = (sx, sy) => [(sx - cam.x) / cam.s, (sy - cam.y) / cam.s];
+  function zoomEm(fator, sx, sy) {
+    const ns = Math.min(3, Math.max(minS(), cam.s * fator));
+    cam.x = sx - (sx - cam.x) * (ns / cam.s); cam.y = sy - (sy - cam.y) * (ns / cam.s); cam.s = ns;
+    limitarCam(); mudarCam();
+  }
+  let animCam = null;
+  function irPara(alvo, ms = 260) {
+    if (animCam) cancelAnimationFrame(animCam);
+    const ini = { ...cam }, t0 = performance.now();
+    const reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tela.classList.add('movendo');
+    const passo = (tm) => {
+      const u = reduz ? 1 : Math.min(1, (tm - t0) / ms), e = 1 - (1 - u) ** 3;
+      cam.s = ini.s + (alvo.s - ini.s) * e; cam.x = ini.x + (alvo.x - ini.x) * e; cam.y = ini.y + (alvo.y - ini.y) * e;
+      mudarCam();
+      if (u < 1) animCam = requestAnimationFrame(passo); else { animCam = null; tela.classList.remove('movendo'); limitarCam(); mudarCam(); depoisDaCamera(); }
+    };
+    animCam = requestAnimationFrame(passo);
+  }
+  const escalaCard = () => Math.min((mesaH - 16) / H, (mesaW - 16) / CARD, 3);
+  const alvoCard = (k) => { const s = escalaCard(); return { s, x: mesaW / 2 - (k * CARD + CARD / 2) * s, y: mesaH / 2 - (H / 2) * s }; };
+  function verCard(k, ms) { irPara(alvoCard(k), ms); }
+  function verTudo() { const s = minS() / 0.9; irPara({ s, x: (mesaW - W * s) / 2, y: (mesaH - H * s) / 2 }); }
+  // Mede a mesa. Quando ela muda de tamanho (abrir as propriedades, girar o tablet), o ponto do meio continua no meio.
+  function medir() {
+    const r = mesa.getBoundingClientRect();
+    const novoW = Math.max(1, r.width), novoH = Math.max(1, r.height);
+    if (mesaW > 1) { cam.x += (novoW - mesaW) / 2; cam.y += (novoH - mesaH) / 2; }
+    mesaW = novoW; mesaH = novoH; mesaL = r.left; mesaT = r.top;
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    for (const c of [$('tinta'), $('guias')]) { c.width = Math.round(mesaW * dpr); c.height = Math.round(mesaH * dpr); c.style.width = mesaW + 'px'; c.style.height = mesaH + 'px'; }
+    lerCores();
+  }
+
+  // ---------------------------------------------------------------- o quadro (um requestAnimationFrame)
+  let pedido = false, sujaTinta = true, sujasGuias = true, gestoPendente = false, camposSujos = false;
+  function sujar(tinta, guias) { if (tinta) sujaTinta = true; if (guias) sujasGuias = true; agendar(); }
+  function agendar() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
+  function quadro() {
+    pedido = false;
+    if (gestoPendente) { gestoPendente = false; andarGesto(); }
+    if (rodaPendente) aplicarRoda();
+    if (camSuja) { camSuja = false; tela.style.transform = `translate3d(${cam.x}px,${cam.y}px,0) scale(${cam.s})`; recortar(); }
+    if (sujaTinta) { sujaTinta = false; desenharTinta(); }
+    if (sujasGuias) { sujasGuias = false; desenharGuias(); }
+    if (camposSujos) { camposSujos = false; atualizarCampos(); }
+  }
+
+  const cores = {};
+  function lerCores() {
+    const cs = getComputedStyle(document.documentElement);
+    for (const k of ['sel', 'ref', 'alerta', 'perigo', 'grade', 'guia', 'rabisco', 'painel', 'texto', 'linha']) cores[k] = cs.getPropertyValue('--' + k).trim();
+  }
+  if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lerCores(); sujar(true, true); }); } catch (e) { /* navegador antigo */ } }
+  new MutationObserver(() => { lerCores(); sujar(true, true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------------------------------------------------------------- rabisco (canvas próprio)
+  const tinta = $('tinta').getContext('2d');
+  const LARG_TRACO = 9;
+  function tracar(ctx, p, de) {
+    ctx.beginPath();
+    for (let i = de; i < p.length; i += 2) { const [x, y] = paraTela(p[i], p[i + 1]); if (i === de) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    if (p.length === 2) { const [x, y] = paraTela(p[0], p[1]); ctx.lineTo(x + 0.1, y); }
+    ctx.stroke();
+  }
+  function prepTinta() {
+    tinta.setTransform(dpr, 0, 0, dpr, 0, 0);
+    tinta.lineCap = 'round'; tinta.lineJoin = 'round'; tinta.strokeStyle = cores.rabisco || '#ff2a1f';
+    tinta.lineWidth = Math.max(2, LARG_TRACO * cam.s);
+  }
+  function desenharTinta() {
+    tinta.setTransform(1, 0, 0, 1, 0, 0);
+    tinta.clearRect(0, 0, tinta.canvas.width, tinta.canvas.height);
+    if (!est.rabiscos.length) return;
+    prepTinta();
+    est.rabiscos.forEach((x) => tracar(tinta, x.p, 0));
+  }
+
+  // ---------------------------------------------------------------- guias, seleção, grade, cadeados, avisos e medidas (um canvas)
+  const guias = $('guias').getContext('2d');
+  let alcas = [], baloes = [], cadeados = [], linhasIma = [], medidas = [], marquee = null, angulo = null;
+  function caixaSel() {
+    if (!sel.length) return null;
+    if (sel.length === 1) { const b = POR.get(sel[0]); return { cantos: cantos(b), unico: b }; }
+    const u = uniao(sel.map((id) => caixaDe(POR.get(id))));
+    return { cantos: [[u.x0, u.y0], [u.x1, u.y0], [u.x1, u.y1], [u.x0, u.y1]], u };
+  }
+  function centroSel() {
+    if (sel.length === 1) { const b = POR.get(sel[0]), g = geo(b.id); return [b.px + g.dx, b.py + g.dy]; }
+    const u = uniao(sel.map((id) => caixaDe(POR.get(id))));
+    return [(u.x0 + u.x1) / 2, (u.y0 + u.y1) / 2];
+  }
+  function poligono(ctx, pts) { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); }
+  const retangulo = (c, x, y, w, h, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
+  function etiqueta(c, txt, x, y, cor) {
+    c.font = '600 11px system-ui, sans-serif';
+    const w = c.measureText(txt).width + 10;
+    c.fillStyle = cor; retangulo(c, x - w / 2, y - 9, w, 18, 4); c.fill();
+    c.fillStyle = '#fff'; c.fillText(txt, x - w / 2 + 5, y + 4);
+  }
+  function desenharGuias() {
+    const c = guias;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (vendoAntes) return;
+    if (gradeLigada) {
+      const a = Math.max(0, cardDeX(-cam.x / cam.s)), z = Math.min(N - 1, cardDeX((mesaW - cam.x) / cam.s));
+      for (let k = a; k <= z; k++) {
+        const x0 = k * CARD;
+        c.strokeStyle = cores.grade; c.setLineDash([]); c.globalAlpha = 0.95;
+        const [ax, ay] = paraTela(x0, 0), [bx, by] = paraTela(x0 + CARD, H);
+        c.lineWidth = 2; c.strokeRect(ax, ay, bx - ax, by - ay); c.lineWidth = 1;
+        if (MOLDURA) { const [mx, my] = paraTela(x0 + MOLDURA, MOLDURA), [nx, ny] = paraTela(x0 + CARD - MOLDURA, H - MOLDURA); c.globalAlpha = 0.45; c.strokeRect(mx, my, nx - mx, ny - my); }
+        const sg = segura(k), [sx, sy] = paraTela(sg.x0, sg.y0), [tx, ty] = paraTela(sg.x1, sg.y1);
+        c.globalAlpha = 0.9; c.setLineDash([6, 5]); c.strokeRect(sx, sy, tx - sx, ty - sy);
+        c.setLineDash([2, 4]); c.globalAlpha = 0.8;
+        const [cx] = paraTela(x0 + CARD / 2, 0), [, cy] = paraTela(0, H / 2);
+        c.beginPath(); c.moveTo(cx, ay); c.lineTo(cx, by); c.moveTo(ax, cy); c.lineTo(bx, cy); c.stroke();
+        c.setLineDash([]); c.globalAlpha = 1;
+        if (cam.s > 0.12) { c.fillStyle = cores.grade; c.font = '600 12px system-ui, sans-serif'; c.fillText(t('card', { n: k + 1 }), ax + 6, ay - 6 > 12 ? ay - 6 : ay + 16); }
+      }
+    }
+    // Os pedidos de remover: o lugar do bloco fica marcado.
+    for (const id in est.pedidos) {
+      if (!removido(id) || ocultos.has(id)) continue;
+      const pts = cantos(POR.get(id)).map(([x, y]) => paraTela(x, y));
+      c.strokeStyle = cores.perigo; c.lineWidth = 2; c.setLineDash([6, 4]); poligono(c, pts); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[2][0], pts[2][1]); c.moveTo(pts[1][0], pts[1][1]); c.lineTo(pts[3][0], pts[3][1]); c.globalAlpha = 0.5; c.stroke(); c.globalAlpha = 1;
+      etiqueta(c, t('pedRemover'), (pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2, cores.perigo);
+    }
+    if (avisos.size) {
+      c.strokeStyle = cores.alerta; c.lineWidth = 2.5; c.setLineDash([7, 4]);
+      for (const id of avisos.keys()) { if (ocultos.has(id)) continue; poligono(c, cantos(POR.get(id)).map(([x, y]) => paraTela(x, y))); c.stroke(); }
+      c.setLineDash([]);
+    }
+    c.fillStyle = cores.ref;
+    for (const id in est.g) {
+      if (sel.includes(id) || igualZero(est.g[id]) || ocultos.has(id) || avisos.has(id)) continue;
+      const u = caixaDe(POR.get(id)), [x, y] = paraTela(u.x0, u.y0);
+      c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill();
+    }
+    // Cadeados: um só por card, pequeno, no canto de cima à esquerda (dentro da moldura), longe da arte. Com mais de um
+    // travado no card, o cadeado leva o número e abre a lista de camadas.
+    cadeados = [];
+    const travPorCard = new Map();
+    for (const id of travados) {
+      if (ocultos.has(id)) continue;
+      const k = POR.get(id).card - 1;
+      if (!travPorCard.has(k)) travPorCard.set(k, []);
+      travPorCard.get(k).push(id);
+    }
+    for (const [k, ids] of travPorCard) {
+      const [cx0, cy0] = paraTela(k * CARD + MOLDURA, MOLDURA), [cx1] = paraTela((k + 1) * CARD, 0);
+      if (cx1 < 0 || cx0 > mesaW) continue;
+      const x = cx0 + 16, y = cy0 + 16, num = ids.length > 1 ? String(ids.length) : '';
+      c.font = '700 11px system-ui, sans-serif';
+      const w = 24 + (num ? c.measureText(num).width + 6 : 0);
+      c.globalAlpha = 0.9; c.fillStyle = cores.painel; c.strokeStyle = cores.linha; c.lineWidth = 1;
+      retangulo(c, x - 12, y - 12, w, 24, 12); c.fill(); c.stroke(); c.globalAlpha = 1;
+      c.strokeStyle = cores.texto; c.lineWidth = 1.5;
+      retangulo(c, x - 4.5, y - 1, 9, 7, 1.5); c.stroke();
+      c.beginPath(); c.arc(x, y - 1.5, 2.8, Math.PI, 0); c.stroke();
+      if (num) { c.fillStyle = cores.texto; c.fillText(num, x + 9, y + 4); }
+      cadeados.push({ ids, k, x: x - 12 + w / 2, y });
+    }
+    baloes = [];
+    c.font = '12.5px system-ui, sans-serif';
+    for (const id in est.notas) {
+      const tx = (est.notas[id] || '').trim();
+      if (!tx || ocultos.has(id) || (sel.length === 1 && sel[0] === id)) continue;
+      const u = caixaDe(POR.get(id)), [x, y] = paraTela((u.x0 + u.x1) / 2, u.y0);
+      const txt = tx.length > 42 ? tx.slice(0, 40) + '…' : tx, w = Math.min(260, c.measureText(txt).width + 18), h = 26;
+      const bx = Math.min(Math.max(x - w / 2, 4), mesaW - w - 4), by = Math.min(Math.max(y - h - 10, 4), mesaH - h - 4);
+      c.fillStyle = cores.painel; c.strokeStyle = cores.ref; c.lineWidth = 1.5;
+      retangulo(c, bx, by, w, h, 8); c.fill(); c.stroke();
+      c.fillStyle = cores.texto; c.fillText(txt, bx + 9, by + 17, w - 18);
+      baloes.push({ id, x: bx, y: by, w, h });
+    }
+    alcas = [];
+    if (sel.length) {
+      for (const id of sel) {
+        const pts = cantos(POR.get(id)).map(([x, y]) => paraTela(x, y));
+        c.lineWidth = id === ref() && sel.length > 1 ? 2.5 : 1.5;
+        c.strokeStyle = id === ref() && sel.length > 1 ? cores.ref : cores.sel;
+        c.setLineDash(sel.length > 1 ? [5, 4] : []); poligono(c, pts); c.stroke();
+      }
+      c.setLineDash([]);
+      const cs = caixaSel(), pts = cs.cantos.map(([x, y]) => paraTela(x, y));
+      if (sel.length > 1) { c.strokeStyle = cores.sel; c.lineWidth = 1.5; poligono(c, pts); c.stroke(); }
+      if (ferramenta === 'mover') {
+        const meioTopo = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+        const lado = [pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]], comp = Math.hypot(lado[0], lado[1]) || 1;
+        const normalCima = [lado[1] / comp, -lado[0] / comp];
+        const giro = [meioTopo[0] + normalCima[0] * 30, meioTopo[1] + normalCima[1] * 30];
+        c.strokeStyle = cores.sel; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(meioTopo[0], meioTopo[1]); c.lineTo(giro[0], giro[1]); c.stroke();
+        const bolinha = (x, y, r, cheia) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = cheia ? cores.sel : '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = cores.sel; c.stroke(); };
+        pts.forEach(([x, y], i) => { bolinha(x, y, 6.5, false); alcas.push({ tipo: 'escala', x, y, canto: i }); });
+        bolinha(giro[0], giro[1], 8, true);
+        c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.arc(giro[0], giro[1], 3.6, -0.4, 4.2); c.stroke();
+        alcas.push({ tipo: 'giro', x: giro[0], y: giro[1] });
+      }
+    }
+    if (linhasIma.length) {
+      c.strokeStyle = cores.guia; c.lineWidth = 1.5; c.setLineDash([]);
+      c.beginPath();
+      for (const l of linhasIma) {
+        if (l.x !== undefined) { const [x, y0] = paraTela(l.x, l.a), [, y1] = paraTela(l.x, l.b); c.moveTo(x, y0); c.lineTo(x, y1); }
+        else { const [x0, y] = paraTela(l.a, l.y), [x1] = paraTela(l.b, l.y); c.moveTo(x0, y); c.lineTo(x1, y); }
+      }
+      c.stroke();
+    }
+    // As medidas: a distância até a margem ou o vizinho mais perto, e "espaços iguais" quando os vãos batem.
+    for (const m of medidas) {
+      const [x0, y0] = paraTela(m.x0, m.y0), [x1, y1] = paraTela(m.x1, m.y1);
+      c.strokeStyle = m.igual ? cores.guia : cores.sel; c.lineWidth = 1; c.setLineDash([3, 3]);
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.setLineDash([]);
+      if (Math.hypot(x1 - x0, y1 - y0) > 18) etiqueta(c, m.igual ? `${Math.round(m.d)} =` : `${Math.round(m.d)}`, (x0 + x1) / 2, (y0 + y1) / 2, m.igual ? cores.guia : cores.sel);
+    }
+    if (marquee) {
+      const [x0, y0] = paraTela(Math.min(marquee.a[0], marquee.b[0]), Math.min(marquee.a[1], marquee.b[1]));
+      const [x1, y1] = paraTela(Math.max(marquee.a[0], marquee.b[0]), Math.max(marquee.a[1], marquee.b[1]));
+      c.fillStyle = cores.sel; c.globalAlpha = 0.12; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.globalAlpha = 1;
+      c.strokeStyle = cores.sel; c.lineWidth = 1; c.setLineDash([4, 3]); c.strokeRect(x0, y0, x1 - x0, y1 - y0); c.setLineDash([]);
+    }
+    if (angulo !== null && sel.length) {
+      const [x, y] = paraTela(...centroSel());
+      etiqueta(c, `${Math.round(angulo)}°`, x, y, cores.sel);
+    }
+  }
+
+  // ---------------------------------------------------------------- achar o bloco sob o dedo
+  const alfas = new Map();
+  function alfaDe(b) {
+    if (alfas.has(b.id)) return alfas.get(b.id);
+    const im = els.get(b.id);
+    if (!im.complete || !im.naturalWidth) return undefined;
+    let r = null;
+    try {
+      const k = Math.min(1, 220 / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(im, 0, 0, w, h);
+      const d = cx.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+      for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+      r = { w, h, a };
+    } catch (e) { r = null; }
+    alfas.set(b.id, r);
+    return r;
+  }
+  function tocaNoBloco(b, x, y, folga) {
+    const g = geo(b.id);
+    const u = caixaDe(b, g);
+    if (x < u.x0 - folga || x > u.x1 + folga || y < u.y0 - folga || y > u.y1 + folga) return false;
+    const [qx, qy] = inverso(b, g, x, y), f = folga / g.s;
+    const { x: cx, y: cy, w: cw, h: ch } = b.caixa;
+    if (qx < cx - f || qx > cx + cw + f || qy < cy - f || qy > cy + ch + f) return false;
+    if (b.tipo !== 'item') return true;
+    const al = alfaDe(b);
+    if (!al) return true;
+    const ix = (qx - b.img.x) / b.img.w * al.w, iy = (qy - b.img.y) / b.img.h * al.h, ri = Math.max(1, f / b.img.w * al.w);
+    for (const [ox, oy] of [[0, 0], [ri, 0], [-ri, 0], [0, ri], [0, -ri], [ri * 0.7, ri * 0.7], [-ri * 0.7, -ri * 0.7], [ri * 0.7, -ri * 0.7], [-ri * 0.7, ri * 0.7]]) {
+      const px = Math.round(ix + ox), py = Math.round(iy + oy);
+      if (px >= 0 && py >= 0 && px < al.w && py < al.h && al.a[py * al.w + px] > 40) return true;
+    }
+    return false;
+  }
+  const areaDe = (b) => { const g = geo(b.id); return b.caixa.w * b.caixa.h * g.s * g.s; };
+  // Todos os blocos sob o ponto, do menor para o maior (o toque pega o menor; tocar de novo pega o de trás).
+  function candidatos(x, y, toque) {
+    const folga = (toque ? 10 : 5) / cam.s;
+    const r = [];
+    for (let i = BL.length - 1; i >= 0; i--) {
+      const b = BL[i];
+      if (ocultos.has(b.id) || travados.has(b.id)) continue;
+      if (removido(b.id) ? !(tocaNoBloco({ ...b, tipo: 'texto' }, x, y, folga)) : !tocaNoBloco(b, x, y, folga)) continue;
+      r.push(b);
+    }
+    return r.sort((a, b) => areaDe(a) - areaDe(b) || b.i - a.i).map((b) => b.id);
+  }
+  function dentroDaSelecao(x, y) {
+    const cs = caixaSel();
+    if (!cs) return false;
+    if (cs.unico) { const b = cs.unico, g = geo(b.id), [qx, qy] = inverso(b, g, x, y); return qx >= b.caixa.x && qx <= b.caixa.x + b.caixa.w && qy >= b.caixa.y && qy <= b.caixa.y + b.caixa.h; }
+    return x >= cs.u.x0 && x <= cs.u.x1 && y >= cs.u.y0 && y <= cs.u.y1;
+  }
+
+  // ---------------------------------------------------------------- ímã e medidas
+  function alvosDoIma(exceto) {
+    const cent = centroSel(), k0 = cardDeX(cent[0]);
+    const xs = [], ys = [0, MOLDURA, MY, H / 2, H - MY, H - MOLDURA, H].map((v) => ({ v, a: 0, b: H }));
+    for (let k = Math.max(0, k0 - 1); k <= Math.min(N - 1, k0 + 1); k++) {
+      const x0 = k * CARD;
+      for (const v of [x0, x0 + MOLDURA, x0 + MX, x0 + CARD / 2, x0 + CARD - MX, x0 + CARD - MOLDURA, x0 + CARD]) xs.push({ v, a: 0, b: H });
+    }
+    const vizinhos = [];
+    BL.forEach((b) => {
+      if (exceto.has(b.id) || ocultos.has(b.id) || Math.abs(b.card - 1 - k0) > 1 || travados.has(b.id) || removido(b.id)) return;
+      const u = caixaDe(b);
+      for (const v of [u.x0, (u.x0 + u.x1) / 2, u.x1]) xs.push({ v, a: u.y0, b: u.y1 });
+      for (const v of [u.y0, (u.y0 + u.y1) / 2, u.y1]) ys.push({ v, a: u.x0, b: u.x1 });
+      if (b.card - 1 === k0) vizinhos.push(u);
+    });
+    return { xs, ys, vizinhos, k0 };
+  }
+  function encaixe(bordas, alvos, lim) {
+    let melhor = null;
+    for (const e of bordas) for (const a of alvos) { const d = a.v - e; if (Math.abs(d) <= lim && (!melhor || Math.abs(d) < Math.abs(melhor.d))) melhor = { d, t: a }; }
+    return melhor;
+  }
+  // A distância do que se move até o vizinho (ou a margem) mais perto em cada eixo. Vãos iguais dos dois lados ganham "=".
+  function medir_(u, al) {
+    const s = segura(al.k0), r = [];
+    const meioY = (u.y0 + u.y1) / 2, meioX = (u.x0 + u.x1) / 2;
+    let esq = { d: u.x0 - s.x0, x: s.x0 }, dir = { d: s.x1 - u.x1, x: s.x1 }, cima = { d: u.y0 - s.y0, y: s.y0 }, baixo = { d: s.y1 - u.y1, y: s.y1 };
+    for (const v of al.vizinhos) {
+      const cruzaY = v.y0 < u.y1 && v.y1 > u.y0, cruzaX = v.x0 < u.x1 && v.x1 > u.x0;
+      if (cruzaY && v.x1 <= u.x0 && u.x0 - v.x1 < esq.d) esq = { d: u.x0 - v.x1, x: v.x1 };
+      if (cruzaY && v.x0 >= u.x1 && v.x0 - u.x1 < dir.d) dir = { d: v.x0 - u.x1, x: v.x0 };
+      if (cruzaX && v.y1 <= u.y0 && u.y0 - v.y1 < cima.d) cima = { d: u.y0 - v.y1, y: v.y1 };
+      if (cruzaX && v.y0 >= u.y1 && v.y0 - u.y1 < baixo.d) baixo = { d: v.y0 - u.y1, y: v.y0 };
+    }
+    const iguaisH = esq.d > 0 && Math.abs(esq.d - dir.d) <= 1, iguaisV = cima.d > 0 && Math.abs(cima.d - baixo.d) <= 1;
+    const h = iguaisH ? [esq, dir] : [esq.d >= 0 && esq.d <= dir.d ? esq : dir.d >= 0 ? dir : esq];
+    for (const m of h) if (m.d >= 0) r.push(m === esq || m.x < u.x0 ? { x0: m.x, y0: meioY, x1: u.x0, y1: meioY, d: m.d, igual: iguaisH } : { x0: u.x1, y0: meioY, x1: m.x, y1: meioY, d: m.d, igual: iguaisH });
+    const v = iguaisV ? [cima, baixo] : [cima.d >= 0 && cima.d <= baixo.d ? cima : baixo.d >= 0 ? baixo : cima];
+    for (const m of v) if (m.d >= 0) r.push(m === cima || m.y < u.y0 ? { x0: meioX, y0: m.y, x1: meioX, y1: u.y0, d: m.d, igual: iguaisV } : { x0: meioX, y0: u.y1, x1: meioX, y1: m.y, d: m.d, igual: iguaisV });
+    return r;
+  }
+
+  // ---------------------------------------------------------------- avisos de que piorou
+  const avisos = new Map();
+  function problemasDe(b, comGeo) {
+    const g = comGeo ? geo(b.id) : ZERO, u = caixaDe(b, g), k = cardDeX((u.x0 + u.x1) / 2), s = segura(k);
+    const fora = u.x0 < s.x0 - 2 || u.x1 > s.x1 + 2 || u.y0 < s.y0 - 2 || u.y1 > s.y1 + 2;
+    let cobre = null;
+    const area = Math.max(1, (u.x1 - u.x0) * (u.y1 - u.y0));
+    for (let i = b.i + 1; i < BL.length; i++) {
+      const o = BL[i];
+      if (ocultos.has(o.id) || (o.item && o.item.fundo) || (comGeo && removido(o.id))) continue;
+      const v = caixaDe(o, comGeo ? geo(o.id) : ZERO);
+      const ix = Math.min(u.x1, v.x1) - Math.max(u.x0, v.x0), iy = Math.min(u.y1, v.y1) - Math.max(u.y0, v.y0);
+      if (ix > 0 && iy > 0 && (ix * iy) / area > 0.3) { cobre = o; break; }
+    }
+    return { fora, cobre };
+  }
+  const noComeco = new Map(BL.filter((b) => b.tipo === 'texto').map((b) => [b.id, problemasDe(b, false)]));
+  const comAspas = (b) => (b.texto ? `“${palavras(b.texto, 18)}”` : t('texto'));
+  function conferirAvisos() {
+    avisos.clear();
+    BL.forEach((b) => {
+      if (b.tipo !== 'texto' || ocultos.has(b.id) || removido(b.id)) return;
+      const p = problemasDe(b, true), a = noComeco.get(b.id);
+      if (p.cobre && !(a.cobre && a.cobre.id === p.cobre.id)) avisos.set(b.id, t('avisoCoberto', { nome: comAspas(b), outro: curto(p.cobre) }));
+      else if (p.fora && !a.fora) avisos.set(b.id, t('avisoFora', { nome: comAspas(b) }));
+    });
+  }
+
+  // ---------------------------------------------------------------- ferramentas
+  let ferramenta = 'mover', espacoMao = false;
+  function escolherFerramenta(f) {
+    ferramenta = f;
+    document.querySelectorAll('.ferr').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    mesa.classList.toggle('rabiscando', f === 'rabisco'); mesa.classList.toggle('zoom', f === 'zoom'); mesa.classList.toggle('notando', f === 'nota');
+    mesa.classList.toggle('mao', f === 'mover' || f === 'mao');
+    if (f === 'rabisco') { sel = []; mudouSelecao(); avisar(t('rabiscoLigado')); }
+    if (f === 'nota') avisar(t('notaLigada'));
+    mostrarOpcoes();
+    sujar(false, true);
+  }
+  document.querySelectorAll('.ferr').forEach((b) => { b.onclick = () => escolherFerramenta(b.dataset.f); });
+
+  // ---------------------------------------------------------------- gestos
+  const ponteiros = new Map();
+  let gesto = null, inercia = null, modoVarios = false, gradeLigada = false, imaLigado = true, alt = false, shift = false, vendoAntes = false;
+  let ultimoToque = null, toqueVazio = null, camAntesDoZoom = null;
+  const avisouTravado = new Set();
+  const LONGO = 450;
+  function pos(ev) { return [ev.clientX - mesaL, ev.clientY - mesaT]; }
+  function inicioTransformacao(tipo, extra) {
+    const ini = new Map(sel.map((id) => [id, { ...geo(id) }]));
+    sel.forEach((id) => els.get(id).classList.add('movendo'));
+    gesto = { tipo, ini, antes: foto(), mexeu: false, centro: centroSel(), u0: uniao(sel.map((id) => caixaDe(POR.get(id)))), alvos: imaLigado ? alvosDoIma(new Set(sel)) : null, ...extra };
+  }
+  function comecarPan(sx, sy, extra) {
+    gesto = { tipo: 'pan', ux: sx, uy: sy, t: performance.now(), vx: 0, vy: 0, s0: [sx, sy], mexeu: false, ...extra };
+    mesa.classList.add('arrastando'); tela.classList.add('movendo');
+  }
+  mesa.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button > 0 && ev.pointerType === 'mouse') return;
+    if (inercia) { cancelAnimationFrame(inercia); inercia = null; }
+    if (animCam) { cancelAnimationFrame(animCam); animCam = null; tela.classList.remove('movendo'); }
+    mesa.focus({ preventScroll: true });
+    try { mesa.setPointerCapture(ev.pointerId); } catch (e) { /* já capturado */ }
+    const [sx, sy] = pos(ev);
+    ponteiros.set(ev.pointerId, { x: sx, y: sy });
+    alt = ev.altKey;
+    if (ponteiros.size === 2) { comecarPinca(); return; }
+    if (ponteiros.size > 2) return;
+    const [wx, wy] = paraMundo(sx, sy);
+    const toque = ev.pointerType !== 'mouse';
+    if (espacoMao || ferramenta === 'mao') { comecarPan(sx, sy, { soAndar: true }); return; }
+    if (ferramenta === 'zoom') { comecarPan(sx, sy, { zoom: true, fora: ev.altKey }); return; }
+    if (ferramenta === 'rabisco') {
+      const antes = foto();
+      est.rabiscos.push({ p: [Math.round(wx), Math.round(wy)] });
+      gesto = { tipo: 'traco', antes, ult: [sx, sy] };
+      prepTinta(); tracar(tinta, est.rabiscos[est.rabiscos.length - 1].p, 0);
+      return;
+    }
+    const raio = toque ? 24 : 14;
+    const alca = ferramenta === 'mover' && alcas.find((a) => Math.hypot(a.x - sx, a.y - sy) <= raio);
+    if (alca && sel.length) {
+      const P = centroSel(), [ps, qs] = paraTela(P[0], P[1]);
+      if (alca.tipo === 'giro') { inicioTransformacao('giro', { P, a0: Math.atan2(sy - qs, sx - ps) }); angulo = sel.length === 1 ? geo(sel[0]).r : 0; }
+      else inicioTransformacao('escala', { P, d0: Math.max(4, Math.hypot(sx - ps, sy - qs)) });
+      return;
+    }
+    const cadeado = cadeados.find((c) => Math.hypot(c.x - sx, c.y - sy) <= (toque ? 22 : 16));
+    if (cadeado) {
+      if (cadeado.ids.length === 1) {
+        const id = cadeado.ids[0];
+        travados.delete(id);
+        sel = [id]; mudouSelecao();
+        avisar(t('destravado', { nome: curto(POR.get(id)) }));
+      } else {
+        // Vários travados no card: abre a lista de camadas dele, onde cada um destrava no próprio cadeado.
+        mudarCardAtual(cadeado.k);
+        if (!lateralAberta()) abrirLateral(true); else montarCamadas();
+        avisar(t('travadosLista', { n: cadeado.ids.length }));
+      }
+      gesto = { tipo: 'nada' };
+      return;
+    }
+    const balao = baloes.find((b) => sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h);
+    if (balao) { sel = [balao.id]; mudouSelecao(); focarNota(); gesto = { tipo: 'nada' }; return; }
+    const lista = candidatos(wx, wy, toque);
+    const id = lista[0] || null;
+    if (ferramenta === 'nota') {
+      if (id) { sel = [id]; mudouSelecao(); focarNota(); gesto = { tipo: 'nada' }; } else comecarPan(sx, sy, {});
+      return;
+    }
+    const multi = ev.shiftKey || ev.ctrlKey || ev.metaKey || modoVarios;
+    const pertoDoUltimo = !!ultimoToque && Math.hypot(sx - ultimoToque.sx, sy - ultimoToque.sy) < 24;
+    const naSelecao = sel.length === 1 ? lista.includes(sel[0]) && (id === sel[0] || pertoDoUltimo) : sel.some((x) => lista.includes(x));
+    if (!multi && sel.length && (naSelecao || (!id && dentroDaSelecao(wx, wy)))) {
+      inicioTransformacao('mover', { s0: [sx, sy], lista, soEle: sel.length > 1 && id ? id : null });
+      if (toque && id) armarLongo(id);
+      return;
+    }
+    if (id) {
+      if (multi) {
+        if (sel.includes(id)) sel = sel.filter((x) => x !== id); else sel.push(id);
+        mudouSelecao();
+        if (sel.includes(id)) inicioTransformacao('mover', { s0: [sx, sy], lista }); else gesto = { tipo: 'nada' };
+      } else {
+        const antesSel = sel.slice();
+        sel = [id]; mudouSelecao();
+        inicioTransformacao('mover', { s0: [sx, sy], lista, novo: true });
+        if (toque) armarLongo(id, antesSel);
+      }
+      return;
+    }
+    if (ev.shiftKey || modoVarios) { gesto = { tipo: 'caixa', base: sel.slice() }; marquee = { a: [wx, wy], b: [wx, wy] }; return; }
+    const travadoSob = BL.slice().reverse().find((b) => travados.has(b.id) && !ocultos.has(b.id) && !(b.item && b.item.fundo) && !avisouTravado.has(b.id) && tocaNoBloco(b, wx, wy, 0));
+    comecarPan(sx, sy, { travadoSob: travadoSob ? travadoSob.id : null });
+  });
+  // Toque longo: soma (ou tira) o bloco da seleção que já existia, como o Shift.
+  function armarLongo(id, antesSel) {
+    gesto.longo = setTimeout(() => {
+      if (!gesto || gesto.mexeu) return;
+      if (antesSel && antesSel.length) sel = antesSel.filter((x) => x !== id).concat(antesSel.includes(id) ? [] : [id]);
+      else if (antesSel) sel = [id];
+      const ja = !antesSel && sel.includes(id) && sel.length > 1;
+      if (ja) sel = sel.filter((x) => x !== id); else if (!sel.includes(id)) sel.push(id); else { sel = sel.filter((x) => x !== id); sel.push(id); }
+      sel.forEach((x) => els.get(x).classList.remove('movendo'));
+      gesto = { tipo: 'nada' };
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) { /* sem vibração */ } }
+      avisar(ja ? t('tirado') : t('somado', { n: sel.length }));
+      mudouSelecao();
+    }, LONGO);
+  }
+  function comecarPinca() {
+    const [a, b] = [...ponteiros.values()];
+    const meio = [(a.x + b.x) / 2, (a.y + b.y) / 2], d0 = Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), ang0 = Math.atan2(b.y - a.y, b.x - a.x);
+    if (gesto && gesto.longo) clearTimeout(gesto.longo);
+    if (gesto && gesto.tipo === 'traco') { est.rabiscos.pop(); sujar(true, false); }
+    if (gesto && gesto.tipo === 'mover' && sel.length) {
+      sel.forEach((id) => { est.g[id] = gesto.ini.get(id); pintar(id); });
+      const antes = gesto.antes;
+      inicioTransformacao('pinca-sel', { P: centroSel(), meio0: meio, d0, ang0 });
+      gesto.antes = antes;
+      return;
+    }
+    if (gesto && gesto.tipo === 'caixa') marquee = null;
+    gesto = { tipo: 'pinca-cam', d0, ang0, s0: cam.s, meio0: meio, x0: cam.x, y0: cam.y };
+    tela.classList.add('movendo');
+  }
+  mesa.addEventListener('pointermove', (ev) => {
+    if (!ponteiros.has(ev.pointerId)) return;
+    const [sx, sy] = pos(ev);
+    ponteiros.set(ev.pointerId, { x: sx, y: sy });
+    alt = ev.altKey; shift = ev.shiftKey;
+    if (gesto && gesto.tipo === 'traco') {
+      const tr = est.rabiscos[est.rabiscos.length - 1];
+      if (Math.hypot(sx - gesto.ult[0], sy - gesto.ult[1]) < 2.5) return;
+      const [wx, wy] = paraMundo(sx, sy);
+      tr.p.push(Math.round(wx), Math.round(wy));
+      prepTinta(); tracar(tinta, tr.p, tr.p.length - 4);
+      gesto.ult = [sx, sy];
+      return;
+    }
+    if (gesto) { gestoPendente = true; agendar(); }
+  });
+  function andarGesto() {
+    const g = gesto;
+    if (!g) return;
+    const ps = [...ponteiros.values()];
+    if (!ps.length) return;
+    const [sx, sy] = [ps[0].x, ps[0].y];
+    if (g.tipo === 'pan') {
+      const agora = performance.now(), dt = Math.max(1, agora - g.t), dx = sx - g.ux, dy = sy - g.uy;
+      cam.x += dx; cam.y += dy; g.vx = dx / dt; g.vy = dy / dt; g.ux = sx; g.uy = sy; g.t = agora;
+      if (Math.hypot(sx - g.s0[0], sy - g.s0[1]) > 4) g.mexeu = true;
+      limitarCam(); mudarCam();
+    } else if (g.tipo === 'mover') {
+      let ddx = (sx - g.s0[0]) / cam.s, ddy = (sy - g.s0[1]) / cam.s;
+      if (!g.mexeu && Math.hypot(sx - g.s0[0], sy - g.s0[1]) < 3) return;
+      if (!g.mexeu) { g.mexeu = true; if (g.longo) clearTimeout(g.longo); }
+      if (shift) { if (Math.abs(ddx) > Math.abs(ddy)) ddy = 0; else ddx = 0; }
+      linhasIma = []; medidas = [];
+      const u = g.u0;
+      if (g.alvos && !alt) {
+        const lim = 8 / cam.s;
+        const ex = encaixe([u.x0 + ddx, (u.x0 + u.x1) / 2 + ddx, u.x1 + ddx], g.alvos.xs, lim);
+        const ey = encaixe([u.y0 + ddy, (u.y0 + u.y1) / 2 + ddy, u.y1 + ddy], g.alvos.ys, lim);
+        if (ex) { ddx += ex.d; linhasIma.push({ x: ex.t.v, a: Math.min(ex.t.a, u.y0 + ddy), b: Math.max(ex.t.b, u.y1 + ddy) }); }
+        if (ey) { ddy += ey.d; linhasIma.push({ y: ey.t.v, a: Math.min(ey.t.a, u.x0 + ddx), b: Math.max(ey.t.b, u.x1 + ddx) }); }
+        medidas = medir_({ x0: u.x0 + ddx, x1: u.x1 + ddx, y0: u.y0 + ddy, y1: u.y1 + ddy }, g.alvos);
+      }
+      g.ini.forEach((g0, id) => { est.g[id] = { ...g0, dx: g0.dx + ddx, dy: g0.dy + ddy }; pintar(id); });
+      camposSujos = true; sujar(false, true);
+    } else if (g.tipo === 'escala') {
+      const [ps0, qs0] = paraTela(g.P[0], g.P[1]);
+      let k = Math.max(0.05, Math.hypot(sx - ps0, sy - qs0) / g.d0);
+      linhasIma = [];
+      if (g.alvos && !alt) {
+        const u = g.u0, lim = 8 / cam.s;
+        let melhor = null;
+        const tenta = (borda, centro, alvos, eixo) => {
+          if (Math.abs(borda - centro) < 1) return;
+          for (const a of alvos) {
+            const kt = (a.v - centro) / (borda - centro);
+            if (kt <= 0) continue;
+            const dist = Math.abs((borda - centro) * (kt - k));
+            if (dist <= lim && (!melhor || dist < melhor.dist)) melhor = { kt, dist, t: a, eixo };
+          }
+        };
+        for (const bx of [u.x0, u.x1]) tenta(bx, g.P[0], g.alvos.xs, 'x');
+        for (const by of [u.y0, u.y1]) tenta(by, g.P[1], g.alvos.ys, 'y');
+        if (melhor) { k = melhor.kt; linhasIma.push(melhor.eixo === 'x' ? { x: melhor.t.v, a: 0, b: H } : { y: melhor.t.v, a: g.P[0] - CARD, b: g.P[0] + CARD }); }
+      }
+      g.mexeu = true;
+      g.ini.forEach((g0, id) => { est.g[id] = compor(POR.get(id), g0, g.P, 0, k, false, [0, 0]); pintar(id); });
+      camposSujos = true; sujar(false, true);
+    } else if (g.tipo === 'giro') {
+      const [ps0, qs0] = paraTela(g.P[0], g.P[1]);
+      let a = (Math.atan2(sy - qs0, sx - ps0) - g.a0) / RAD;
+      const base = sel.length === 1 ? g.ini.get(sel[0]).r : 0;
+      if (shift) a = Math.round((base + a) / 15) * 15 - base;
+      g.mexeu = true;
+      angulo = normal(base + a);
+      g.ini.forEach((g0, id) => { est.g[id] = compor(POR.get(id), g0, g.P, a, 1, false, [0, 0]); pintar(id); });
+      camposSujos = true; sujar(false, true);
+    } else if (g.tipo === 'pinca-sel' && ps.length >= 2) {
+      const [a, b] = ps, meio = [(a.x + b.x) / 2, (a.y + b.y) / 2];
+      const k = Math.max(0.05, Math.hypot(a.x - b.x, a.y - b.y) / g.d0), ang = (Math.atan2(b.y - a.y, b.x - a.x) - g.ang0) / RAD;
+      g.mexeu = true; angulo = ang;
+      const tr = [(meio[0] - g.meio0[0]) / cam.s, (meio[1] - g.meio0[1]) / cam.s];
+      g.ini.forEach((g0, id) => { est.g[id] = compor(POR.get(id), g0, g.P, ang, k, false, tr); pintar(id); });
+      camposSujos = true; sujar(false, true);
+    } else if (g.tipo === 'pinca-cam' && ps.length >= 2) {
+      const [a, b] = ps, meio = [(a.x + b.x) / 2, (a.y + b.y) / 2];
+      const ns = Math.min(3, Math.max(minS(), g.s0 * Math.hypot(a.x - b.x, a.y - b.y) / g.d0));
+      cam.s = ns;
+      cam.x = meio[0] - (g.meio0[0] - g.x0) * (ns / g.s0);
+      cam.y = meio[1] - (g.meio0[1] - g.y0) * (ns / g.s0);
+      limitarCam(); mudarCam();
+    } else if (g.tipo === 'caixa') {
+      marquee.b = paraMundo(sx, sy);
+      sujar(false, true);
+    }
+  }
+  function soltar(ev) {
+    if (!ponteiros.has(ev.pointerId)) return;
+    const ult = ponteiros.get(ev.pointerId);
+    ponteiros.delete(ev.pointerId);
+    if (ponteiros.size > 0) {
+      if (gesto && gesto.tipo === 'pinca-sel') { fecharTransformacao(gesto); gesto = { tipo: 'nada' }; }
+      else if (gesto && gesto.tipo === 'pinca-cam') { gesto = { tipo: 'nada' }; depoisDaCamera(); }
+      return;
+    }
+    const g = gesto; gesto = null;
+    mesa.classList.remove('arrastando');
+    if (!g) return;
+    if (g.longo) clearTimeout(g.longo);
+    if (gestoPendente) { gesto = g; andarGesto(); gesto = null; gestoPendente = false; }
+    if (g.tipo === 'pan') {
+      if (!g.mexeu) {
+        tela.classList.remove('movendo');
+        if (g.zoom) { zoomEm(g.fora ? 1 / 1.6 : 1.6, ult.x, ult.y); depoisDaCamera(); return; }
+        if (!g.soAndar && sel.length) { sel = []; mudouSelecao(); }
+        if (g.travadoSob) { avisouTravado.add(g.travadoSob); avisar(t('travadoAviso')); }
+        const agora = performance.now();
+        if (toqueVazio && agora - toqueVazio.quando < 350 && Math.hypot(ult.x - toqueVazio.x, ult.y - toqueVazio.y) < 30) { toqueVazio = null; zoomDuplo(ult.x, ult.y); }
+        else toqueVazio = { x: ult.x, y: ult.y, quando: agora };
+        depoisDaCamera();
+        return;
+      }
+      soltarComInercia(g.vx, g.vy, performance.now() - g.t);
+      return;
+    }
+    if (g.tipo === 'pinca-cam') { tela.classList.remove('movendo'); depoisDaCamera(); return; }
+    if (g.tipo === 'traco') {
+      const tr = est.rabiscos[est.rabiscos.length - 1];
+      if (tr && tr.p.length < 4) { est.rabiscos.pop(); sujar(true, false); return; }
+      guardar(g.antes); depoisDeMudar();
+      return;
+    }
+    if (g.tipo === 'caixa') {
+      const a = marquee.a, b = marquee.b, x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+      marquee = null;
+      if (x1 - x0 > 2 / cam.s || y1 - y0 > 2 / cam.s) {
+        const dentro = BL.filter((b2) => !ocultos.has(b2.id) && !travados.has(b2.id)).filter((b2) => { const u = caixaDe(b2); return u.x0 < x1 && u.x1 > x0 && u.y0 < y1 && u.y1 > y0; }).map((b2) => b2.id);
+        sel = [...g.base, ...dentro.filter((id) => !g.base.includes(id))];
+      } else if (!modoVarios && !g.base.length) sel = [];
+      mudouSelecao();
+      return;
+    }
+    if (['mover', 'escala', 'giro', 'pinca-sel'].includes(g.tipo)) {
+      if (!g.mexeu) {
+        sel.forEach((id) => els.get(id).classList.remove('movendo'));
+        if (g.tipo === 'mover') {
+          if (g.soEle && !modoVarios) { sel = [g.soEle]; mudouSelecao(); }
+          else if (!g.novo && sel.length === 1 && g.lista && g.lista.length > 1 && ultimoToque && Math.hypot(ult.x - ultimoToque.sx, ult.y - ultimoToque.sy) < 24) {
+            const k = g.lista.indexOf(sel[0]);
+            sel = [g.lista[(k + 1) % g.lista.length]]; mudouSelecao();
+            avisar(t('trocou', { nome: curto(POR.get(sel[0])) }));
+          }
+          ultimoToque = { sx: ult.x, sy: ult.y, lista: g.lista || [] };
+          atualizarDetras();
+        }
+        angulo = null; sujar(false, true);
+        return;
+      }
+      fecharTransformacao(g);
+    }
+  }
+  function fecharTransformacao(g) {
+    sel.forEach((id) => els.get(id).classList.remove('movendo'));
+    linhasIma = []; medidas = []; angulo = null;
+    if (g.mexeu) { guardar(g.antes); depoisDeMudar(); }
+    camposSujos = true; sujar(false, true);
+  }
+  mesa.addEventListener('pointerup', soltar);
+  mesa.addEventListener('pointercancel', soltar);
+  mesa.addEventListener('lostpointercapture', (ev) => { if (ponteiros.has(ev.pointerId)) soltar(ev); });
+  function soltarComInercia(vx, vy, parado) {
+    if (parado > 90 || Math.hypot(vx, vy) < 0.08) { tela.classList.remove('movendo'); depoisDaCamera(); return; }
+    let ultimo = performance.now();
+    const passo = (tm) => {
+      const dt = Math.min(40, tm - ultimo); ultimo = tm;
+      const atrito = Math.pow(0.94, dt / 16);
+      vx *= atrito; vy *= atrito;
+      cam.x += vx * dt; cam.y += vy * dt; limitarCam(); mudarCam();
+      if (Math.hypot(vx, vy) > 0.02) inercia = requestAnimationFrame(passo);
+      else { inercia = null; tela.classList.remove('movendo'); depoisDaCamera(); }
+    };
+    inercia = requestAnimationFrame(passo);
+  }
+  function zoomDuplo(sx, sy) {
+    if (camAntesDoZoom) { const v = camAntesDoZoom; camAntesDoZoom = null; irPara(v); return; }
+    camAntesDoZoom = { ...cam };
+    const [wx] = paraMundo(sx, sy), k = cardDeX(wx), alvo = alvoCard(k);
+    if (Math.abs(cam.s - alvo.s) / alvo.s < 0.06) { const s = Math.min(3, cam.s * 2.2); irPara({ s, x: sx - (sx - cam.x) * (s / cam.s), y: sy - (sy - cam.y) * (s / cam.s) }); }
+    else irPara(alvo);
+  }
+  let rodaPendente = null, rodaFim = null;
+  mesa.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    const [sx, sy] = pos(ev);
+    const unid = ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? mesaH : 1;
+    if (!rodaPendente) rodaPendente = { zoom: 0, dx: 0, dy: 0, sx, sy };
+    rodaPendente.sx = sx; rodaPendente.sy = sy;
+    if (ev.ctrlKey || ev.metaKey) rodaPendente.zoom += ev.deltaY * unid;
+    else if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) * 0.6) { rodaPendente.dx -= (ev.shiftKey ? ev.deltaY : ev.deltaX) * unid; rodaPendente.dy -= (ev.shiftKey ? 0 : ev.deltaY) * unid; }
+    else rodaPendente.dx -= ev.deltaY * unid;
+    tela.classList.add('movendo');
+    clearTimeout(rodaFim);
+    rodaFim = setTimeout(() => { tela.classList.remove('movendo'); depoisDaCamera(); }, 160);
+    agendar();
+  }, { passive: false });
+  function aplicarRoda() {
+    const r = rodaPendente; rodaPendente = null;
+    if (r.zoom) zoomEm(Math.exp(-r.zoom * 0.0025), r.sx, r.sy);
+    if (r.dx || r.dy) { cam.x += r.dx; cam.y += r.dy; limitarCam(); mudarCam(); }
+  }
+  // Depois que a câmera para: o card que está no meio vira o "card atual" (tira, camadas).
+  function depoisDaCamera() { const k = sel.length ? cardDoBloco(ref()) : cardDeX((mesaW / 2 - cam.x) / cam.s); mudarCardAtual(k); }
+
+  // ---------------------------------------------------------------- ações na seleção
+  function transformarSel(a, k, espelha, juntar) {
+    if (!sel.length) return;
+    const antes = foto(), P = centroSel();
+    sel.forEach((id) => { est.g[id] = compor(POR.get(id), geo(id), P, a, k, espelha, [0, 0]); pintar(id); });
+    if (juntar) juntarPasso(antes); else guardar(antes);
+    depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  // Teclas repetidas (setas, [ ], + −) e campos digitados viram um passo só de desfazer.
+  let ultimoPasso = 0;
+  function juntarPasso(antes) { const agora = performance.now(); if (agora - ultimoPasso > 700) guardar(antes); ultimoPasso = agora; }
+  function voltarAoQueEra() {
+    if (!sel.length) return;
+    const antes = foto();
+    sel.forEach((id) => { delete est.g[id]; pintar(id); });
+    guardar(antes); depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  function desfazerTudo() {
+    const antes = foto();
+    est.g = {}; est.rabiscos = []; est.pedidos = {};
+    pintarTodos(); marcarRemovidos(); guardar(antes); depoisDeMudar(); atualizarTiraDepois(true); montarPropriedades(); sujar(true, true);
+  }
+  function moverSel(dx, dy) {
+    if (!sel.length) return;
+    juntarPasso(foto());
+    sel.forEach((id) => { const g = geo(id); est.g[id] = { ...g, dx: g.dx + dx, dy: g.dy + dy }; pintar(id); });
+    depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  function cardDoBloco(id) { const u = caixaDe(POR.get(id)); return cardDeX((u.x0 + u.x1) / 2); }
+  function alinhar(lado) {
+    if (!sel.length) return;
+    const modo = sel.length === 1 ? 'card' : $('al-com').value;
+    const caixas = new Map(sel.map((id) => [id, caixaDe(POR.get(id))]));
+    let alvoFixo = null;
+    if (modo === 'selecao') alvoFixo = uniao([...caixas.values()]);
+    if (modo === 'ultimo') alvoFixo = caixas.get(ref());
+    const antes = foto();
+    sel.forEach((id) => {
+      if (modo === 'ultimo' && id === ref()) return;
+      const u = caixas.get(id);
+      const a = alvoFixo || segura(cardDoBloco(id));
+      let dx = 0, dy = 0;
+      if (lado === 'esq') dx = a.x0 - u.x0;
+      if (lado === 'ch' || lado === 'centro') dx = (a.x0 + a.x1) / 2 - (u.x0 + u.x1) / 2;
+      if (lado === 'dir') dx = a.x1 - u.x1;
+      if (lado === 'topo') dy = a.y0 - u.y0;
+      if (lado === 'meio' || lado === 'centro') dy = (a.y0 + a.y1) / 2 - (u.y0 + u.y1) / 2;
+      if (lado === 'base') dy = a.y1 - u.y1;
+      const g = geo(id); est.g[id] = { ...g, dx: g.dx + dx, dy: g.dy + dy }; pintar(id);
+    });
+    guardar(antes); depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  // Centralizar no card: cada bloco no meio do card dele (o grupo, quando são vários, vai junto).
+  function centralizar() {
+    if (!sel.length) return;
+    const antes = foto();
+    const u = uniao(sel.map((id) => caixaDe(POR.get(id)))), k = cardDeX((u.x0 + u.x1) / 2), s = segura(k);
+    const dx = (s.x0 + s.x1) / 2 - (u.x0 + u.x1) / 2, dy = (s.y0 + s.y1) / 2 - (u.y0 + u.y1) / 2;
+    sel.forEach((id) => { const g = geo(id); est.g[id] = { ...g, dx: g.dx + dx, dy: g.dy + dy }; pintar(id); });
+    guardar(antes); depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  function distribuir(eixo) {
+    if (sel.length < 3) return;
+    const it = sel.map((id) => ({ id, u: caixaDe(POR.get(id)) }));
+    const a0 = eixo === 'h' ? 'x0' : 'y0', a1 = eixo === 'h' ? 'x1' : 'y1';
+    it.sort((p, q) => (p.u[a0] + p.u[a1]) - (q.u[a0] + q.u[a1]));
+    const ini = it[0].u[a0], fim = it[it.length - 1].u[a1];
+    const soma = it.reduce((s, p) => s + p.u[a1] - p.u[a0], 0), vao = (fim - ini - soma) / (it.length - 1);
+    const antes = foto();
+    let cursor = ini;
+    it.forEach((p) => {
+      const d = cursor - p.u[a0];
+      const g = geo(p.id); est.g[p.id] = eixo === 'h' ? { ...g, dx: g.dx + d } : { ...g, dy: g.dy + d }; pintar(p.id);
+      cursor += p.u[a1] - p.u[a0] + vao;
+    });
+    guardar(antes); depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  // Igualar tamanho: todos na largura do último selecionado, cada um em volta do próprio centro.
+  function igualar() {
+    if (sel.length < 2) return;
+    const alvo = caixaDe(POR.get(ref())), larg = alvo.x1 - alvo.x0;
+    const antes = foto();
+    sel.forEach((id) => {
+      if (id === ref()) return;
+      const b = POR.get(id), u = caixaDe(b), g = geo(id), w = u.x1 - u.x0;
+      if (w < 1) return;
+      est.g[id] = compor(b, g, [b.px + g.dx, b.py + g.dy], 0, larg / w, false, [0, 0]); pintar(id);
+    });
+    guardar(antes); depoisDeMudar(); camposSujos = true; sujar(false, true);
+  }
+  function tudoDoCard() {
+    const k = sel.length ? cardDoBloco(ref()) : cardAtual;
+    sel = BL.filter((b) => b.card - 1 === k && !ocultos.has(b.id) && !travados.has(b.id)).map((b) => b.id);
+    mudouSelecao();
+    avisar(sel.length ? t('tudoSel', { n: sel.length, k: k + 1 }) : t('nadaCard', { k: k + 1 }));
+  }
+  function proximoBloco(volta) {
+    const k = sel.length ? cardDoBloco(ref()) : cardAtual;
+    const lista = BL.filter((b) => b.card - 1 === k && !ocultos.has(b.id) && !travados.has(b.id));
+    if (!lista.length) return;
+    const i = sel.length ? lista.findIndex((b) => b.id === ref()) : -1;
+    sel = [lista[(i + (volta ? -1 : 1) + lista.length) % lista.length].id];
+    mudouSelecao();
+  }
+  function listaDetras() {
+    if (sel.length !== 1) return [];
+    if (ultimoToque && ultimoToque.lista.includes(sel[0]) && ultimoToque.lista.length > 1) return ultimoToque.lista;
+    const b = POR.get(sel[0]), g = geo(b.id);
+    return candidatos(b.px + g.dx, b.py + g.dy, false);
+  }
+  function atualizarDetras() { $('p-detras').hidden = listaDetras().length < 2; }
+  function pegarDetras() {
+    const l = listaDetras();
+    if (l.length < 2) return;
+    sel = [l[(l.indexOf(sel[0]) + 1) % l.length]];
+    mudouSelecao();
+    avisar(t('trocou', { nome: curto(POR.get(sel[0])) }));
+  }
+
+  // ---------------------------------------------------------------- a barra de opções (muda com a seleção e a ferramenta)
+  function mostrarOpcoes() {
+    const rab = ferramenta === 'rabisco', tem = sel.length > 0;
+    $('op-rabisco').hidden = !rab;
+    $('op-nada').hidden = rab || tem;
+    $('op-alinhar').hidden = rab || !tem;
+    $('op-varios').hidden = sel.length < 2;
+    $('al-dist-h').disabled = $('al-dist-v').disabled = sel.length < 3;
+    bordas();
+  }
+
+  // ---------------------------------------------------------------- as propriedades (à direita; no celular, a gaveta)
+  const campos = { x: $('p-x'), y: $('p-y'), s: $('p-s'), r: $('p-r') };
+  const lateralAberta = () => !app.classList.contains('sem-lateral');
+  function abrirLateral(v) {
+    app.classList.toggle('sem-lateral', !v);
+    $('b-lateral').setAttribute('aria-pressed', String(v));
+    gravarLocal(CHAVE_LATERAL, v ? '1' : '0');
+    if (v) { montarPropriedades(); montarCamadas(); }
+    requestAnimationFrame(() => { medir(); limitarCam(); mudarCam(); bordas(); });
+  }
+  function montarPropriedades() {
+    const tem = sel.length > 0, um = sel.length === 1;
+    $('props-vazio').hidden = tem; $('props-sel').hidden = !tem;
+    $('p-nota-sec').hidden = !um; $('p-pedido-sec').hidden = !um;
+    if (!tem) return;
+    const r = POR.get(ref());
+    $('p-nome').textContent = um ? nomeDe(r) : `${t('selVarios', { n: sel.length })} · ${t('ref', { nome: curto(r) })}`;
+    $('p-travar').setAttribute('aria-pressed', 'false');
+    atualizarDetras();
+    if (um) {
+      const id = sel[0], b = POR.get(id);
+      if (document.activeElement !== $('p-nota')) $('p-nota').value = est.notas[id] || '';
+      $('p-ped-texto').hidden = b.tipo !== 'texto'; $('p-ped-imagem').hidden = b.tipo === 'texto';
+      const p = est.pedidos[id];
+      $('p-pedido-atual').hidden = !p;
+      if (p) {
+        $('p-pedido-tit').textContent = t({ texto: 'pedTextoTit', imagem: 'pedImagemTit', remover: 'pedRemoverTit' }[p.tipo]);
+        $('p-pedido-valor').placeholder = t({ texto: 'pedTextoPh', imagem: 'pedImagemPh', remover: 'pedRemoverPh' }[p.tipo]);
+        if (document.activeElement !== $('p-pedido-valor')) $('p-pedido-valor').value = p.valor || '';
+      }
+    }
+    atualizarCampos();
+  }
+  const fmt = (v, casas = 0) => { const m = 10 ** casas; return String(Math.round(v * m) / m); };
+  function atualizarCampos() {
+    if (!lateralAberta() || !sel.length) return;
+    const u = uniao(sel.map((id) => caixaDe(POR.get(id)))), k = cardDeX((u.x0 + u.x1) / 2);
+    const gs = sel.map((id) => geo(id));
+    const comum = (f) => (gs.every((g) => Math.abs(f(g) - f(gs[0])) < 0.05) ? f(gs[0]) : null);
+    const valores = { x: u.x0 - k * CARD, y: u.y0, s: comum((g) => g.s * 100), r: comum((g) => g.r) };
+    for (const [c, el] of Object.entries(campos)) {
+      if (document.activeElement === el) continue;
+      const v = valores[c];
+      const txt = v === null ? '' : fmt(v, c === 's' || c === 'r' ? 1 : 0);
+      if (el.value !== txt) el.value = txt;
+      el.placeholder = v === null ? '—' : '';
+    }
+  }
+  // Mudar um campo: X e Y movem a caixa (de todos juntos); tamanho e giro valem para cada um, em volta do próprio centro.
+  function aplicarCampo(c, v) {
+    if (!sel.length || !Number.isFinite(v)) return;
+    juntarPasso(foto());
+    if (c === 'x' || c === 'y') {
+      const u = uniao(sel.map((id) => caixaDe(POR.get(id)))), k = cardDeX((u.x0 + u.x1) / 2);
+      const d = c === 'x' ? v - (u.x0 - k * CARD) : v - u.y0;
+      sel.forEach((id) => { const g = geo(id); est.g[id] = c === 'x' ? { ...g, dx: g.dx + d } : { ...g, dy: g.dy + d }; pintar(id); });
+    } else {
+      sel.forEach((id) => {
+        const b = POR.get(id), g = geo(id), P = [b.px + g.dx, b.py + g.dy];
+        est.g[id] = c === 's' ? compor(b, g, P, 0, Math.max(5, v) / 100 / g.s, false, [0, 0]) : compor(b, g, P, normal(v) - g.r, 1, false, [0, 0]);
+        pintar(id);
+      });
+    }
+    depoisDeMudar(); sujar(false, true);
+  }
+  for (const [c, el] of Object.entries(campos)) {
+    el.addEventListener('input', () => { if (el.value.trim() !== '' && !isNaN(Number(el.value))) aplicarCampo(c, Number(el.value)); });
+    el.addEventListener('change', () => { camposSujos = true; agendar(); });
+    el.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        const passo = (ev.shiftKey ? 10 : 1) * (ev.key === 'ArrowUp' ? 1 : -1);
+        const atual = Number(el.value || (c === 's' ? 100 : 0));
+        el.value = fmt(atual + passo, 1); aplicarCampo(c, atual + passo);
+      }
+      if (ev.key === 'Enter' || ev.key === 'Escape') el.blur();
+    });
+    el.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      const passo = (ev.shiftKey ? 10 : 1) * (ev.deltaY < 0 ? 1 : -1);
+      const atual = Number(el.value || (c === 's' ? 100 : 0));
+      el.value = fmt(atual + passo, 1); aplicarCampo(c, atual + passo);
+    }, { passive: false });
+  }
+  $('p-inverter').onclick = () => transformarSel(0, 1, true);
+  $('p-voltar').onclick = voltarAoQueEra;
+  $('p-detras').onclick = pegarDetras;
+  $('p-travar').onclick = () => { sel.forEach((id) => travados.add(id)); sel = []; mudouSelecao(); sujar(false, true); };
+  function focarNota() {
+    if (sel.length !== 1) return;
+    if (!lateralAberta()) abrirLateral(true);
+    montarPropriedades();
+    setTimeout(() => $('p-nota').focus(), 30);
+  }
+  $('p-nota').addEventListener('input', () => { if (sel.length !== 1) return; est.notas[sel[0]] = $('p-nota').value; salvarDepois(); atualizarEstado(); atualizarTiraDepois(); sujar(false, true); });
+  function pedir(tipo) {
+    if (sel.length !== 1) return;
+    const id = sel[0], antes = foto();
+    est.pedidos[id] = { tipo, valor: tipo === 'texto' ? POR.get(id).texto || '' : '' };
+    guardar(antes); marcarRemovidos(); depoisDeMudar(); montarPropriedades(); sujar(false, true);
+    setTimeout(() => { $('p-pedido-valor').focus(); $('p-pedido-valor').select(); }, 30);
+  }
+  $('p-ped-texto').onclick = () => pedir('texto');
+  $('p-ped-imagem').onclick = () => pedir('imagem');
+  $('p-ped-remover').onclick = () => pedir('remover');
+  $('p-pedido-valor').addEventListener('input', () => { if (sel.length !== 1 || !est.pedidos[sel[0]]) return; est.pedidos[sel[0]].valor = $('p-pedido-valor').value; salvarDepois(); });
+  $('p-pedido-cancelar').onclick = () => { if (sel.length !== 1) return; const antes = foto(); delete est.pedidos[sel[0]]; guardar(antes); marcarRemovidos(); depoisDeMudar(); montarPropriedades(); sujar(false, true); };
+  $('lateral-fechar').onclick = () => abrirLateral(false);
+  $('b-lateral').onclick = () => abrirLateral(!lateralAberta());
+
+  // ---------------------------------------------------------------- as camadas do card atual
+  let cardAtual = 0, camadasDoCard = -1;
+  function mudarCardAtual(k) {
+    if (k === cardAtual && camadasDoCard === k) return;
+    cardAtual = k;
+    document.querySelectorAll('.mini-card').forEach((m) => m.classList.toggle('atual', Number(m.dataset.k) === k));
+    if (lateralAberta()) montarCamadas();
+  }
+  function montarCamadas() {
+    camadasDoCard = cardAtual;
+    $('cam-titulo').textContent = t('camadasDoCard', { n: cardAtual + 1 });
+    const lista = BL.filter((b) => b.card - 1 === cardAtual).reverse();
+    $('lista-camadas').innerHTML = lista.map((b) => `<li data-id="${esc(b.id)}"><button class="nome-bloco" data-acao="sel"><span>${esc(curto(b))}</span></button><button class="mini so-icone" data-acao="olho" aria-pressed="${ocultos.has(b.id)}" data-dica="${esc(t('esconder'))}" aria-label="${esc(t('esconder'))}: ${esc(curto(b))}"><svg class="ico" viewBox="0 0 24 24"><path d="${ICO.olho}"/></svg></button><button class="mini so-icone" data-acao="trava" aria-pressed="${travados.has(b.id)}" data-dica="${esc(t('travarDica'))}" aria-label="${esc(t('travar'))}: ${esc(curto(b))}"><svg class="ico" viewBox="0 0 24 24"><path d="${ICO.cadeado}"/></svg></button></li>`).join('');
+    marcarCamadas();
+  }
+  function marcarCamadas() {
+    document.querySelectorAll('#lista-camadas li').forEach((li) => {
+      li.classList.toggle('sel', sel.includes(li.dataset.id)); li.classList.toggle('ref', sel.length > 1 && li.dataset.id === ref());
+      li.querySelector('[data-acao="trava"]').setAttribute('aria-pressed', String(travados.has(li.dataset.id)));
+      li.querySelector('[data-acao="olho"]').setAttribute('aria-pressed', String(ocultos.has(li.dataset.id)));
+    });
+  }
+  $('lista-camadas').addEventListener('click', (ev) => {
+    const bt = ev.target.closest('button[data-acao]'); if (!bt) return;
+    const id = bt.closest('li').dataset.id;
+    if (bt.dataset.acao === 'sel') {
+      if (travados.has(id)) travados.delete(id);
+      if (ev.shiftKey || ev.ctrlKey || ev.metaKey || modoVarios) { if (sel.includes(id)) sel = sel.filter((x) => x !== id); else sel.push(id); } else sel = [id];
+      mudouSelecao();
+      garantirVisivel(id);
+    }
+    if (bt.dataset.acao === 'olho') {
+      const fica = !ocultos.has(id);
+      if (fica) { ocultos.add(id); sel = sel.filter((x) => x !== id); } else ocultos.delete(id);
+      els.get(id).classList.toggle('escondido', fica);
+      conferirAvisos(); mudouSelecao();
+    }
+    if (bt.dataset.acao === 'trava') {
+      const fica = !travados.has(id);
+      if (fica) { travados.add(id); sel = sel.filter((x) => x !== id); } else travados.delete(id);
+      mudouSelecao();
+    }
+    sujar(false, true);
+  });
+  function garantirVisivel(id) {
+    const u = caixaDe(POR.get(id)), [x0, y0] = paraTela(u.x0, u.y0), [x1, y1] = paraTela(u.x1, u.y1);
+    if (x1 < 0 || x0 > mesaW || y1 < 0 || y0 > mesaH) verCard(cardDoBloco(id));
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  // ---------------------------------------------------------------- seleção
+  function mudouSelecao() {
+    sel = sel.filter((id) => POR.has(id));
+    mostrarOpcoes();
+    if (lateralAberta()) { montarPropriedades(); if (sel.length && cardDoBloco(ref()) !== camadasDoCard) mudarCardAtual(cardDoBloco(ref())); marcarCamadas(); }
+    else atualizarDetras();
+    atualizarEstado();
+    sujar(false, true);
+  }
+
+  // ---------------------------------------------------------------- a tira de cards (miniaturas com o resultado)
+  const miniaturas = D.cards.map((c, k) => {
+    const b = document.createElement('button');
+    b.className = 'mini-card'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', t('card', { n: k + 1 }));
+    b.innerHTML = `<canvas width="88" height="110"></canvas><span class="n">${k + 1}</span><i class="ponto" hidden></i><span class="qtd-notas" hidden></span>`;
+    b.onclick = () => { mudarCardAtual(k); verCard(k); };
+    $('tira').appendChild(b);
+    return b;
+  });
+  // Desenha um card como ele vai ficar (base e blocos com o ajuste), num canvas do tamanho que for.
+  function desenharCard(ctx, k, largura, altura) {
+    const e = largura / CARD;
+    ctx.save();
+    ctx.clearRect(0, 0, largura, altura);
+    ctx.beginPath(); ctx.rect(0, 0, largura, altura); ctx.clip();
+    ctx.scale(e, e); ctx.translate(-k * CARD, 0);
+    if (imgsBase[k].complete && imgsBase[k].naturalWidth) ctx.drawImage(imgsBase[k], k * CARD, 0, CARD, H);
+    for (const b of BL) {
+      if (removido(b.id)) continue;
+      const u = caixaDe(b);
+      if (u.x1 + 400 < k * CARD || u.x0 - 400 > (k + 1) * CARD) continue;
+      const im = els.get(b.id);
+      if (!im.complete || !im.naturalWidth) continue;
+      const g = geo(b.id);
+      ctx.save();
+      ctx.translate(b.px + g.dx, b.py + g.dy); ctx.rotate(g.r * RAD); ctx.scale(g.s * g.f, g.s); ctx.translate(-b.px, -b.py);
+      ctx.drawImage(im, b.img.x, b.img.y, b.img.w, b.img.h);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  const sujasMinis = new Set();
+  let tiraT = null;
+  function atualizarTiraDepois(todas) {
+    if (todas) D.cards.forEach((c, k) => sujasMinis.add(k));
+    clearTimeout(tiraT);
+    tiraT = setTimeout(atualizarTira, 450);
+  }
+  function atualizarTira() {
+    const porCard = Array.from({ length: N }, () => ({ mexeu: false, notas: 0 }));
+    for (const id of mexidos()) porCard[cardDoBloco(id)].mexeu = true;
+    for (const id of Object.keys(est.pedidos)) porCard[cardDoBloco(id)].mexeu = true;
+    for (const id of comNota()) porCard[cardDoBloco(id)].notas += 1;
+    miniaturas.forEach((m, k) => {
+      m.querySelector('.ponto').hidden = !porCard[k].mexeu;
+      const q = m.querySelector('.qtd-notas'); q.hidden = !porCard[k].notas; q.textContent = porCard[k].notas;
+    });
+    for (const k of sujasMinis) { const cv = miniaturas[k].querySelector('canvas'); desenharCard(cv.getContext('2d'), k, cv.width, cv.height); }
+    sujasMinis.clear();
+  }
+
+  // ---------------------------------------------------------------- ver no celular
+  let celK = 0, celRecorte = false;
+  function desenharCelular() {
+    const cv = $('cel-tela'), w = $('aparelho').clientWidth || 360, k = Math.min(Math.max(celK, 0), N - 1);
+    const d = Math.min(window.devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(w * d); cv.height = Math.round(w * d * H / CARD); cv.style.height = (w * H / CARD) + 'px';
+    const ctx = cv.getContext('2d');
+    desenharCard(ctx, k, cv.width, cv.height);
+    if (celRecorte) {
+      // O recorte do grade do perfil (3:4, no meio): o que fica de fora escurece.
+      const lw = cv.height * 3 / 4, x0 = (cv.width - lw) / 2;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, x0, cv.height); ctx.fillRect(x0 + lw, 0, cv.width - x0 - lw, cv.height);
+      ctx.strokeStyle = '#fff'; ctx.setLineDash([6 * d, 5 * d]); ctx.lineWidth = d; ctx.strokeRect(x0, 0, lw, cv.height); ctx.setLineDash([]);
+    }
+    $('cel-qual').textContent = t('cardDe', { n: k + 1, t: N });
+    $('cel-ant').disabled = k === 0; $('cel-prox').disabled = k === N - 1;
+  }
+  function abrirCelular() { celK = cardAtual; $('celular').hidden = false; desenharCelular(); }
+  $('b-celular').onclick = abrirCelular;
+  $('cel-fechar').onclick = () => { $('celular').hidden = true; };
+  $('cel-ant').onclick = () => { celK -= 1; desenharCelular(); };
+  $('cel-prox').onclick = () => { celK += 1; desenharCelular(); };
+  $('cel-recorte').onclick = () => { celRecorte = !celRecorte; $('cel-recorte').setAttribute('aria-pressed', String(celRecorte)); desenharCelular(); };
+  { let x0 = null; $('aparelho').addEventListener('pointerdown', (ev) => { x0 = ev.clientX; }); $('aparelho').addEventListener('pointerup', (ev) => { if (x0 === null) return; const d = ev.clientX - x0; x0 = null; if (Math.abs(d) > 40) { celK = Math.min(Math.max(celK + (d < 0 ? 1 : -1), 0), N - 1); desenharCelular(); } }); }
+
+  // ---------------------------------------------------------------- painéis de centro (um de cada vez, com véu)
+  const PAINEIS = ['painel-guia', 'painel-rascunho', 'painel-confirmar', 'painel-fim', 'painel-rabnota'];
+  function abrirPainel(id) { PAINEIS.forEach((p) => { $(p).hidden = p !== id; }); $('veu').hidden = false; }
+  function fecharPaineis() { PAINEIS.forEach((p) => { $(p).hidden = true; }); $('veu').hidden = true; }
+  $('veu').addEventListener('click', () => { if (!$('painel-guia').hidden) $('guia-ok').click(); else if ($('painel-rascunho').hidden) fecharPaineis(); });
+
+  // ---------------------------------------------------------------- botões
+  const alternar = (bt, v) => bt.setAttribute('aria-pressed', String(v));
+  const lerLocal = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const gravarLocal = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  const CHAVE_GUIA = 'editor-carrossel:guia-visto', CHAVE_LATERAL = 'editor-carrossel:propriedades';
+  $('b-desfazer').onclick = desfazer;
+  $('b-refazer').onclick = refazer;
+  const antesLiga = (ev) => { if (ev) ev.preventDefault(); vendoAntes = true; tela.classList.add('original'); mesa.classList.add('vendo-antes'); $('selo-antes').hidden = false; sujar(false, true); };
+  const antesDesliga = () => { if (!vendoAntes) return; vendoAntes = false; tela.classList.remove('original'); mesa.classList.remove('vendo-antes'); $('selo-antes').hidden = true; sujar(true, true); };
+  $('b-antes').addEventListener('pointerdown', (ev) => { try { $('b-antes').setPointerCapture(ev.pointerId); } catch (e) { /* ok */ } antesLiga(ev); });
+  for (const tipo of ['pointerup', 'pointercancel', 'lostpointercapture']) $('b-antes').addEventListener(tipo, antesDesliga);
+  $('b-antes').addEventListener('contextmenu', (ev) => ev.preventDefault());
+  $('b-antes').addEventListener('keydown', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') antesLiga(ev); });
+  $('b-antes').addEventListener('keyup', antesDesliga);
+  $('b-ajuda').onclick = $('b-ajuda-cel').onclick = () => abrirPainel('painel-guia');
+  $('guia-ok').onclick = () => { gravarLocal(CHAVE_GUIA, '1'); fecharPaineis(); depoisDoGuia(); };
+  $('b-varios').onclick = () => { modoVarios = !modoVarios; alternar($('b-varios'), modoVarios); avisar(modoVarios ? t('variosLigado') : ''); };
+  $('b-grade').onclick = () => { gradeLigada = !gradeLigada; alternar($('b-grade'), gradeLigada); sujar(false, true); };
+  $('b-ima').onclick = () => { imaLigado = !imaLigado; alternar($('b-ima'), imaLigado); avisar(imaLigado ? t('imaLigado') : t('imaDesligado')); };
+  $('b-rab-desfazer').onclick = () => { if (!est.rabiscos.length) return; guardar(); est.rabiscos.pop(); sujar(true, false); depoisDeMudar(); };
+  $('b-rab-limpar').onclick = () => { if (!est.rabiscos.length) return; guardar(); est.rabiscos = []; sujar(true, false); depoisDeMudar(); };
+  $('b-rab-nota').onclick = () => { $('rabnota-texto').value = est.notaRabisco; abrirPainel('painel-rabnota'); $('rabnota-texto').focus(); };
+  $('rabnota-texto').addEventListener('input', () => { est.notaRabisco = $('rabnota-texto').value; salvarDepois(); atualizarEstado(); });
+  $('rabnota-ok').onclick = fecharPaineis;
+  $('b-tudo-card').onclick = tudoDoCard;
+  $('c-cancelar').onclick = () => abrirRevisar();
+  $('c-ok').onclick = () => { fecharPaineis(); desfazerTudo(); };
+  $('b-mais').onclick = () => zoomEm(1.25, mesaW / 2, mesaH / 2);
+  $('b-menos').onclick = () => zoomEm(0.8, mesaW / 2, mesaH / 2);
+  $('b-tudo').onclick = verTudo;
+  $('ir-card').innerHTML = `<option value="">${esc(t('irPara'))}</option>${D.cards.map((c, k) => `<option value="${k}">${esc(t('card', { n: k + 1 }))}</option>`).join('')}`;
+  $('ir-card').onchange = (ev) => { if (ev.target.value !== '') { mudarCardAtual(Number(ev.target.value)); verCard(Number(ev.target.value)); } ev.target.value = ''; };
+  for (const l of ['esq', 'ch', 'dir', 'topo', 'meio', 'base']) $('al-' + l).onclick = () => alinhar(l);
+  $('al-centralizar').onclick = centralizar;
+  $('al-dist-h').onclick = () => distribuir('h');
+  $('al-dist-v').onclick = () => distribuir('v');
+  $('al-igualar').onclick = igualar;
+  let avisoT = null;
+  function avisar(x) { const a = $('aviso'); a.textContent = x; a.hidden = !x; clearTimeout(avisoT); if (x) avisoT = setTimeout(() => { a.hidden = true; }, 3400); }
+
+  // ---------------------------------------------------------------- teclado (os atalhos do Photoshop)
+  const digitando = (el) => el && el.closest && el.closest('textarea, input, select');
+  window.addEventListener('keydown', (ev) => {
+    if (digitando(ev.target)) return;
+    if (!$('celular').hidden) { if (ev.key === 'Escape') $('cel-fechar').click(); if (ev.key === 'ArrowLeft') $('cel-ant').click(); if (ev.key === 'ArrowRight') $('cel-prox').click(); return; }
+    if (!$('veu').hidden) { if (ev.key === 'Escape') fecharPaineis(); return; }
+    const k = ev.key, ctrl = ev.ctrlKey || ev.metaKey, kl = k.toLowerCase();
+    if (ctrl && kl === 'z') { ev.preventDefault(); if (ev.shiftKey) refazer(); else desfazer(); return; }
+    if (ctrl && kl === 'y') { ev.preventDefault(); refazer(); return; }
+    if (ctrl && kl === 'a') { ev.preventDefault(); tudoDoCard(); return; }
+    if (ctrl && (k === '+' || k === '=')) { ev.preventDefault(); zoomEm(1.25, mesaW / 2, mesaH / 2); return; }
+    if (ctrl && k === '-') { ev.preventDefault(); zoomEm(0.8, mesaW / 2, mesaH / 2); return; }
+    if (ctrl) return;
+    if (k === 'Escape') { sel = []; mudouSelecao(); return; }
+    if (k === 'Tab') { ev.preventDefault(); proximoBloco(ev.shiftKey); return; }
+    if (k === ' ') { ev.preventDefault(); if (!espacoMao) { espacoMao = true; mesa.classList.add('mao'); } return; }
+    const passo = ev.shiftKey ? 10 : 1;
+    if (k === 'ArrowLeft') { ev.preventDefault(); moverSel(-passo, 0); }
+    else if (k === 'ArrowRight') { ev.preventDefault(); moverSel(passo, 0); }
+    else if (k === 'ArrowUp') { ev.preventDefault(); moverSel(0, -passo); }
+    else if (k === 'ArrowDown') { ev.preventDefault(); moverSel(0, passo); }
+    else if (k === '[' || k === ']') { if (sel.length) transformarSel(k === ']' ? 1 : -1, 1, false, true); }
+    else if (k === '+' || k === '=') { if (sel.length) transformarSel(0, 1.02, false, true); else zoomEm(1.25, mesaW / 2, mesaH / 2); }
+    else if (k === '-' || k === '_') { if (sel.length) transformarSel(0, 1 / 1.02, false, true); else zoomEm(0.8, mesaW / 2, mesaH / 2); }
+    else if (kl === 'v' && !ev.repeat) { if (ferramenta === 'mover' && ev.shiftKey) antesLiga(); else escolherFerramenta('mover'); }
+    else if (kl === 'h') escolherFerramenta('mao');
+    else if (kl === 'b') escolherFerramenta('rabisco');
+    else if (kl === 'n') { escolherFerramenta('nota'); if (sel.length === 1) focarNota(); }
+    else if (kl === 'z') escolherFerramenta('zoom');
+    else if (kl === 'g') $('b-grade').click();
+    else if (k === '0') verTudo();
+    if (k === 'Alt') { alt = true; ev.preventDefault(); }
+    if (k === 'Shift') shift = true;
+  });
+  window.addEventListener('keyup', (ev) => {
+    if (ev.key === 'Alt') alt = false;
+    if (ev.key === 'Shift') shift = false;
+    if (ev.key === ' ' && espacoMao) { espacoMao = false; mesa.classList.toggle('mao', ferramenta === 'mover' || ferramenta === 'mao'); }
+    if (ev.key === 'v' || ev.key === 'V' || ev.key === 'Shift') antesDesliga();
+  });
+
+  // ---------------------------------------------------------------- rascunho no aparelho
+  const CHAVE = `editor-carrossel:${D.nome || 'carrossel'}:${D.versao || '1'}`;
+  let salvarT = null;
+  function salvarDepois() { clearTimeout(salvarT); salvarT = setTimeout(salvarRascunho, 400); }
+  function salvarRascunho() {
+    let ok = true;
+    try { if (algoMexido()) localStorage.setItem(CHAVE, JSON.stringify({ ...est, quando: Date.now() })); else localStorage.removeItem(CHAVE); } catch (e) { ok = false; }
+    if (ok && algoMexido()) { salvoAgora = true; atualizarEstado(); }
+  }
+  function lerRascunho() { try { const r = JSON.parse(lerLocal(CHAVE) || 'null'); return r && r.g ? r : null; } catch (e) { return null; } }
+
+  // ---------------------------------------------------------------- estado e o pacote de ajustes
+  const mexidos = () => Object.keys(est.g).filter((id) => POR.has(id) && !igualZero(est.g[id]));
+  const comNota = () => Object.keys(est.notas).filter((id) => POR.has(id) && (est.notas[id] || '').trim());
+  const comPedido = () => Object.keys(est.pedidos).filter((id) => POR.has(id) && est.pedidos[id]);
+  const algoMexido = () => mexidos().length > 0 || comNota().length > 0 || comPedido().length > 0 || est.rabiscos.length > 0 || !!est.recado.trim() || !!est.notaRabisco.trim();
+  let conferirT = null, salvoAgora = false;
+  function depoisDeMudar() { salvoAgora = false; atualizarEstado(); salvarDepois(); atualizarTiraDepois(); for (const id of sel) { const k = cardDoBloco(id); for (const j of [k - 1, k, k + 1]) if (j >= 0 && j < N) sujasMinis.add(j); } clearTimeout(conferirT); conferirT = setTimeout(() => { conferirAvisos(); atualizarEstado(); sujar(false, true); }, 60); }
+  function resumo() {
+    const n = mexidos().length, r = est.rabiscos.length, nn = comNota().length, np = comPedido().length;
+    const partes = [n ? (n === 1 ? t('blocos1') : t('blocosN', { n })) : '', nn ? (nn === 1 ? t('notas1') : t('notasN', { n: nn })) : '', np ? (np === 1 ? t('pedidos1') : t('pedidosN', { n: np })) : '', r ? (r === 1 ? t('rabiscos1') : t('rabiscosN', { n: r })) : '', est.recado.trim() ? t('comRecado') : ''].filter(Boolean);
+    return partes.length ? partes.join(', ') : t('nada');
+  }
+  let estadoFixo = null;
+  function atualizarEstado(msg, tipo) {
+    $('b-desfazer').disabled = !passado.length; $('b-refazer').disabled = !futuro.length;
+    const qtd = linhasDeMudanca().length;
+    $('b-mudancas-txt').textContent = qtd ? t('mudancas', { n: qtd }) : t('mudancasZero');
+    const e = $('estado');
+    if (msg) estadoFixo = { msg, tipo, ate: Date.now() + 6000 };
+    if (estadoFixo && Date.now() < estadoFixo.ate) { $('txt-estado').textContent = estadoFixo.msg; e.className = 'estado ' + (estadoFixo.tipo || ''); return; }
+    estadoFixo = null;
+    const aviso = (sel.length === 1 && avisos.get(sel[0])) || avisos.values().next().value;
+    if (aviso) { $('txt-estado').textContent = aviso; e.className = 'estado alerta'; return; }
+    e.className = 'estado';
+    // Com algo selecionado, o nome dele (o que a pessoa vê); senão, o resumo do que mudou. E o "Salvo neste aparelho".
+    const quem = sel.length === 1 ? nomeDe(POR.get(sel[0])) : sel.length ? t('selVarios', { n: sel.length }) : '';
+    const base = quem || (algoMexido() ? resumo() : t('dicaSemSel'));
+    $('txt-estado').textContent = salvoAgora && algoMexido() ? `${base} · ${t('salvo')}` : base;
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function pacote() {
+    const ids = [...new Set([...mexidos(), ...comNota(), ...comPedido()])].sort((a, b) => POR.get(a).i - POR.get(b).i);
+    return {
+      formato: 'editor-carrossel/2', carrossel: D.nome, dados: D.versao, tela: { largura: W, altura: H }, enviadoEm: new Date().toISOString(),
+      blocos: ids.map((id) => {
+        const b = POR.get(id), g = geo(id);
+        const o = { id, nome: nomeDe(b), card: b.card, tipo: b.tipo, grupo: b.grupo || null, dx: r1(g.dx), dy: r1(g.dy), escala: Math.round(g.s * 10000) / 10000, rot: r1(normal(g.r)), espelho: g.f < 0, nota: (est.notas[id] || '').trim(), centro: { x: r1(b.px), y: r1(b.py) } };
+        if (est.pedidos[id]) o.pedido = { tipo: est.pedidos[id].tipo, valor: String(est.pedidos[id].valor || '').trim() };
+        if (b.item) {
+          const it = b.item, [cx, cy] = mapa(b, g, it.x + it.w / 2, it.y + it.h / 2);
+          o.item = { fonte: it.fonte, antes: { x: it.x, y: it.y, w: it.w, h: it.h, rot: it.rot, espelho: it.espelho }, depois: { x: Math.round(cx - it.w * g.s / 2), y: Math.round(cy - it.h * g.s / 2), w: Math.round(it.w * g.s), h: Math.round(it.h * g.s), rot: r1(normal(g.r + g.f * it.rot)), espelho: it.espelho !== (g.f < 0) } };
+        }
+        return o;
+      }),
+      rabiscos: est.rabiscos.map((x) => { const pontos = []; for (let i = 0; i < x.p.length; i += 2) pontos.push([x.p[i], x.p[i + 1]]); return { pontos }; }),
+      notaRabisco: est.notaRabisco.trim(), recado: est.recado.trim(),
+    };
+  }
+  const textoPedido = (p) => (p.tipo === 'texto' ? t('mPedTexto', { t: p.valor || '…' }) : p.tipo === 'imagem' ? t('mPedImagem', { t: p.valor || '…' }) : t('mPedRemover'));
+  function mensagem() {
+    const ped = comPedido().map((id) => `- ${nomeDe(POR.get(id))}: ${textoPedido(est.pedidos[id])}`);
+    return `${t('mensagem', { nome: D.nome || tituloCarrossel })}${ped.length ? `\n\n${t('mensagemPedidos')}\n${ped.join('\n')}` : ''}\n\n${JSON.stringify(pacote(), null, 1)}`;
+  }
+
+  // ---------------------------------------------------------------- a lista de tudo o que mudou
+  function linhasDeMudanca() {
+    const linhas = [];
+    const ids = [...new Set([...mexidos(), ...comNota(), ...comPedido()])].sort((a, b) => POR.get(a).i - POR.get(b).i);
+    for (const id of ids) {
+      const b = POR.get(id), g = geo(id), partes = [];
+      if (!igualZero(g)) {
+        if (Math.round(g.dx) || Math.round(g.dy)) partes.push(t('mAndou', { x: `${g.dx >= 0 ? '+' : ''}${Math.round(g.dx)}`, y: `${g.dy >= 0 ? '+' : ''}${Math.round(g.dy)}` }));
+        if (Math.abs(g.s - 1) > 0.004) partes.push(t('mTam', { p: Math.round(g.s * 100) }));
+        if (Math.abs(g.r) > 0.05) partes.push(t('mGiro', { g: r1(g.r) }));
+        if (g.f < 0) partes.push(t('mInvertido'));
+        linhas.push({ id, tipo: 'geo', nome: nomeDe(b), txt: partes.join(', ') });
+      }
+      if ((est.notas[id] || '').trim()) linhas.push({ id, tipo: 'nota', nome: nomeDe(b), txt: t('mNota', { t: palavras(est.notas[id], 50) }) });
+      if (est.pedidos[id]) linhas.push({ id, tipo: 'pedido', nome: nomeDe(b), txt: textoPedido(est.pedidos[id]) });
+    }
+    if (est.rabiscos.length) linhas.push({ tipo: 'rabisco', nome: t('fRabiscoCurto'), txt: t('mRabiscos', { n: est.rabiscos.length }) + (est.notaRabisco.trim() ? ` · ${palavras(est.notaRabisco, 40)}` : '') });
+    return linhas;
+  }
+  function montarLista() {
+    const linhas = linhasDeMudanca();
+    $('fim-lista').hidden = !linhas.length; $('fim-lista-vazia').hidden = !!linhas.length;
+    $('fim-lista').innerHTML = linhas.map((l, i) => `<li class="${l.tipo}" data-i="${i}"><div class="o-que"><b>${esc(l.nome)}</b><span>${esc(l.txt)}</span></div>${l.id ? `<button data-acao="ir">${esc(t('irLa'))}</button>` : ''}<button data-acao="desfazer">${esc(t('desfazerEsta'))}</button></li>`).join('');
+    $('fim-lista').dataset.linhas = JSON.stringify(linhas.map((l) => ({ id: l.id, tipo: l.tipo })));
+    $('fim-resumo').textContent = resumo();
+    $('fim-enviar').disabled = !algoMexido();
+  }
+  $('fim-lista').addEventListener('click', (ev) => {
+    const bt = ev.target.closest('button[data-acao]'); if (!bt) return;
+    const l = JSON.parse($('fim-lista').dataset.linhas)[Number(bt.closest('li').dataset.i)];
+    if (bt.dataset.acao === 'ir') { fecharPaineis(); travados.delete(l.id); sel = [l.id]; mudouSelecao(); verCard(cardDoBloco(l.id)); return; }
+    const antes = foto();
+    if (l.tipo === 'geo') { delete est.g[l.id]; pintar(l.id); guardar(antes); }
+    if (l.tipo === 'nota') est.notas[l.id] = '';
+    if (l.tipo === 'pedido') { delete est.pedidos[l.id]; marcarRemovidos(); guardar(antes); }
+    if (l.tipo === 'rabisco') { est.rabiscos = []; est.notaRabisco = ''; sujar(true, false); guardar(antes); }
+    if (l.id) sujasMinis.add(cardDoBloco(l.id));
+    depoisDeMudar(); montarPropriedades(); montarLista(); sujar(false, true);
+  });
+
+  // ---------------------------------------------------------------- Terminei: revisar e mandar
+  // No Artifact com banco: envia para ajustes/<nome>. No arquivo do computador: copia uma mensagem pronta para colar no Claude.
+  let db = null;
+  const noArtifact = !!(window.claude && typeof window.claude.use === 'function');
+  if (noArtifact) window.claude.use('db').then((d) => { db = d; if (!db) atualizarEstado(t('semConta')); mostrarBotaoEnviar(); }).catch(() => { db = null; });
+  function mostrarBotaoEnviar() { $('fim-enviar-txt').textContent = noArtifact && db ? t('enviarClaude') : t('copiarMensagem'); }
+  function abrirRevisar() {
+    $('fim-revisar').hidden = false; $('fim-resultado').hidden = true;
+    $('fim-recado').value = est.recado;
+    mostrarBotaoEnviar(); montarLista();
+    abrirPainel('painel-fim');
+  }
+  $('fim-recado').addEventListener('input', () => { est.recado = $('fim-recado').value; salvarDepois(); atualizarEstado(); $('fim-enviar').disabled = !algoMexido(); $('fim-resumo').textContent = resumo(); });
+  function mostrarResultado(tipo) {
+    const ao = { enviando: ['fimEnviando', ''], enviado: ['fimEnviadoTitulo', 'fimEnviadoTexto'], copiado: ['fimCopiadoTitulo', 'fimCopiadoTexto'], naoCopiou: ['fimNaoCopiouTitulo', 'fimNaoCopiouTexto'], erro: ['fimErroTitulo', 'fimErroTexto'] }[tipo];
+    $('fim-revisar').hidden = true; $('fim-resultado').hidden = false;
+    $('fim-titulo').textContent = t(ao[0]);
+    $('fim-texto').textContent = ao[1] ? t(ao[1]) : '';
+    $('fim-resumo-2').textContent = resumo();
+    $('fim-mensagem').hidden = tipo !== 'naoCopiou';
+    if (tipo === 'naoCopiou') { $('fim-mensagem').value = mensagem(); setTimeout(() => { $('fim-mensagem').focus(); $('fim-mensagem').select(); }, 30); }
+    $('fim-baixar').hidden = noArtifact || tipo === 'enviando';
+    $('fim-copiar').hidden = !(tipo === 'copiado' || tipo === 'erro');
+    $('fim-de-novo').hidden = tipo !== 'erro';
+    $('fim-ok').disabled = tipo === 'enviando';
+    abrirPainel('painel-fim');
+  }
+  async function copiarTexto(x) {
+    try { await navigator.clipboard.writeText(x); return true; } catch (e) {
+      const ta = document.createElement('textarea'); ta.value = x; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (er) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+  async function enviarParaBanco() {
+    mostrarResultado('enviando');
+    try {
+      await db.doc('ajustes/' + String(D.nome || 'carrossel').replace(/[^a-z0-9-]/gi, '-')).set(pacote());
+      mostrarResultado('enviado');
+      atualizarEstado(t('fimEnviadoTitulo'), 'ok');
+    } catch (e) { mostrarResultado('erro'); }
+  }
+  async function enviar() {
+    if (!algoMexido()) return;
+    if (noArtifact && db) { await enviarParaBanco(); return; }
+    const ok = await copiarTexto(mensagem());
+    mostrarResultado(ok ? 'copiado' : 'naoCopiou');
+    if (ok) atualizarEstado(t('fimCopiadoTitulo'), 'ok');
+  }
+  $('b-terminei').onclick = abrirRevisar;
+  $('b-mudancas').onclick = abrirRevisar;
+  $('fim-enviar').onclick = enviar;
+  $('fim-fechar').onclick = fecharPaineis;
+  $('fim-ok').onclick = fecharPaineis;
+  $('fim-desfazer-tudo').onclick = () => abrirPainel('painel-confirmar');
+  $('fim-de-novo').onclick = () => (db ? enviarParaBanco() : enviar());
+  $('fim-copiar').onclick = async () => { const ok = await copiarTexto(mensagem()); mostrarResultado(ok ? 'copiado' : 'naoCopiou'); };
+  $('fim-baixar').onclick = () => {
+    const arq = `ajustes-${D.nome || 'carrossel'}.json`;
+    const blob = new Blob([JSON.stringify(pacote(), null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = arq;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $('fim-texto').textContent = t('baixado', { arq });
+  };
+
+  // ---------------------------------------------------------------- barras que rolam: sombra na borda
+  const rolas = [...document.querySelectorAll('.rola')];
+  const coluna = $('ferramentas');
+  function bordas() {
+    rolas.forEach((el) => { el.classList.toggle('mais-esq', el.scrollLeft > 2); el.classList.toggle('mais-dir', el.scrollLeft + el.clientWidth < el.scrollWidth - 2); });
+    // A coluna das ferramentas, se ainda não couber: sombra em cima ou embaixo onde há botão escondido.
+    const vertical = getComputedStyle(coluna).flexDirection === 'column';
+    coluna.classList.toggle('mais-cima', vertical && coluna.scrollTop > 2);
+    coluna.classList.toggle('mais-baixo', vertical && coluna.scrollTop + coluna.clientHeight < coluna.scrollHeight - 2);
+  }
+  rolas.forEach((el) => el.addEventListener('scroll', bordas, { passive: true }));
+  coluna.addEventListener('scroll', bordas, { passive: true });
+
+  // ---------------------------------------------------------------- começo
+  window.addEventListener('resize', () => { medir(); limitarCam(); mudarCam(); bordas(); });
+  // As propriedades começam abertas no computador largo; no tablet e no celular, fechadas (o botão abre).
+  const larga = window.matchMedia ? window.matchMedia('(min-width: 1100px)').matches : true;
+  const guardada = lerLocal(CHAVE_LATERAL);
+  if (guardada === '1' || (guardada === null && larga)) { app.classList.remove('sem-lateral'); $('b-lateral').setAttribute('aria-pressed', 'true'); }
+  $('carregando-texto').textContent = t('carregando', { a: 0, b: imgsBase.length + BL.length });
+  medir();
+  { const a = alvoCard(0); cam = { s: a.s, x: Math.min(a.x, (mesaW - CARD * a.s) / 2), y: a.y }; limitarCam(); mudarCam(); }
+  pintarTodos();
+  conferirAvisos();
+  mudarCardAtual(0); montarCamadas();
+  mudouSelecao();
+  mostrarBotaoEnviar();
+  const todas = [...imgsBase, ...BL.map((b) => els.get(b.id))];
+  let prontas = 0, falhas = 0, aberta = false;
+  function depoisDoGuia() {
+    const r = lerRascunho();
+    if (!(r && (Object.keys(r.g || {}).length || (r.rabiscos || []).length || r.recado || Object.keys(r.notas || {}).length || Object.keys(r.pedidos || {}).length))) return;
+    const quando = r.quando ? new Date(r.quando) : null;
+    const loc = IDIOMA === 'pt' ? 'pt-BR' : 'en';
+    $('rascunho-quando').textContent = quando ? t('rascunhoQuando', { data: quando.toLocaleDateString(loc), hora: quando.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) }) : t('rascunhoAqui');
+    abrirPainel('painel-rascunho');
+    $('r-continuar').onclick = () => { est = { ...novo(), ...r }; delete est.quando; pintarTodos(); marcarRemovidos(); depoisDeMudar(); atualizarTiraDepois(true); sujar(true, true); fecharPaineis(); };
+    $('r-zero').onclick = () => { gravarLocal(CHAVE, null); fecharPaineis(); };
+  }
+  const abrir = () => {
+    if (aberta) return;
+    aberta = true;
+    $('carregando').hidden = true;
+    bordas();
+    atualizarTiraDepois(true);
+    if (lerLocal(CHAVE_GUIA) !== '1') abrirPainel('painel-guia'); else depoisDoGuia();
+    const fila = BL.filter((b) => b.tipo === 'item');
+    const ocioso = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+    const lote = (prazo) => { while (fila.length && prazo.timeRemaining() > 3) alfaDe(fila.shift()); if (fila.length) ocioso(lote); };
+    ocioso(lote);
+  };
+  const contar = (ok) => {
+    if (ok) prontas += 1; else falhas += 1;
+    const feito = prontas + falhas;
+    $('carregando-texto').textContent = t('carregando', { a: feito, b: todas.length });
+    $('carregando-barra').style.width = `${Math.round((feito / todas.length) * 100)}%`;
+    if (feito === todas.length) { abrir(); if (falhas) atualizarEstado(t('falhaImagens'), 'erro'); }
+  };
+  todas.forEach((im) => { if (im.complete && im.naturalWidth) contar(true); else { im.addEventListener('load', () => contar(true), { once: true }); im.addEventListener('error', () => contar(false), { once: true }); } });
+  setTimeout(abrir, 12000);
+
+  window.editorCarrossel = { estado: () => est, selecao: () => sel.slice(), camera: () => ({ ...cam }), pacote, mensagem, blocos: BL, travados: () => [...travados], avisos: () => [...avisos.entries()], nomeDe, idioma: IDIOMA, ferramenta: () => ferramenta, linhas: linhasDeMudanca, medidas: () => medidas.slice() };
+})();
+</script>
