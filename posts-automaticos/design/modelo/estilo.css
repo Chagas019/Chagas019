@@ -15,7 +15,7 @@
    Monte o endereço em fonts.google.com (escolha a fonte, os pesos e o itálico, "Get embed code") ou escreva:
    family=Nome+Da+Fonte:ital,wght@0,400;0,700;1,400   (0 = normal, 1 = itálico; depois do vírgula, o peso)
 */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Exo+2:ital,wght@1,800;1,900&family=Silkscreen:wght@400;700&family=Caveat+Brush&family=Comic+Neue:wght@700&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Exo+2:ital,wght@1,800;1,900&family=Silkscreen:wght@400;700&family=Caveat+Brush&family=Comic+Neue:wght@700&family=Kanit:ital,wght@1,800;1,900&family=Rubik+Mono+One&display=block');
 
 :root {
   /* --- Fundo ------------------------------------------------------------------------------ */

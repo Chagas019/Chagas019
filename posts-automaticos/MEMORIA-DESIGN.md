@@ -58,12 +58,16 @@ Ficha completa: `estilo/visual.md`. Em código: `design/modelo/estilo.css`. Refe
 - **Palavra grande:** condensada CAIXA ALTA azul `#015cf4` (Anton) ou grotesca pesada preta `#242323`
   (Inter Tight 900, -0.06em). Pode sangrar na borda.
 - **Frase de apoio:** serifada (Instrument Serif) com a palavra-chave em itálico azul.
-- **Fonte Y2K (a pessoa pediu "aquele estilo de fonte"):** Exo 2 itálico 900 (alternativas Russo One, Orbitron);
+- **Fonte Y2K ESCOLHIDA por ele: KHGummi e Insert** (3ª e 4ª da folha). Substitutas: **Kanit 900 itálico** (KHGummi) e
+  **Rubik Mono One** (Insert); ver `estilo/visual.md`. Antes era Exo 2 itálico 900;
   pixel: Silkscreen. As originais da folha não estão no Google Fonts: se ela mandar os arquivos, vão em
   `design/modelo/fontes/` com @font-face.
 - **Adesivos:** etiqueta @perfil escrita à mão (Caveat Brush) com borda preta e giro, balão preto com Comic Neue 700,
   selo amarelo `#fdf34c` (rosa `#e8317a` opcional), giros de -12° a +6°.
 - **Objeto:** 1 objeto recortado com meio-tom (TV, teclas, bicho, coisa do dia a dia), 2 a 4 elementos no total.
+- **Nova referência (03/12): pôster "BERGWERK"** (`estilo/referencias/04-bergwerk.jpg`): fundo azul chapado, título branco
+  em grotesca larga pesada ocupando a largura, objeto em preto e branco granulado (pontilhado) no meio, fio cromado em
+  laço atravessando, texto pequeno branco embaixo.
 - **Capa SEMPRE com objeto** em meio-tom atravessando a base da palavra (lição de 03/12: sem objeto "não está igual").
   Post modelo aprovado nas ferramentas: `design/modelo/conteudos/erros-foto-missa.js`. Texto-adesivo = letra com contorno branco
   (`-webkit-text-stroke` + `paint-order:stroke fill`), não caixa preta.

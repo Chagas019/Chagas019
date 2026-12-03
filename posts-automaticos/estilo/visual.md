@@ -192,3 +192,17 @@ Desligados.
 ## Adesivos (referência extra, 03/12/2026)
 
 Ver `estilo/referencias/adesivos/LEIA.md`. Borda branca grossa de corte, formas variadas, mistura de fontes; no fundo escuro, borda holográfica ou neon. Usar quando Chagas_catolico pedir adesivo.
+
+## Fontes Y2K escolhidas (03/12/2026): a 3ª e a 4ª da folha
+
+Chagas_catolico escolheu da folha `estilo/referencias/fontes/y2k-fonts-2.jpg` a **KHGummi** (3ª) e a **Insert** (4ª).
+As originais são grátis no resourceboy.com, mas não estão no Google Fonts e não deu para baixar daqui. Testadas lado a lado
+(`estilo/medidas/fontes-khgummi-insert.png`), as substitutas são:
+
+| Original | Substituta (Google Fonts) | Uso |
+| --- | --- | --- |
+| KHGummi (itálica pesada, cantos arredondados) | **Kanit 900 itálico** | título de impacto, palavra grande Y2K, etiquetas |
+| Insert (larga, pesada, de cortes retos) | **Rubik Mono One** | palavra larga em caixa alta, números, títulos curtos |
+
+Já estão no `@import` do `estilo.css`. Se ele mandar os arquivos .otf/.ttf originais, vão em `design/modelo/fontes/` com
+`@font-face` e substituem estas. A Exo 2 itálica sai do papel de "fonte Y2K" principal.
