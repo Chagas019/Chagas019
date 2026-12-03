@@ -1,13 +1,13 @@
 ---
 name: meu-estilo
-description: O jeito de Chagas_catolico ({{PERFIL}}) escrever e mostrar no Instagram, sobre {{NICHO}}. Voz, ganchos, chamadas, legendas, palavras que usa e que evita, visual e as lições de cada correção. Use sempre que for escrever, reescrever ou revisar qualquer texto para as redes de Chagas_catolico (post, carrossel, capa, legenda, roteiro de Reels, story, gancho, "Comenta PALAVRA", resposta a comentário), quando a pessoa disser "no meu estilo", "do meu jeito", "isso não sou eu", ou quando corrigir um texto, mesmo que ela não fale em skill.
+description: O jeito de Chagas_catolico (@chagas_catolico) escrever e mostrar no Instagram, sobre fé católica, Pascom e foto e edição pelo celular. Voz, ganchos, chamadas, legendas, palavras que usa e que evita, visual e as lições de cada correção. Use sempre que for escrever, reescrever ou revisar qualquer texto para as redes de Chagas_catolico (post, carrossel, capa, legenda, roteiro de Reels, story, gancho, "Comenta PALAVRA", resposta a comentário), quando a pessoa disser "no meu estilo", "do meu jeito", "isso não sou eu", ou quando corrigir um texto, mesmo que ela não fale em skill.
 ---
 
 # Meu estilo: Chagas_catolico
 
 > Se este arquivo ainda tiver marcadores entre chaves duplas (como o do título), a skill não foi personalizada. Avise a pessoa: "Sua skill de estilo ainda não foi montada. Arraste a receita `03-meu-estilo.md` do kit." Não escreva post nenhum antes disso.
 
-Chagas_catolico escreve para {{PUBLICO}}. O objetivo do perfil é {{OBJETIVO}}. O que Chagas_catolico oferece: {{OFERTA}}.
+Chagas_catolico escreve para jovens que querem aprender sobre a Pascom e a fotografar a Igreja (missas, eventos, religiosos). O objetivo do perfil é que a pessoa acompanhe o perfil, comente e reposte. O que Chagas_catolico oferece: presets e cupom CHAGAS em parcerias, mas a pessoa pediu para NÃO falar de presets nem vender nos posts.
 
 Esta skill é o manual para soar como Chagas_catolico, não como uma IA. Cada correção que Chagas_catolico fez virou regra em `references/licoes.md`. **As lições valem mais que qualquer outra parte deste arquivo.**
 
@@ -24,17 +24,17 @@ Esta skill é o manual para soar como Chagas_catolico, não como uma IA. Cada co
 
 | | |
 | --- | --- |
-| Quem fala | {{QUEM_FALA}} |
-| Com quem fala | {{COM_QUEM_FALA}} |
-| Tom | {{TOM}} |
-| Como chama o seguidor | {{VOCATIVO}} |
-| Palavras e expressões que usa | {{PALAVRAS_USA}} |
-| Palavras que **nunca** usa | {{PALAVRAS_EVITA}} |
-| Emojis | {{EMOJIS}} |
-| Hashtags | {{HASHTAGS}} |
-| Assuntos proibidos | {{ASSUNTOS_PROIBIDOS}} |
-| Ganchos que mais funcionam | {{GANCHOS_TOP}} |
-| Chamada padrão | {{CHAMADA_PADRAO}} |
+| Quem fala | Chagas, em primeira pessoa quando conta algo dele (eu/nós não foi definido) |
+| Com quem fala | um seguidor, "você" |
+| Tom | jovem, animado e próximo. Frase real: "No final, somos jovens salvando jovens." |
+| Como chama o seguidor | não usa |
+| Palavras e expressões que usa | "bora", "que Deus abençoe", "olha isso" |
+| Palavras que **nunca** usa | "gratidão", "top", "mindset", "jornada" |
+| Emojis | 🙏 e 📸, poucos (1 a 3 por legenda) |
+| Hashtags | a definir (sem leitura do Instagram ainda); usar 3 a 5 do nicho no fim: #pascom #fotografiacatolica #igrejacatolica |
+| Assuntos proibidos | política; polêmica entre movimentos da Igreja; criticar padre ou paróquia; presets e venda |
+| Ganchos que mais funcionam | frase curta de identidade ("No final, somos jovens salvando jovens."); demais fórmulas a confirmar no teste |
+| Chamada padrão | pedir comentário e repost ("Comenta aqui ... e reposta pra sua Pascom"), sem material grátis |
 
 ## O fluxo
 
@@ -109,4 +109,4 @@ Toda correção vira regra, para o erro não voltar.
 - [ ] Entreguei o texto **e** as 2 opções de gancho que sobraram, para Chagas_catolico escolher se quiser.
 - [ ] Se houve correção para sempre, ela está gravada em `references/licoes.md`.
 
-Skill montada em {{DATA_CRIACAO}} a partir da entrevista e da leitura de {{PERFIL}}.
+Skill montada em 03/12/2026 a partir da entrevista e da leitura de @chagas_catolico.
