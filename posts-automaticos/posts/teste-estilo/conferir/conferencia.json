@@ -1,0 +1,532 @@
+{
+ "nome": "teste-estilo",
+ "slides": [
+  1
+ ],
+ "erros": [],
+ "avisos": [],
+ "travessias": [],
+ "medidas": [
+  {
+   "slide": 1,
+   "total": 1,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "IDENTI / DADE,,",
+     "tam": 440,
+     "fonte": "Anton",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 103,
+      "y": 396.9,
+      "x2": 1096.9,
+      "y2": 1208.4,
+      "w": 993.9,
+      "h": 811.5
+     },
+     "linhas": [
+      {
+       "texto": "IDENTI",
+       "tam": 440,
+       "fonte": "Anton",
+       "caixa": {
+        "x": 103,
+        "y": 396.9,
+        "x2": 1046,
+        "y2": 775,
+        "w": 943,
+        "h": 378.1
+       },
+       "ajuste": {
+        "esquerda": 6.1,
+        "direita": -2.3
+       }
+      },
+      {
+       "texto": "DADE,,",
+       "tam": 440,
+       "fonte": "Anton",
+       "caixa": {
+        "x": 103.8,
+        "y": 775.3,
+        "x2": 1096.9,
+        "y2": 1208.4,
+        "w": 993.2,
+        "h": 433.1
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 103,
+      "direita": -16.9,
+      "cima": 396.9,
+      "baixo": 141.6
+     },
+     "visivel": true,
+     "sobre": [
+      "caixa-2",
+      "caixa-3"
+     ],
+     "ajuste": {
+      "esquerda": 6.1,
+      "direita": 0
+     },
+     "cobertura": 0.057,
+     "contraste": {
+      "c": 4.73,
+      "de": 103
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "@seuperfil",
+     "tam": 50,
+     "fonte": "Caveat Brush",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": "ed-el",
+     "caixa": {
+      "x": 737.5,
+      "y": 187.4,
+      "x2": 931.8,
+      "y2": 287.6,
+      "w": 194.4,
+      "h": 100.2
+     },
+     "linhas": [
+      {
+       "texto": "@seuperfil",
+       "tam": 50,
+       "fonte": "Caveat Brush",
+       "caixa": {
+        "x": 737.5,
+        "y": 187.4,
+        "x2": 931.8,
+        "y2": 287.6,
+        "w": 194.4,
+        "h": 100.2
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 737.5,
+      "direita": 148.2,
+      "cima": 187.4,
+      "baixo": 1062.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.73,
+      "de": 103
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "VOCÊ PRECISALER ISSO.",
+     "tam": 52,
+     "fonte": "Comic Neue",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": "ed-el",
+     "caixa": {
+      "x": 131.1,
+      "y": 1099.2,
+      "x2": 472.5,
+      "y2": 1234,
+      "w": 341.4,
+      "h": 134.8
+     },
+     "linhas": [
+      {
+       "texto": "VOCÊ PRECISALER ISSO.",
+       "tam": 52,
+       "fonte": "Comic Neue",
+       "caixa": {
+        "x": 131.1,
+        "y": 1099.2,
+        "x2": 472.5,
+        "y2": 1234,
+        "w": 341.4,
+        "h": 134.8
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 131.1,
+      "direita": 607.5,
+      "cima": 1099.2,
+      "baixo": 116
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 1,
+      "de": 0
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "Y2K",
+     "tam": 64,
+     "fonte": "Exo 2",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": "ed-el",
+     "caixa": {
+      "x": 838.4,
+      "y": 1113.8,
+      "x2": 967.8,
+      "y2": 1203.2,
+      "w": 129.4,
+      "h": 89.3
+     },
+     "linhas": [
+      {
+       "texto": "Y2K",
+       "tam": 64,
+       "fonte": "Exo 2",
+       "caixa": {
+        "x": 838.4,
+        "y": 1113.8,
+        "x2": 967.8,
+        "y2": 1203.2,
+        "w": 129.4,
+        "h": 89.3
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 838.4,
+      "direita": 112.2,
+      "cima": 1113.8,
+      "baixo": 146.8
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.97,
+      "de": 51
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "Se o seu feed / parece com todo mundo",
+     "tam": 74,
+     "fonte": "Instrument Serif",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 96,
+      "y": 196,
+      "x2": 702.2,
+      "y2": 342,
+      "w": 606.2,
+      "h": 146
+     },
+     "linhas": [
+      {
+       "texto": "Se o seu feed",
+       "tam": 74,
+       "fonte": "Instrument Serif",
+       "caixa": {
+        "x": 99,
+        "y": 196,
+        "x2": 399.7,
+        "y2": 253,
+        "w": 300.7,
+        "h": 57
+       }
+      },
+      {
+       "texto": "parece com todo mundo",
+       "tam": 74,
+       "fonte": "Instrument Serif",
+       "caixa": {
+        "x": 96,
+        "y": 271,
+        "x2": 702.2,
+        "y2": 342,
+        "w": 606.2,
+        "h": 71
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 96,
+      "direita": 377.8,
+      "cima": 196,
+      "baixo": 1008
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.74,
+      "de": 102
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "IDENTI",
+      "tam": 440,
+      "fonte": "Anton",
+      "caixa": {
+       "x": 103,
+       "y": 396.9,
+       "x2": 1046,
+       "y2": 775,
+       "w": 943,
+       "h": 378.1
+      },
+      "ajuste": {
+       "esquerda": 6.1,
+       "direita": -2.3
+      }
+     },
+     {
+      "texto": "DADE,,",
+      "tam": 440,
+      "fonte": "Anton",
+      "caixa": {
+       "x": 103.8,
+       "y": 775.3,
+       "x2": 1096.9,
+       "y2": 1208.4,
+       "w": 993.2,
+       "h": 433.1
+      }
+     }
+    ],
+    "bloco": {
+     "x": 103,
+     "y": 396.9,
+     "x2": 1096.9,
+     "y2": 1208.4,
+     "w": 993.9,
+     "h": 811.5
+    },
+    "larguras": [
+     943,
+     993.2
+    ],
+    "vaos": [
+     0.3
+    ],
+    "margens": {
+     "esquerda": 103,
+     "direita": -16.9,
+     "cima": 396.9,
+     "baixo": 141.6
+    }
+   },
+   "elementos": [
+    {
+     "id": "caixa-1",
+     "arq": "el",
+     "camada": "caixa",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": true,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 714.7,
+      "y": 177,
+      "x2": 954.6,
+      "y2": 298,
+      "w": 239.9,
+      "h": 121
+     },
+     "largura": 229,
+     "altura": 75,
+     "angulo": -12,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "el",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "caixa-2",
+     "arq": "el",
+     "camada": "caixa",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": true,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 106.7,
+      "y": 1090,
+      "x2": 500,
+      "y2": 1244.4,
+      "w": 393.2,
+      "h": 154.4
+     },
+     "largura": 387,
+     "altura": 134,
+     "angulo": -3,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "el",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "caixa-3",
+     "arq": "el",
+     "camada": "caixa",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": true,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 816.4,
+      "y": 1111.5,
+      "x2": 989.7,
+      "y2": 1206.9,
+      "w": 173.3,
+      "h": 95.3
+     },
+     "largura": 166,
+     "altura": 78,
+     "angulo": 6,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "el",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  }
+ ]
+}

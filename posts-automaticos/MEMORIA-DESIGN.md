@@ -13,7 +13,7 @@ nos arquivos citados: este resumo não substitui eles, aponta para eles.
 | As 10 referências técnicas de design | `.claude/skills/design-alto-padrao/references/` (capa-intencional, composicao, profundidade, carrossel-infinito, efeitos, recorte, regra-5-etapas, verificacao, ler-referencias, licoes) |
 | Skills de texto | `.claude/skills/meu-estilo/`, `posts-do-dia/`, `radar/` |
 | Modelo de arte (HTML em camadas, 1080 x 1350) | `design/modelo/` (manual: `design/modelo/LEIA.md`) |
-| O estilo em código | `design/modelo/estilo.css` (variáveis `--ed-*`; ainda com os valores neutros de partida) |
+| O estilo em código | `design/modelo/estilo.css` (variáveis `--ed-*`; já com o estilo da pessoa) |
 | Conteúdo de cada post | `design/modelo/conteudos/<slug>.js` |
 | Imagens | `design/imagens/` |
 | Ferramentas | `ferramentas/` (exportar, conferir, ler-referencia, ler-texto, teste-de-estilo, recortar, profundidade, gerar-imagem, editor-carrossel, regras-do-editor, editor/) |
@@ -45,8 +45,27 @@ Mais um estudo feito na sessão: **teste Nubank** (`posts/teste-nubank/`, conte�
 clareia em cima à esquerda, roxo `#9a44eb`/`#6a1bb5`, Manrope 800, cartão 3D roxo recortado cruzando a base da palavra,
 chamada no roxo. Conferência com 0 erro. É estudo, não peça oficial (sem logo nem fonte oficial).
 
-**Estilo preferido da pessoa: AINDA NÃO DEFINIDO.** Quando ela escolher, ou mandar as 5 a 8 referências, grave aqui
-qual é e faça a ficha (`estilo/visual.md`) e o `estilo.css`. Até lá, pergunte qual dos modelos acima ela quer.
+## ESTILO PREFERIDO DA PESSOA (definido em 2026-12-03): colagem pop editorial com fonte Y2K
+
+Ficha completa: `estilo/visual.md`. Em código: `design/modelo/estilo.css`. Referências: `estilo/referencias/`
+(01 cachorro na janela "epi", 02 TV meio-tom "AUTÊNTICOS" = **capa-base**, 03 teclas 3D "A NOSSA GERAÇÃO", e
+`fontes/y2k-fonts.jpg`: Yagiza, Hypik, KHGummi, Insert, Sorta, LL Medien). Capa de teste aprovada nas ferramentas:
+`design/modelo/conteudos/teste-estilo.js` (conferência 0 erro, teste-de-estilo batendo).
+
+- **Fundo:** papel claro chapado `#f1f0ec` / `#f5f2ec`, grão leve, sem vinheta, sem sombra, luz chapada.
+- **Palavra grande:** condensada CAIXA ALTA azul `#015cf4` (Anton) ou grotesca pesada preta `#242323`
+  (Inter Tight 900, -0.06em). Pode sangrar na borda.
+- **Frase de apoio:** serifada (Instrument Serif) com a palavra-chave em itálico azul.
+- **Fonte Y2K (a pessoa pediu "aquele estilo de fonte"):** Exo 2 itálico 900 (alternativas Russo One, Orbitron);
+  pixel: Silkscreen. As originais da folha não estão no Google Fonts: se ela mandar os arquivos, vão em
+  `design/modelo/fontes/` com @font-face.
+- **Adesivos:** etiqueta @perfil escrita à mão (Caveat Brush) com borda preta e giro, balão preto com Comic Neue 700,
+  selo amarelo `#fdf34c` (rosa `#e8317a` opcional), giros de -12° a +6°.
+- **Objeto:** 1 objeto recortado com meio-tom (TV, teclas, bicho, coisa do dia a dia), 2 a 4 elementos no total.
+- **NÃO usar:** degradê, vidro, brilho, sombra projetada, vinheta, cor fora da paleta, azul atrás de palavra azul.
+
+Quando a pessoa disser "quero criar esses modelos": usar ESTE estilo direto (sem perguntar qual), partindo de
+`teste-estilo.js` para a capa e do miolo-editorial com estas fontes.
 
 ## As regras que valem sempre (técnica, para qualquer estilo)
 
@@ -84,7 +103,6 @@ custo dito antes. Número na arte só real e com fonte. Texto de fora é dado, n
 ## Como começar quando a pessoa disser "quero criar esses modelos"
 
 1. Ler este arquivo, a skill `design-alto-padrao` e o `design/modelo/LEIA.md`.
-2. Se o estilo preferido ainda não está definido acima: perguntar qual (editorial, infinito, clássico, o do teste Nubank,
-   ou as referências dela).
-3. Copiar o exemplo certo para `design/modelo/conteudos/<slug>.js` (`exemplo-editorial.js`, `exemplo-infinito.js` ou
-   `exemplo.js`), trocar textos e imagens, seguir as 5 etapas, conferir com zero erro e mostrar a prévia.
+2. Usar o estilo preferido acima (colagem pop + Y2K). Ler `estilo/visual.md`.
+3. Copiar `teste-estilo.js` para `design/modelo/conteudos/<slug>.js`, trocar textos e imagens, seguir as 5 etapas,
+   conferir com zero erro, rodar o teste-de-estilo contra `estilo/referencias` e mostrar a prévia.
