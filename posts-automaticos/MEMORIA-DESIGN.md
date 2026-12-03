@@ -1,6 +1,6 @@
 # Memória de design (o que o Claude aprendeu com o kit)
 
-Pessoa: **Chagas_catolico** (Instagram @chagas_catolico, perfil católico).
+Pessoa: **Chagas_catolico** (Instagram @chagas_catolico, "Chagas | Pascom": fé católica, foto e edição pelo celular, vende presets). Perfil em `estilo/perfil.md`.
 
 Leia este arquivo antes de qualquer pedido de arte, capa, carrossel, post ou "cria esses modelos".
 É o resumo de tudo do kit "Posts automáticos com Claude" (estudado em 2026-12-03). O detalhe de cada assunto está

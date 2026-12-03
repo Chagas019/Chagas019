@@ -1,0 +1,39 @@
+# Perfil de Chagas_catolico
+
+Entrevista de 03/12/2026 (começou pelo print do perfil: `estilo/referencias/perfil-instagram-2026-12-03.png`).
+Quando algo mudar, peça ao Claude: "atualiza meu perfil: ...".
+
+| | |
+| --- | --- |
+| Instagram | @chagas_catolico, nome "Chagas \| Pascom", verificado (16,6 mil seguidores, 231 posts, 973 seguindo, no print de 03/12/2026) |
+| Bio atual | "Sua criatividade cabe no celular 📱 / Foto, edição e fé / Cupom CHAGAS: @use.mariae @use.dons / Presets pra criar fora do óbvio 👇" |
+| Nicho | Fé católica + criatividade: foto e edição pelo celular, comunicação de Igreja (Pascom, Pastoral da Comunicação) |
+| Público | a confirmar (pergunta 3) |
+| O que o público quer | a confirmar |
+| O que trava o público | a confirmar |
+| Objetivo do perfil | a confirmar (pergunta 4) |
+| O que vende | Presets (destaques: Presets reetro, Presets católicos, Presets Emaús, Presets Mercy), venda pelo link da bio (Cakto). Parcerias com cupom CHAGAS: @use.mariae e @use.dons. Preços: a confirmar |
+| Fala em | a confirmar (pergunta 8) |
+
+Visto no print: post fixado "No final, somos jovens salvando jovens."; post do Encontro Pascom; post "JESUS" com foto
+recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/visual.md`). Links: Threads chagas_catolico,
+"Como Noiva Adornada", "Irmão Fé".
+
+## Materiais grátis (para o "Comenta PALAVRA")
+
+| Palavra | Material | Como entrega | Já existe? |
+| --- | --- | --- | --- |
+| (a confirmar, pergunta 6) | | | |
+
+## Perfis de referência
+
+| Perfil | O que Chagas_catolico gosta | O que o Claude viu |
+| --- | --- | --- |
+
+## O post que mais deu certo
+
+(a confirmar, pergunta 12)
+
+## Assuntos proibidos
+
+- (a confirmar, pergunta 13)

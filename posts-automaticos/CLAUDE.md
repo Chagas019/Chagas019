@@ -4,7 +4,7 @@ Pasta do projeto de posts automáticos de Chagas_catolico. Aqui o Claude aprende
 
 ## Quem é Chagas_catolico
 
-Ainda não preenchido. A receita 03 (meu estilo) preenche este resumo. O detalhe fica em `estilo/perfil.md`.
+@chagas_catolico ("Chagas | Pascom", verificado). Fé católica + foto e edição pelo celular ("Foto, edição e fé"), comunicação de Igreja (Pascom). Vende presets pelo link da bio e tem cupom CHAGAS em parcerias. Entrevista da receita 03 em andamento: detalhe em `estilo/perfil.md`.
 
 ## Onde está cada coisa
 
