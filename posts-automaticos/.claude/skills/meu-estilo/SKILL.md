@@ -33,7 +33,7 @@ Esta skill é o manual para soar como Chagas_catolico, não como uma IA. Cada co
 | Emojis | 🙏 e 📸, poucos (1 a 3 por legenda) |
 | Hashtags | a definir (sem leitura do Instagram ainda); usar 3 a 5 do nicho no fim: #pascom #fotografiacatolica #igrejacatolica |
 | Assuntos proibidos | política; polêmica entre movimentos da Igreja; criticar padre ou paróquia; presets e venda |
-| Ganchos que mais funcionam | frase curta de identidade ("No final, somos jovens salvando jovens."); demais fórmulas a confirmar no teste |
+| Ganchos que mais funcionam | 1) erro comum: "Você fotografa a coroa do Advento errado. Olha isso 📸"; 2) lista de erros com número: "3 erros que apagam a sua foto da missa 📸"; 3) frase curta de identidade: "No final, somos jovens salvando jovens." (o post que mais deu certo). Evitar: amador x profissional e "se eu fosse você" (recusados no teste) |
 | Chamada padrão | pedir comentário e repost ("Comenta aqui ... e reposta pra sua Pascom"), sem material grátis |
 
 ## O fluxo

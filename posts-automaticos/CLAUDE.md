@@ -63,7 +63,7 @@ Pasta do projeto de posts automáticos de Chagas_catolico. Aqui o Claude aprende
 
 - [x] 01 comece aqui (2026-12-03), parcial: ferramentas em `ferramentas/` e `design/modelo/{mapas.js,larga.js,modelo.css}` chegaram; faltam o nome, as skills, `modelo.html`, `modelo.js`, `blocos-editor.js`, `estilo.css`, `conteudos/` e `ferramentas/editor/editor.html`; `npm install` feito na nuvem em 2026-12-03 (puppeteer sem navegador próprio: aqui usa `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`); modelos BiRefNet e Depth ainda não baixados
 - [ ] 02 liberar acessos
-- [x] 03 meu estilo (2026-12-03), parcial: entrevista feita (`estilo/perfil.md`) e ficha visual feita (`estilo/visual.md`); faltam a leitura do Instagram (precisa do Chrome), `estilo/voz.md`, a skill meu-estilo e o teste de 3 ganchos
+- [x] 03 meu estilo (2026-12-03), parcial: entrevista feita (`estilo/perfil.md`) e ficha visual feita (`estilo/visual.md`); voz (`estilo/voz.md`), skill meu-estilo e teste aprovados; falta só a leitura do Instagram (precisa do Chrome, receita 02)
 - [ ] 04 radar
 - [x] 05 quadro (2026-12-03), parcial: `quadro/LEIA.md` e `quadro.html` prontos; falta o teste de aprovar com a pessoa
 - [ ] 06 posts do dia

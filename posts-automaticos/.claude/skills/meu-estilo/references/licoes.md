@@ -22,3 +22,5 @@ Regras desta lista:
 ---
 
 (nenhuma lição ainda)
+
+- 03/12/2026, teste da receita 03: Chagas_catolico escolheu os ganchos de ERRO ("Você fotografa a coroa do Advento errado", "3 erros que apagam a sua foto da missa") e recusou "amador x profissional", "se eu fosse você" e frase de identidade sobre Pascom e Natal. Regra: gancho de capa começa pelo erro que o leitor comete, com "olha isso" ou número.
