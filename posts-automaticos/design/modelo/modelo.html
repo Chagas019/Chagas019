@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Modelo de arte em camadas</title>
+<!-- FONTES DO ESTILO CLÁSSICO (capa, miolo, chamada). Troque aqui quando trocar as fontes do bloco clássico no começo
+     do modelo.css (o nome tem que ser igual ao do Google Fonts).
+     Padrão: Anton (palavra grande), Great Vibes (floreio), Instrument Serif itálico (destaque e números),
+     Outfit (textos), Inter (notificações e telas), JetBrains Mono (rótulos).
+     Caveat é a letra à mão das anotações (anotacoes: no slide), quando o estilo da pessoa não manda outra.
+     As fontes do ESTILO DA PESSOA (capa-editorial, miolo-editorial) ficam no estilo.css, não aqui.
+     "display=block" faz o navegador esperar a fonte: o PNG nunca sai com a fonte errada. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@200;300;400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="modelo.css">
+<!-- O estilo da pessoa (a ficha de estilo em código, com as fontes dela): vem depois e vale por cima do modelo.css. -->
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- Recorte limpo da foto do assunto (vale em todas as etapas):
+     1. fecha os furos pequenos que o recorte automático abre no cabelo: dilata 4 px e come 5, e o que era furo ganha a
+        cor do cabelo por baixo da foto (troque o flood-color pela cor do cabelo da pessoa, se precisar);
+     2. a borda come 1 px a mais (tira a franja da cor do fundo original e o serrilhado) e ganha 0,7 px de suavidade. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="recorte" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="inchado"/>
+    <feMorphology in="inchado" operator="erode" radius="5" result="fechado"/>
+    <feGaussianBlur in="fechado" stdDeviation="0.7" result="borda"/>
+    <feFlood flood-color="#1c140e" result="cabelo"/>
+    <feComposite in="SourceGraphic" in2="cabelo" operator="over" result="sem-furos"/>
+    <feComposite in="sem-furos" in2="borda" operator="in"/>
+  </filter>
+</svg>
+<div id="raiz"></div>
+<!-- A tela larga (carrossel infinito) e os elementos de profundidade: o modelo.js chama depois de montar o slide. -->
+<script src="larga.js"></script>
+<!-- O que o Editor do carrossel pode mexer, e os ajustes que voltaram dele (ver o começo de blocos-editor.js). -->
+<script src="blocos-editor.js"></script>
+<!-- As medidas e os mapas de conferência: só trabalham com &mapa= ou &medir=1 no endereço (ver o começo de mapas.js). -->
+<script src="mapas.js"></script>
+<script src="modelo.js"></script>
+</body>
+</html>

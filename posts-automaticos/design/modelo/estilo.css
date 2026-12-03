@@ -1,0 +1,108 @@
+/* FICHA PREENCHIDA em 03/12/2026 a partir de estilo/visual.md (refs 01-03 + folha Y2K): colagem pop editorial.
+   Fontes extras do estilo (use com fonte: '...' no conteudo): Inter Tight 900 (grotesca larga, ref 03), Exo 2 italico 900
+   (display Y2K), Silkscreen (pixel), Caveat Brush (sticker a mao do @), Comic Neue 700 (sticker de quadrinho).
+
+   ESTILO DA PESSOA: a ficha de estilo em código (os tipos capa-editorial e miolo-editorial).
+
+   Cada linha daqui é uma linha da ficha de estilo (estilo/visual.md, seção "A ficha em código"), medida nas
+   referências da pessoa: a fonte testada lado a lado, a cor tirada com o conta-gotas, a margem medida na grade.
+   A receita 07 reescreve este arquivo inteiro a partir da ficha. Os valores abaixo são neutros, de partida:
+   enquanto estiverem assim, a arte NÃO tem a cara da pessoa.
+
+   FONTES: a linha @import abaixo carrega as fontes do Google Fonts. O nome e os pesos (e o itálico, se usar)
+   precisam ser os mesmos das variáveis --ed-fonte-*. Se uma fonte não carregar, o exportar.mjs avisa
+   ("AVISO: a fonte ... não carregou") e o PNG sairia com outra letra: conserte antes de seguir.
+   Monte o endereço em fonts.google.com (escolha a fonte, os pesos e o itálico, "Get embed code") ou escreva:
+   family=Nome+Da+Fonte:ital,wght@0,400;0,700;1,400   (0 = normal, 1 = itálico; depois do vírgula, o peso)
+*/
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Exo+2:ital,wght@1,800;1,900&family=Silkscreen:wght@400;700&family=Caveat+Brush&family=Comic+Neue:wght@700&family=Kanit:ital,wght@1,800;1,900&family=Rubik+Mono+One&display=block');
+
+:root {
+  /* --- Fundo ------------------------------------------------------------------------------ */
+  --ed-fundo: #f1f0ec;           /* a cor do fundo (medida com o conta-gotas nas referências) */
+  --ed-fundo-luz: #f1f0ec;       /* o centro do fundo, onde a luz bate (igual a --ed-fundo = liso) */
+  --ed-fundo-borda: #f1f0ec;     /* a borda do fundo, onde a luz não chega (igual a --ed-fundo = liso) */
+  --ed-luz-x: 60%;               /* onde fica o centro da luz (da esquerda para a direita) */
+  --ed-luz-y: 35%;               /* onde fica o centro da luz (de cima para baixo) */
+
+  /* --- A palavra grande ---------------------------------------------------------------- */
+  --ed-fonte-palavra: 'Anton', sans-serif; /* a fonte da palavra grande (a equivalente do Google Fonts) */
+  --ed-palavra-peso: 400;        /* 100 fina ... 400 normal ... 900 pesada */
+  --ed-palavra-estilo: normal;   /* italic ou normal */
+  --ed-palavra-caixa: uppercase;      /* none (como escrito), uppercase (CAIXA ALTA) ou lowercase */
+  --ed-palavra-espaco: -0.01em;  /* espaço entre as letras (negativo = letras juntas) */
+  --ed-palavra-altura: 0.86;      /* altura da linha, quando a palavra tem duas linhas */
+  --ed-palavra-ajustes: normal;  /* font-variation-settings. Ex.: 'opsz' 30 (serifa de contraste alto na Bodoni
+                                    Moda), 'wdth' 75 (mais estreita), 'SOFT' 100. normal = nenhum */
+  --ed-palavra-cor: #015cf4;     /* a cor da palavra */
+  --ed-palavra-cor-2: #015cf4;   /* a cor do fim do degradê (igual a --ed-palavra-cor = sem degradê) */
+  --ed-palavra-degrade: 50%;     /* onde o degradê começa, da esquerda para a direita */
+  --ed-palavra-angulo: 90deg;    /* direção do degradê: 90deg = esquerda para a direita; 180deg = cima para baixo */
+  --ed-contorno: 2px #1f1a17;    /* só quando a palavra é só o contorno (contorno: '...' no conteúdo) */
+  --ed-palavra-sombra: none;     /* sombra da palavra: none, ou drop-shadow(12px 12px 0 #3b1f6e) (sombra dura
+                                    deslocada, de estilo divertido) ou drop-shadow(0 10px 30px rgba(0,0,0,.3)) */
+
+  /* --- Textos de apoio (as frases acima e abaixo da palavra, o texto do miolo) ------------- */
+  --ed-fonte-texto: 'Inter Tight', sans-serif; /* a fonte dos textos */
+  --ed-apoio-tam: 64px;          /* tamanho das frases de apoio da capa */
+  --ed-texto-peso: 500;          /* peso do texto normal */
+  --ed-negrito-peso: 800;        /* peso da parte em negrito (<b>) */
+  --ed-texto-espaco: -0.02em;    /* espaço entre as letras do texto */
+  --ed-texto-caixa: none;        /* none ou uppercase */
+  --ed-tinta: #242323;           /* a cor do texto */
+  --ed-negrito-cor: var(--ed-tinta); /* a cor da parte em negrito (no texto do miolo) */
+  --ed-apoio-altura: 1.0;       /* altura da linha das frases de apoio */
+  --ed-apoio-cor-2: var(--ed-tinta); /* o fim do degradê das frases de apoio (igual a --ed-tinta = sem degradê) */
+  --ed-apoio-degrade: 50%;       /* onde o degradê das frases começa */
+  --ed-apoio-negrito-cor: transparent; /* o negrito das frases: transparent = a mesma cor (e degradê) da frase */
+  --ed-fonte-destaque: 'Instrument Serif', serif; /* a palavra em <em> no meio do texto (destaque) */
+  --ed-destaque-estilo: italic;  /* o destaque em itálico ou normal */
+  --ed-destaque-cor: #015cf4;
+
+  /* --- Micro textos de revista (os cantos) e o nome espaçado ------------------------------ */
+  --ed-fonte-micro: var(--ed-fonte-texto);
+  --ed-micro-tam: 22px;          /* tamanho dos micro textos */
+  --ed-micro-altura: 1.45;       /* altura da linha dos micro textos de duas linhas */
+  --ed-micro-peso: 700;
+  --ed-micro-espaco: 0.04em;
+  --ed-micro-caixa: none;        /* none ou uppercase */
+  --ed-tinta-suave: #242323;     /* a cor dos micro textos e dos rótulos */
+  --ed-nome-tam: 22px;           /* o nome espaçado (micro com nome: true) */
+  --ed-nome-peso: 800;
+  --ed-nome-espaco: 0.12em;      /* o espaço largo entre as letras do nome */
+  --ed-nome-caixa: uppercase;
+  --ed-nome-desce: 8px;          /* desce o nome até o meio dos micro textos de duas linhas */
+  --ed-margem-x: 96px;           /* distância dos micro textos até a borda esquerda e direita */
+  --ed-margem-y: 80px;           /* distância dos micro textos até a borda de cima e de baixo */
+
+  /* --- A marca tracejada (o quadrado que aponta um detalhe) e o rótulo ---------------------- */
+  --ed-marca-cor: #015cf4;
+  --ed-marca-traco: none;         /* tracejado: 8 px de traço e 6 de espaço ('none' = linha lisa) */
+  --ed-rotulo-tam: 22px;
+  --ed-rotulo-peso: 800;
+  --ed-rotulo-espaco: 0.06em;
+  --ed-rotulo-caixa: uppercase;
+
+  /* --- O slide de dentro (miolo-editorial) ------------------------------------------------ */
+  --ed-fonte-titulo: 'Inter Tight', sans-serif; /* o título do miolo (no sistema da palavra grande) */
+  --ed-titulo-peso: 900;
+  --ed-titulo-estilo: normal;
+  --ed-titulo-caixa: uppercase;
+  --ed-titulo-espaco: -0.05em;
+  --ed-titulo-tam: 104px;
+  --ed-titulo-cor: #242323;
+  --ed-texto-tam: 38px;
+  --ed-lado: 96px;              /* margem dos lados no miolo */
+  --ed-divisor: rgba(36,35,35,.2); /* o fio entre os itens da lista ('transparent' = sem fio) */
+  --ed-num-cor: #015cf4;  /* o número dos itens da lista (na fonte da palavra) */
+
+  /* --- Assunto e acabamento -------------------------------------------------------------- */
+  --ed-sombra: 0;             /* força da sombra suave do recorte (0 = sem sombra) */
+  --ed-grao: 0.12;               /* grão por cima de tudo, só na final (0 = sem grão) */
+  --ed-grao-modo: multiply;      /* multiply em fundo claro; soft-light ou overlay em fundo escuro */
+  --ed-meio-tom: 0;              /* meio-tom (pontinhos de impressão): 0 = sem; 0.03 = leve */
+}
+
+/* O destaque em <em> no título do miolo e nos textos soltos: a serifa só tem o peso 400 (Instrument Serif).
+   Sem isso o navegador inventa um negrito falso. Fica em caixa normal, como a frase serifada das referências. */
+.ed-titulo em, .ed-texto-solto em { font-weight: 400; text-transform: none; letter-spacing: -0.01em; }

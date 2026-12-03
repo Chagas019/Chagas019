@@ -1,0 +1,2380 @@
+{
+ "nome": "teste-nubank",
+ "slides": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "erros": [],
+ "avisos": [],
+ "travessias": [],
+ "medidas": [
+  {
+   "slide": 1,
+   "total": 5,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 64,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "cartão / a favor",
+     "tam": 266.2,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 106,
+      "y": 341.9,
+      "x2": 881,
+      "y2": 803,
+      "w": 775,
+      "h": 461.1
+     },
+     "linhas": [
+      {
+       "texto": "cartão",
+       "tam": 266.2,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 106,
+        "y": 341.9,
+        "x2": 870,
+        "y2": 558.2,
+        "w": 764,
+        "h": 216.3
+       },
+       "ajuste": {
+        "esquerda": 1.7,
+        "direita": -1.6
+       }
+      },
+      {
+       "texto": "a favor",
+       "tam": 266.2,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 106,
+        "y": 599.2,
+        "x2": 881,
+        "y2": 803,
+        "w": 775,
+        "h": 203.8
+       },
+       "ajuste": {
+        "esquerda": 1.7,
+        "direita": -0.9
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 106,
+      "direita": 199,
+      "cima": 341.9,
+      "baixo": 547
+     },
+     "visivel": true,
+     "sobre": [
+      "assunto-1"
+     ],
+     "ajuste": {
+      "esquerda": 1.7,
+      "direita": -0.9
+     },
+     "cobertura": 0.019,
+     "contraste": {
+      "c": 5.72,
+      "de": 52
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "Deixe o seu",
+     "tam": 50,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107.3,
+      "y": 264.4,
+      "x2": 358.7,
+      "y2": 302.4,
+      "w": 251.4,
+      "h": 38
+     },
+     "linhas": [
+      {
+       "texto": "Deixe o seu",
+       "tam": 50,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 107.3,
+        "y": 264.4,
+        "x2": 358.7,
+        "y2": 302.4,
+        "w": 251.4,
+        "h": 38
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107.3,
+      "direita": 721.3,
+      "cima": 264.4,
+      "baixo": 1047.6
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.99,
+      "de": 62
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "e não contra você",
+     "tam": 50,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 106.3,
+      "y": 835,
+      "x2": 516.1,
+      "y2": 875,
+      "w": 409.8,
+      "h": 40
+     },
+     "linhas": [
+      {
+       "texto": "e não contra você",
+       "tam": 50,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 106.3,
+        "y": 835,
+        "x2": 516.1,
+        "y2": 875,
+        "w": 409.8,
+        "h": 40
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 106.3,
+      "direita": 563.9,
+      "cima": 835,
+      "baixo": 475
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.59,
+      "de": 51
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "NUBANK",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 71,
+      "x2": 211.3,
+      "y2": 88,
+      "w": 114.3,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "NUBANK",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 71,
+        "x2": 211.3,
+        "y2": 88,
+        "w": 114.3,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 868.7,
+      "cima": 71,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 8.73,
+      "de": 64
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "GUIA RÁPIDO",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 792.1,
+      "y": 65,
+      "x2": 978.7,
+      "y2": 88,
+      "w": 186.6,
+      "h": 23
+     },
+     "linhas": [
+      {
+       "texto": "GUIA RÁPIDO",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 792.1,
+        "y": 65,
+        "x2": 978.7,
+        "y2": 88,
+        "w": 186.6,
+        "h": 23
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 792.1,
+      "direita": 101.3,
+      "cima": 65,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.35,
+      "de": 49
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ARRASTE",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 96,
+      "y": 1260.1,
+      "x2": 223,
+      "y2": 1278.1,
+      "w": 127,
+      "h": 18
+     },
+     "linhas": [
+      {
+       "texto": "ARRASTE",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 96,
+        "y": 1260.1,
+        "x2": 223,
+        "y2": 1278.1,
+        "w": 127,
+        "h": 18
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 96,
+      "direita": 857,
+      "cima": 1260.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.49,
+      "de": 43
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "1/5",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 938.4,
+      "y": 1261.1,
+      "x2": 978.3,
+      "y2": 1278.1,
+      "w": 39.8,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "1/5",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 938.4,
+        "y": 1261.1,
+        "x2": 978.3,
+        "y2": 1278.1,
+        "w": 39.8,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 938.4,
+      "direita": 101.7,
+      "cima": 1261.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.49,
+      "de": 43
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "cartão",
+      "tam": 266.2,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 106,
+       "y": 341.9,
+       "x2": 870,
+       "y2": 558.2,
+       "w": 764,
+       "h": 216.3
+      },
+      "ajuste": {
+       "esquerda": 1.7,
+       "direita": -1.6
+      }
+     },
+     {
+      "texto": "a favor",
+      "tam": 266.2,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 106,
+       "y": 599.2,
+       "x2": 881,
+       "y2": 803,
+       "w": 775,
+       "h": 203.8
+      },
+      "ajuste": {
+       "esquerda": 1.7,
+       "direita": -0.9
+      }
+     }
+    ],
+    "bloco": {
+     "x": 106,
+     "y": 341.9,
+     "x2": 881,
+     "y2": 803,
+     "w": 775,
+     "h": 461.1
+    },
+    "larguras": [
+     764,
+     775
+    ],
+    "vaos": [
+     41
+    ],
+    "margens": {
+     "esquerda": 106,
+     "direita": 199,
+     "cima": 341.9,
+     "baixo": 547
+    }
+   },
+   "elementos": [
+    {
+     "id": "assunto-1",
+     "arq": "cartao-roxo",
+     "camada": "assunto",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": {
+      "x": 30,
+      "y": 40,
+      "blur": 40,
+      "op": 0.4
+     },
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 540,
+      "y": 620,
+      "x2": 1360,
+      "y2": 1216.8,
+      "w": 820,
+      "h": 596.8
+     },
+     "largura": 820,
+     "altura": 597,
+     "angulo": 0,
+     "natural": 1657,
+     "vetor": false,
+     "escala": 0.495,
+     "especie": "cartao",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 2,
+   "total": 5,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 64,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "PASSO 1",
+     "tam": 30,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 98,
+      "y": 339,
+      "x2": 254,
+      "y2": 363,
+      "w": 156,
+      "h": 24
+     },
+     "linhas": [
+      {
+       "texto": "PASSO 1",
+       "tam": 30,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 339,
+        "x2": 254,
+        "y2": 363,
+        "w": 156,
+        "h": 24
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 98,
+      "direita": 826,
+      "cima": 339,
+      "baixo": 987
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.11,
+      "de": 58
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Pague a / fatura inteira",
+     "tam": 96,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 98,
+      "y": 412,
+      "x2": 660.7,
+      "y2": 581.9,
+      "w": 562.7,
+      "h": 169.9
+     },
+     "linhas": [
+      {
+       "texto": "Pague a",
+       "tam": 96,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 102,
+        "y": 412,
+        "x2": 439.9,
+        "y2": 507,
+        "w": 337.9,
+        "h": 95
+       }
+      },
+      {
+       "texto": "fatura inteira",
+       "tam": 96,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 508.9,
+        "x2": 660.7,
+        "y2": 581.9,
+        "w": 562.7,
+        "h": 73
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 98,
+      "direita": 419.3,
+      "cima": 412,
+      "baixo": 768.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.09,
+      "de": 93
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-texto",
+     "texto": "Pagar só o mínimo joga o resto para / o rotativo , um dos juros mais caros / do crédito.",
+     "tam": 40,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 633.8,
+      "x2": 724.7,
+      "y2": 777.2,
+      "w": 627.7,
+      "h": 143.4
+     },
+     "linhas": [
+      {
+       "texto": "Pagar só o mínimo joga o resto para",
+       "tam": 40,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 633.8,
+        "x2": 724.7,
+        "y2": 676.8,
+        "w": 626.7,
+        "h": 43
+       }
+      },
+      {
+       "texto": "o rotativo , um dos juros mais caros",
+       "tam": 40,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 691,
+        "x2": 724,
+        "y2": 731,
+        "w": 627,
+        "h": 40
+       }
+      },
+      {
+       "texto": "do crédito.",
+       "tam": 40,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 744.2,
+        "x2": 285.8,
+        "y2": 777.2,
+        "w": 188.8,
+        "h": 33
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 355.3,
+      "cima": 633.8,
+      "baixo": 572.8
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.67,
+      "de": 52
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "NUBANK",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 71,
+      "x2": 211.3,
+      "y2": 88,
+      "w": 114.3,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "NUBANK",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 71,
+        "x2": 211.3,
+        "y2": 88,
+        "w": 114.3,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 868.7,
+      "cima": 71,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 8.73,
+      "de": 64
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "2/5",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 935,
+      "y": 1260.1,
+      "x2": 978.3,
+      "y2": 1278.1,
+      "w": 43.3,
+      "h": 18
+     },
+     "linhas": [
+      {
+       "texto": "2/5",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 935,
+        "y": 1260.1,
+        "x2": 978.3,
+        "y2": 1278.1,
+        "w": 43.3,
+        "h": 18
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 935,
+      "direita": 101.7,
+      "cima": 1260.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.49,
+      "de": 43
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "Pague a",
+      "tam": 96,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 102,
+       "y": 412,
+       "x2": 439.9,
+       "y2": 507,
+       "w": 337.9,
+       "h": 95
+      }
+     },
+     {
+      "texto": "fatura inteira",
+      "tam": 96,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 98,
+       "y": 508.9,
+       "x2": 660.7,
+       "y2": 581.9,
+       "w": 562.7,
+       "h": 73
+      }
+     }
+    ],
+    "bloco": {
+     "x": 98,
+     "y": 412,
+     "x2": 660.7,
+     "y2": 581.9,
+     "w": 562.7,
+     "h": 169.9
+    },
+    "larguras": [
+     337.9,
+     562.7
+    ],
+    "vaos": [
+     1.9
+    ],
+    "margens": {
+     "esquerda": 98,
+     "direita": 419.3,
+     "cima": 412,
+     "baixo": 768.1
+    }
+   },
+   "elementos": [],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 3,
+   "total": 5,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 64,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "PASSO 2",
+     "tam": 30,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 98,
+      "y": 339,
+      "x2": 260,
+      "y2": 363,
+      "w": 162,
+      "h": 24
+     },
+     "linhas": [
+      {
+       "texto": "PASSO 2",
+       "tam": 30,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 339,
+        "x2": 260,
+        "y2": 363,
+        "w": 162,
+        "h": 24
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 98,
+      "direita": 820,
+      "cima": 339,
+      "baixo": 987
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.11,
+      "de": 58
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "O limite não é / o seu salário",
+     "tam": 96,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 98,
+      "y": 404,
+      "x2": 681,
+      "y2": 581.9,
+      "w": 583,
+      "h": 177.9
+     },
+     "linhas": [
+      {
+       "texto": "O limite não é",
+       "tam": 96,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 404,
+        "x2": 681,
+        "y2": 484,
+        "w": 583,
+        "h": 80
+       }
+      },
+      {
+       "texto": "o seu salário",
+       "tam": 96,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 99,
+        "y": 501.9,
+        "x2": 638.3,
+        "y2": 581.9,
+        "w": 539.3,
+        "h": 80
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 98,
+      "direita": 399,
+      "cima": 404,
+      "baixo": 768.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.24,
+      "de": 93
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-texto",
+     "texto": "Gaste pensando no que você já tem na / conta , não no que o app deixa passar.",
+     "tam": 40,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 632.8,
+      "x2": 791.2,
+      "y2": 731,
+      "w": 694.2,
+      "h": 98.2
+     },
+     "linhas": [
+      {
+       "texto": "Gaste pensando no que você já tem na",
+       "tam": 40,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 632.8,
+        "x2": 791.2,
+        "y2": 675.8,
+        "w": 694.2,
+        "h": 43
+       }
+      },
+      {
+       "texto": "conta , não no que o app deixa passar.",
+       "tam": 40,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 690,
+        "x2": 765.6,
+        "y2": 731,
+        "w": 668.6,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 288.8,
+      "cima": 632.8,
+      "baixo": 619
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.83,
+      "de": 91
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "NUBANK",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 71,
+      "x2": 211.3,
+      "y2": 88,
+      "w": 114.3,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "NUBANK",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 71,
+        "x2": 211.3,
+        "y2": 88,
+        "w": 114.3,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 868.7,
+      "cima": 71,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 8.73,
+      "de": 64
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "3/5",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 934.3,
+      "y": 1261.1,
+      "x2": 978.3,
+      "y2": 1278.1,
+      "w": 44,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "3/5",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 934.3,
+        "y": 1261.1,
+        "x2": 978.3,
+        "y2": 1278.1,
+        "w": 44,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 934.3,
+      "direita": 101.7,
+      "cima": 1261.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.49,
+      "de": 43
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "O limite não é",
+      "tam": 96,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 98,
+       "y": 404,
+       "x2": 681,
+       "y2": 484,
+       "w": 583,
+       "h": 80
+      }
+     },
+     {
+      "texto": "o seu salário",
+      "tam": 96,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 99,
+       "y": 501.9,
+       "x2": 638.3,
+       "y2": 581.9,
+       "w": 539.3,
+       "h": 80
+      }
+     }
+    ],
+    "bloco": {
+     "x": 98,
+     "y": 404,
+     "x2": 681,
+     "y2": 581.9,
+     "w": 583,
+     "h": 177.9
+    },
+    "larguras": [
+     583,
+     539.3
+    ],
+    "vaos": [
+     17.9
+    ],
+    "margens": {
+     "esquerda": 98,
+     "direita": 399,
+     "cima": 404,
+     "baixo": 768.1
+    }
+   },
+   "elementos": [],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 4,
+   "total": 5,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 64,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "PASSO 3",
+     "tam": 30,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 98,
+      "y": 339,
+      "x2": 259,
+      "y2": 363,
+      "w": 161,
+      "h": 24
+     },
+     "linhas": [
+      {
+       "texto": "PASSO 3",
+       "tam": 30,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 98,
+        "y": 339,
+        "x2": 259,
+        "y2": 363,
+        "w": 161,
+        "h": 24
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 98,
+      "direita": 821,
+      "cima": 339,
+      "baixo": 987
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.11,
+      "de": 58
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Deixe o app te avisar",
+     "tam": 96,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 102,
+      "y": 411,
+      "x2": 979,
+      "y2": 506,
+      "w": 877,
+      "h": 95
+     },
+     "linhas": [
+      {
+       "texto": "Deixe o app te avisar",
+       "tam": 96,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 102,
+        "y": 411,
+        "x2": 979,
+        "y2": 506,
+        "w": 877,
+        "h": 95
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 102,
+      "direita": 101,
+      "cima": 411,
+      "baixo": 844
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.84,
+      "de": 91
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "01",
+     "tam": 52,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 99,
+      "y": 571.9,
+      "x2": 149,
+      "y2": 611.9,
+      "w": 50,
+      "h": 40
+     },
+     "linhas": [
+      {
+       "texto": "01",
+       "tam": 52,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 99,
+        "y": 571.9,
+        "x2": 149,
+        "y2": 611.9,
+        "w": 50,
+        "h": 40
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 99,
+      "direita": 931,
+      "cima": 571.9,
+      "baixo": 738.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.32,
+      "de": 93
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Notificação a cada compra",
+     "tam": 34,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 190,
+      "y": 583.9,
+      "x2": 628.1,
+      "y2": 619.9,
+      "w": 438.1,
+      "h": 36
+     },
+     "linhas": [
+      {
+       "texto": "Notificação a cada compra",
+       "tam": 34,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 190,
+        "y": 583.9,
+        "x2": 628.1,
+        "y2": 619.9,
+        "w": 438.1,
+        "h": 36
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 190,
+      "direita": 451.9,
+      "cima": 583.9,
+      "baixo": 730.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.05,
+      "de": 92
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "02",
+     "tam": 52,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 99,
+      "y": 677.7,
+      "x2": 160.1,
+      "y2": 717.7,
+      "w": 61.1,
+      "h": 40
+     },
+     "linhas": [
+      {
+       "texto": "02",
+       "tam": 52,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 99,
+        "y": 677.7,
+        "x2": 160.1,
+        "y2": 717.7,
+        "w": 61.1,
+        "h": 40
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 99,
+      "direita": 919.9,
+      "cima": 677.7,
+      "baixo": 632.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.09,
+      "de": 93
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Data da fatura no calendário",
+     "tam": 34,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 192.5,
+      "y": 688.7,
+      "x2": 658.8,
+      "y2": 717.7,
+      "w": 466.4,
+      "h": 29
+     },
+     "linhas": [
+      {
+       "texto": "Data da fatura no calendário",
+       "tam": 34,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 192.5,
+        "y": 688.7,
+        "x2": 658.8,
+        "y2": 717.7,
+        "w": 466.4,
+        "h": 29
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 192.5,
+      "direita": 421.2,
+      "cima": 688.7,
+      "baixo": 632.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.94,
+      "de": 92
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "03",
+     "tam": 52,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 99,
+      "y": 783.5,
+      "x2": 159,
+      "y2": 823.5,
+      "w": 60,
+      "h": 40
+     },
+     "linhas": [
+      {
+       "texto": "03",
+       "tam": 52,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 99,
+        "y": 783.5,
+        "x2": 159,
+        "y2": 823.5,
+        "w": 60,
+        "h": 40
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 99,
+      "direita": 921,
+      "cima": 783.5,
+      "baixo": 526.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.97,
+      "de": 92
+     }
+    },
+    {
+     "id": "t8",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Cartão virtual para compras online",
+     "tam": 34,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 190.8,
+      "y": 795.5,
+      "x2": 766.4,
+      "y2": 831.5,
+      "w": 575.6,
+      "h": 36
+     },
+     "linhas": [
+      {
+       "texto": "Cartão virtual para compras online",
+       "tam": 34,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 190.8,
+        "y": 795.5,
+        "x2": 766.4,
+        "y2": 831.5,
+        "w": 575.6,
+        "h": 36
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 190.8,
+      "direita": 313.6,
+      "cima": 795.5,
+      "baixo": 518.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.72,
+      "de": 91
+     }
+    },
+    {
+     "id": "t9",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "NUBANK",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 71,
+      "x2": 211.3,
+      "y2": 88,
+      "w": 114.3,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "NUBANK",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 71,
+        "x2": 211.3,
+        "y2": 88,
+        "w": 114.3,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 868.7,
+      "cima": 71,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 8.73,
+      "de": 64
+     }
+    },
+    {
+     "id": "t10",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "4/5",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 934.7,
+      "y": 1261.1,
+      "x2": 978.3,
+      "y2": 1278.1,
+      "w": 43.6,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "4/5",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 934.7,
+        "y": 1261.1,
+        "x2": 978.3,
+        "y2": 1278.1,
+        "w": 43.6,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 934.7,
+      "direita": 101.7,
+      "cima": 1261.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.49,
+      "de": 43
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "Deixe o app te avisar",
+      "tam": 96,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 102,
+       "y": 411,
+       "x2": 979,
+       "y2": 506,
+       "w": 877,
+       "h": 95
+      }
+     }
+    ],
+    "bloco": {
+     "x": 102,
+     "y": 411,
+     "x2": 979,
+     "y2": 506,
+     "w": 877,
+     "h": 95
+    },
+    "larguras": [
+     877
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 102,
+     "direita": 101,
+     "cima": 411,
+     "baixo": 844
+    }
+   },
+   "elementos": [],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 5,
+   "total": 5,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 64,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "lembra / da fatura",
+     "tam": 221.8,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 104,
+      "y": 382,
+      "x2": 968.1,
+      "y2": 754.1,
+      "w": 864.1,
+      "h": 372.1
+     },
+     "linhas": [
+      {
+       "texto": "lembra",
+       "tam": 221.8,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 113,
+        "y": 382,
+        "x2": 780,
+        "y2": 550,
+        "w": 667,
+        "h": 168
+       }
+      },
+      {
+       "texto": "da fatura",
+       "tam": 221.8,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 104,
+        "y": 586.1,
+        "x2": 968.1,
+        "y2": 754.1,
+        "w": 864.1,
+        "h": 168
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 104,
+      "direita": 111.9,
+      "cima": 382,
+      "baixo": 595.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.41,
+      "de": 109
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "Salva este post",
+     "tam": 50,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 105,
+      "y": 304.5,
+      "x2": 445.1,
+      "y2": 353.5,
+      "w": 340.1,
+      "h": 49
+     },
+     "linhas": [
+      {
+       "texto": "Salva este post",
+       "tam": 50,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 105,
+        "y": 304.5,
+        "x2": 445.1,
+        "y2": 353.5,
+        "w": 340.1,
+        "h": 49
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 105,
+      "direita": 634.9,
+      "cima": 304.5,
+      "baixo": 996.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.41,
+      "de": 100
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "no dia de pagar",
+     "tam": 50,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 617.9,
+      "y": 804.1,
+      "x2": 968.5,
+      "y2": 854.1,
+      "w": 350.6,
+      "h": 50
+     },
+     "linhas": [
+      {
+       "texto": "no dia de pagar",
+       "tam": 50,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 617.9,
+        "y": 804.1,
+        "x2": 968.5,
+        "y2": 854.1,
+        "w": 350.6,
+        "h": 50
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 617.9,
+      "direita": 111.5,
+      "cima": 804.1,
+      "baixo": 495.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.21,
+      "de": 112
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "NUBANK",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 71,
+      "x2": 211.3,
+      "y2": 88,
+      "w": 114.3,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "NUBANK",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 97,
+        "y": 71,
+        "x2": 211.3,
+        "y2": 88,
+        "w": 114.3,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 868.7,
+      "cima": 71,
+      "baixo": 1262
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.08,
+      "de": 77
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "5/5",
+     "tam": 22,
+     "fonte": "Manrope",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 935.2,
+      "y": 1261.1,
+      "x2": 978.3,
+      "y2": 1278.1,
+      "w": 43.1,
+      "h": 17
+     },
+     "linhas": [
+      {
+       "texto": "5/5",
+       "tam": 22,
+       "fonte": "Manrope",
+       "caixa": {
+        "x": 935.2,
+        "y": 1261.1,
+        "x2": 978.3,
+        "y2": 1278.1,
+        "w": 43.1,
+        "h": 17
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 935.2,
+      "direita": 101.7,
+      "cima": 1261.1,
+      "baixo": 71.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.61,
+      "de": 95
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "lembra",
+      "tam": 221.8,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 113,
+       "y": 382,
+       "x2": 780,
+       "y2": 550,
+       "w": 667,
+       "h": 168
+      }
+     },
+     {
+      "texto": "da fatura",
+      "tam": 221.8,
+      "fonte": "Manrope",
+      "caixa": {
+       "x": 104,
+       "y": 586.1,
+       "x2": 968.1,
+       "y2": 754.1,
+       "w": 864.1,
+       "h": 168
+      }
+     }
+    ],
+    "bloco": {
+     "x": 104,
+     "y": 382,
+     "x2": 968.1,
+     "y2": 754.1,
+     "w": 864.1,
+     "h": 372.1
+    },
+    "larguras": [
+     667,
+     864.1
+    ],
+    "vaos": [
+     36.1
+    ],
+    "margens": {
+     "esquerda": 104,
+     "direita": 111.9,
+     "cima": 382,
+     "baixo": 595.9
+    }
+   },
+   "elementos": [],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  }
+ ]
+}

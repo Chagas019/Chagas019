@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="120">
+<title>Quadro de conteúdo</title>
+<style>
+  :root {
+    --fundo: #F2F2F7;
+    --coluna: #E9E9EF;
+    --card: #FFFFFF;
+    --texto: #1C1C1E;
+    --mudo: #6E6E73;
+    --c1: #8E8E93;
+    --c2: #FF9500;
+    --c3: #007AFF;
+    --c4: #AF52DE;
+    --c5: #34C759;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { padding: 28px 24px 4px; }
+  .rotulo { font-size: 13px; font-weight: 600; color: var(--mudo); text-transform: uppercase; letter-spacing: .04em; }
+  h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 0; }
+  .sub { color: var(--mudo); font-size: 15px; margin-top: 6px; }
+  .resumo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pilula { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  main { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); gap: 14px; padding: 16px 24px 32px; overflow-x: auto; align-items: start; }
+  .coluna { background: var(--coluna); border-radius: 20px; padding: 10px; }
+  .coluna h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: 6px 6px 12px; }
+  .conta { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--mudo); background: var(--card); border-radius: 999px; padding: 2px 9px; }
+  .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); }
+  .card.prioridade { box-shadow: 0 0 0 2px var(--c2), 0 6px 16px rgba(0,0,0,.04); }
+  .capa { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; margin-bottom: 10px; background: var(--fundo); }
+  .topo { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mudo); }
+  .num { font-weight: 700; color: var(--texto); }
+  .titulo { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 6px 0 4px; }
+  .gancho { font-size: 13px; line-height: 1.4; color: var(--mudo); margin: 0; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .etq { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 8px; background: var(--fundo); color: #3A3A3C; }
+  .etq.calor { background: #FFF0E0; color: #B25000; }
+  .etq.palavra { background: #E8F1FF; color: #0040DD; }
+  .etq.ajuste { background: #FFE9E7; color: #C4281C; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--c3); font-weight: 500; }
+  details ol { margin: 8px 0 0; padding-left: 20px; }
+  details li { margin: 3px 0; }
+  .pasta { margin-top: 8px; font: 11px/1.4 ui-monospace, "SF Mono", Consolas, monospace; color: var(--mudo); word-break: break-all; }
+  .vazio { text-align: center; color: var(--mudo); font-size: 13px; padding: 20px 8px; }
+  footer { color: var(--mudo); font-size: 12px; line-height: 1.5; padding: 0 24px 32px; max-width: 760px; }
+  @media (max-width: 720px) {
+    main { grid-auto-flow: row; grid-auto-columns: auto; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="rotulo">Posts automáticos</div>
+  <h1>Quadro de conteúdo</h1>
+  <div class="sub" id="sub"></div>
+  <div class="resumo" id="resumo"></div>
+</header>
+<main id="quadro"></main>
+<footer>
+  Este quadro mostra os cards da pasta <b>quadro/</b> e se recarrega a cada 2 minutos.
+  Para aprovar, mova o arquivo do card para <b>3-aprovado-fazer-arte</b> ou escreva no Claude: <b>"aprovo o card 12"</b>.
+  Moveu algum arquivo à mão? Peça ao Claude: <b>"atualiza o quadro"</b>.
+</footer>
+<script>
+/* DADOS INÍCIO (o Claude reescreve só este trecho) */
+const QUADRO = {
+  dono: "Chagas_catolico",
+  atualizado: "2026-12-03 09:00",
+  cards: [
+  ],
+};
+/* DADOS FIM */
+
+const COLUNAS = [
+  { n: 1, nome: "1. Ideias", cor: "var(--c1)" },
+  { n: 2, nome: "2. Texto para aprovar", cor: "var(--c2)" },
+  { n: 3, nome: "3. Aprovado, fazer arte", cor: "var(--c3)" },
+  { n: 4, nome: "4. Pronto para postar", cor: "var(--c4)" },
+  { n: 5, nome: "5. Postado", cor: "var(--c5)" },
+];
+const FORMATOS = { "carrossel": "Carrossel", "post-unico": "Post único", "reels": "Reels" };
+const MAX_POSTADOS = 12;
+
+function esc(texto) {
+  return String(texto == null ? "" : texto).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+function dataCurta(iso) {
+  const p = String(iso || "").split(/[-\s]/);
+  return p.length >= 3 ? p[2] + "/" + p[1] : "";
+}
+function cardHTML(c) {
+  const etiquetas = [];
+  if (c.formato) etiquetas.push('<span class="etq">' + esc(FORMATOS[c.formato] || c.formato) + "</span>");
+  if (c.calor) etiquetas.push('<span class="etq calor">calor ' + esc(c.calor) + "</span>");
+  if (c.palavra) etiquetas.push('<span class="etq palavra">Comenta ' + esc(c.palavra) + "</span>");
+  if (c.ajuste) etiquetas.push('<span class="etq ajuste">ajuste pedido</span>');
+  let quando = "";
+  if (c.postado_em) quando = "postado " + dataCurta(c.postado_em);
+  else if (c.postar_em) quando = "postar " + dataCurta(c.postar_em);
+  else if (c.criado) quando = "criado " + dataCurta(c.criado);
+  const slides = (c.slides || []).length
+    ? "<details><summary>Ver slides</summary><ol>" + c.slides.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ol></details>"
+    : "";
+  return (
+    '<article class="card' + (c.prioridade ? " prioridade" : "") + '">' +
+    (c.capa ? '<img class="capa" src="' + esc(c.capa) + '" alt="" loading="lazy">' : "") +
+    '<div class="topo"><span class="num">#' + esc(c.numero) + "</span>" + (quando ? "<span>· " + esc(quando) + "</span>" : "") + "</div>" +
+    '<div class="titulo">' + esc(c.titulo) + "</div>" +
+    (c.gancho ? '<p class="gancho">' + esc(c.gancho) + "</p>" : "") +
+    (etiquetas.length ? '<div class="etiquetas">' + etiquetas.join("") + "</div>" : "") +
+    slides +
+    (c.pasta ? '<div class="pasta">' + esc(c.pasta) + "</div>" : "") +
+    "</article>"
+  );
+}
+function ordenar(lista, n) {
+  const copia = lista.slice();
+  if (n === 1) {
+    return copia.sort((a, b) => (b.prioridade ? 1 : 0) - (a.prioridade ? 1 : 0) || (b.calor || 0) - (a.calor || 0));
+  }
+  if (n === 5) {
+    return copia
+      .sort((a, b) => String(b.postado_em || b.criado).localeCompare(String(a.postado_em || a.criado)))
+      .slice(0, MAX_POSTADOS);
+  }
+  return copia.sort((a, b) => String(a.postar_em || a.criado).localeCompare(String(b.postar_em || b.criado)));
+}
+function desenhar() {
+  const cards = QUADRO.cards || [];
+  document.getElementById("sub").textContent = QUADRO.dono + " · atualizado em " + QUADRO.atualizado;
+  document.getElementById("resumo").innerHTML = COLUNAS.map((col) => {
+    const total = cards.filter((c) => Number(c.coluna) === col.n).length;
+    return '<span class="pilula"><span class="ponto" style="background:' + col.cor + '"></span>' + esc(col.nome) + ": " + total + "</span>";
+  }).join("");
+  document.getElementById("quadro").innerHTML = COLUNAS.map((col) => {
+    const daColuna = cards.filter((c) => Number(c.coluna) === col.n);
+    const visiveis = ordenar(daColuna, col.n);
+    const corpo = visiveis.length ? visiveis.map(cardHTML).join("") : '<div class="vazio">Nada aqui por enquanto</div>';
+    const resto = daColuna.length - visiveis.length;
+    const extra = resto > 0 ? '<div class="vazio">e mais ' + resto + " na pasta</div>" : "";
+    return (
+      '<section class="coluna"><h2><span class="ponto" style="background:' + col.cor + '"></span>' +
+      esc(col.nome) + '<span class="conta">' + daColuna.length + "</span></h2>" + corpo + extra + "</section>"
+    );
+  }).join("");
+}
+desenhar();
+</script>
+</body>
+</html>

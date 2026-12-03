@@ -1,0 +1,2243 @@
+{
+ "nome": "exemplo-editorial",
+ "slides": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "erros": [],
+ "avisos": [
+  {
+   "nivel": "aviso",
+   "slide": 2,
+   "id": "contraste-baixo",
+   "texto": "o micro texto \"02 / 04\" some no que está atrás dele (contraste 1.1, perto de x 950)"
+  }
+ ],
+ "travessias": [],
+ "medidas": [
+  {
+   "slide": 1,
+   "total": 4,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "Formato",
+     "tam": 250.8,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 101.7,
+      "y": 312,
+      "x2": 966.3,
+      "y2": 504,
+      "w": 864.6,
+      "h": 192
+     },
+     "linhas": [
+      {
+       "texto": "Formato",
+       "tam": 250.8,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 101.7,
+        "y": 312,
+        "x2": 966.3,
+        "y2": 504,
+        "w": 864.6,
+        "h": 192
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 101.7,
+      "direita": 113.7,
+      "cima": 312,
+      "baixo": 846
+     },
+     "visivel": true,
+     "sobre": [
+      "assunto-1"
+     ],
+     "cobertura": 0.083,
+     "contraste": {
+      "c": 3.87,
+      "de": 44
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "rotulo",
+     "classe": "ed-rotulo",
+     "texto": "AMENDOADA",
+     "tam": 13,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 261,
+      "y": 677,
+      "x2": 376.1,
+      "y2": 688,
+      "w": 115.1,
+      "h": 11
+     },
+     "linhas": [
+      {
+       "texto": "AMENDOADA",
+       "tam": 13,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 261,
+        "y": 677,
+        "x2": 376.1,
+        "y2": 688,
+        "w": 115.1,
+        "h": 11
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 261,
+      "direita": 703.9,
+      "cima": 677,
+      "baixo": 662
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.11,
+      "de": 38
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "Qual o melhor",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 420.7,
+      "y": 245.3,
+      "x2": 647.3,
+      "y2": 276.3,
+      "w": 226.6,
+      "h": 31
+     },
+     "linhas": [
+      {
+       "texto": "Qual o melhor",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 420.7,
+        "y": 245.3,
+        "x2": 647.3,
+        "y2": 276.3,
+        "w": 226.6,
+        "h": 31
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 420.7,
+      "direita": 432.7,
+      "cima": 245.3,
+      "baixo": 1073.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.55,
+      "de": 54
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "de unha para / a sua rotina?",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 755.2,
+      "y": 530,
+      "x2": 965.7,
+      "y2": 593.7,
+      "w": 210.4,
+      "h": 63.7
+     },
+     "linhas": [
+      {
+       "texto": "de unha para",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 755.2,
+        "y": 530,
+        "x2": 963.9,
+        "y2": 563,
+        "w": 208.6,
+        "h": 33
+       }
+      },
+      {
+       "texto": "a sua rotina?",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 755.8,
+        "y": 565.7,
+        "x2": 965.7,
+        "y2": 593.7,
+        "w": 209.9,
+        "h": 28
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 755.2,
+      "direita": 114.3,
+      "cima": 530,
+      "baixo": 756.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.06,
+      "de": 56
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "formatos de unha para / a sua rotina",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 110,
+      "x2": 262.6,
+      "y2": 146.5,
+      "w": 155.6,
+      "h": 36.5
+     },
+     "linhas": [
+      {
+       "texto": "formatos de unha para",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 110,
+        "x2": 262.6,
+        "y2": 124,
+        "w": 155.6,
+        "h": 14
+       }
+      },
+      {
+       "texto": "a sua rotina",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 134.5,
+        "x2": 185.7,
+        "y2": 146.5,
+        "w": 78.7,
+        "h": 12
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 817.4,
+      "cima": 110,
+      "baixo": 1203.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.52,
+      "de": 48
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.61,
+      "de": 54
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "nail design / em gel",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 899,
+      "y": 110,
+      "x2": 972.7,
+      "y2": 148.5,
+      "w": 73.7,
+      "h": 38.5
+     },
+     "linhas": [
+      {
+       "texto": "nail design",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 899,
+        "y": 110,
+        "x2": 972.7,
+        "y2": 124,
+        "w": 73.7,
+        "h": 14
+       }
+      },
+      {
+       "texto": "em gel",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 925,
+        "y": 134.5,
+        "x2": 972.4,
+        "y2": 148.5,
+        "w": 47.3,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 899,
+      "direita": 107.3,
+      "cima": 110,
+      "baixo": 1201.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.61,
+      "de": 49
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "Formato",
+      "tam": 250.8,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 101.7,
+       "y": 312,
+       "x2": 966.3,
+       "y2": 504,
+       "w": 864.6,
+       "h": 192
+      }
+     }
+    ],
+    "bloco": {
+     "x": 101.7,
+     "y": 312,
+     "x2": 966.3,
+     "y2": 504,
+     "w": 864.6,
+     "h": 192
+    },
+    "larguras": [
+     864.6
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 101.7,
+     "direita": 113.7,
+     "cima": 312,
+     "baixo": 846
+    }
+   },
+   "elementos": [
+    {
+     "id": "assunto-1",
+     "arq": "maos-recorte",
+     "camada": "assunto",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": {
+      "x": 16,
+      "y": 22,
+      "blur": 26,
+      "op": 0.2
+     },
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 210,
+      "x2": 900,
+      "y2": 1560,
+      "w": 900,
+      "h": 1350
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 2,
+   "total": 4,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "PARA A SUA ROTINA",
+     "tam": 17,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108,
+      "y": 333,
+      "x2": 343.3,
+      "y2": 347,
+      "w": 235.3,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "PARA A SUA ROTINA",
+       "tam": 17,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 108,
+        "y": 333,
+        "x2": 343.3,
+        "y2": 347,
+        "w": 235.3,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108,
+      "direita": 736.7,
+      "cima": 333,
+      "baixo": 1003
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.81,
+      "de": 55
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Cada formato combina / com um jeito de viver",
+     "tam": 92,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 109,
+      "y": 386,
+      "x2": 961.2,
+      "y2": 573.8,
+      "w": 852.2,
+      "h": 187.8
+     },
+     "linhas": [
+      {
+       "texto": "Cada formato combina",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 112,
+        "y": 386,
+        "x2": 961.2,
+        "y2": 480,
+        "w": 849.2,
+        "h": 94
+       }
+      },
+      {
+       "texto": "com um jeito de viver",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 109,
+        "y": 479.8,
+        "x2": 886,
+        "y2": 573.8,
+        "w": 777,
+        "h": 94
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 109,
+      "direita": 118.8,
+      "cima": 386,
+      "baixo": 776.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 14.59,
+      "de": 84
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-texto",
+     "texto": "Me conta como é o seu dia que eu te ajudo a / escolher. É sobre se priorizar , até na unha",
+     "tam": 32,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108,
+      "y": 602.7,
+      "x2": 770.9,
+      "y2": 677.8,
+      "w": 662.9,
+      "h": 75.2
+     },
+     "linhas": [
+      {
+       "texto": "Me conta como é o seu dia que eu te ajudo a",
+       "tam": 32,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 110,
+        "y": 602.7,
+        "x2": 770.9,
+        "y2": 633.7,
+        "w": 660.9,
+        "h": 31
+       }
+      },
+      {
+       "texto": "escolher. É sobre se priorizar , até na unha.",
+       "tam": 32,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 108,
+        "y": 642.8,
+        "x2": 735.3,
+        "y2": 677.8,
+        "w": 627.3,
+        "h": 35
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108,
+      "direita": 309.1,
+      "cima": 602.7,
+      "baixo": 672.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 12.14,
+      "de": 76
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.61,
+      "de": 54
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "02 / 04",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 926.2,
+      "y": 1226.5,
+      "x2": 973.9,
+      "y2": 1240.5,
+      "w": 47.7,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "02 / 04",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 926.2,
+        "y": 1226.5,
+        "x2": 973.9,
+        "y2": 1240.5,
+        "w": 47.7,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 926.2,
+      "direita": 106.1,
+      "cima": 1226.5,
+      "baixo": 109.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 1.06,
+      "de": 13
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "Cada formato combina",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 112,
+       "y": 386,
+       "x2": 961.2,
+       "y2": 480,
+       "w": 849.2,
+       "h": 94
+      }
+     },
+     {
+      "texto": "com um jeito de viver",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 109,
+       "y": 479.8,
+       "x2": 886,
+       "y2": 573.8,
+       "w": 777,
+       "h": 94
+      }
+     }
+    ],
+    "bloco": {
+     "x": 109,
+     "y": 386,
+     "x2": 961.2,
+     "y2": 573.8,
+     "w": 852.2,
+     "h": 187.8
+    },
+    "larguras": [
+     849.2,
+     777
+    ],
+    "vaos": [
+     -0.2
+    ],
+    "margens": {
+     "esquerda": 109,
+     "direita": 118.8,
+     "cima": 386,
+     "baixo": 776.2
+    }
+   },
+   "elementos": [
+    {
+     "id": "assunto-1",
+     "arq": "maos-recorte",
+     "camada": "assunto",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": {
+      "x": 16,
+      "y": 22,
+      "blur": 26,
+      "op": 0.2
+     },
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 430,
+      "y": 760,
+      "x2": 1050,
+      "y2": 1690,
+      "w": 620,
+      "h": 930
+     },
+     "largura": 620,
+     "altura": 930,
+     "angulo": 0,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.42100000000000004,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 3,
+   "total": 4,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "OS TRÊS QUE EU MAIS FAÇO",
+     "tam": 17,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 300,
+      "x2": 435.9,
+      "y2": 320,
+      "w": 328.9,
+      "h": 20
+     },
+     "linhas": [
+      {
+       "texto": "OS TRÊS QUE EU MAIS FAÇO",
+       "tam": 17,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 300,
+        "x2": 435.9,
+        "y2": 320,
+        "w": 328.9,
+        "h": 20
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 644.1,
+      "cima": 300,
+      "baixo": 1030
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.77,
+      "de": 54
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Qual é o seu?",
+     "tam": 92,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 112,
+      "y": 356,
+      "x2": 611,
+      "y2": 449,
+      "w": 499,
+      "h": 93
+     },
+     "linhas": [
+      {
+       "texto": "Qual é o seu?",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 112,
+        "y": 356,
+        "x2": 611,
+        "y2": 449,
+        "w": 499,
+        "h": 93
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 112,
+      "direita": 469,
+      "cima": 356,
+      "baixo": 901
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 14.55,
+      "de": 84
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "01",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 515.8,
+      "x2": 157.2,
+      "y2": 556.8,
+      "w": 47.2,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "01",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 515.8,
+        "x2": 157.2,
+        "y2": 556.8,
+        "w": 47.2,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 922.8,
+      "cima": 515.8,
+      "baixo": 793.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.93,
+      "de": 36
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Amendoada",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 198,
+      "y": 529.8,
+      "x2": 415.1,
+      "y2": 556.8,
+      "w": 217.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "Amendoada",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 198,
+        "y": 529.8,
+        "x2": 415.1,
+        "y2": 556.8,
+        "w": 217.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 198,
+      "direita": 664.9,
+      "cima": 529.8,
+      "baixo": 793.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 12.66,
+      "de": 78
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "alonga os dedos e quase não enrosca",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 576.6,
+      "x2": 676.5,
+      "y2": 602.6,
+      "w": 476.5,
+      "h": 26
+     },
+     "linhas": [
+      {
+       "texto": "alonga os dedos e quase não enrosca",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 576.6,
+        "x2": 676.5,
+        "y2": 602.6,
+        "w": 476.5,
+        "h": 26
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 403.5,
+      "cima": 576.6,
+      "baixo": 747.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.34,
+      "de": 53
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "02",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 663.7,
+      "x2": 169.2,
+      "y2": 704.7,
+      "w": 59.2,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "02",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 663.7,
+        "x2": 169.2,
+        "y2": 704.7,
+        "w": 59.2,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 910.8,
+      "cima": 663.7,
+      "baixo": 645.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.91,
+      "de": 35
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Quadrada",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 677.7,
+      "x2": 372.7,
+      "y2": 709.7,
+      "w": 172.7,
+      "h": 32
+     },
+     "linhas": [
+      {
+       "texto": "Quadrada",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 677.7,
+        "x2": 372.7,
+        "y2": 709.7,
+        "w": 172.7,
+        "h": 32
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 707.3,
+      "cima": 677.7,
+      "baixo": 640.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 12.57,
+      "de": 78
+     }
+    },
+    {
+     "id": "t8",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "para quem digita o dia todo",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 201,
+      "y": 724.5,
+      "x2": 555.2,
+      "y2": 750.5,
+      "w": 354.2,
+      "h": 26
+     },
+     "linhas": [
+      {
+       "texto": "para quem digita o dia todo",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 201,
+        "y": 724.5,
+        "x2": 555.2,
+        "y2": 750.5,
+        "w": 354.2,
+        "h": 26
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 201,
+      "direita": 524.8,
+      "cima": 724.5,
+      "baixo": 599.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.53,
+      "de": 54
+     }
+    },
+    {
+     "id": "t9",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "03",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 811.6,
+      "x2": 168.1,
+      "y2": 852.6,
+      "w": 58.1,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "03",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 811.6,
+        "x2": 168.1,
+        "y2": 852.6,
+        "w": 58.1,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 911.9,
+      "cima": 811.6,
+      "baixo": 497.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.87,
+      "de": 35
+     }
+    },
+    {
+     "id": "t10",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Redonda",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 201,
+      "y": 825.6,
+      "x2": 357.4,
+      "y2": 852.6,
+      "w": 156.4,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "Redonda",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 201,
+        "y": 825.6,
+        "x2": 357.4,
+        "y2": 852.6,
+        "w": 156.4,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 201,
+      "direita": 722.6,
+      "cima": 825.6,
+      "baixo": 497.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 12.42,
+      "de": 77
+     }
+    },
+    {
+     "id": "t11",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "a mais fácil de manter",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 872.4,
+      "x2": 482.9,
+      "y2": 893.4,
+      "w": 282.9,
+      "h": 21
+     },
+     "linhas": [
+      {
+       "texto": "a mais fácil de manter",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 872.4,
+        "x2": 482.9,
+        "y2": 893.4,
+        "w": 282.9,
+        "h": 21
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 597.1,
+      "cima": 872.4,
+      "baixo": 456.6
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.56,
+      "de": 53
+     }
+    },
+    {
+     "id": "t12",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.61,
+      "de": 54
+     }
+    },
+    {
+     "id": "t13",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "03 / 04",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 926.4,
+      "y": 1226.5,
+      "x2": 973.9,
+      "y2": 1240.5,
+      "w": 47.5,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "03 / 04",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 926.4,
+        "y": 1226.5,
+        "x2": 973.9,
+        "y2": 1240.5,
+        "w": 47.5,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 926.4,
+      "direita": 106.1,
+      "cima": 1226.5,
+      "baixo": 109.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.52,
+      "de": 47
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "Qual é o seu?",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 112,
+       "y": 356,
+       "x2": 611,
+       "y2": 449,
+       "w": 499,
+       "h": 93
+      }
+     }
+    ],
+    "bloco": {
+     "x": 112,
+     "y": 356,
+     "x2": 611,
+     "y2": 449,
+     "w": 499,
+     "h": 93
+    },
+    "larguras": [
+     499
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 112,
+     "direita": 469,
+     "cima": 356,
+     "baixo": 901
+    }
+   },
+   "elementos": [],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 4,
+   "total": 4,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "Formato",
+     "tam": 250.8,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 101.7,
+      "y": 312,
+      "x2": 966.3,
+      "y2": 504,
+      "w": 864.6,
+      "h": 192
+     },
+     "linhas": [
+      {
+       "texto": "Formato",
+       "tam": 250.8,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 101.7,
+        "y": 312,
+        "x2": 966.3,
+        "y2": 504,
+        "w": 864.6,
+        "h": 192
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 101.7,
+      "direita": 113.7,
+      "cima": 312,
+      "baixo": 846
+     },
+     "visivel": true,
+     "sobre": [
+      "assunto-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.87,
+      "de": 44
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "comenta",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 462.4,
+      "y": 249.3,
+      "x2": 604.2,
+      "y2": 272.3,
+      "w": 141.7,
+      "h": 23
+     },
+     "linhas": [
+      {
+       "texto": "comenta",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 462.4,
+        "y": 249.3,
+        "x2": 604.2,
+        "y2": 272.3,
+        "w": 141.7,
+        "h": 23
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 462.4,
+      "direita": 475.8,
+      "cima": 249.3,
+      "baixo": 1077.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.12,
+      "de": 57
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "que eu te ajudo a / escolher o seu",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 691.4,
+      "y": 530,
+      "x2": 964.3,
+      "y2": 593.7,
+      "w": 273,
+      "h": 63.7
+     },
+     "linhas": [
+      {
+       "texto": "que eu te ajudo a",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 691.4,
+        "y": 530,
+        "x2": 963.9,
+        "y2": 563,
+        "w": 272.5,
+        "h": 33
+       }
+      },
+      {
+       "texto": "escolher o seu",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 735.8,
+        "y": 566.7,
+        "x2": 964.3,
+        "y2": 593.7,
+        "w": 228.5,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 691.4,
+      "direita": 115.7,
+      "cima": 530,
+      "baixo": 756.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.61,
+      "de": 54
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "formatos de unha para / a sua rotina",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 110,
+      "x2": 262.6,
+      "y2": 146.5,
+      "w": 155.6,
+      "h": 36.5
+     },
+     "linhas": [
+      {
+       "texto": "formatos de unha para",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 110,
+        "x2": 262.6,
+        "y2": 124,
+        "w": 155.6,
+        "h": 14
+       }
+      },
+      {
+       "texto": "a sua rotina",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 134.5,
+        "x2": 185.7,
+        "y2": 146.5,
+        "w": 78.7,
+        "h": 12
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 817.4,
+      "cima": 110,
+      "baixo": 1203.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.52,
+      "de": 48
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.61,
+      "de": 54
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "nail design / em gel",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 899,
+      "y": 110,
+      "x2": 972.7,
+      "y2": 148.5,
+      "w": 73.7,
+      "h": 38.5
+     },
+     "linhas": [
+      {
+       "texto": "nail design",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 899,
+        "y": 110,
+        "x2": 972.7,
+        "y2": 124,
+        "w": 73.7,
+        "h": 14
+       }
+      },
+      {
+       "texto": "em gel",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 925,
+        "y": 134.5,
+        "x2": 972.4,
+        "y2": 148.5,
+        "w": 47.3,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 899,
+      "direita": 107.3,
+      "cima": 110,
+      "baixo": 1201.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.61,
+      "de": 49
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "Formato",
+      "tam": 250.8,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 101.7,
+       "y": 312,
+       "x2": 966.3,
+       "y2": 504,
+       "w": 864.6,
+       "h": 192
+      }
+     }
+    ],
+    "bloco": {
+     "x": 101.7,
+     "y": 312,
+     "x2": 966.3,
+     "y2": 504,
+     "w": 864.6,
+     "h": 192
+    },
+    "larguras": [
+     864.6
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 101.7,
+     "direita": 113.7,
+     "cima": 312,
+     "baixo": 846
+    }
+   },
+   "elementos": [
+    {
+     "id": "assunto-1",
+     "arq": "maos-recorte",
+     "camada": "assunto",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": {
+      "x": 16,
+      "y": 22,
+      "blur": 26,
+      "op": 0.2
+     },
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -40,
+      "y": 330,
+      "x2": 860,
+      "y2": 1680,
+      "w": 900,
+      "h": 1350
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  }
+ ]
+}

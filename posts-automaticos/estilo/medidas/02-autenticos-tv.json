@@ -1,0 +1,1286 @@
+{
+  "arquivo": "02-autenticos-tv.jpg",
+  "original": {
+    "largura": 1080,
+    "altura": 1350
+  },
+  "base": {
+    "largura": 1080,
+    "altura": 1350
+  },
+  "medida_em": {
+    "largura": 1080,
+    "altura": 1350
+  },
+  "formato": "4:5",
+  "paleta": [
+    {
+      "hex": "#f1f0ec",
+      "parte": 59.5,
+      "luz": 94
+    },
+    {
+      "hex": "#015cf4",
+      "parte": 16.1,
+      "luz": 33
+    },
+    {
+      "hex": "#242323",
+      "parte": 10.9,
+      "luz": 14
+    },
+    {
+      "hex": "#431b24",
+      "parte": 2.1,
+      "luz": 14
+    },
+    {
+      "hex": "#3b3433",
+      "parte": 1.7,
+      "luz": 21
+    },
+    {
+      "hex": "#cbc4c3",
+      "parte": 1.4,
+      "luz": 78
+    }
+  ],
+  "paleta_soma": 91.7,
+  "fundo": {
+    "hex": "#f1f0ec",
+    "parte_da_borda": 85.3,
+    "parte": 59.5,
+    "liso": true
+  },
+  "destaque": {
+    "hex": "#015cf4",
+    "parte": 16.1,
+    "croma": 0.239
+  },
+  "tom": {
+    "tipo": "claro",
+    "luz_media": 67.7,
+    "luz_mediana": 94.1
+  },
+  "contraste": {
+    "tipo": "alto",
+    "faixa": 82,
+    "luz_p5": 12.2,
+    "luz_p95": 94.1
+  },
+  "nitidez": {
+    "colunas": 12,
+    "linhas": 15,
+    "bloco_px": 90,
+    "legenda": "N = nítido, M = quase nítido (desfoque leve), D = desfocado, L = liso (sem detalhe para medir)",
+    "mapa": [
+      "LLLLLLLLLLLN",
+      "LLLLLLLLLLNN",
+      "LNNNNNNNNNNN",
+      "LNNNNNNNNNNN",
+      "LNNNNNNNNNNL",
+      "LNNNNNNNNNLL",
+      "NNNNNNNNNNLL",
+      "NNNNNNNNNNNL",
+      "NNNNNNNNNNNL",
+      "NNNLNNNNNNNL",
+      "NNNLNNNNNNNN",
+      "NNNLNNNNNNNN",
+      "NNNNNNNNNLLL",
+      "NNNNNNNNNLLL",
+      "LLNNNNNNLLLL"
+    ],
+    "variancia_do_laplaciano": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        5908.5
+      ],
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        2668.4,
+        19738.7
+      ],
+      [
+        0.1,
+        4475.3,
+        5662,
+        8364.8,
+        5560,
+        4133.9,
+        261.6,
+        6278.9,
+        7423,
+        4533.5,
+        17052.9,
+        5082.9
+      ],
+      [
+        0.1,
+        3019.3,
+        7172.5,
+        5524.9,
+        9677.5,
+        5036.8,
+        754.4,
+        2855.1,
+        1630,
+        11361.8,
+        15156.8,
+        663.6
+      ],
+      [
+        0.1,
+        655.1,
+        808.3,
+        3293.8,
+        2163.3,
+        981.2,
+        1923.1,
+        1923.1,
+        5300.1,
+        10236.2,
+        306.7,
+        0.1
+      ],
+      [
+        0.1,
+        1090.1,
+        1323.8,
+        5790.9,
+        2117.2,
+        1108.8,
+        3595.1,
+        4580.7,
+        2583,
+        633.3,
+        0.1,
+        0.1
+      ],
+      [
+        3004.1,
+        14939.7,
+        11539.3,
+        4428.5,
+        9673,
+        9051.1,
+        5383.4,
+        1160.3,
+        1198.6,
+        575,
+        0.1,
+        0.1
+      ],
+      [
+        6666.3,
+        14654.9,
+        27690.3,
+        17127.2,
+        22253.4,
+        24971.6,
+        20205.3,
+        17948,
+        7514.1,
+        866,
+        518.9,
+        0.1
+      ],
+      [
+        7860.9,
+        15521.2,
+        23917.5,
+        688.2,
+        869.6,
+        2097.8,
+        3179.2,
+        7566,
+        16045.6,
+        1873.5,
+        1765.9,
+        0.1
+      ],
+      [
+        3684.8,
+        16969.5,
+        12647.9,
+        237.1,
+        839.5,
+        1562.1,
+        1196.1,
+        1938.7,
+        10488.7,
+        2036.8,
+        1662,
+        0.1
+      ],
+      [
+        21584.9,
+        24218,
+        5714.1,
+        208.9,
+        1881.4,
+        2484.7,
+        2836,
+        2419.6,
+        10262.8,
+        2053.6,
+        2024,
+        2220.2
+      ],
+      [
+        29798.9,
+        27410.3,
+        4316.5,
+        0.2,
+        2734,
+        11754.6,
+        7460.1,
+        6156.5,
+        5070.1,
+        761.4,
+        144.7,
+        1726.1
+      ],
+      [
+        29561.3,
+        27223.3,
+        30162.4,
+        17325.3,
+        10308,
+        6333,
+        3846.8,
+        4191.9,
+        10354.2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        10779.7,
+        6662.9,
+        13462.3,
+        19800,
+        26672,
+        28958.9,
+        33191.8,
+        29372.2,
+        5042.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.2,
+        0.1,
+        790.3,
+        1363.9,
+        2544.8,
+        5921.3,
+        12814.1,
+        19433.9,
+        0.1,
+        0.1,
+        0.2,
+        0.1
+      ]
+    ],
+    "medido_em": "a imagem com 540 px de largura",
+    "sem_os_blocos_de_texto": true,
+    "nitido": 48.8,
+    "quase": 0,
+    "desfocado": 0,
+    "liso": 51.2,
+    "onde_nitido": [
+      "em toda a faixa de baixo",
+      "em todo o lado direito",
+      "à esquerda"
+    ],
+    "onde_quase": [],
+    "onde_desfocado": [],
+    "onde_liso": [
+      "em cima à esquerda",
+      "em cima"
+    ],
+    "frase_nitido": "o que está nítido fica em: em toda a faixa de baixo, em todo o lado direito, à esquerda (contado sem os blocos de texto)",
+    "frase_desfocado": "nada desfocado: o que tem detalhe está nítido"
+  },
+  "vinheta": {
+    "tipo": "sem vinheta",
+    "queda": 0,
+    "unidade": "pontos de luz (0 a 100) do centro até o canto",
+    "como": "medida só no fundo liso",
+    "no_fundo_liso": {
+      "parte_lisa": 41.5,
+      "comparado": "o fundo no centro contra o fundo nos cantos",
+      "luz_de_dentro": 94,
+      "luz_nos_cantos": 94,
+      "queda": 0,
+      "cantos_medidos": 4,
+      "cantos_mais_escuros": 0
+    },
+    "na_imagem_toda": {
+      "luz_do_centro": 34.8,
+      "luz_das_bordas": 94,
+      "luz_dos_cantos": 82.5,
+      "cantos": {
+        "em_cima_esquerda": 94,
+        "em_cima_direita": 93.7,
+        "embaixo_esquerda": 48.2,
+        "embaixo_direita": 94
+      },
+      "cantos_mais_escuros_que_o_centro": 0,
+      "queda_nos_cantos": -47.7,
+      "queda_nas_bordas": -59.3
+    }
+  },
+  "luz": {
+    "de_onde": "de cima à direita",
+    "lado_mais_claro": "em cima à direita",
+    "diferenca": 35.4,
+    "forca": "forte",
+    "unidade": "pontos de luz (0 a 100) de um lado ao outro da imagem",
+    "no_fundo_liso": {
+      "parte_lisa": 41.5,
+      "lado_mais_claro": "nenhum (fundo chapado, sem degradê)",
+      "diferenca": 0
+    },
+    "luz_por_zona": {
+      "ordem": "três linhas (em cima, meio, embaixo), cada uma da esquerda para a direita",
+      "valores": [
+        [
+          87.2,
+          80.2,
+          80.7
+        ],
+        [
+          51.7,
+          50.7,
+          71.6
+        ],
+        [
+          57.3,
+          50.3,
+          79.9
+        ]
+      ]
+    }
+  },
+  "ponto_de_luz": null,
+  "grao": {
+    "tipo": "sem grão",
+    "ruido": 0.4,
+    "unidade": "desvio do ruído, em níveis de 0 a 255, na imagem medida",
+    "ruido_fino": 0,
+    "ruido_fino_mediano": 2.41,
+    "ruido_no_fundo_liso": 0.4
+  },
+  "margens": {
+    "base": {
+      "largura": 1080,
+      "altura": 1350
+    },
+    "caixa": {
+      "x": 1,
+      "y": 11,
+      "largura": 1078,
+      "altura": 1338
+    },
+    "esquerda": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "direita": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "cima": {
+      "px": 11,
+      "pct": 0.8
+    },
+    "baixo": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "encosta_na_borda": [
+      "esquerda",
+      "direita",
+      "cima",
+      "baixo"
+    ]
+  },
+  "texto": {
+    "medido": true,
+    "como": "fileiras de letras achadas pela forma (as palavras não são lidas)",
+    "base": {
+      "largura": 1080,
+      "altura": 1350
+    },
+    "linhas": [
+      {
+        "x": 1035,
+        "y": 148,
+        "largura": 25,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "escura",
+        "papel": "micro"
+      },
+      {
+        "x": 627,
+        "y": 209,
+        "largura": 422,
+        "altura": 132,
+        "altura_da_letra": 98,
+        "tinta": "escura",
+        "papel": "apoio"
+      },
+      {
+        "x": 143,
+        "y": 211,
+        "largura": 361,
+        "altura": 78,
+        "altura_da_letra": 42,
+        "tinta": "escura",
+        "papel": "apoio"
+      },
+      {
+        "x": 142,
+        "y": 284,
+        "largura": 345,
+        "altura": 64,
+        "altura_da_letra": 43,
+        "tinta": "escura",
+        "papel": "apoio"
+      },
+      {
+        "x": 69,
+        "y": 353,
+        "largura": 827,
+        "altura": 300,
+        "altura_da_letra": 159,
+        "tinta": "clara",
+        "papel": "apoio"
+      },
+      {
+        "x": 48,
+        "y": 643,
+        "largura": 33,
+        "altura": 10,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 57,
+        "y": 653,
+        "largura": 19,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 131,
+        "y": 663,
+        "largura": 594,
+        "altura": 480,
+        "altura_da_letra": 244,
+        "tinta": "clara",
+        "papel": "título"
+      },
+      {
+        "x": 81,
+        "y": 773,
+        "largura": 45,
+        "altura": 10,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 41,
+        "y": 928,
+        "largura": 25,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 101,
+        "y": 939,
+        "largura": 24,
+        "altura": 9,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 1,
+        "y": 953,
+        "largura": 30,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 191,
+        "y": 1133,
+        "largura": 115,
+        "altura": 35,
+        "altura_da_letra": 29,
+        "tinta": "clara",
+        "papel": "apoio"
+      },
+      {
+        "x": 112,
+        "y": 1133,
+        "largura": 19,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 28,
+        "y": 1154,
+        "largura": 80,
+        "altura": 28,
+        "altura_da_letra": 21,
+        "tinta": "clara",
+        "papel": "apoio"
+      },
+      {
+        "x": 291,
+        "y": 1158,
+        "largura": 135,
+        "altura": 34,
+        "altura_da_letra": 20,
+        "tinta": "clara",
+        "papel": "apoio"
+      },
+      {
+        "x": 256,
+        "y": 1168,
+        "largura": 50,
+        "altura": 13,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 236,
+        "y": 1193,
+        "largura": 20,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 66,
+        "y": 1198,
+        "largura": 30,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 201,
+        "y": 1213,
+        "largura": 35,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 236,
+        "y": 1215,
+        "largura": 50,
+        "altura": 17,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 432,
+        "y": 1219,
+        "largura": 24,
+        "altura": 9,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 296,
+        "y": 1228,
+        "largura": 50,
+        "altura": 15,
+        "altura_da_letra": 9,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 351,
+        "y": 1228,
+        "largura": 25,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 517,
+        "y": 1233,
+        "largura": 19,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 552,
+        "y": 1248,
+        "largura": 19,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 416,
+        "y": 1248,
+        "largura": 25,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 441,
+        "y": 1253,
+        "largura": 35,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 481,
+        "y": 1255,
+        "largura": 35,
+        "altura": 13,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 566,
+        "y": 1263,
+        "largura": 24,
+        "altura": 10,
+        "altura_da_letra": 5,
+        "tinta": "clara",
+        "papel": "micro"
+      },
+      {
+        "x": 521,
+        "y": 1273,
+        "largura": 30,
+        "altura": 10,
+        "altura_da_letra": 8,
+        "tinta": "clara",
+        "papel": "micro"
+      }
+    ],
+    "blocos": [
+      {
+        "papel": "título",
+        "x": 131,
+        "y": 663,
+        "largura": 594,
+        "altura": 480,
+        "linhas": 1,
+        "altura_da_letra": 244,
+        "altura_da_letra_pct_largura": 22.59,
+        "largura_pct": 55,
+        "centro_x_pct": 39.6,
+        "centro_y_pct": 66.9,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "apoio",
+        "x": 69,
+        "y": 353,
+        "largura": 827,
+        "altura": 300,
+        "linhas": 1,
+        "altura_da_letra": 159,
+        "altura_da_letra_pct_largura": 14.72,
+        "largura_pct": 76.6,
+        "centro_x_pct": 44.6,
+        "centro_y_pct": 37.2,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "apoio",
+        "x": 627,
+        "y": 209,
+        "largura": 422,
+        "altura": 132,
+        "linhas": 1,
+        "altura_da_letra": 98,
+        "altura_da_letra_pct_largura": 9.07,
+        "largura_pct": 39.1,
+        "centro_x_pct": 77.5,
+        "centro_y_pct": 20.3,
+        "tinta": "escura",
+        "alinhamento": "à direita"
+      },
+      {
+        "papel": "apoio",
+        "x": 142,
+        "y": 211,
+        "largura": 362,
+        "altura": 137,
+        "linhas": 2,
+        "altura_da_letra": 43,
+        "altura_da_letra_pct_largura": 3.98,
+        "largura_pct": 33.5,
+        "centro_x_pct": 29.9,
+        "centro_y_pct": 20.7,
+        "tinta": "escura",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "apoio",
+        "x": 191,
+        "y": 1133,
+        "largura": 235,
+        "altura": 59,
+        "linhas": 2,
+        "altura_da_letra": 29,
+        "altura_da_letra_pct_largura": 2.69,
+        "largura_pct": 21.8,
+        "centro_x_pct": 28.5,
+        "centro_y_pct": 86.1,
+        "tinta": "clara",
+        "alinhamento": "livre"
+      },
+      {
+        "papel": "apoio",
+        "x": 28,
+        "y": 1154,
+        "largura": 80,
+        "altura": 28,
+        "linhas": 1,
+        "altura_da_letra": 21,
+        "altura_da_letra_pct_largura": 1.94,
+        "largura_pct": 7.4,
+        "centro_x_pct": 6.3,
+        "centro_y_pct": 86.5,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 296,
+        "y": 1228,
+        "largura": 50,
+        "altura": 15,
+        "linhas": 1,
+        "altura_da_letra": 9,
+        "altura_da_letra_pct_largura": 0.83,
+        "largura_pct": 4.6,
+        "centro_x_pct": 29.7,
+        "centro_y_pct": 91.5,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 48,
+        "y": 643,
+        "largura": 33,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 3.1,
+        "centro_x_pct": 5.9,
+        "centro_y_pct": 48,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 81,
+        "y": 773,
+        "largura": 45,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 4.2,
+        "centro_x_pct": 9.5,
+        "centro_y_pct": 57.6,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 256,
+        "y": 1168,
+        "largura": 50,
+        "altura": 13,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 4.6,
+        "centro_x_pct": 26,
+        "centro_y_pct": 87,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 236,
+        "y": 1215,
+        "largura": 50,
+        "altura": 17,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 4.6,
+        "centro_x_pct": 24.1,
+        "centro_y_pct": 90.6,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 481,
+        "y": 1255,
+        "largura": 35,
+        "altura": 13,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 3.2,
+        "centro_x_pct": 46.1,
+        "centro_y_pct": 93.4,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      },
+      {
+        "papel": "micro",
+        "x": 521,
+        "y": 1273,
+        "largura": 30,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 8,
+        "altura_da_letra_pct_largura": 0.74,
+        "largura_pct": 2.8,
+        "centro_x_pct": 49.6,
+        "centro_y_pct": 94.6,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      },
+      {
+        "papel": "micro",
+        "x": 1035,
+        "y": 148,
+        "largura": 25,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.3,
+        "centro_x_pct": 96.9,
+        "centro_y_pct": 11.3,
+        "tinta": "escura",
+        "alinhamento": "à direita"
+      },
+      {
+        "papel": "micro",
+        "x": 57,
+        "y": 653,
+        "largura": 19,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 1.8,
+        "centro_x_pct": 6.1,
+        "centro_y_pct": 48.7,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 41,
+        "y": 928,
+        "largura": 25,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.3,
+        "centro_x_pct": 4.9,
+        "centro_y_pct": 69.1,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 101,
+        "y": 939,
+        "largura": 24,
+        "altura": 9,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.2,
+        "centro_x_pct": 10.4,
+        "centro_y_pct": 69.9,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 1,
+        "y": 953,
+        "largura": 30,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.8,
+        "centro_x_pct": 1.4,
+        "centro_y_pct": 70.9,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 112,
+        "y": 1133,
+        "largura": 19,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 1.8,
+        "centro_x_pct": 11.2,
+        "centro_y_pct": 84.3,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 236,
+        "y": 1193,
+        "largura": 20,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 1.9,
+        "centro_x_pct": 22.7,
+        "centro_y_pct": 88.7,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 66,
+        "y": 1198,
+        "largura": 30,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.8,
+        "centro_x_pct": 7.5,
+        "centro_y_pct": 89.1,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 201,
+        "y": 1213,
+        "largura": 35,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 3.2,
+        "centro_x_pct": 20.2,
+        "centro_y_pct": 90.2,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 432,
+        "y": 1219,
+        "largura": 24,
+        "altura": 9,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.2,
+        "centro_x_pct": 41.1,
+        "centro_y_pct": 90.6,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 351,
+        "y": 1228,
+        "largura": 25,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.3,
+        "centro_x_pct": 33.6,
+        "centro_y_pct": 91.3,
+        "tinta": "clara",
+        "alinhamento": "à esquerda"
+      },
+      {
+        "papel": "micro",
+        "x": 517,
+        "y": 1233,
+        "largura": 19,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 1.8,
+        "centro_x_pct": 48.7,
+        "centro_y_pct": 91.7,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      },
+      {
+        "papel": "micro",
+        "x": 552,
+        "y": 1248,
+        "largura": 19,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 1.8,
+        "centro_x_pct": 51.9,
+        "centro_y_pct": 92.8,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      },
+      {
+        "papel": "micro",
+        "x": 416,
+        "y": 1248,
+        "largura": 60,
+        "altura": 15,
+        "linhas": 2,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 5.6,
+        "centro_x_pct": 41.3,
+        "centro_y_pct": 93,
+        "tinta": "clara",
+        "alinhamento": "livre"
+      },
+      {
+        "papel": "micro",
+        "x": 566,
+        "y": 1263,
+        "largura": 24,
+        "altura": 10,
+        "linhas": 1,
+        "altura_da_letra": 5,
+        "altura_da_letra_pct_largura": 0.46,
+        "largura_pct": 2.2,
+        "centro_x_pct": 53.5,
+        "centro_y_pct": 93.9,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      }
+    ],
+    "niveis": {
+      "quantos": 8,
+      "alturas_da_letra": [
+        244,
+        159,
+        98,
+        43,
+        29,
+        21,
+        9,
+        5
+      ]
+    },
+    "margem_do_texto": {
+      "esquerda": {
+        "px": 1,
+        "pct": 0.1
+      },
+      "direita": {
+        "px": 20,
+        "pct": 1.9
+      },
+      "cima": {
+        "px": 148,
+        "pct": 11
+      },
+      "baixo": {
+        "px": 67,
+        "pct": 5
+      }
+    },
+    "margem_sem_micro": {
+      "esquerda": {
+        "px": 28,
+        "pct": 2.6
+      },
+      "direita": {
+        "px": 31,
+        "pct": 2.9
+      },
+      "cima": {
+        "px": 209,
+        "pct": 15.5
+      },
+      "baixo": {
+        "px": 158,
+        "pct": 11.7
+      }
+    },
+    "titulo": {
+      "papel": "título",
+      "x": 131,
+      "y": 663,
+      "largura": 594,
+      "altura": 480,
+      "linhas": 1,
+      "altura_da_letra": 244,
+      "altura_da_letra_pct_largura": 22.59,
+      "largura_pct": 55,
+      "centro_x_pct": 39.6,
+      "centro_y_pct": 66.9,
+      "tinta": "clara",
+      "alinhamento": "à esquerda",
+      "letra": {
+        "medida": true,
+        "fundo_com_foto": true,
+        "tinta": "clara",
+        "peso": "não medi",
+        "traco_sobre_altura": 0.042,
+        "contraste_do_traco": "não medi",
+        "contraste_valor": 1,
+        "italico": "não",
+        "inclinacao_graus": 0,
+        "caixa": "não medi",
+        "ligada": false,
+        "cor": "#f2f0ec",
+        "degrade": null
+      }
+    },
+    "apoio": {
+      "papel": "apoio",
+      "x": 69,
+      "y": 353,
+      "largura": 827,
+      "altura": 300,
+      "linhas": 1,
+      "altura_da_letra": 159,
+      "altura_da_letra_pct_largura": 14.72,
+      "largura_pct": 76.6,
+      "centro_x_pct": 44.6,
+      "centro_y_pct": 37.2,
+      "tinta": "clara",
+      "alinhamento": "à esquerda",
+      "letra": {
+        "peso": "seminegrito",
+        "cor": "#124baf",
+        "italico": "não"
+      },
+      "faixa_atras": {
+        "tem": false
+      }
+    },
+    "micro": {
+      "quantos": 22,
+      "onde": [
+        "embaixo à esquerda",
+        "à esquerda",
+        "à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo",
+        "embaixo",
+        "em cima à direita",
+        "à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo à esquerda",
+        "embaixo",
+        "embaixo",
+        "embaixo",
+        "embaixo",
+        "embaixo",
+        "embaixo"
+      ]
+    }
+  },
+  "planos": null,
+  "planos_aviso": "Leitura de planos pulada (--sem-planos).",
+  "frases": [
+    "Tom claro (luz média 68 de 100). Contraste alto (do 12 ao 94).",
+    "Nitidez: o que está nítido fica em: em toda a faixa de baixo, em todo o lado direito, à esquerda (contado sem os blocos de texto); nada desfocado: o que tem detalhe está nítido.",
+    "Vinheta: não tem (medida no fundo liso: os cantos ficam iguais ao fundo de dentro).",
+    "Luz: o lado mais claro da imagem é em cima à direita (forte, 35 pontos de um lado ao outro). No fundo liso: chapado, sem degradê. Ponto de luz forte: não.",
+    "Grão: sem grão (ruído 0,4).",
+    "Margens do conteúdo na base 1080: esquerda 1 px, direita 1 px, em cima 11 px, embaixo 1 px.",
+    "Texto: 28 bloco(s), 8 nível(is) de tamanho. Margem do texto (todo o texto): esquerda 1 px, direita 20 px, em cima 148 px, embaixo 67 px. Sem os micro textos: esquerda 28, direita 31, em cima 209, embaixo 158.",
+    "Título: letra de 244 px de altura (22,59% da largura), 1 linha(s), ocupa 55% da largura, centro em x 39,6% y 66,9%, à esquerda, tinta clara; peso não medi, contraste do traço não medi, itálico não (0°), caixa não medi, cor #f2f0ec, cor chapada.",
+    "Apoio: letra de 159 px, 1 linha(s), à esquerda, peso seminegrito, cor #124baf.",
+    "Micro textos: 22 (embaixo à esquerda, à esquerda, à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo, embaixo, em cima à direita, à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo à esquerda, embaixo, embaixo, embaixo, embaixo, embaixo, embaixo)."
+  ],
+  "avisos": [
+    "O conteúdo encosta na borda (esquerda, direita, cima, baixo): deve ser foto ou forma que sangra. Use a margem do TEXTO (a linha \"Texto\"), não esta."
+  ]
+}

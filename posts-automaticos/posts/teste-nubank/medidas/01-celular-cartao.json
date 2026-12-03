@@ -1,0 +1,328 @@
+{
+  "arquivo": "01-celular-cartao.jpg",
+  "original": {
+    "largura": 720,
+    "altura": 405
+  },
+  "base": {
+    "largura": 1080,
+    "altura": 608
+  },
+  "medida_em": {
+    "largura": 720,
+    "altura": 405
+  },
+  "formato": "16:9",
+  "paleta": [
+    {
+      "hex": "#868384",
+      "parte": 39.8,
+      "luz": 52
+    },
+    {
+      "hex": "#c3c2c5",
+      "parte": 20.8,
+      "luz": 76
+    },
+    {
+      "hex": "#acaaad",
+      "parte": 14.3,
+      "luz": 67
+    },
+    {
+      "hex": "#9a44eb",
+      "parte": 9.6,
+      "luz": 39
+    },
+    {
+      "hex": "#fefcfd",
+      "parte": 6,
+      "luz": 99
+    },
+    {
+      "hex": "#9483c4",
+      "parte": 1.7,
+      "luz": 55
+    }
+  ],
+  "paleta_soma": 92.2,
+  "fundo": {
+    "hex": "#868384",
+    "parte_da_borda": 53,
+    "parte": 39.8,
+    "liso": false
+  },
+  "destaque": {
+    "hex": "#9a44eb",
+    "parte": 9.6,
+    "croma": 0.238
+  },
+  "tom": {
+    "tipo": "meio-tom",
+    "luz_media": 59.1,
+    "luz_mediana": 54.1
+  },
+  "contraste": {
+    "tipo": "médio",
+    "faixa": 62.4,
+    "luz_p5": 33.3,
+    "luz_p95": 95.7
+  },
+  "nitidez": {
+    "colunas": 12,
+    "linhas": 7,
+    "bloco_px": 90,
+    "legenda": "N = nítido, M = quase nítido (desfoque leve), D = desfocado, L = liso (sem detalhe para medir)",
+    "mapa": [
+      "NNNNLLLLLLLL",
+      "NNNNNLLLLLML",
+      "LNNNNNLLLLLL",
+      "LNNNNNNMLLLL",
+      "LLNNNNNNLLLL",
+      "LLNNNNNNLLLL",
+      "LLLNNNNNNLLL"
+    ],
+    "variancia_do_laplaciano": [
+      [
+        277.1,
+        1073.7,
+        367.2,
+        6.7,
+        5.9,
+        4.2,
+        3,
+        2.5,
+        2.8,
+        3,
+        4.4,
+        3.3
+      ],
+      [
+        134.4,
+        830.3,
+        931.9,
+        936.6,
+        553,
+        1,
+        1.2,
+        3.2,
+        3.6,
+        3.6,
+        1.9,
+        3.4
+      ],
+      [
+        18.4,
+        844.2,
+        1335.7,
+        2627,
+        1258.3,
+        564.3,
+        3.5,
+        4.7,
+        2,
+        0.5,
+        0,
+        0.1
+      ],
+      [
+        2.6,
+        161.5,
+        849.1,
+        1821.7,
+        798.4,
+        55.3,
+        294.2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2.7,
+        337.8,
+        1587.5,
+        1689,
+        143,
+        359.7,
+        109.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7,
+        3.4,
+        80.6,
+        366.8,
+        1712.5,
+        1841.6,
+        407.5,
+        22,
+        1.5,
+        0.1,
+        0,
+        0
+      ],
+      [
+        4.6,
+        4.6,
+        4.2,
+        325.8,
+        988.1,
+        853.1,
+        270,
+        355,
+        802.4,
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "medido_em": "a imagem com 540 px de largura",
+    "sem_os_blocos_de_texto": false,
+    "nitido": 45.2,
+    "quase": 2.4,
+    "desfocado": 0,
+    "liso": 52.4,
+    "onde_nitido": [
+      "em todo o lado esquerdo",
+      "no centro",
+      "embaixo"
+    ],
+    "onde_quase": [],
+    "onde_desfocado": [],
+    "onde_liso": [
+      "em todo o lado direito",
+      "em cima"
+    ],
+    "frase_nitido": "o que está nítido fica em: em todo o lado esquerdo, no centro, embaixo",
+    "frase_desfocado": "nada desfocado: o que tem detalhe está nítido"
+  },
+  "vinheta": {
+    "tipo": "sem vinheta",
+    "queda": -14.2,
+    "unidade": "pontos de luz (0 a 100) do centro até o canto",
+    "como": "medida só no fundo liso",
+    "no_fundo_liso": {
+      "parte_lisa": 70.9,
+      "comparado": "o fundo no centro contra o fundo nos cantos",
+      "luz_de_dentro": 51.7,
+      "luz_nos_cantos": 65.9,
+      "queda": -14.2,
+      "cantos_medidos": 4,
+      "cantos_mais_escuros": 0
+    },
+    "na_imagem_toda": {
+      "luz_do_centro": 51.5,
+      "luz_das_bordas": 54.9,
+      "luz_dos_cantos": 60.6,
+      "cantos": {
+        "em_cima_esquerda": 51.2,
+        "em_cima_direita": 65.4,
+        "embaixo_esquerda": 74,
+        "embaixo_direita": 51.8
+      },
+      "cantos_mais_escuros_que_o_centro": 0,
+      "queda_nos_cantos": -9.1,
+      "queda_nas_bordas": -3.4
+    }
+  },
+  "luz": {
+    "de_onde": "de cima à esquerda",
+    "lado_mais_claro": "em cima à esquerda",
+    "diferenca": 14,
+    "forca": "média",
+    "unidade": "pontos de luz (0 a 100) de um lado ao outro da imagem",
+    "no_fundo_liso": {
+      "parte_lisa": 70.9,
+      "lado_mais_claro": "em cima à esquerda",
+      "diferenca": 17.5
+    },
+    "luz_por_zona": {
+      "ordem": "três linhas (em cima, meio, embaixo), cada uma da esquerda para a direita",
+      "valores": [
+        [
+          60.9,
+          72.8,
+          61.2
+        ],
+        [
+          62.9,
+          49.6,
+          51.8
+        ],
+        [
+          66.7,
+          52.4,
+          52.4
+        ]
+      ]
+    }
+  },
+  "ponto_de_luz": null,
+  "grao": {
+    "tipo": "sem grão",
+    "ruido": 0.13,
+    "unidade": "desvio do ruído, em níveis de 0 a 255, na imagem medida",
+    "ruido_fino": 0,
+    "ruido_fino_mediano": 0.27,
+    "ruido_no_fundo_liso": 0.13
+  },
+  "margens": {
+    "base": {
+      "largura": 1080,
+      "altura": 608
+    },
+    "caixa": {
+      "x": 29,
+      "y": 2,
+      "largura": 737,
+      "altura": 604
+    },
+    "esquerda": {
+      "px": 29,
+      "pct": 2.7
+    },
+    "direita": {
+      "px": 314,
+      "pct": 29.1
+    },
+    "cima": {
+      "px": 2,
+      "pct": 0.3
+    },
+    "baixo": {
+      "px": 2,
+      "pct": 0.3
+    },
+    "encosta_na_borda": [
+      "cima",
+      "baixo"
+    ]
+  },
+  "texto": {
+    "medido": false,
+    "motivo": "não achei nenhuma fileira de letras",
+    "linhas": [],
+    "blocos": []
+  },
+  "planos": null,
+  "planos_aviso": "Leitura de planos pulada (--sem-planos).",
+  "frases": [
+    "Tom meio-tom (luz média 59 de 100). Contraste médio (do 33 ao 96).",
+    "Nitidez: o que está nítido fica em: em todo o lado esquerdo, no centro, embaixo; nada desfocado: o que tem detalhe está nítido.",
+    "Vinheta: não tem (medida no fundo liso: os cantos ficam 14 pontos mais claros que o fundo de dentro).",
+    "Luz: o lado mais claro da imagem é em cima à esquerda (média, 14 pontos de um lado ao outro). No fundo liso: mais claro em cima à esquerda (18 pontos). Ponto de luz forte: não.",
+    "Grão: sem grão (ruído 0,1).",
+    "Margens do conteúdo na base 1080: esquerda 29 px, direita 314 px, em cima 2 px, embaixo 2 px.",
+    "Texto: não medi (não achei nenhuma fileira de letras). A margem do texto, meça na grade."
+  ],
+  "avisos": [
+    "A referência é pequena (720 px de largura). Foi medida do tamanho que é; as medidas em px foram passadas para a base de 1080. Abaixo de 1080 px o grão, o micro texto e o desfoque leve somem: se der, peça um print maior (o post aberto no celular, sem zoom).",
+    "O conteúdo encosta na borda (cima, baixo): deve ser foto ou forma que sangra. A margem do texto, meça na grade da folha."
+  ]
+}
