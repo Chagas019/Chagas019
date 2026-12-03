@@ -4,6 +4,13 @@ Pedido dele: "Salve esse adesivo pra vc usar tbm quando eu pedir". Use quando el
 "aquele adesivo". É referência de ESTILO: nunca copiar os adesivos, os textos nem a marca de quem fez (01 é de outro
 estúdio). Os desenhos e as frases são sempre novos, do tema do post (fé, Pascom, foto).
 
+## Pedido de 03/12/2026: usar ESTES adesivos, não fazer outros
+
+Chagas_catolico pediu para usar os mesmos adesivos das imagens, e não um kit novo. O 01 é um produto à venda
+(@sandstudio.co, "Buy Now"); o 02 não tem autor visível. Para pôr em post público: só com os arquivos comprados/licenciados
+(PNG em boa resolução) salvos em `design/imagens/adesivos/`. O print serve de referência, não de arte (baixa resolução,
+fundo junto). Enquanto os arquivos não chegam, perguntar antes de usar.
+
 ## 01-kit-claro.jpg (fundo claro)
 - **Corte com borda branca grossa** em volta de tudo (12 a 18 px), como adesivo de verdade, com sombra bem leve.
 - Formas: oval azul com frase em serifa + palavra em letra de mão; etiqueta "HELLO, I'M" (crachá vermelho com nome
