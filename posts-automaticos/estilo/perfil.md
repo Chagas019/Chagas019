@@ -35,7 +35,7 @@ recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/vis
 
 ## O post que mais deu certo
 
-(a confirmar, pergunta 12)
+O post fixado "No final, somos jovens salvando jovens." A pessoa confirmou o exemplo ("Ok"): a galera se viu na frase e repostou muito. Lição: frase curta de identidade, que o jovem quer repostar.
 
 ## Assuntos proibidos
 
