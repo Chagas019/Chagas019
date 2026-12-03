@@ -102,3 +102,7 @@
   --ed-grao-modo: multiply;      /* multiply em fundo claro; soft-light ou overlay em fundo escuro */
   --ed-meio-tom: 0;              /* meio-tom (pontinhos de impressão): 0 = sem; 0.03 = leve */
 }
+
+/* O destaque em <em> no título do miolo e nos textos soltos: a serifa só tem o peso 400 (Instrument Serif).
+   Sem isso o navegador inventa um negrito falso. Fica em caixa normal, como a frase serifada das referências. */
+.ed-titulo em, .ed-texto-solto em { font-weight: 400; text-transform: none; letter-spacing: -0.01em; }
