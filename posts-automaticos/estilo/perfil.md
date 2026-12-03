@@ -43,3 +43,4 @@ recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/vis
 - Pergunta 7, como fala: **jovem, animado e próximo**. Frase dele já vista no perfil: "No final, somos jovens salvando jovens."
 - Pergunta 8: não tem apelido para o seguidor; eu/nós não definido (usar "você" direto para o leitor).
 - Pergunta 9: confirmou o exemplo ("Isso"): usa 'Bora', 'que Deus abençoe', 'olha isso'. Emojis: 🙏 e 📸.
+- Pergunta 10: confirmou o exemplo ("Isso"): não usar 'gratidão', 'top', 'mindset', 'jornada'.
