@@ -11,7 +11,7 @@ Quando algo mudar, peça ao Claude: "atualiza meu perfil: ...".
 | Público | Pessoas que querem aprender sobre a Pascom e a tirar foto (fotografia religiosa; ele citou "religiosos famosos": fotos de padres, bispos e eventos com religiosos conhecidos). Resposta da pessoa: "Pessoas que quer aprender sobre a pascom a tirar foto religiosos famosos" |
 | O que o público quer | Aprender a servir na Pascom e fotografar a Igreja (missas, eventos, religiosos) |
 | O que trava o público | a confirmar |
-| Objetivo do perfil | a confirmar (pergunta 4) |
+| Objetivo do perfil | Engajamento: que a pessoa acompanhe o perfil, comente nos posts e reposte. Resposta: "Me acompanha comentar no post reposta". (Por isso a chamada final pede comentário e repost.) |
 | O que vende | Presets (destaques: Presets reetro, Presets católicos, Presets Emaús, Presets Mercy), venda pelo link da bio (Cakto). Parcerias com cupom CHAGAS: @use.mariae e @use.dons. Preços: a confirmar |
 | Fala em | a confirmar (pergunta 8) |
 
