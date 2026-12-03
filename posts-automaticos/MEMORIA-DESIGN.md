@@ -138,3 +138,8 @@ no lugar do texto original (script de exemplo no commit do porta-fechada). A ver
 - Manual: `estilo/visual.md`; regras dele: `estilo/sistema-de-design.md`; prancha: `estilo/medidas/manual-identidade.png`.
 - Ref oficial 13 (cartaz "and other possible scenarios"), apoio 12, 14, 15, 16.
 - Fotos: SÓ as dele. Antes de produzir, pedir as fotos e os textos.
+
+## Lição 2026-12-03 (carrossel 4 erros da PASCOM)
+"Fotos dele" = as próprias imagens de referência que ele manda: usar cada uma inteira como base do card, apagar só o
+texto original e escrever o texto dele no lugar, na fonte mais parecida. Script: ferramentas/bases-pascom-erros.py.
+Cartaz em perspectiva: texto feito reto e colado com ferramentas/colar-poster.py. Letra em pixel: design/pascom-erros/pixel.js e misto.js.

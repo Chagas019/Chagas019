@@ -150,3 +150,7 @@ Cada correção ou aprovação de Chagas_catolico entra aqui, na hora, com as pa
   O assunto nunca muda a identidade.
 - Foto: só a que ele mandou. Nunca buscar, gerar, trocar, completar ou acrescentar. Faltou foto ou texto: pedir antes.
 - Não acrescentar texto que ele não pediu.
+
+## 2026-12-03: "usa as fotos que eu mandei"
+- As imagens que ele manda junto com o texto SÃO as fotos do post. Não pedir outras: usar cada uma como base, sem
+  alterar, só trocando o texto original pelo texto dele, com as fontes iguais às da imagem.
