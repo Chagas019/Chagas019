@@ -64,6 +64,9 @@ Ficha completa: `estilo/visual.md`. Em código: `design/modelo/estilo.css`. Refe
 - **Adesivos:** etiqueta @perfil escrita à mão (Caveat Brush) com borda preta e giro, balão preto com Comic Neue 700,
   selo amarelo `#fdf34c` (rosa `#e8317a` opcional), giros de -12° a +6°.
 - **Objeto:** 1 objeto recortado com meio-tom (TV, teclas, bicho, coisa do dia a dia), 2 a 4 elementos no total.
+- **Capa SEMPRE com objeto** em meio-tom atravessando a base da palavra (lição de 03/12: sem objeto "não está igual").
+  Post modelo aprovado nas ferramentas: `design/modelo/conteudos/erros-foto-missa.js`. Texto-adesivo = letra com contorno branco
+  (`-webkit-text-stroke` + `paint-order:stroke fill`), não caixa preta.
 - **NÃO usar:** degradê, vidro, brilho, sombra projetada, vinheta, cor fora da paleta, azul atrás de palavra azul.
 
 Quando a pessoa disser "quero criar esses modelos": usar ESTE estilo direto (sem perguntar qual), partindo de
