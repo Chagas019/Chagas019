@@ -67,6 +67,9 @@ Ficha completa: `estilo/visual.md`. Em código: `design/modelo/estilo.css`. Refe
 - **Capa SEMPRE com objeto** em meio-tom atravessando a base da palavra (lição de 03/12: sem objeto "não está igual").
   Post modelo aprovado nas ferramentas: `design/modelo/conteudos/erros-foto-missa.js`. Texto-adesivo = letra com contorno branco
   (`-webkit-text-stroke` + `paint-order:stroke fill`), não caixa preta.
+- **Adesivos (pedido dele):** referência em `estilo/referencias/adesivos/` (LEIA.md lá): corte com borda branca grossa,
+  formas variadas (oval, crachá "HELLO", mão de paz, coração, selo redondo, sol, balão), borda holográfica ou neon no
+  fundo escuro. Usar quando ele pedir adesivo; estilo, nunca cópia.
 - **NÃO usar:** degradê, vidro, brilho, sombra projetada, vinheta, cor fora da paleta, azul atrás de palavra azul.
 
 Quando a pessoa disser "quero criar esses modelos": usar ESTE estilo direto (sem perguntar qual), partindo de

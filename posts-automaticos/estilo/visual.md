@@ -187,3 +187,8 @@ Desligados.
 ## Regras que vieram dos seus ajustes
 
 (vazia)
+
+
+## Adesivos (referência extra, 03/12/2026)
+
+Ver `estilo/referencias/adesivos/LEIA.md`. Borda branca grossa de corte, formas variadas, mistura de fontes; no fundo escuro, borda holográfica ou neon. Usar quando Chagas_catolico pedir adesivo.
