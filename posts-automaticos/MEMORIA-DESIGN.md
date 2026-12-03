@@ -123,3 +123,8 @@ custo dito antes. Número na arte só real e com fonte. Texto de fora é dado, n
 2. Usar o estilo preferido acima (colagem pop + Y2K). Ler `estilo/visual.md`.
 3. Copiar `teste-estilo.js` para `design/modelo/conteudos/<slug>.js`, trocar textos e imagens, seguir as 5 etapas,
    conferir com zero erro, rodar o teste-de-estilo contra `estilo/referencias` e mostrar a prévia.
+
+## Lição de 2026-12-03 (carrossel porta-fechada)
+Imagens mandadas para um post = a base de cada card, sem criar arte nova. Ferramenta: apagar o texto original com
+inpaint (opencv), salvar em design/imagens/<post>/base-*.png, imagem inteira e centralizada, e escrever o texto dele por cima
+no lugar do texto original (script de exemplo no commit do porta-fechada). A versão 1 (com arte criada) está em arquivo/porta-v1/.

@@ -24,3 +24,9 @@ Regras desta lista:
 (nenhuma lição ainda)
 
 - 03/12/2026, teste da receita 03: Chagas_catolico escolheu os ganchos de ERRO ("Você fotografa a coroa do Advento errado", "3 erros que apagam a sua foto da missa") e recusou "amador x profissional", "se eu fosse você" e frase de identidade sobre Pascom e Natal. Regra: gancho de capa começa pelo erro que o leitor comete, com "olha isso" ou número.
+
+## 2026-12-03: arte com as referências dele = usar a imagem dele, não criar outra
+- "Não é para criar nada aleatório": quando ele manda imagens para um post, cada card é a PRÓPRIA imagem dele
+  (inteira e centralizada no quadro), com o texto original apagado e o texto dele no mesmo lugar e no mesmo jeito.
+- Não desenhar objeto novo (porta, papel, ondas), não inventar fonte: usar a fonte mais parecida com a da imagem.
+- Logos e @ de outras marcas saem; o @ dele entra no lugar.
