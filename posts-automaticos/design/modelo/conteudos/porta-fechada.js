@@ -5,7 +5,7 @@
 // (medidas tiradas da referência e passadas para 1080 x 1350), na fonte do Google Fonts que ficou mais igual no teste
 // lado a lado (estilo/medidas/fontes-*.png):
 //   08 Nokia: tela Handjet; Menu/Back Fira Sans Condensed 800   | 09 telefone: Barlow Condensed 800
-//   05 The Wave: título Luckiest Guy; faixas e endereço Poppins   | 10 The Algorithm: Gabarito 900
+//   12 Break the pattern (capa): Archivo 700 larga, estourada; rodapé Inter Tight   | 10 The Algorithm: Gabarito 900
 //   11 The Mistake: Bagel Fat One esticada na sola; pé Poppins    | 06 Hackathon: Inter Tight
 // conferencia: o @ e as frases pequenas ficam no tamanho e no canto em que as referências têm (pé do Nokia, topo do telefone).
 const IMG = (arq) => '../imagens/porta/' + arq;
@@ -13,6 +13,18 @@ const fundo = (arq) => ({ tipo: 'imagem', arq: IMG(arq), x: 0, y: 0, w: 1080, ca
 const tx = (texto, x, y, tam, o = {}) => ({ tipo: 'texto', texto, x, y, tam, fonte: 'Poppins', peso: 600, cor: '#ffffff', ...o });
 // caixa centrada num ponto (cx, cy): o texto fica no centro dela, e o giro é em volta do centro
 const caixa = (html, cx, cy, w, h, tam, o = {}) => tx(`<div style="width:${w}px;height:${h}px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;white-space:nowrap">${html}</div>`, Math.round(cx - w / 2), Math.round(cy - h / 2), tam, { w, ...o });
+// Letra estourada e granulada da ref 12: borra a borda, mistura com ruído e corta de novo (como tinta em papel).
+const SANGRA = `<svg width="0" height="0" style="position:absolute"><filter id="sangra" x="-5%" y="-5%" width="110%" height="110%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -0.2" result="na"/>
+<feComposite in="b" in2="na" operator="arithmetic" k1="0" k2="1" k3="0.5" k4="-0.3" result="m"/>
+<feComponentTransfer in="m" result="t"><feFuncA type="linear" slope="7" intercept="-2.4"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="2" result="p"/>
+<feColorMatrix in="p" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 0 0 0 8.2" result="pa"/>
+<feComposite in="t" in2="pa" operator="in" result="g"/>
+<feFlood flood-color="#e4eafb"/><feComposite in2="g" operator="in"/></filter></svg>`;
+const linhas = (ls) => `<div style="filter:url(#sangra)">${ls.map(([t, lado]) => `<div style="text-align:${lado === 'dir' ? 'right' : 'left'}">${t}</div>`).join('')}</div>`;
 const NAVY = '#0b1b33';
 const wave = (h) => `<span style="color:#000;-webkit-text-stroke:26px #fff;word-spacing:0.12em;paint-order:stroke fill;filter:drop-shadow(5px 0 0 #000) drop-shadow(-5px 0 0 #000) drop-shadow(0 5px 0 #000) drop-shadow(0 -5px 0 #000)">${h}</span>`;
 const algo = (h, d = 18) => `<span style="color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:${Array.from({ length: d }, (_, i) => `${Math.round(i * 0.3)}px ${i + 2}px 0 #000`).join(',')}">${h}</span>`;
@@ -25,20 +37,18 @@ const arrobaNokia = tx('@CHAGAS_CATOLICO', 730, 1306, 20, { fonte: 'Poppins', pe
 
 window.CARROSSEL = {
   nome: 'porta-fechada',
-  fontes: 'family=Poppins:wght@500;600&family=Luckiest+Guy&family=Handjet:wght@500&family=Fira+Sans+Condensed:wght@800&family=Barlow+Condensed:ital,wght@0,800;1,700&family=Gabarito:wght@900&family=Bagel+Fat+One&family=Inter+Tight:wght@700;800',
+  fontes: 'family=Archivo:wdth,wght@100..125,700..800&family=Poppins:wght@500;600&family=Luckiest+Guy&family=Handjet:wght@500&family=Fira+Sans+Condensed:wght@800&family=Barlow+Condensed:ital,wght@0,800;1,700&family=Gabarito:wght@900&family=Bagel+Fat+One&family=Inter+Tight:wght@500;700;800',
   estilo: { '--ed-fundo': '#1d3be0', '--ed-fundo-luz': '#1d3be0', '--ed-fundo-borda': '#1d3be0', '--ed-tinta': '#ffffff', '--ed-grao': 0 },
   conferencia: { palavraSangra: true, ignorar: ['contraste-baixo', 'texto-pequeno', 'texto-colado-na-borda'] },
   legenda: 'Nem toda porta fechada é uma derrota. 🙏\n\nÀs vezes você bate, espera, insiste… e ela continua fechada. Dói, eu sei.\nMas o "não" de hoje pode ser o cuidado de Deus te levando para outro caminho.\n\n"Eis que pus diante de ti uma porta aberta, que ninguém pode fechar." (Ap 3,8)\n\nComenta "AMÉM" se você precisava ler isso hoje e reposta pra quem está diante de uma porta fechada. Que Deus abençoe.\n\n#pascom #fe #igrejacatolica',
   slides: [
-    // 1. The Wave (x 0,9): título centrado no eixo do "WAVE" (x 436), entre y 270 e 657; texto das faixas pretas
-    //    começando onde o original começa; selo amarelo centrado (702, 990); endereço a partir de x 531.
+    // 1. Capa (ref 12 "Break the pattern", trocada a pedido dele em 2026-12-03): o papel azul granulado dele, sem o
+    //    texto original; o título no mesmo jeito (grotesca larga, caixa alta, linhas coladas, umas encostadas à
+    //    esquerda e outras empurradas para a direita, letra estourada e granulada) e o rodapé de 3 itens na mesma altura.
     { tipo: 'capa-editorial', elementos: [
-      fundo('base-wave.png'),
-      caixa(wave('NEM TODA<br>PORTA<br>FECHADA'), 436, 463, 800, 420, 134, { fonte: 'Luckiest Guy', peso: 400, altura: 1.0 }),
-      tx('pra você que', 493, 712, 34),
-      tx('espera ➜', 640, 769, 34),
-      caixa('É UMA<br>DERROTA.', 702, 990, 330, 170, 66, { fonte: 'Luckiest Guy', peso: 400, cor: '#000', altura: 1.0 }),
-      tx('@chagas_catolico', 531, 1092, 30, { peso: 500 }),
+      fundo('base-capa.png'),
+      tx(SANGRA + linhas([['NEM', 0], ['TODA', 0], ['PORTA', 'dir'], ['FECHADA', 0], ['É UMA', 0], ['DERROTA.', 'dir']]), 96, 226, 158, { fonte: 'Archivo', peso: 800, cor: '#e4eafb', w: 888, altura: 0.84, ajustes: "'wdth' 112" }),
+      tx('ARRASTA ➜<span style="display:inline-block;width:70px"></span><b style="font-weight:800">CHAGAS | PASCOM</b><span style="display:inline-block;width:70px"></span>chagas_catolico', 96, 1296, 24, { fonte: 'Inter Tight', peso: 500, cor: '#e4eafb', w: 888, alinha: 'centro' }),
     ] },
     // 2. Nokia
     { tipo: 'capa-editorial', elementos: [

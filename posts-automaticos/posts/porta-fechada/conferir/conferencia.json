@@ -10,7 +10,14 @@
   7
  ],
  "erros": [],
- "avisos": [],
+ "avisos": [
+  {
+   "nivel": "aviso",
+   "slide": 1,
+   "id": "texto-fora-da-margem",
+   "texto": "\"FECHADA\" está a 83 px da borda direita, para fora da margem do estilo (96 px)"
+  }
+ ],
  "travessias": [],
  "medidas": [
   {
@@ -66,173 +73,163 @@
     {
      "id": "t1",
      "papel": "texto",
-     "classe": "span",
-     "texto": "NEM TODA / PORTA / FECHADA",
-     "tam": 134,
-     "fonte": "Luckiest Guy",
+     "classe": "div",
+     "texto": "NEM",
+     "tam": 158,
+     "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
      "girado": false,
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 127.5,
-      "y": 260,
-      "x2": 748.6,
-      "y2": 626,
-      "w": 621.1,
-      "h": 366
+      "x": 104,
+      "y": 236,
+      "x2": 513,
+      "y2": 345,
+      "w": 409,
+      "h": 109
      },
      "linhas": [
       {
-       "texto": "NEM TODA",
-       "tam": 134,
-       "fonte": "Luckiest Guy",
+       "texto": "NEM",
+       "tam": 158,
+       "fonte": "Archivo",
        "caixa": {
-        "x": 127.5,
-        "y": 260,
-        "x2": 748.6,
-        "y2": 358,
-        "w": 621.1,
-        "h": 98
-       }
-      },
-      {
-       "texto": "PORTA",
-       "tam": 134,
-       "fonte": "Luckiest Guy",
-       "caixa": {
-        "x": 241.9,
-        "y": 394,
-        "x2": 635.2,
-        "y2": 491,
-        "w": 393.2,
-        "h": 97
-       }
-      },
-      {
-       "texto": "FECHADA",
-       "tam": 134,
-       "fonte": "Luckiest Guy",
-       "caixa": {
-        "x": 176.5,
-        "y": 528,
-        "x2": 699.6,
-        "y2": 626,
-        "w": 523.1,
-        "h": 98
+        "x": 104,
+        "y": 236,
+        "x2": 513,
+        "y2": 345,
+        "w": 409,
+        "h": 109
+       },
+       "ajuste": {
+        "esquerda": -3,
+        "direita": 3.9
        }
       }
      ],
      "margens": {
-      "esquerda": 127.5,
-      "direita": 331.4,
-      "cima": 260,
-      "baixo": 724
+      "esquerda": 104,
+      "direita": 567,
+      "cima": 236,
+      "baixo": 1005
      },
      "visivel": true,
      "sobre": [],
+     "ajuste": {
+      "esquerda": -3,
+      "direita": 3.9
+     },
      "cobertura": 0,
      "contraste": {
-      "c": 1,
-      "de": 0
+      "c": 4.53,
+      "de": 99
      }
     },
     {
      "id": "t2",
      "papel": "texto",
-     "classe": "ed-el",
-     "texto": "pra você que",
-     "tam": 34,
-     "fonte": "Poppins",
+     "classe": "div",
+     "texto": "TODA",
+     "tam": 158,
+     "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
      "girado": false,
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 495,
-      "y": 715,
-      "x2": 718.1,
-      "y2": 751,
-      "w": 223.1,
-      "h": 36
+      "x": 99,
+      "y": 366.7,
+      "x2": 614.3,
+      "y2": 479.7,
+      "w": 515.3,
+      "h": 113
      },
      "linhas": [
       {
-       "texto": "pra você que",
-       "tam": 34,
-       "fonte": "Poppins",
+       "texto": "TODA",
+       "tam": 158,
+       "fonte": "Archivo",
        "caixa": {
-        "x": 495,
-        "y": 715,
-        "x2": 718.1,
-        "y2": 751,
-        "w": 223.1,
-        "h": 36
+        "x": 99,
+        "y": 366.7,
+        "x2": 614.3,
+        "y2": 479.7,
+        "w": 515.3,
+        "h": 113
        }
       }
      ],
      "margens": {
-      "esquerda": 495,
-      "direita": 361.9,
-      "cima": 715,
-      "baixo": 599
+      "esquerda": 99,
+      "direita": 465.7,
+      "cima": 366.7,
+      "baixo": 870.3
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 21,
-      "de": 100
+      "c": 4.23,
+      "de": 94
      }
     },
     {
      "id": "t3",
      "papel": "texto",
-     "classe": "ed-el",
-     "texto": "espera ➜",
-     "tam": 34,
-     "fonte": "Poppins",
+     "classe": "div",
+     "texto": "PORTA",
+     "tam": 158,
+     "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
      "girado": false,
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 641,
-      "y": 779,
-      "x2": 795.4,
-      "y2": 808,
-      "w": 154.4,
-      "h": 29
+      "x": 362,
+      "y": 499.4,
+      "x2": 981,
+      "y2": 612.4,
+      "w": 619,
+      "h": 113
      },
      "linhas": [
       {
-       "texto": "espera ➜",
-       "tam": 34,
-       "fonte": "Poppins",
+       "texto": "PORTA",
+       "tam": 158,
+       "fonte": "Archivo",
        "caixa": {
-        "x": 641,
-        "y": 779,
-        "x2": 795.4,
-        "y2": 808,
-        "w": 154.4,
-        "h": 29
+        "x": 362,
+        "y": 499.4,
+        "x2": 981,
+        "y2": 612.4,
+        "w": 619,
+        "h": 113
+       },
+       "ajuste": {
+        "esquerda": -2,
+        "direita": -2.1
        }
       }
      ],
      "margens": {
-      "esquerda": 641,
-      "direita": 284.6,
-      "cima": 779,
-      "baixo": 542
+      "esquerda": 362,
+      "direita": 99,
+      "cima": 499.4,
+      "baixo": 737.6
      },
      "visivel": true,
      "sobre": [],
+     "ajuste": {
+      "esquerda": -2,
+      "direita": -2.1
+     },
      "cobertura": 0,
      "contraste": {
-      "c": 20.99,
+      "c": 4.65,
       "de": 100
      }
     },
@@ -240,111 +237,204 @@
      "id": "t4",
      "papel": "texto",
      "classe": "div",
-     "texto": "É UMA / DERROTA.",
-     "tam": 66,
-     "fonte": "Luckiest Guy",
+     "texto": "FECHADA",
+     "tam": 158,
+     "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
      "girado": false,
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 563.1,
-      "y": 905,
-      "x2": 842.2,
-      "y2": 1037,
-      "w": 279.1,
-      "h": 132
+      "x": 107,
+      "y": 632.2,
+      "x2": 996.6,
+      "y2": 745.2,
+      "w": 889.6,
+      "h": 113
      },
      "linhas": [
       {
-       "texto": "É UMA",
-       "tam": 66,
-       "fonte": "Luckiest Guy",
+       "texto": "FECHADA",
+       "tam": 158,
+       "fonte": "Archivo",
        "caixa": {
-        "x": 613.7,
-        "y": 905,
-        "x2": 793,
-        "y2": 972,
-        "w": 179.3,
-        "h": 67
-       }
-      },
-      {
-       "texto": "DERROTA.",
-       "tam": 66,
-       "fonte": "Luckiest Guy",
-       "caixa": {
-        "x": 563.1,
-        "y": 988,
-        "x2": 842.2,
-        "y2": 1037,
-        "w": 279.1,
-        "h": 49
+        "x": 107,
+        "y": 632.2,
+        "x2": 996.6,
+        "y2": 745.2,
+        "w": 889.6,
+        "h": 113
        }
       }
      ],
      "margens": {
-      "esquerda": 563.1,
-      "direita": 237.8,
-      "cima": 905,
-      "baixo": 313
+      "esquerda": 107,
+      "direita": 83.4,
+      "cima": 632.2,
+      "baixo": 604.8
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 15.32,
-      "de": 120
+      "c": 4.45,
+      "de": 97
      }
     },
     {
      "id": "t5",
      "papel": "texto",
-     "classe": "ed-el",
-     "texto": "@chagas_catolico",
-     "tam": 30,
-     "fonte": "Poppins",
+     "classe": "div",
+     "texto": "É UMA",
+     "tam": 158,
+     "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
      "girado": false,
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 533,
-      "y": 1095,
-      "x2": 820.7,
-      "y2": 1128,
-      "w": 287.7,
-      "h": 33
+      "x": 108,
+      "y": 736.9,
+      "x2": 688.6,
+      "y2": 877.9,
+      "w": 580.6,
+      "h": 141
      },
      "linhas": [
       {
-       "texto": "@chagas_catolico",
-       "tam": 30,
-       "fonte": "Poppins",
+       "texto": "É UMA",
+       "tam": 158,
+       "fonte": "Archivo",
        "caixa": {
-        "x": 533,
-        "y": 1095,
-        "x2": 820.7,
-        "y2": 1128,
-        "w": 287.7,
-        "h": 33
+        "x": 108,
+        "y": 736.9,
+        "x2": 688.6,
+        "y2": 877.9,
+        "w": 580.6,
+        "h": 141
        }
       }
      ],
      "margens": {
-      "esquerda": 533,
-      "direita": 259.3,
-      "cima": 1095,
-      "baixo": 222
+      "esquerda": 108,
+      "direita": 391.4,
+      "cima": 736.9,
+      "baixo": 472.1
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 9.08,
-      "de": 136
+      "c": 4.41,
+      "de": 96
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "DERROTA.",
+     "tam": 158,
+     "fonte": "Archivo",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 105,
+      "y": 897.6,
+      "x2": 1036,
+      "y2": 1010.6,
+      "w": 931,
+      "h": 113
+     },
+     "linhas": [
+      {
+       "texto": "DERROTA.",
+       "tam": 158,
+       "fonte": "Archivo",
+       "caixa": {
+        "x": 105,
+        "y": 897.6,
+        "x2": 1036,
+        "y2": 1010.6,
+        "w": 931,
+        "h": 113
+       },
+       "ajuste": {
+        "esquerda": -2,
+        "direita": 4.6
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 105,
+      "direita": 44,
+      "cima": 897.6,
+      "baixo": 339.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "ajuste": {
+      "esquerda": -2,
+      "direita": 4.6
+     },
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.32,
+      "de": 95
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "ARRASTA ➜ CHAGAS | PASCOM chagas_catolico",
+     "tam": 24,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 209.9,
+      "y": 1293,
+      "x2": 869.6,
+      "y2": 1323,
+      "w": 659.7,
+      "h": 30
+     },
+     "linhas": [
+      {
+       "texto": "ARRASTA ➜ CHAGAS | PASCOM chagas_catolico",
+       "tam": 24,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 209.9,
+        "y": 1293,
+        "x2": 869.6,
+        "y2": 1323,
+        "w": 659.7,
+        "h": 30
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 209.9,
+      "direita": 210.4,
+      "cima": 1293,
+      "baixo": 27
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.63,
+      "de": 101
      }
     }
    ],
@@ -352,7 +442,7 @@
    "elementos": [
     {
      "id": "atras-1",
-     "arq": "base-wave",
+     "arq": "base-capa",
      "camada": "atras",
      "z": null,
      "zMapa": 0,
@@ -425,7 +515,14 @@
      "semTravessia": false
     }
    ],
-   "regras": []
+   "regras": [
+    {
+     "id": "texto-fora-da-margem",
+     "nivel": "aviso",
+     "texto": "\"FECHADA\" está a 83 px da borda direita, para fora da margem do estilo (96 px)",
+     "alvo": "t4"
+    }
+   ]
   },
   {
    "slide": 2,
