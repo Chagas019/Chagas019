@@ -13,9 +13,9 @@
  "avisos": [
   {
    "nivel": "aviso",
-   "slide": 1,
+   "slide": 3,
    "id": "texto-fora-da-margem",
-   "texto": "\"FECHADA\" está a 83 px da borda direita, para fora da margem do estilo (96 px)"
+   "texto": "\"dói quando não abre!\" está a 61 px da borda de cima, para fora da margem do estilo (80 px)"
   }
  ],
  "travessias": [],
@@ -65,8 +65,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -75,7 +74,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "NEM",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -83,47 +82,47 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 104,
-      "y": 236,
-      "x2": 513,
-      "y2": 345,
-      "w": 409,
-      "h": 109
+      "x": 103,
+      "y": 245,
+      "x2": 486,
+      "y2": 347,
+      "w": 383,
+      "h": 102
      },
      "linhas": [
       {
        "texto": "NEM",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
-        "x": 104,
-        "y": 236,
-        "x2": 513,
-        "y2": 345,
-        "w": 409,
-        "h": 109
+        "x": 103,
+        "y": 245,
+        "x2": 486,
+        "y2": 347,
+        "w": 383,
+        "h": 102
        },
        "ajuste": {
-        "esquerda": -3,
-        "direita": 3.9
+        "esquerda": -4,
+        "direita": 2.6
        }
       }
      ],
      "margens": {
-      "esquerda": 104,
-      "direita": 567,
-      "cima": 236,
-      "baixo": 1005
+      "esquerda": 103,
+      "direita": 594,
+      "cima": 245,
+      "baixo": 1003
      },
      "visivel": true,
      "sobre": [],
      "ajuste": {
-      "esquerda": -3,
-      "direita": 3.9
+      "esquerda": -4,
+      "direita": 2.6
      },
      "cobertura": 0,
      "contraste": {
-      "c": 4.53,
+      "c": 4.56,
       "de": 99
      }
     },
@@ -132,7 +131,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "TODA",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -140,36 +139,44 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 99,
-      "y": 366.7,
-      "x2": 614.3,
-      "y2": 479.7,
-      "w": 515.3,
-      "h": 113
+      "x": 96,
+      "y": 367.3,
+      "x2": 581,
+      "y2": 473.3,
+      "w": 485,
+      "h": 106
      },
      "linhas": [
       {
        "texto": "TODA",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
-        "x": 99,
-        "y": 366.7,
-        "x2": 614.3,
-        "y2": 479.7,
-        "w": 515.3,
-        "h": 113
+        "x": 96,
+        "y": 367.3,
+        "x2": 581,
+        "y2": 473.3,
+        "w": 485,
+        "h": 106
+       },
+       "ajuste": {
+        "esquerda": -3,
+        "direita": -0.9
        }
       }
      ],
      "margens": {
-      "esquerda": 99,
-      "direita": 465.7,
-      "cima": 366.7,
-      "baixo": 870.3
+      "esquerda": 96,
+      "direita": 499,
+      "cima": 367.3,
+      "baixo": 876.7
      },
      "visivel": true,
      "sobre": [],
+     "ajuste": {
+      "esquerda": -3,
+      "direita": -0.9
+     },
      "cobertura": 0,
      "contraste": {
       "c": 4.23,
@@ -181,7 +188,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "PORTA",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -189,48 +196,48 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 362,
-      "y": 499.4,
-      "x2": 981,
-      "y2": 612.4,
-      "w": 619,
-      "h": 113
+      "x": 400,
+      "y": 491.6,
+      "x2": 982,
+      "y2": 597.6,
+      "w": 582,
+      "h": 106
      },
      "linhas": [
       {
        "texto": "PORTA",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
-        "x": 362,
-        "y": 499.4,
-        "x2": 981,
-        "y2": 612.4,
-        "w": 619,
-        "h": 113
+        "x": 400,
+        "y": 491.6,
+        "x2": 982,
+        "y2": 597.6,
+        "w": 582,
+        "h": 106
        },
        "ajuste": {
-        "esquerda": -2,
-        "direita": -2.1
+        "esquerda": -3.9,
+        "direita": -1.6
        }
       }
      ],
      "margens": {
-      "esquerda": 362,
-      "direita": 99,
-      "cima": 499.4,
-      "baixo": 737.6
+      "esquerda": 400,
+      "direita": 98,
+      "cima": 491.6,
+      "baixo": 752.4
      },
      "visivel": true,
      "sobre": [],
      "ajuste": {
-      "esquerda": -2,
-      "direita": -2.1
+      "esquerda": -3.9,
+      "direita": -1.6
      },
      "cobertura": 0,
      "contraste": {
-      "c": 4.65,
-      "de": 100
+      "c": 4.61,
+      "de": 99
      }
     },
     {
@@ -238,7 +245,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "FECHADA",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -247,32 +254,32 @@
      "naCaixa": null,
      "caixa": {
       "x": 107,
-      "y": 632.2,
-      "x2": 996.6,
-      "y2": 745.2,
-      "w": 889.6,
-      "h": 113
+      "y": 615.9,
+      "x2": 940,
+      "y2": 721.9,
+      "w": 833,
+      "h": 106
      },
      "linhas": [
       {
        "texto": "FECHADA",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
         "x": 107,
-        "y": 632.2,
-        "x2": 996.6,
-        "y2": 745.2,
-        "w": 889.6,
-        "h": 113
+        "y": 615.9,
+        "x2": 940,
+        "y2": 721.9,
+        "w": 833,
+        "h": 106
        }
       }
      ],
      "margens": {
       "esquerda": 107,
-      "direita": 83.4,
-      "cima": 632.2,
-      "baixo": 604.8
+      "direita": 140,
+      "cima": 615.9,
+      "baixo": 628.1
      },
      "visivel": true,
      "sobre": [],
@@ -287,7 +294,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "É UMA",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -295,40 +302,40 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 108,
-      "y": 736.9,
-      "x2": 688.6,
-      "y2": 877.9,
-      "w": 580.6,
-      "h": 141
+      "x": 107,
+      "y": 714.3,
+      "x2": 651.5,
+      "y2": 846.3,
+      "w": 544.5,
+      "h": 132
      },
      "linhas": [
       {
        "texto": "É UMA",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
-        "x": 108,
-        "y": 736.9,
-        "x2": 688.6,
-        "y2": 877.9,
-        "w": 580.6,
-        "h": 141
+        "x": 107,
+        "y": 714.3,
+        "x2": 651.5,
+        "y2": 846.3,
+        "w": 544.5,
+        "h": 132
        }
       }
      ],
      "margens": {
-      "esquerda": 108,
-      "direita": 391.4,
-      "cima": 736.9,
-      "baixo": 472.1
+      "esquerda": 107,
+      "direita": 428.5,
+      "cima": 714.3,
+      "baixo": 503.8
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 4.41,
-      "de": 96
+      "c": 4.49,
+      "de": 97
      }
     },
     {
@@ -336,7 +343,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "DERROTA.",
-     "tam": 158,
+     "tam": 148,
      "fonte": "Archivo",
      "opacidade": 1,
      "desfoque": 0,
@@ -345,46 +352,46 @@
      "naCaixa": null,
      "caixa": {
       "x": 105,
-      "y": 897.6,
-      "x2": 1036,
-      "y2": 1010.6,
-      "w": 931,
-      "h": 113
+      "y": 864.6,
+      "x2": 977,
+      "y2": 970.6,
+      "w": 872,
+      "h": 106
      },
      "linhas": [
       {
        "texto": "DERROTA.",
-       "tam": 158,
+       "tam": 148,
        "fonte": "Archivo",
        "caixa": {
         "x": 105,
-        "y": 897.6,
-        "x2": 1036,
-        "y2": 1010.6,
-        "w": 931,
-        "h": 113
+        "y": 864.6,
+        "x2": 977,
+        "y2": 970.6,
+        "w": 872,
+        "h": 106
        },
        "ajuste": {
-        "esquerda": -2,
-        "direita": 4.6
+        "esquerda": -3.3,
+        "direita": 3.1
        }
       }
      ],
      "margens": {
       "esquerda": 105,
-      "direita": 44,
-      "cima": 897.6,
-      "baixo": 339.4
+      "direita": 103,
+      "cima": 864.6,
+      "baixo": 379.4
      },
      "visivel": true,
      "sobre": [],
      "ajuste": {
-      "esquerda": -2,
-      "direita": 4.6
+      "esquerda": -3.3,
+      "direita": 3.1
      },
      "cobertura": 0,
      "contraste": {
-      "c": 4.32,
+      "c": 4.36,
       "de": 95
      }
     },
@@ -402,9 +409,9 @@
      "naCaixa": null,
      "caixa": {
       "x": 209.9,
-      "y": 1293,
+      "y": 1233,
       "x2": 869.6,
-      "y2": 1323,
+      "y2": 1263,
       "w": 659.7,
       "h": 30
      },
@@ -415,9 +422,9 @@
        "fonte": "Inter Tight",
        "caixa": {
         "x": 209.9,
-        "y": 1293,
+        "y": 1233,
         "x2": 869.6,
-        "y2": 1323,
+        "y2": 1263,
         "w": 659.7,
         "h": 30
        }
@@ -426,15 +433,15 @@
      "margens": {
       "esquerda": 209.9,
       "direita": 210.4,
-      "cima": 1293,
-      "baixo": 27
+      "cima": 1233,
+      "baixo": 87
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 4.63,
-      "de": 101
+      "c": 4.31,
+      "de": 95
      }
     }
    ],
@@ -515,14 +522,7 @@
      "semTravessia": false
     }
    ],
-   "regras": [
-    {
-     "id": "texto-fora-da-margem",
-     "nivel": "aviso",
-     "texto": "\"FECHADA\" está a 83 px da borda direita, para fora da margem do estilo (96 px)",
-     "alvo": "t4"
-    }
-   ]
+   "regras": []
   },
   {
    "slide": 2,
@@ -569,8 +569,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -752,7 +751,7 @@
      "papel": "texto",
      "classe": "ed-el",
      "texto": "@CHAGAS_CATOLICO",
-     "tam": 20,
+     "tam": 22,
      "fonte": "Poppins",
      "opacidade": 1,
      "desfoque": 0,
@@ -760,40 +759,40 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 807.9,
-      "y": 1309,
-      "x2": 1029.3,
-      "y2": 1329,
-      "w": 221.4,
-      "h": 20
+      "x": 739.6,
+      "y": 1239,
+      "x2": 983.8,
+      "y2": 1260,
+      "w": 244.2,
+      "h": 21
      },
      "linhas": [
       {
        "texto": "@CHAGAS_CATOLICO",
-       "tam": 20,
+       "tam": 22,
        "fonte": "Poppins",
        "caixa": {
-        "x": 807.9,
-        "y": 1309,
-        "x2": 1029.3,
-        "y2": 1329,
-        "w": 221.4,
-        "h": 20
+        "x": 739.6,
+        "y": 1239,
+        "x2": 983.8,
+        "y2": 1260,
+        "w": 244.2,
+        "h": 21
        }
       }
      ],
      "margens": {
-      "esquerda": 807.9,
-      "direita": 50.7,
-      "cima": 1309,
-      "baixo": 21
+      "esquerda": 739.6,
+      "direita": 96.2,
+      "cima": 1239,
+      "baixo": 90
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 7.26,
-      "de": 90
+      "c": 7.23,
+      "de": 89
      }
     }
    ],
@@ -921,8 +920,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -931,7 +929,7 @@
      "papel": "texto",
      "classe": "div",
      "texto": "dói quando não abre!",
-     "tam": 42,
+     "tam": 38,
      "fonte": "Barlow Condensed",
      "opacidade": 1,
      "desfoque": 0,
@@ -939,40 +937,40 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 172.5,
-      "y": 5.5,
-      "x2": 487.5,
-      "y2": 98.3,
-      "w": 315.1,
-      "h": 92.8
+      "x": 139.5,
+      "y": 60.7,
+      "x2": 424.7,
+      "y2": 145.5,
+      "w": 285.2,
+      "h": 84.7
      },
      "linhas": [
       {
        "texto": "dói quando não abre!",
-       "tam": 42,
+       "tam": 38,
        "fonte": "Barlow Condensed",
        "caixa": {
-        "x": 172.5,
-        "y": 5.5,
-        "x2": 487.5,
-        "y2": 98.3,
-        "w": 315.1,
-        "h": 92.8
+        "x": 139.5,
+        "y": 60.7,
+        "x2": 424.7,
+        "y2": 145.5,
+        "w": 285.2,
+        "h": 84.7
        }
       }
      ],
      "margens": {
-      "esquerda": 172.5,
-      "direita": 592.5,
-      "cima": 5.5,
-      "baixo": 1251.7
+      "esquerda": 139.5,
+      "direita": 655.3,
+      "cima": 60.7,
+      "baixo": 1204.5
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 5.19,
-      "de": 170
+      "c": 4.92,
+      "de": 187
      }
     },
     {
@@ -1020,8 +1018,8 @@
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 5.15,
-      "de": 166
+      "c": 4.95,
+      "de": 181
      }
     },
     {
@@ -1151,7 +1149,14 @@
      "semTravessia": false
     }
    ],
-   "regras": []
+   "regras": [
+    {
+     "id": "texto-fora-da-margem",
+     "nivel": "aviso",
+     "texto": "\"dói quando não abre!\" está a 61 px da borda de cima, para fora da margem do estilo (80 px)",
+     "alvo": "t1"
+    }
+   ]
   },
   {
    "slide": 4,
@@ -1198,8 +1203,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -1426,8 +1430,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -1814,8 +1817,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -2290,8 +2292,7 @@
     "emenda": true,
     "ignorar": [
      "contraste-baixo",
-     "texto-pequeno",
-     "texto-colado-na-borda"
+     "texto-pequeno"
     ]
    },
    "textos": [
@@ -2486,7 +2487,7 @@
      "papel": "texto",
      "classe": "ed-el",
      "texto": "@CHAGAS_CATOLICO",
-     "tam": 20,
+     "tam": 22,
      "fonte": "Poppins",
      "opacidade": 1,
      "desfoque": 0,
@@ -2494,40 +2495,40 @@
      "decorativo": false,
      "naCaixa": null,
      "caixa": {
-      "x": 807.9,
-      "y": 1309,
-      "x2": 1029.3,
-      "y2": 1329,
-      "w": 221.4,
-      "h": 20
+      "x": 739.6,
+      "y": 1239,
+      "x2": 983.8,
+      "y2": 1260,
+      "w": 244.2,
+      "h": 21
      },
      "linhas": [
       {
        "texto": "@CHAGAS_CATOLICO",
-       "tam": 20,
+       "tam": 22,
        "fonte": "Poppins",
        "caixa": {
-        "x": 807.9,
-        "y": 1309,
-        "x2": 1029.3,
-        "y2": 1329,
-        "w": 221.4,
-        "h": 20
+        "x": 739.6,
+        "y": 1239,
+        "x2": 983.8,
+        "y2": 1260,
+        "w": 244.2,
+        "h": 21
        }
       }
      ],
      "margens": {
-      "esquerda": 807.9,
-      "direita": 50.7,
-      "cima": 1309,
-      "baixo": 21
+      "esquerda": 739.6,
+      "direita": 96.2,
+      "cima": 1239,
+      "baixo": 90
      },
      "visivel": true,
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 7.26,
-      "de": 90
+      "c": 7.23,
+      "de": 89
      }
     }
    ],

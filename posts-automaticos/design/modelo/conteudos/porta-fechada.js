@@ -33,13 +33,13 @@ const estica = (t, sx, sy) => `<span style="display:inline-block;transform:scale
 const tela = (h) => caixa(h, 546, 671, 780, 560, 74, { fonte: 'Handjet', peso: 500, cor: '#141414', altura: 1.08 });
 const teclaE = (t) => tx(t, 183, 978, 46, { fonte: 'Fira Sans Condensed', peso: 800, cor: '#141414' });
 const teclaD = (t) => tx(t, 602, 978, 46, { fonte: 'Fira Sans Condensed', peso: 800, cor: '#141414', w: 300, alinha: 'direita' });
-const arrobaNokia = tx('@CHAGAS_CATOLICO', 730, 1306, 20, { fonte: 'Poppins', peso: 500, w: 300, alinha: 'direita' });
+const arrobaNokia = tx('@CHAGAS_CATOLICO', 684, 1236, 22, { fonte: 'Poppins', peso: 500, w: 300, alinha: 'direita' });
 
 window.CARROSSEL = {
   nome: 'porta-fechada',
   fontes: 'family=Archivo:wdth,wght@100..125,700..800&family=Poppins:wght@500;600&family=Luckiest+Guy&family=Handjet:wght@500&family=Fira+Sans+Condensed:wght@800&family=Barlow+Condensed:ital,wght@0,800;1,700&family=Gabarito:wght@900&family=Bagel+Fat+One&family=Inter+Tight:wght@500;700;800',
   estilo: { '--ed-fundo': '#1d3be0', '--ed-fundo-luz': '#1d3be0', '--ed-fundo-borda': '#1d3be0', '--ed-tinta': '#ffffff', '--ed-grao': 0 },
-  conferencia: { palavraSangra: true, ignorar: ['contraste-baixo', 'texto-pequeno', 'texto-colado-na-borda'] },
+  conferencia: { palavraSangra: true, ignorar: ['contraste-baixo', 'texto-pequeno'] },
   legenda: 'Nem toda porta fechada é uma derrota. 🙏\n\nÀs vezes você bate, espera, insiste… e ela continua fechada. Dói, eu sei.\nMas o "não" de hoje pode ser o cuidado de Deus te levando para outro caminho.\n\n"Eis que pus diante de ti uma porta aberta, que ninguém pode fechar." (Ap 3,8)\n\nComenta "AMÉM" se você precisava ler isso hoje e reposta pra quem está diante de uma porta fechada. Que Deus abençoe.\n\n#pascom #fe #igrejacatolica',
   slides: [
     // 1. Capa (ref 12 "Break the pattern", trocada a pedido dele em 2026-12-03): o papel azul granulado dele, sem o
@@ -47,8 +47,8 @@ window.CARROSSEL = {
     //    esquerda e outras empurradas para a direita, letra estourada e granulada) e o rodapé de 3 itens na mesma altura.
     { tipo: 'capa-editorial', elementos: [
       fundo('base-capa.png'),
-      tx(SANGRA + linhas([['NEM', 0], ['TODA', 0], ['PORTA', 'dir'], ['FECHADA', 0], ['É UMA', 0], ['DERROTA.', 'dir']]), 96, 226, 158, { fonte: 'Archivo', peso: 800, cor: '#e4eafb', w: 888, altura: 0.84, ajustes: "'wdth' 112" }),
-      tx('ARRASTA ➜<span style="display:inline-block;width:70px"></span><b style="font-weight:800">CHAGAS | PASCOM</b><span style="display:inline-block;width:70px"></span>chagas_catolico', 96, 1296, 24, { fonte: 'Inter Tight', peso: 500, cor: '#e4eafb', w: 888, alinha: 'centro' }),
+      tx(SANGRA + linhas([['NEM', 0], ['TODA', 0], ['PORTA', 'dir'], ['FECHADA', 0], ['É UMA', 0], ['DERROTA.', 'dir']]), 96, 236, 148, { fonte: 'Archivo', peso: 800, cor: '#e4eafb', w: 888, altura: 0.84, ajustes: "'wdth' 112" }),
+      tx('ARRASTA ➜<span style="display:inline-block;width:70px"></span><b style="font-weight:800">CHAGAS | PASCOM</b><span style="display:inline-block;width:70px"></span>chagas_catolico', 96, 1236, 24, { fonte: 'Inter Tight', peso: 500, cor: '#e4eafb', w: 888, alinha: 'centro' }),
     ] },
     // 2. Nokia
     { tipo: 'capa-editorial', elementos: [
@@ -59,7 +59,7 @@ window.CARROSSEL = {
     // 3. Telefone (x 3,303, corte 73 em cima): frases amarelas no lugar e no giro das originais; tela centrada em (700, 819), giro 25.
     { tipo: 'capa-editorial', elementos: [
       fundo('base-telefone.png'),
-      caixa('dói quando não abre!', 330, 52, 400, 60, 42, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: 8 }),
+      caixa('dói quando não abre!', 282, 104, 360, 60, 38, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: 8 }),
       caixa('mas pode ser cuidado ;)', 318, 462, 400, 60, 42, { fonte: 'Barlow Condensed', peso: 700, italico: true, cor: '#f2d23c', rot: -14 }),
       caixa('o “não”<br>de Deus<br>protege', 700, 815, 360, 300, 92, { fonte: 'Barlow Condensed', peso: 800, cor: '#1c1712', altura: 0.92, rot: 25 }),
     ] },
