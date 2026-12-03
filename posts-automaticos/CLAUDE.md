@@ -73,3 +73,13 @@ Ainda não preenchido. A receita 03 (meu estilo) preenche este resumo. O detalhe
 - [ ] 08 nano banana (opcional)
 - [ ] 09 magnific (opcional)
 - [ ] 10 rotina
+
+## Design
+
+- Memória de tudo o que foi aprendido do kit: `MEMORIA-DESIGN.md` (ler antes de qualquer arte).
+- Estilo: estilo/visual.md (a ficha, ainda não feita) e design/modelo/estilo.css (ainda com os valores de partida).
+- Arte: skill design-alto-padrao (.claude/skills/design-alto-padrao/). Regra das 5 etapas e a capa ao lado das referências, sempre.
+- Modelo: design/modelo/ (capa-editorial e miolo-editorial; carrossel infinito e profundidade no LEIA.md de lá). Exportar: node ferramentas/exportar.mjs <slug> [--etapa 1|3]. Na nuvem: export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome.
+- Antes de mostrar qualquer arte: node ferramentas/exportar.mjs <slug> --mapas e node ferramentas/conferir.mjs <slug> (zero erro).
+- Ajuste de lugar, tamanho ou giro: node ferramentas/editor-carrossel.mjs gerar <slug> --abrir.
+- Toda correção de design vira lição em .claude/skills/design-alto-padrao/references/licoes.md.
