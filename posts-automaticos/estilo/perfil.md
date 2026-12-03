@@ -8,8 +8,8 @@ Quando algo mudar, peça ao Claude: "atualiza meu perfil: ...".
 | Instagram | @chagas_catolico, nome "Chagas \| Pascom", verificado (16,6 mil seguidores, 231 posts, 973 seguindo, no print de 03/12/2026) |
 | Bio atual | "Sua criatividade cabe no celular 📱 / Foto, edição e fé / Cupom CHAGAS: @use.mariae @use.dons / Presets pra criar fora do óbvio 👇" |
 | Nicho | Fé católica + criatividade: foto e edição pelo celular, comunicação de Igreja (Pascom, Pastoral da Comunicação) |
-| Público | a confirmar (pergunta 3) |
-| O que o público quer | a confirmar |
+| Público | Pessoas que querem aprender sobre a Pascom e a tirar foto (fotografia religiosa; ele citou "religiosos famosos": fotos de padres, bispos e eventos com religiosos conhecidos). Resposta da pessoa: "Pessoas que quer aprender sobre a pascom a tirar foto religiosos famosos" |
+| O que o público quer | Aprender a servir na Pascom e fotografar a Igreja (missas, eventos, religiosos) |
 | O que trava o público | a confirmar |
 | Objetivo do perfil | a confirmar (pergunta 4) |
 | O que vende | Presets (destaques: Presets reetro, Presets católicos, Presets Emaús, Presets Mercy), venda pelo link da bio (Cakto). Parcerias com cupom CHAGAS: @use.mariae e @use.dons. Preços: a confirmar |
