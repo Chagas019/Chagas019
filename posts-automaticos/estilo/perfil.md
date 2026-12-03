@@ -1,6 +1,6 @@
 # Perfil de Chagas_catolico
 
-Entrevista de 03/12/2026 (começou pelo print do perfil: `estilo/referencias/perfil-instagram-2026-12-03.png`).
+Entrevista de 03/12/2026, 13 perguntas respondidas (começou pelo print do perfil: `estilo/referencias/perfil-instagram-2026-12-03.png`).
 Quando algo mudar, peça ao Claude: "atualiza meu perfil: ...".
 
 | | |
@@ -39,7 +39,10 @@ O post fixado "No final, somos jovens salvando jovens." A pessoa confirmou o exe
 
 ## Assuntos proibidos
 
-- (a confirmar, pergunta 13)
+- Política.
+- Polêmica entre movimentos da Igreja.
+- Criticar padre ou paróquia.
+(A pessoa confirmou o exemplo: "Ok".)
 
 ## Respostas para a voz (vão para `estilo/voz.md` na Parte 3)
 

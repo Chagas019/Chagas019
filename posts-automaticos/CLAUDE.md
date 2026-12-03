@@ -4,7 +4,7 @@ Pasta do projeto de posts automáticos de Chagas_catolico. Aqui o Claude aprende
 
 ## Quem é Chagas_catolico
 
-@chagas_catolico ("Chagas | Pascom", verificado). Fé católica + foto e edição pelo celular ("Foto, edição e fé"), comunicação de Igreja (Pascom). Vende presets pelo link da bio e tem cupom CHAGAS em parcerias. Entrevista da receita 03 em andamento: detalhe em `estilo/perfil.md`.
+@chagas_catolico ("Chagas | Pascom", verificado). Fé católica + foto e edição pelo celular ("Foto, edição e fé"), comunicação de Igreja (Pascom). Vende presets pelo link da bio e tem cupom CHAGAS em parcerias. Público: quem quer aprender sobre a Pascom e a fotografar a Igreja. Objetivo: acompanhar, comentar e repostar (sem vender presets nos posts). Voz: jovem, animado e próximo. Sem política, polêmica entre movimentos nem crítica a padre ou paróquia. Detalhe em `estilo/perfil.md`.
 
 ## Onde está cada coisa
 
@@ -63,7 +63,7 @@ Pasta do projeto de posts automáticos de Chagas_catolico. Aqui o Claude aprende
 
 - [x] 01 comece aqui (2026-12-03), parcial: ferramentas em `ferramentas/` e `design/modelo/{mapas.js,larga.js,modelo.css}` chegaram; faltam o nome, as skills, `modelo.html`, `modelo.js`, `blocos-editor.js`, `estilo.css`, `conteudos/` e `ferramentas/editor/editor.html`; `npm install` feito na nuvem em 2026-12-03 (puppeteer sem navegador próprio: aqui usa `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`); modelos BiRefNet e Depth ainda não baixados
 - [ ] 02 liberar acessos
-- [ ] 03 meu estilo
+- [x] 03 meu estilo (2026-12-03), parcial: entrevista feita (`estilo/perfil.md`) e ficha visual feita (`estilo/visual.md`); faltam a leitura do Instagram (precisa do Chrome), `estilo/voz.md`, a skill meu-estilo e o teste de 3 ganchos
 - [ ] 04 radar
 - [x] 05 quadro (2026-12-03), parcial: `quadro/LEIA.md` e `quadro.html` prontos; falta o teste de aprovar com a pessoa
 - [ ] 06 posts do dia
