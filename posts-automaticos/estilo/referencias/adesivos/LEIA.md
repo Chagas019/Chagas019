@@ -34,3 +34,11 @@ fundo junto). Enquanto os arquivos não chegam, perguntar antes de usar.
   `{ tipo: 'imagem', arq, x, y, w, rot }`.
 - No máximo 2 a 4 adesivos por capa (regra da ficha: miudeza espalhada é efeito proibido). Um kit cheio só quando ele
   pedir "um post de adesivos" ou um card de apresentação.
+
+## Recortes prontos (03/12/2026)
+
+Chagas_catolico foi avisado do direito autoral e da resolução baixa e pediu "usa mesmo assim". Recortados do print
+(fundo tirado por cor, sem modelo de IA) em `design/imagens/adesivos/`: `mao-paz-verde.png`, `mao-paz-lilas.png`,
+`fogo.png`, `olhos.png`, `globo-olhos.png`, e os kits inteiros (`kit-claro-inteiro.png`, `kit-holografico-inteiro.png`).
+São pequenos (140 a 210 px): usar com no máximo uns 170 px de largura na arte, senão ficam moles.
+No modelo: `{ tipo: 'imagem', arq: '../imagens/adesivos/olhos.png', x, y, w, rot }`. Exemplo de uso: `erros-foto-missa.js`.

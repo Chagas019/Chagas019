@@ -6,6 +6,7 @@
 const P = { fonte: 'Inter Tight', peso: 700, tam: 30, cor: '#242323', fundo: 'transparent', borda: '3px solid #242323', raio: 999, respiro: '8px 28px' };
 // contorno branco em volta da letra (os adesivos de texto das refs 02 e 03)
 const S = (t, px) => `<span style="-webkit-text-stroke:${px}px #fff;paint-order:stroke fill">${t}</span>`;
+const A = (arq, x, y, w, rot) => ({ tipo: 'imagem', arq: '../imagens/adesivos/' + arq, x, y, w, rot });
 const micro = (n) => [{ onde: 'topo-esq', texto: '@chagas_catolico', nome: true }, { onde: 'base-dir', texto: n + '/5' }];
 const pilulas = [{ tipo: 'etiqueta', texto: 'pascom', x: 96, y: 1150, ...P }, { tipo: 'etiqueta', texto: 'foto', x: 300, y: 1150, ...P }, { tipo: 'etiqueta', texto: 'fé', x: 452, y: 1150, ...P }];
 const balao = (t, y) => ({ tipo: 'texto', texto: S(t, 12), x: 500, y, rot: -4, fonte: 'Comic Neue', peso: 700, tam: 56, cor: '#242323', altura: 1.05 });
@@ -27,6 +28,8 @@ window.CARROSSEL = {
       elementos: [
         { tipo: 'texto', texto: S('@chagas<br>_catolico', 12), x: 690, y: 150, rot: -10, fonte: 'Instrument Serif', italico: true, peso: 400, tam: 64, cor: '#015cf4', altura: 0.9 },
         { tipo: 'texto', texto: S('VOCÊ <span style="color:#015cf4">PRECISA</span><br>SABER DISSO.', 14), x: 470, y: 1110, rot: -3, fonte: 'Comic Neue', peso: 700, tam: 66, cor: '#242323', altura: 1.05 },
+        A('olhos.png', 640, 930, 160, 12),
+        A('mao-paz-verde.png', 880, 300, 150, -14),
       ],
     },
     {
@@ -34,21 +37,21 @@ window.CARROSSEL = {
       titulo: 'Ligar o <em>flash</em>',
       texto: 'O flash apaga a luz das velas e deixa o altar chapado. <b>Desliga</b> e deixa a luz da igreja trabalhar.',
       tituloTam: 150, textoTam: 52,
-      elementos: [erro(1, 96, 330, -4), balao('FAZ ASSIM: <span style="color:#015cf4">FLASH</span><br>DESLIGADO.', 900)],
+      elementos: [erro(1, 96, 330, -4), A('fogo.png', 820, 160, 150, 10), balao('FAZ ASSIM: <span style="color:#015cf4">FLASH</span><br>DESLIGADO.', 900)],
     },
     {
       tipo: 'miolo-editorial', micro: micro(3), y: 440, tituloTam: 130,
       titulo: 'Fotografar de <em>longe</em>',
       texto: 'O zoom do celular deixa a foto granulada. <b>Chega perto</b> com respeito, sem atrapalhar a celebração.',
       textoTam: 52,
-      elementos: [erro(2, 96, 330, 3), balao('FAZ ASSIM: <span style="color:#015cf4">CHEGA</span><br>PERTO.', 1010)],
+      elementos: [erro(2, 96, 330, 3), A('olhos.png', 820, 170, 160, -8), balao('FAZ ASSIM: <span style="color:#015cf4">CHEGA</span><br>PERTO.', 1010)],
     },
     {
       tipo: 'miolo-editorial', micro: micro(4), y: 410, x: 104, tituloTam: 130,
       titulo: 'Deixar o celular <em>escolher a luz</em>',
       texto: 'Toca na parte mais clara, a vela ou o altar, e o celular acerta a luz. <b>Nada estourado.</b>',
       textoTam: 52,
-      elementos: [erro(3, 96, 330, -3), balao('FAZ ASSIM: <span style="color:#015cf4">TOCA</span><br>NA VELA.', 1110)],
+      elementos: [erro(3, 96, 330, -3), A('globo-olhos.png', 820, 160, 170, 8), balao('FAZ ASSIM: <span style="color:#015cf4">TOCA</span><br>NA VELA.', 1110)],
     },
     {
       tipo: 'capa-editorial',
@@ -60,6 +63,7 @@ window.CARROSSEL = {
         { tipo: 'texto', texto: 'pra sua', x: 96, y: 720, fonte: 'Silkscreen', peso: 700, tam: 96, cor: '#242323' },
         { tipo: 'texto', texto: '<em>Pascom</em>', x: 106, y: 810, fonte: 'Instrument Serif', peso: 400, tam: 140, cor: '#242323' },
         { tipo: 'texto', texto: S('que Deus<br>abençoe', 12), x: 700, y: 170, rot: -10, fonte: 'Instrument Serif', italico: true, peso: 400, tam: 60, cor: '#015cf4', altura: 0.95 },
+        A('mao-paz-lilas.png', 560, 800, 155, 10),
       ],
     },
   ],
