@@ -68,6 +68,11 @@ Ficha completa: `estilo/visual.md`. Em código: `design/modelo/estilo.css`. Refe
 - **Nova referência (03/12): pôster "BERGWERK"** (`estilo/referencias/04-bergwerk.jpg`): fundo azul chapado, título branco
   em grotesca larga pesada ocupando a largura, objeto em preto e branco granulado (pontilhado) no meio, fio cromado em
   laço atravessando, texto pequeno branco embaixo.
+- **Referências 05 a 07 (03/12)**: THE WAVE (grade, feixe preto, título preto com contorno branco, etiquetas de borda
+  rasgada), HACKATHON (janela branca com barra limão e X, pílula limão, explosão limão, cursor pixelado, palavra repetida
+  no fundo), KEEP GOING (palavra larga branca + etiqueta amarela torta com letra azul, notebook e mouse granulados, setas
+  amarelas, balõezinhos brancos). Ele pediu para usar os elementos delas SEM alterar: recortes e elementos prontos em
+  `design/imagens/evangelizar/` e o carrossel modelo `design/modelo/conteudos/evangelizar-ou-conteudo.js` (azul `#1d3be0`).
 - **Capa SEMPRE com objeto** em meio-tom atravessando a base da palavra (lição de 03/12: sem objeto "não está igual").
   Post modelo aprovado nas ferramentas: `design/modelo/conteudos/erros-foto-missa.js`. Texto-adesivo = letra com contorno branco
   (`-webkit-text-stroke` + `paint-order:stroke fill`), não caixa preta.
