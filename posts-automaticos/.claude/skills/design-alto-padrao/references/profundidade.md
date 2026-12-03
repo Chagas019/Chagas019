@@ -1,6 +1,6 @@
 # Profundidade, foco, luz e elementos
 
-Isto é **técnica**: vale para qualquer estilo. A ficha de {{NOME}} (`estilo/visual.md`, seção "Profundidade, luz e acabamento") diz **se** ela usa cada coisa e **quanto**. Este arquivo diz **como fazer direito** o que a ficha manda.
+Isto é **técnica**: vale para qualquer estilo. A ficha de Chagas_catolico (`estilo/visual.md`, seção "Profundidade, luz e acabamento") diz **se** ela usa cada coisa e **quanto**. Este arquivo diz **como fazer direito** o que a ficha manda.
 
 Se a ficha diz "um plano só, tudo nítido, luz chapada", a arte é assim: leia só as partes 6 (elementos) e 9 (conferir) e não ponha profundidade nenhuma. Profundidade que as referências não têm é tão errada quanto uma fonte que elas não têm.
 
@@ -100,7 +100,7 @@ A conferência conta os elementos nítidos de cada card e avisa quando passam de
 
 ## 7. Anotação à mão
 
-Só se a ficha tem (campo "Anotações e detalhes"). É um recado pequeno e discreto (`anotacoes: [{ texto, x, y, tam, rot, op, seta }]`), num vazio, nunca em cima de texto, na opacidade que as referências mostram. A letra é a de {{NOME}}: a variável `--ed-fonte-anotacao` do `design/modelo/estilo.css`, com a fonte testada ao lado da referência (`ler-referencias.md`, Passo 3). Uma por card, no máximo.
+Só se a ficha tem (campo "Anotações e detalhes"). É um recado pequeno e discreto (`anotacoes: [{ texto, x, y, tam, rot, op, seta }]`), num vazio, nunca em cima de texto, na opacidade que as referências mostram. A letra é a de Chagas_catolico: a variável `--ed-fonte-anotacao` do `design/modelo/estilo.css`, com a fonte testada ao lado da referência (`ler-referencias.md`, Passo 3). Uma por card, no máximo.
 
 ## 8. Foto com profundidade de verdade (`ferramentas/profundidade.mjs`)
 

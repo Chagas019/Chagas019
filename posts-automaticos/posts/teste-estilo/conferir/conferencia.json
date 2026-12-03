@@ -132,8 +132,8 @@
      "id": "t2",
      "papel": "texto",
      "classe": "ed-el",
-     "texto": "@seuperfil",
-     "tam": 50,
+     "texto": "@chagas_catolico",
+     "tam": 46,
      "fonte": "Caveat Brush",
      "opacidade": 1,
      "desfoque": 0,
@@ -141,33 +141,33 @@
      "decorativo": false,
      "naCaixa": "ed-el",
      "caixa": {
-      "x": 737.5,
-      "y": 187.4,
-      "x2": 931.8,
-      "y2": 287.6,
-      "w": 194.4,
-      "h": 100.2
+      "x": 609.3,
+      "y": 135.9,
+      "x2": 907.3,
+      "y2": 234.1,
+      "w": 298,
+      "h": 98.2
      },
      "linhas": [
       {
-       "texto": "@seuperfil",
-       "tam": 50,
+       "texto": "@chagas_catolico",
+       "tam": 46,
        "fonte": "Caveat Brush",
        "caixa": {
-        "x": 737.5,
-        "y": 187.4,
-        "x2": 931.8,
-        "y2": 287.6,
-        "w": 194.4,
-        "h": 100.2
+        "x": 609.3,
+        "y": 135.9,
+        "x2": 907.3,
+        "y2": 234.1,
+        "w": 298,
+        "h": 98.2
        }
       }
      ],
      "margens": {
-      "esquerda": 737.5,
-      "direita": 148.2,
-      "cima": 187.4,
-      "baixo": 1062.4
+      "esquerda": 609.3,
+      "direita": 172.7,
+      "cima": 135.9,
+      "baixo": 1115.9
      },
      "visivel": true,
      "sobre": [],
@@ -333,8 +333,8 @@
      "sobre": [],
      "cobertura": 0,
      "contraste": {
-      "c": 4.74,
-      "de": 102
+      "c": 4.73,
+      "de": 103
      }
     }
    ],
@@ -419,16 +419,16 @@
      "soEscala": false,
      "naJanela": false,
      "caixa": {
-      "x": 714.7,
-      "y": 177,
-      "x2": 954.6,
-      "y2": 298,
-      "w": 239.9,
-      "h": 121
+      "x": 586.7,
+      "y": 126.9,
+      "x2": 930,
+      "y2": 243.7,
+      "w": 343.3,
+      "h": 116.8
      },
-     "largura": 229,
-     "altura": 75,
-     "angulo": -12,
+     "largura": 337,
+     "altura": 71,
+     "angulo": -8,
      "natural": null,
      "vetor": false,
      "escala": null,

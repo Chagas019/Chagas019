@@ -2,8 +2,8 @@
 
 Leia antes de começar e confira no fim de cada peça. São duas partes:
 
-1. **As lições de base**: o que um dono de agência corrigiu, do básico ao detalhe, em revisões reais de capas e carrosséis. Cada correção virou uma regra. **Elas são técnica, não estilo.** Legibilidade, alinhamento, recorte limpo, intenção de cada elemento, regra das 5 etapas e conferir com zoom valem para qualquer marca. O que é do visual daquela agência (selo com cursor, floreio, palavra condensada, notificação, janela, trilho, luz de recorte) vale **só** quando as referências de {{NOME}} têm algo equivalente: essas lições estão marcadas com (clássico).
-2. **As lições desta marca**: o que {{NOME}} corrigir ou aprovar. Começa vazia e cresce a cada revisão. **Quando uma lição desta marca contradiz uma de base, vale a desta marca.**
+1. **As lições de base**: o que um dono de agência corrigiu, do básico ao detalhe, em revisões reais de capas e carrosséis. Cada correção virou uma regra. **Elas são técnica, não estilo.** Legibilidade, alinhamento, recorte limpo, intenção de cada elemento, regra das 5 etapas e conferir com zoom valem para qualquer marca. O que é do visual daquela agência (selo com cursor, floreio, palavra condensada, notificação, janela, trilho, luz de recorte) vale **só** quando as referências de Chagas_catolico têm algo equivalente: essas lições estão marcadas com (clássico).
+2. **As lições desta marca**: o que Chagas_catolico corrigir ou aprovar. Começa vazia e cresce a cada revisão. **Quando uma lição desta marca contradiz uma de base, vale a desta marca.**
 
 ## Parte 1. Lições de base
 
@@ -134,7 +134,7 @@ Leia antes de começar e confira no fim de cada peça. São duas partes:
 
 ## Parte 2. Lições desta marca
 
-Cada correção ou aprovação de {{NOME}} entra aqui, na hora, com as palavras da pessoa. Depois a regra vale para a peça atual e para todas as próximas.
+Cada correção ou aprovação de Chagas_catolico entra aqui, na hora, com as palavras da pessoa. Depois a regra vale para a peça atual e para todas as próximas.
 
 | Data | O que a pessoa disse | A regra que fica |
 | --- | --- | --- |

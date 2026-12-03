@@ -1,4 +1,4 @@
-# O visual de {{NOME}}
+# O visual de Chagas_catolico
 
 Base: 3 capas em `estilo/referencias/` + 1 folha de fontes Y2K (`estilo/referencias/fontes/y2k-fonts.jpg`), lidas e
 medidas em 03/12/2026 (folhas em `estilo/medidas/`, sem a leitura de planos). Medida fraca em dois pontos: são 3 capas

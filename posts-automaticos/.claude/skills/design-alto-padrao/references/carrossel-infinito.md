@@ -4,14 +4,14 @@ No carrossel infinito, os cards são fatias de **uma tela larga** (1080 px por c
 
 ## Quando usar
 
-- A ficha de {{NOME}} diz, no campo "Continuidade", que os carrosséis das referências são uma cena contínua ou têm algo atravessando de um card para o outro.
-- Ou {{NOME}} pediu ("quero aquele carrossel que continua").
+- A ficha de Chagas_catolico diz, no campo "Continuidade", que os carrosséis das referências são uma cena contínua ou têm algo atravessando de um card para o outro.
+- Ou Chagas_catolico pediu ("quero aquele carrossel que continua").
 
 Se a ficha diz "cards separados", o carrossel dela é de cards separados: use o `exemplo-editorial.js` como base e não force a continuidade.
 
 ## Como montar
 
-1. Copie `design/modelo/conteudos/exemplo-infinito.js` para `<slug>.js` e **apague** as linhas `fontes:` e o bloco `estilo: {...}` (são do exemplo; o estilo de {{NOME}} vem do `design/modelo/estilo.css`).
+1. Copie `design/modelo/conteudos/exemplo-infinito.js` para `<slug>.js` e **apague** as linhas `fontes:` e o bloco `estilo: {...}` (são do exemplo; o estilo de Chagas_catolico vem do `design/modelo/estilo.css`).
 2. Os textos de cada card ficam em `slides`, como sempre (coordenadas do slide, 1080 x 1350).
 3. O que continua entre os cards fica **ao lado** de `slides`, em coordenadas da tela larga: x vai de 0 a 1080 vezes o número de cards. O card k começa em `(k - 1) * 1080`. A divisa entre o card 1 e o 2 é x = 1080; entre o 2 e o 3, x = 2160.
 

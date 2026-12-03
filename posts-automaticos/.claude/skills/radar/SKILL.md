@@ -1,13 +1,13 @@
 ---
 name: radar
-description: Radar de assuntos quentes do nicho de {{NOME}} ({{NICHO}}). Procura no Google Notícias, Google Trends Brasil, YouTube, Reddit, nos perfis de referência e nos sites do nicho, filtra o que é quente, útil e ligado ao público, dá nota de calor de 0 a 100 e grava radar/AAAA-MM-DD.md com fonte, data e ângulo sugerido; os melhores viram ideias no quadro. Use na tarefa agendada das 7h ou quando a pessoa pedir "o que está em alta", "assunto quente", "pauta", "radar", "sobre o que eu posto hoje", "o que está bombando no meu nicho".
+description: Radar de assuntos quentes do nicho de Chagas_catolico ({{NICHO}}). Procura no Google Notícias, Google Trends Brasil, YouTube, Reddit, nos perfis de referência e nos sites do nicho, filtra o que é quente, útil e ligado ao público, dá nota de calor de 0 a 100 e grava radar/AAAA-MM-DD.md com fonte, data e ângulo sugerido; os melhores viram ideias no quadro. Use na tarefa agendada das 7h ou quando a pessoa pedir "o que está em alta", "assunto quente", "pauta", "radar", "sobre o que eu posto hoje", "o que está bombando no meu nicho".
 ---
 
-# Radar de assuntos quentes: {{NOME}}
+# Radar de assuntos quentes: Chagas_catolico
 
 > Se este arquivo ainda tiver marcadores entre chaves duplas (como o do título), a skill não foi personalizada. Avise: "O radar ainda não foi montado. Arraste a receita `04-radar.md` do kit." e pare.
 
-O radar responde uma pergunta por dia: **sobre o que {{NOME}} deve postar hoje para o seu público parar, ler e comentar?**
+O radar responde uma pergunta por dia: **sobre o que Chagas_catolico deve postar hoje para o seu público parar, ler e comentar?**
 
 Público: {{PUBLICO}}. Nicho: {{NICHO}}.
 
@@ -60,7 +60,7 @@ Se o Chrome não estiver conectado, faça só com a busca na web e escreva no to
 | 5 | **Perfis de referência** | `https://www.instagram.com/PERFIL/` para cada perfil de `fontes.md` (até 4 por dia; se houver mais, faça rodízio). Veja os 3 a 6 posts mais novos. | assunto, formato, data, curtidas e comentários quando aparecerem |
 | 6 | **Sites do nicho** | A página inicial ou de notícias de cada site de `fontes.md` | o que saiu nas últimas 48 horas, com link |
 
-Tendência geral do Trends (futebol, novela, celebridade) só entra se tiver uma **ponte natural** com o nicho de {{NOME}} (um jeito honesto de virar lição para o público). Marque como "ponte".
+Tendência geral do Trends (futebol, novela, celebridade) só entra se tiver uma **ponte natural** com o nicho de Chagas_catolico (um jeito honesto de virar lição para o público). Marque como "ponte".
 
 ### Passo 2. Juntar e filtrar
 
@@ -94,7 +94,7 @@ Seja honesto na nota. Se nada passar de 60, diga isso: é melhor um dia com assu
 
 Para os assuntos com 60 ou mais:
 
-1. **Ângulo sugerido:** como {{NOME}} conta isso do próprio jeito, usando uma fórmula de gancho de `estilo/voz.md` (diga qual).
+1. **Ângulo sugerido:** como Chagas_catolico conta isso do próprio jeito, usando uma fórmula de gancho de `estilo/voz.md` (diga qual).
 2. **Gancho de capa:** uma frase de até umas 10 palavras.
 3. **Formato:** carrossel (lista, passo a passo, explicação), post único (frase forte, novidade simples) ou Reels (demonstração, opinião rápida).
 4. **Palavra para "Comenta":** só se um material grátis de `estilo/perfil.md` combinar com o assunto. Se não, deixe vazio.

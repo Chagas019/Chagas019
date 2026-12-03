@@ -16,7 +16,7 @@ Efeito entra na etapa 3 e só com motivo. O primeiro motivo é **as referências
 
 ### Profundidade e luz (valem nos tipos editoriais e nos clássicos)
 
-Estes efeitos são do modelo, não de um estilo. Cada um só entra se a ficha de {{NOME}} tem (seção "Profundidade, luz e acabamento" do `estilo/visual.md`), com o valor que está em "A profundidade em código". Como fazer cada um direito: `profundidade.md`. Todos entram na etapa 3 (na etapa 1, o modelo mostra as imagens nítidas, sem sombra e sem luz).
+Estes efeitos são do modelo, não de um estilo. Cada um só entra se a ficha de Chagas_catolico tem (seção "Profundidade, luz e acabamento" do `estilo/visual.md`), com o valor que está em "A profundidade em código". Como fazer cada um direito: `profundidade.md`. Todos entram na etapa 3 (na etapa 1, o modelo mostra as imagens nítidas, sem sombra e sem luz).
 
 | Efeito | Onde fica | Quando |
 | --- | --- | --- |

@@ -1,22 +1,22 @@
 ---
 name: design-alto-padrao
-description: Arte em alto padrão para os posts de {{NOME}} ({{PERFIL}}), do card aprovado até os PNGs 1080 x 1350 prontos para postar, sempre no estilo de {{NOME}}, medido nas referências dela (estilo/visual.md e design/modelo/estilo.css), nunca no estilo de outro perfil. Carrossel (de cards separados ou infinito, uma cena que continua de um card para o outro), capa, post único, chamada "Comenta PALAVRA" e correção de arte já feita. Ficha de estilo medida nas referências (fontes, cores, planos, foco, luz), recorte grátis, montagem em camadas pela regra das 5 etapas, conferência com zero erro e a capa ao lado das referências. Use sempre que o pedido envolver arte, design, capa, carrossel, slide, imagem de post, recorte, tirar o fundo, "faz a arte", "deixa bonito", "ficou feio", "não parece comigo", ajuste visual de uma peça, ou a tarefa das 13h dos cards em quadro/3-aprovado-fazer-arte/, mesmo que a pessoa não fale em skill nem em modelo.
+description: Arte em alto padrão para os posts de Chagas_catolico ({{PERFIL}}), do card aprovado até os PNGs 1080 x 1350 prontos para postar, sempre no estilo de Chagas_catolico, medido nas referências dela (estilo/visual.md e design/modelo/estilo.css), nunca no estilo de outro perfil. Carrossel (de cards separados ou infinito, uma cena que continua de um card para o outro), capa, post único, chamada "Comenta PALAVRA" e correção de arte já feita. Ficha de estilo medida nas referências (fontes, cores, planos, foco, luz), recorte grátis, montagem em camadas pela regra das 5 etapas, conferência com zero erro e a capa ao lado das referências. Use sempre que o pedido envolver arte, design, capa, carrossel, slide, imagem de post, recorte, tirar o fundo, "faz a arte", "deixa bonito", "ficou feio", "não parece comigo", ajuste visual de uma peça, ou a tarefa das 13h dos cards em quadro/3-aprovado-fazer-arte/, mesmo que a pessoa não fale em skill nem em modelo.
 ---
 
-# Design alto padrão: {{NOME}}
+# Design alto padrão: Chagas_catolico
 
 > Se este arquivo ainda tiver marcadores entre chaves duplas (como o do título), a skill não foi personalizada. Avise: "A sua skill de design ainda não foi montada. Arraste a receita `07-design.md` do kit." e pare.
 
 ## A regra que vem antes de todas
 
-**O estilo é de {{NOME}} e sai das referências dela.** Não é o estilo de quem escreveu este kit, nem o seu gosto. O modelo de arte é só a ferramenta: ele faz o que a ficha de estilo manda.
+**O estilo é de Chagas_catolico e sai das referências dela.** Não é o estilo de quem escreveu este kit, nem o seu gosto. O modelo de arte é só a ferramenta: ele faz o que a ficha de estilo manda.
 
 - A ficha de estilo está em `estilo/visual.md` (medida nas referências) e, em código, em `design/modelo/estilo.css`. Leia as duas antes de qualquer arte.
-- A primeira arte de cada formato reproduz a **estrutura da capa-base** (a referência escolhida na ficha) com o conteúdo de {{NOME}}.
-- Nada que as referências não têm entra na arte. A lista "O que NÃO aparece" da ficha é proibida até {{NOME}} pedir.
+- A primeira arte de cada formato reproduz a **estrutura da capa-base** (a referência escolhida na ficha) com o conteúdo de Chagas_catolico.
+- Nada que as referências não têm entra na arte. A lista "O que NÃO aparece" da ficha é proibida até Chagas_catolico pedir.
 - **O estilo diz o quê; a técnica diz como.** Profundidade, desfoque, luz, vinheta, elementos, anotação à mão e carrossel contínuo só entram se a ficha tem, e no quanto ela mediu. Quando entram, são feitos com a técnica deste kit (`references/profundidade.md`, `references/carrossel-infinito.md`), que vale para qualquer estilo.
-- As lições deste kit (`references/licoes.md`) são **técnica**: legibilidade, alinhamento, margem, recorte limpo, planos e foco, intenção de cada elemento, a regra das 5 etapas, conferir antes de mostrar. O visual de agência que aparece nos exemplos (janela arredondada, selo com cursor, cartões, palavra condensada em caixa alta, letra cursiva por cima, trilho, notificação de celular, luz em volta do recorte, coração voando) é **um estilo entre muitos**, e só entra se as referências de {{NOME}} tiverem algo equivalente.
-- Toda arte passa pela **conferência com zero erro** e pela comparação **ao lado das referências** antes de ir para {{NOME}}. Se alguém olhar e não disser "é do mesmo perfil", refaça.
+- As lições deste kit (`references/licoes.md`) são **técnica**: legibilidade, alinhamento, margem, recorte limpo, planos e foco, intenção de cada elemento, a regra das 5 etapas, conferir antes de mostrar. O visual de agência que aparece nos exemplos (janela arredondada, selo com cursor, cartões, palavra condensada em caixa alta, letra cursiva por cima, trilho, notificação de celular, luz em volta do recorte, coração voando) é **um estilo entre muitos**, e só entra se as referências de Chagas_catolico tiverem algo equivalente.
+- Toda arte passa pela **conferência com zero erro** e pela comparação **ao lado das referências** antes de ir para Chagas_catolico. Se alguém olhar e não disser "é do mesmo perfil", refaça.
 
 A regra-mãe continua: **nada sem intenção, nada sem propósito.** Cada cor, cada elemento e cada efeito precisa de um motivo que você consegue dizer em voz alta, e o primeiro motivo é "está nas referências". E no fim de toda etapa: **ver se não poluiu.**
 
@@ -24,7 +24,7 @@ A regra-mãe continua: **nada sem intenção, nada sem propósito.** Cada cor, c
 
 | Item | Valor |
 | --- | --- |
-| Nome e perfil | {{NOME}}, {{PERFIL}} |
+| Nome e perfil | Chagas_catolico, {{PERFIL}} |
 | O estilo em uma frase | {{ESTILO_EM_UMA_FRASE}} |
 | Capa-base | {{CAPA_BASE}} |
 | Fontes (testadas lado a lado) | {{FONTES}} |
@@ -48,7 +48,7 @@ O detalhe de tudo isso (cada referência, cada medida) está em `estilo/visual.m
 
 | O quê | Onde |
 | --- | --- |
-| A ficha de estilo (o estilo de {{NOME}}) | `estilo/visual.md` (com a capa-base, a seção "Profundidade, luz e acabamento" e o que não aparece) |
+| A ficha de estilo (o estilo de Chagas_catolico) | `estilo/visual.md` (com a capa-base, a seção "Profundidade, luz e acabamento" e o que não aparece) |
 | A ficha em código | `design/modelo/estilo.css` (as variáveis `--ed-*` e as fontes) |
 | As referências | `estilo/referencias/` e `design/referencias/capas/`; as folhas e as medidas em `estilo/medidas/` |
 | Voz (os textos) | `estilo/voz.md` e a skill `meu-estilo`. Texto não é trabalho desta skill: use o do card. |
@@ -143,7 +143,7 @@ Leia `references/regra-5-etapas.md`. Comece copiando `design/modelo/conteudos/ex
 
 ### Ajuste na mão: o editor do carrossel
 
-Quando o que falta é **lugar, tamanho ou giro** (o título um pouco mais para cima, a mão maior, o elemento do outro lado, a anotação mais perto), não fique adivinhando em volta de texto: ofereça o editor. Use também sempre que {{NOME}} pedir, com qualquer palavra: "quero ajustar meu carrossel na mão", "abre o editor", "deixa eu arrastar", "eu mesma mexo". É uma página em que ela arrasta cada texto e cada elemento, aumenta, diminui, gira, inverte, alinha, escreve uma nota em cada bloco e rabisca por cima. No fim, ela toca em **Terminei**, confere a lista do que mudou, toca em **Copiar a mensagem** e cola aqui na conversa. Também dá para pedir, num bloco, que você troque o texto, troque a imagem ou remova (**Pedir ao Claude**).
+Quando o que falta é **lugar, tamanho ou giro** (o título um pouco mais para cima, a mão maior, o elemento do outro lado, a anotação mais perto), não fique adivinhando em volta de texto: ofereça o editor. Use também sempre que Chagas_catolico pedir, com qualquer palavra: "quero ajustar meu carrossel na mão", "abre o editor", "deixa eu arrastar", "eu mesma mexo". É uma página em que ela arrasta cada texto e cada elemento, aumenta, diminui, gira, inverte, alinha, escreve uma nota em cada bloco e rabisca por cima. No fim, ela toca em **Terminei**, confere a lista do que mudou, toca em **Copiar a mensagem** e cola aqui na conversa. Também dá para pedir, num bloco, que você troque o texto, troque a imagem ou remova (**Pedir ao Claude**).
 
 Não precisa instalar nada novo: usa o mesmo puppeteer do exportador. Não peça para ela digitar comando: você faz tudo.
 
