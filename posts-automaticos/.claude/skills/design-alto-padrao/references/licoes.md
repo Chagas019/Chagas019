@@ -144,3 +144,9 @@ Cada correção ou aprovação de Chagas_catolico entra aqui, na hora, com as pa
 - A 1ª versão era só tipografia no papel. As 3 referências de Chagas_catolico SEMPRE têm um objeto grande recortado (cachorro, TV em meio-tom, teclas) atravessando a base da palavra. Regra: **capa sem objeto não está no estilo**. Sem foto, desenhar o objeto do tema e passar no meio-tom (`design/imagens/camera-meio-tom.png` é o exemplo).
 - Seguir a estrutura da capa-base (ref 02) ao pé da letra: frase serifada em cima com palavra itálica azul, palavra condensada azul em 2 linhas terminando em ",,", @ em serifa itálica azul com contorno branco girado, fecho "VOCÊ PRECISA SABER DISSO." em letra de gibi com contorno branco (não em caixa preta).
 - Não misturar enfeites de referências diferentes na mesma capa (as pílulas da ref 01 saíram).
+
+## 2026-12-03: identidade fixa e só as fotos dele
+- Existe um manual fixo (estilo/visual.md, ref 13). Todo post usa as mesmas fontes, cores, elementos e tratamento.
+  O assunto nunca muda a identidade.
+- Foto: só a que ele mandou. Nunca buscar, gerar, trocar, completar ou acrescentar. Faltou foto ou texto: pedir antes.
+- Não acrescentar texto que ele não pediu.

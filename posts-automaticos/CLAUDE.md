@@ -75,7 +75,7 @@ Pasta do projeto de posts automáticos de Chagas_catolico. Aqui o Claude aprende
 ## Design
 
 - Memória de tudo o que foi aprendido do kit: `MEMORIA-DESIGN.md` (ler antes de qualquer arte).
-- Estilo: estilo/visual.md (colagem pop editorial + fonte Y2K, feita em 2026-12-03) e design/modelo/estilo.css (já com esse estilo). Capa de teste: conteudos/teste-estilo.js.
+- IDENTIDADE OFICIAL (desde 2026-12-03, vale para tudo): estilo/visual.md (ref 13 "possible scenarios": Newsreader Italic 300 + Inter Light + IBM Plex Mono, azul #0474C4, foto dele P&B com retícula e grade, mancha de bolinhas, estrelas de 4 pontas) e as regras dele em estilo/sistema-de-design.md (SÓ as fotos dele; nada gerado, buscado ou trocado; pedir foto e texto antes de produzir). A ficha antiga (colagem Y2K) está em estilo/arquivo/.
 - Arte: skill design-alto-padrao (.claude/skills/design-alto-padrao/). Regra das 5 etapas e a capa ao lado das referências, sempre.
 - Modelo: design/modelo/ (capa-editorial e miolo-editorial; carrossel infinito e profundidade no LEIA.md de lá). Exportar: node ferramentas/exportar.mjs <slug> [--etapa 1|3]. Na nuvem: export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome.
 - Antes de mostrar qualquer arte: node ferramentas/exportar.mjs <slug> --mapas e node ferramentas/conferir.mjs <slug> (zero erro).

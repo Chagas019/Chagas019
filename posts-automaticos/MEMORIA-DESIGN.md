@@ -133,3 +133,8 @@ no lugar do texto original (script de exemplo no commit do porta-fechada). A ver
   (estilo/medidas/fontes-*.png): Nokia tela Handjet, teclas Fira Sans Condensed 800; telefone Barlow Condensed;
   The Wave Luckiest Guy + Poppins; The Algorithm Gabarito 900; The Mistake Bagel Fat One esticada; Hackathon Inter Tight.
   Fonte idêntica só com o arquivo original (pôr em design/modelo/fontes/ com @font-face).
+
+## IDENTIDADE OFICIAL NOVA (2026-12-03) — substitui a colagem Y2K em todo trabalho novo
+- Manual: `estilo/visual.md`; regras dele: `estilo/sistema-de-design.md`; prancha: `estilo/medidas/manual-identidade.png`.
+- Ref oficial 13 (cartaz "and other possible scenarios"), apoio 12, 14, 15, 16.
+- Fotos: SÓ as dele. Antes de produzir, pedir as fotos e os textos.
