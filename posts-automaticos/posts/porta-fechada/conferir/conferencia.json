@@ -1,0 +1,3424 @@
+{
+ "nome": "porta-fechada",
+ "slides": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "erros": [],
+ "avisos": [
+  {
+   "nivel": "aviso",
+   "slide": 3,
+   "id": "texto-fora-da-margem",
+   "texto": "\"Deustambémrespondecom um não\" está a 82 px da borda direita, para fora da margem do estilo (96 px)"
+  },
+  {
+   "nivel": "aviso",
+   "slide": 3,
+   "id": "imagem-ampliada",
+   "texto": "ref-telefone-mao aparece 1.50 vez o tamanho do arquivo (490 px na arte, 327 px no arquivo): pode ficar mole"
+  }
+ ],
+ "travessias": [],
+ "medidas": [
+  {
+   "slide": 1,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "NEM TODAPORTAFECHADA",
+     "tam": 112,
+     "fonte": "Rubik Mono One",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 100.9,
+      "y": 88.3,
+      "x2": 868.7,
+      "y2": 494.1,
+      "w": 767.8,
+      "h": 405.8
+     },
+     "linhas": [
+      {
+       "texto": "NEM TODAPORTAFECHADA",
+       "tam": 112,
+       "fonte": "Rubik Mono One",
+       "caixa": {
+        "x": 100.9,
+        "y": 88.3,
+        "x2": 868.7,
+        "y2": 494.1,
+        "w": 767.8,
+        "h": 405.8
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 100.9,
+      "direita": 211.3,
+      "cima": 88.3,
+      "baixo": 855.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.68,
+      "de": 103
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "É UMADERROTA.",
+     "tam": 104,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 121.8,
+      "y": 803.5,
+      "x2": 630.2,
+      "y2": 1075.5,
+      "w": 508.3,
+      "h": 272
+     },
+     "linhas": [
+      {
+       "texto": "É UMADERROTA.",
+       "tam": 104,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 121.8,
+        "y": 803.5,
+        "x2": 630.2,
+        "y2": 1075.5,
+        "w": 508.3,
+        "h": 272
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 121.8,
+      "direita": 449.8,
+      "cima": 803.5,
+      "baixo": 274.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 16.21,
+      "de": 125
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "@chagas_catolico",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 1239,
+      "x2": 349.7,
+      "y2": 1270,
+      "w": 252.7,
+      "h": 31
+     },
+     "linhas": [
+      {
+       "texto": "@chagas_catolico",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 1239,
+        "x2": 349.7,
+        "y2": 1270,
+        "w": 252.7,
+        "h": 31
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 730.3,
+      "cima": 1239,
+      "baixo": 80
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.46,
+      "de": 116
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "1/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 96,
+      "y": 1184,
+      "x2": 134.7,
+      "y2": 1211,
+      "w": 38.7,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "1/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 96,
+        "y": 1184,
+        "x2": 134.7,
+        "y2": 1211,
+        "w": 38.7,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 96,
+      "direita": 945.3,
+      "cima": 1184,
+      "baixo": 139
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.52,
+      "de": 117
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "grade",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "grade",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "atras-2",
+     "arq": "feixe-preto",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "feixe",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-1",
+     "arq": "porta-fechada",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 560,
+      "y": 560,
+      "x2": 1000,
+      "y2": 1196.8,
+      "w": 440,
+      "h": 636.8
+     },
+     "largura": 440,
+     "altura": 637,
+     "angulo": 0,
+     "natural": 1520,
+     "vetor": false,
+     "escala": 0.29,
+     "especie": "porta",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 2,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "▂▄▆█ ✉",
+     "tam": 40,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 164,
+      "y": 232,
+      "x2": 334.2,
+      "y2": 282,
+      "w": 170.2,
+      "h": 50
+     },
+     "linhas": [
+      {
+       "texto": "▂▄▆█ ✉",
+       "tam": 40,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 164,
+        "y": 232,
+        "x2": 334.2,
+        "y2": 282,
+        "w": 170.2,
+        "h": 50
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 164,
+      "direita": 745.8,
+      "cima": 232,
+      "baixo": 1068
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "11:11 ▭",
+     "tam": 40,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 792.1,
+      "y": 243,
+      "x2": 911.2,
+      "y2": 270,
+      "w": 119.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "11:11 ▭",
+       "tam": 40,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 792.1,
+        "y": 243,
+        "x2": 911.2,
+        "y2": 270,
+        "w": 119.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 792.1,
+      "direita": 168.8,
+      "cima": 243,
+      "baixo": 1080
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "Você bateu, / esperou, / insistiu... / e a porta continuou / fechada.",
+     "tam": 58,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 255.6,
+      "y": 438.1,
+      "x2": 824.1,
+      "y2": 800.9,
+      "w": 568.5,
+      "h": 362.8
+     },
+     "linhas": [
+      {
+       "texto": "Você bateu,",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 375.3,
+        "y": 438.1,
+        "x2": 704.7,
+        "y2": 481.1,
+        "w": 329.5,
+        "h": 43
+       }
+      },
+      {
+       "texto": "esperou,",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 415.7,
+        "y": 513.1,
+        "x2": 664.3,
+        "y2": 551.1,
+        "w": 248.6,
+        "h": 38
+       }
+      },
+      {
+       "texto": "insistiu...",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 415.5,
+        "y": 568,
+        "x2": 664.1,
+        "y2": 606,
+        "w": 248.6,
+        "h": 38
+       }
+      },
+      {
+       "texto": "e a porta continuou",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 255.6,
+        "y": 698,
+        "x2": 824.1,
+        "y2": 746,
+        "w": 568.5,
+        "h": 48
+       }
+      },
+      {
+       "texto": "fechada.",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 417,
+        "y": 762.9,
+        "x2": 662.6,
+        "y2": 800.9,
+        "w": 245.6,
+        "h": 38
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 255.6,
+      "direita": 255.9,
+      "cima": 438.1,
+      "baixo": 549.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.77,
+      "de": 105
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "Menu",
+     "tam": 44,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 162,
+      "y": 966.6,
+      "x2": 270.5,
+      "y2": 996.6,
+      "w": 108.5,
+      "h": 30
+     },
+     "linhas": [
+      {
+       "texto": "Menu",
+       "tam": 44,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 162,
+        "y": 966.6,
+        "x2": 270.5,
+        "y2": 996.6,
+        "w": 108.5,
+        "h": 30
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 162,
+      "direita": 809.5,
+      "cima": 966.6,
+      "baixo": 353.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "Voltar",
+     "tam": 44,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 774.9,
+      "y": 966.6,
+      "x2": 917.5,
+      "y2": 996.6,
+      "w": 142.5,
+      "h": 30
+     },
+     "linhas": [
+      {
+       "texto": "Voltar",
+       "tam": 44,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 774.9,
+        "y": 966.6,
+        "x2": 917.5,
+        "y2": 996.6,
+        "w": 142.5,
+        "h": 30
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 774.9,
+      "direita": 162.5,
+      "cima": 966.6,
+      "baixo": 353.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "2/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 931,
+      "y": 1240,
+      "x2": 974.6,
+      "y2": 1267,
+      "w": 43.6,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "2/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 931,
+        "y": 1240,
+        "x2": 974.6,
+        "y2": 1267,
+        "w": 43.6,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 931,
+      "direita": 105.4,
+      "cima": 1240,
+      "baixo": 83
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.67,
+      "de": 103
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "papel-azul",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "papel",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 3,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "Às vezes, / o “não” de Deus / é proteção .",
+     "tam": 84,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 92,
+      "y": 114,
+      "x2": 735.1,
+      "y2": 380,
+      "w": 643.1,
+      "h": 266
+     },
+     "linhas": [
+      {
+       "texto": "Às vezes,",
+       "tam": 84,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 92,
+        "y": 114,
+        "x2": 466.6,
+        "y2": 202,
+        "w": 374.6,
+        "h": 88
+       }
+      },
+      {
+       "texto": "o “não” de Deus",
+       "tam": 84,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 96,
+        "y": 215,
+        "x2": 735.1,
+        "y2": 276,
+        "w": 639.1,
+        "h": 61
+       }
+      },
+      {
+       "texto": "é proteção .",
+       "tam": 84,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 96,
+        "y": 296,
+        "x2": 548.1,
+        "y2": 380,
+        "w": 452.1,
+        "h": 84
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 92,
+      "direita": 344.9,
+      "cima": 114,
+      "baixo": 970
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.5,
+      "de": 103
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "O que parecia perda / pode ser cuidado.",
+     "tam": 44,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 476,
+      "x2": 498,
+      "y2": 568.3,
+      "w": 401,
+      "h": 92.3
+     },
+     "linhas": [
+      {
+       "texto": "O que parecia perda",
+       "tam": 44,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 476,
+        "x2": 498,
+        "y2": 519,
+        "w": 401,
+        "h": 43
+       }
+      },
+      {
+       "texto": "pode ser cuidado.",
+       "tam": 44,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 525.3,
+        "x2": 455.3,
+        "y2": 568.3,
+        "w": 358.3,
+        "h": 43
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 582,
+      "cima": 476,
+      "baixo": 781.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.56,
+      "de": 103
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "Deustambémrespondecom um não",
+     "tam": 34,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 799.4,
+      "y": 860.7,
+      "x2": 997.6,
+      "y2": 1081.4,
+      "w": 198.3,
+      "h": 220.8
+     },
+     "linhas": [
+      {
+       "texto": "Deustambémrespondecom um não",
+       "tam": 34,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 799.4,
+        "y": 860.7,
+        "x2": 997.6,
+        "y2": 1081.4,
+        "w": 198.3,
+        "h": 220.8
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 799.4,
+      "direita": 82.4,
+      "cima": 860.7,
+      "baixo": 268.6
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6,
+      "de": 69
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "dói, eu sei!",
+     "tam": 30,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 607.6,
+      "y": 623.5,
+      "x2": 766.1,
+      "y2": 689.5,
+      "w": 158.5,
+      "h": 66
+     },
+     "linhas": [
+      {
+       "texto": "dói, eu sei!",
+       "tam": 30,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 607.6,
+        "y": 623.5,
+        "x2": 766.1,
+        "y2": 689.5,
+        "w": 158.5,
+        "h": 66
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 607.6,
+      "direita": 313.9,
+      "cima": 623.5,
+      "baixo": 660.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.83,
+      "de": 162
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "mas confia ;)",
+     "tam": 30,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 447.8,
+      "y": 761.5,
+      "x2": 634.5,
+      "y2": 831.5,
+      "w": 186.7,
+      "h": 69.9
+     },
+     "linhas": [
+      {
+       "texto": "mas confia ;)",
+       "tam": 30,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 447.8,
+        "y": 761.5,
+        "x2": 634.5,
+        "y2": 831.5,
+        "w": 186.7,
+        "h": 69.9
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 447.8,
+      "direita": 445.5,
+      "cima": 761.5,
+      "baixo": 518.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.15,
+      "de": 174
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "3/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 931,
+      "y": 1240,
+      "x2": 975.5,
+      "y2": 1267,
+      "w": 44.5,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "3/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 931,
+        "y": 1240,
+        "x2": 975.5,
+        "y2": 1267,
+        "w": 44.5,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 931,
+      "direita": 104.5,
+      "cima": 1240,
+      "baixo": 83
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.98,
+      "de": 68
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "papel-azul",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "papel",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-1",
+     "arq": "ref-telefone-mao",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 590,
+      "y": 670,
+      "x2": 1080,
+      "y2": 1348.8,
+      "w": 490,
+      "h": 678.8
+     },
+     "largura": 490,
+     "altura": 679,
+     "angulo": 0,
+     "natural": 327,
+     "vetor": false,
+     "escala": 1.499,
+     "especie": "ref",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": [
+    {
+     "id": "texto-fora-da-margem",
+     "nivel": "aviso",
+     "texto": "\"Deustambémrespondecom um não\" está a 82 px da borda direita, para fora da margem do estilo (96 px)",
+     "alvo": "t3"
+    },
+    {
+     "id": "imagem-ampliada",
+     "nivel": "aviso",
+     "texto": "ref-telefone-mao aparece 1.50 vez o tamanho do arquivo (490 px na arte, 327 px no arquivo): pode ficar mole",
+     "alvo": "frente-1"
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "O “não”de hoje",
+     "tam": 150,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": true,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108.3,
+      "y": 404.2,
+      "x2": 644.3,
+      "y2": 792.8,
+      "w": 536.1,
+      "h": 388.5
+     },
+     "linhas": [
+      {
+       "texto": "O “não”de hoje",
+       "tam": 150,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 108.3,
+        "y": 404.2,
+        "x2": 644.3,
+        "y2": 792.8,
+        "w": 536.1,
+        "h": 388.5
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108.3,
+      "direita": 435.7,
+      "cima": 404.2,
+      "baixo": 557.2
+     },
+     "visivel": true,
+     "sobre": [
+      "frente-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 1.5,
+      "de": 54
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "pode ser o caminho que te leva / ao sim de amanhã .",
+     "tam": 46,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 150,
+      "y": 906,
+      "x2": 797.9,
+      "y2": 994.5,
+      "w": 647.9,
+      "h": 88.5
+     },
+     "linhas": [
+      {
+       "texto": "pode ser o caminho que te leva",
+       "tam": 46,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 152,
+        "y": 906,
+        "x2": 797.9,
+        "y2": 952,
+        "w": 645.9,
+        "h": 46
+       }
+      },
+      {
+       "texto": "ao sim de amanhã .",
+       "tam": 46,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 150,
+        "y": 957.5,
+        "x2": 547.3,
+        "y2": 994.5,
+        "w": 397.3,
+        "h": 37
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 150,
+      "direita": 282.1,
+      "cima": 906,
+      "baixo": 355.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.84,
+      "de": 98
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "4/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 930,
+      "y": 1240,
+      "x2": 976.1,
+      "y2": 1267,
+      "w": 46.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "4/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 930,
+        "y": 1240,
+        "x2": 976.1,
+        "y2": 1267,
+        "w": 46.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 930,
+      "direita": 103.9,
+      "cima": 1240,
+      "baixo": 83
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.84,
+      "de": 98
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "ondas-vermelhas",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "ondas",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-1",
+     "arq": "brilho",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 100,
+      "y": 400,
+      "x2": 170,
+      "y2": 470,
+      "w": 70,
+      "h": 70
+     },
+     "largura": 70,
+     "altura": 70,
+     "angulo": 0,
+     "natural": 400,
+     "vetor": false,
+     "escala": 0.175,
+     "especie": "brilho",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-2",
+     "arq": "brilho",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 860,
+      "y": 760,
+      "x2": 940,
+      "y2": 840,
+      "w": 80,
+      "h": 80
+     },
+     "largura": 80,
+     "altura": 80,
+     "angulo": 0,
+     "natural": 400,
+     "vetor": false,
+     "escala": 0.2,
+     "especie": "brilho",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 5,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "A porta fechada te fez / olhar para outro lado.",
+     "tam": 50,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 96,
+      "y": 96,
+      "x2": 609,
+      "y2": 200,
+      "w": 513,
+      "h": 104
+     },
+     "linhas": [
+      {
+       "texto": "A porta fechada te fez",
+       "tam": 50,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 96,
+        "y": 96,
+        "x2": 609,
+        "y2": 146,
+        "w": 513,
+        "h": 50
+       }
+      },
+      {
+       "texto": "olhar para outro lado.",
+       "tam": 50,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 152,
+        "x2": 590.2,
+        "y2": 200,
+        "w": 493.2,
+        "h": 48
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 96,
+      "direita": 471,
+      "cima": 96,
+      "baixo": 1150
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.11,
+      "de": 97
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "OUTRO / CAMI / NHO",
+     "tam": 64,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 474,
+      "y": 408,
+      "x2": 688.7,
+      "y2": 561.1,
+      "w": 214.7,
+      "h": 153.1
+     },
+     "linhas": [
+      {
+       "texto": "OUTRO",
+       "tam": 64,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 474,
+        "y": 408,
+        "x2": 688.7,
+        "y2": 451,
+        "w": 214.7,
+        "h": 43
+       }
+      },
+      {
+       "texto": "CAMI",
+       "tam": 64,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 474,
+        "y": 463,
+        "x2": 630.6,
+        "y2": 506,
+        "w": 156.6,
+        "h": 43
+       }
+      },
+      {
+       "texto": "NHO",
+       "tam": 64,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 476,
+        "y": 518.1,
+        "x2": 610.2,
+        "y2": 561.1,
+        "w": 134.2,
+        "h": 43
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 474,
+      "direita": 391.3,
+      "cima": 408,
+      "baixo": 788.9
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.85,
+      "de": 103
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "E foi ali que você encontrou / um caminho que nem imaginava.",
+     "tam": 38,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 1155,
+      "x2": 667.2,
+      "y2": 1236.5,
+      "w": 570.2,
+      "h": 81.5
+     },
+     "linhas": [
+      {
+       "texto": "E foi ali que você encontrou",
+       "tam": 38,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 1155,
+        "x2": 569.8,
+        "y2": 1193,
+        "w": 472.8,
+        "h": 38
+       }
+      },
+      {
+       "texto": "um caminho que nem imaginava.",
+       "tam": 38,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 1197.5,
+        "x2": 667.2,
+        "y2": 1236.5,
+        "w": 570.2,
+        "h": 39
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 412.8,
+      "cima": 1155,
+      "baixo": 113.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.09,
+      "de": 97
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "5/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 931,
+      "y": 1240,
+      "x2": 975.1,
+      "y2": 1267,
+      "w": 44.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "5/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 931,
+        "y": 1240,
+        "x2": 975.1,
+        "y2": 1267,
+        "w": 44.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 931,
+      "direita": 104.9,
+      "cima": 1240,
+      "baixo": 83
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.09,
+      "de": 97
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "frente-1",
+     "arq": "porta-aberta",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 220,
+      "y": 230,
+      "x2": 860,
+      "y2": 1047.8,
+      "w": 640,
+      "h": 817.8
+     },
+     "largura": 640,
+     "altura": 818,
+     "angulo": 0,
+     "natural": 1800,
+     "vetor": false,
+     "escala": 0.35600000000000004,
+     "especie": "porta",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-2",
+     "arq": "seta",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 880,
+      "y": 1000,
+      "x2": 990,
+      "y2": 1110,
+      "w": 110,
+      "h": 110
+     },
+     "largura": 110,
+     "altura": 110,
+     "angulo": 0,
+     "natural": 400,
+     "vetor": false,
+     "escala": 0.275,
+     "especie": "seta",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 6,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "ANTES DE / DESISTIR",
+     "tam": 110,
+     "fonte": "Rubik Mono One",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 102,
+      "y": 117,
+      "x2": 845.5,
+      "y2": 302.5,
+      "w": 743.5,
+      "h": 185.5
+     },
+     "linhas": [
+      {
+       "texto": "ANTES DE",
+       "tam": 110,
+       "fonte": "Rubik Mono One",
+       "caixa": {
+        "x": 102,
+        "y": 117,
+        "x2": 840.5,
+        "y2": 198,
+        "w": 738.5,
+        "h": 81
+       }
+      },
+      {
+       "texto": "DESISTIR",
+       "tam": 110,
+       "fonte": "Rubik Mono One",
+       "caixa": {
+        "x": 108,
+        "y": 221.5,
+        "x2": 845.5,
+        "y2": 302.5,
+        "w": 737.5,
+        "h": 81
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 102,
+      "direita": 234.5,
+      "cima": 117,
+      "baixo": 1047.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 1.21,
+      "de": 53
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "pergunte a você",
+     "tam": 34,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 112,
+      "y": 423.3,
+      "x2": 347.6,
+      "y2": 458.3,
+      "w": 235.6,
+      "h": 35
+     },
+     "linhas": [
+      {
+       "texto": "pergunte a você",
+       "tam": 34,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 112,
+        "y": 423.3,
+        "x2": 347.6,
+        "y2": 458.3,
+        "w": 235.6,
+        "h": 35
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 112,
+      "direita": 732.4,
+      "cima": 423.3,
+      "baixo": 891.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.37,
+      "de": 162
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "×",
+     "tam": 52,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 942.5,
+      "y": 429,
+      "x2": 966.5,
+      "y2": 454,
+      "w": 24,
+      "h": 25
+     },
+     "linhas": [
+      {
+       "texto": "×",
+       "tam": 52,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 942.5,
+        "y": 429,
+        "x2": 966.5,
+        "y2": 454,
+        "w": 24,
+        "h": 25
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 942.5,
+      "direita": 113.5,
+      "cima": 429,
+      "baixo": 896
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.37,
+      "de": 162
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "O que essa porta fechada me ensinou ?",
+     "tam": 42,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 186,
+      "y": 515.6,
+      "x2": 900.2,
+      "y2": 557.6,
+      "w": 714.2,
+      "h": 42
+     },
+     "linhas": [
+      {
+       "texto": "O que essa porta fechada me ensinou ?",
+       "tam": 42,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 186,
+        "y": 515.6,
+        "x2": 900.2,
+        "y2": 557.6,
+        "w": 714.2,
+        "h": 42
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 186,
+      "direita": 179.8,
+      "cima": 515.6,
+      "baixo": 792.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.01,
+      "de": 115
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "Para onde Deus está me levando?",
+     "tam": 42,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 186,
+      "y": 589.9,
+      "x2": 804.7,
+      "y2": 623.9,
+      "w": 618.7,
+      "h": 34
+     },
+     "linhas": [
+      {
+       "texto": "Para onde Deus está me levando?",
+       "tam": 42,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 186,
+        "y": 589.9,
+        "x2": 804.7,
+        "y2": 623.9,
+        "w": 618.7,
+        "h": 34
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 186,
+      "direita": 275.3,
+      "cima": 589.9,
+      "baixo": 726.1
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.1,
+      "de": 115
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "Estou confiando ou só esperando?",
+     "tam": 42,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 186,
+      "y": 664.2,
+      "x2": 821.8,
+      "y2": 706.2,
+      "w": 635.8,
+      "h": 42
+     },
+     "linhas": [
+      {
+       "texto": "Estou confiando ou só esperando?",
+       "tam": 42,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 186,
+        "y": 664.2,
+        "x2": 821.8,
+        "y2": 706.2,
+        "w": 635.8,
+        "h": 42
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 186,
+      "direita": 258.2,
+      "cima": 664.2,
+      "baixo": 643.8
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.01,
+      "de": 115
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "texto",
+     "classe": "span",
+     "texto": "DEUS NÃO FECHA UMA PORTA PARA / TE DEIXAR DO LADO DE FORA.",
+     "tam": 32,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 148,
+      "y": 745.5,
+      "x2": 686.4,
+      "y2": 814.3,
+      "w": 538.4,
+      "h": 68.8
+     },
+     "linhas": [
+      {
+       "texto": "DEUS NÃO FECHA UMA PORTA PARA",
+       "tam": 32,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 149,
+        "y": 745.5,
+        "x2": 686.4,
+        "y2": 777.5,
+        "w": 537.4,
+        "h": 32
+       }
+      },
+      {
+       "texto": "TE DEIXAR DO LADO DE FORA.",
+       "tam": 32,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 148,
+        "y": 789.3,
+        "x2": 589.5,
+        "y2": 814.3,
+        "w": 441.5,
+        "h": 25
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 148,
+      "direita": 393.6,
+      "cima": 745.5,
+      "baixo": 535.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 14.16,
+      "de": 109
+     }
+    },
+    {
+     "id": "t8",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "@chagas_catolico",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 97,
+      "y": 1239,
+      "x2": 349.7,
+      "y2": 1270,
+      "w": 252.7,
+      "h": 31
+     },
+     "linhas": [
+      {
+       "texto": "@chagas_catolico",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 97,
+        "y": 1239,
+        "x2": 349.7,
+        "y2": 1270,
+        "w": 252.7,
+        "h": 31
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 97,
+      "direita": 730.3,
+      "cima": 1239,
+      "baixo": 80
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 6.5,
+      "de": 107
+     }
+    },
+    {
+     "id": "t9",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "6/7",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 931,
+      "y": 1240,
+      "x2": 975.6,
+      "y2": 1267,
+      "w": 44.6,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "6/7",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 931,
+        "y": 1240,
+        "x2": 975.6,
+        "y2": 1267,
+        "w": 44.6,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 931,
+      "direita": 104.4,
+      "cima": 1240,
+      "baixo": 83
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.46,
+      "de": 116
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "fundo-porta",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "fundo",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-1",
+     "arq": "explosao-limao",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 515.6,
+      "y": 75.6,
+      "x2": 1164.4,
+      "y2": 724.4,
+      "w": 648.7,
+      "h": 648.7
+     },
+     "largura": 560,
+     "altura": 560,
+     "angulo": 10,
+     "natural": 1000,
+     "vetor": false,
+     "escala": 0.56,
+     "especie": "explosao",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "frente-2",
+     "arq": "cursor-pixel",
+     "camada": "frente",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 870,
+      "y": 960,
+      "x2": 1020,
+      "y2": 1197.5,
+      "w": 150,
+      "h": 237.5
+     },
+     "largura": 150,
+     "altura": 238,
+     "angulo": 0,
+     "natural": 480,
+     "vetor": false,
+     "escala": 0.313,
+     "especie": "cursor",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 7,
+   "total": 7,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": false,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 96,
+    "y": 80,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": true,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": [
+     "contraste-baixo"
+    ]
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "Nem toda porta fechada / é uma derrota.",
+     "tam": 50,
+     "fonte": "Kanit",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108,
+      "y": 77,
+      "x2": 695.4,
+      "y2": 163,
+      "w": 587.4,
+      "h": 86
+     },
+     "linhas": [
+      {
+       "texto": "Nem toda porta fechada",
+       "tam": 50,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 108,
+        "y": 77,
+        "x2": 695.4,
+        "y2": 122,
+        "w": 587.4,
+        "h": 45
+       }
+      },
+      {
+       "texto": "é uma derrota.",
+       "tam": 50,
+       "fonte": "Kanit",
+       "caixa": {
+        "x": 110,
+        "y": 124,
+        "x2": 458.2,
+        "y2": 163,
+        "w": 348.2,
+        "h": 39
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108,
+      "direita": 384.6,
+      "cima": 77,
+      "baixo": 1187
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.57,
+      "de": 103
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "▂▄▆█ ✉",
+     "tam": 40,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 164,
+      "y": 262,
+      "x2": 334.2,
+      "y2": 312,
+      "w": 170.2,
+      "h": 50
+     },
+     "linhas": [
+      {
+       "texto": "▂▄▆█ ✉",
+       "tam": 40,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 164,
+        "y": 262,
+        "x2": 334.2,
+        "y2": 312,
+        "w": 170.2,
+        "h": 50
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 164,
+      "direita": 745.8,
+      "cima": 262,
+      "baixo": 1038
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "11:11 ▭",
+     "tam": 40,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 792.1,
+      "y": 273,
+      "x2": 911.2,
+      "y2": 300,
+      "w": 119.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "11:11 ▭",
+       "tam": 40,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 792.1,
+        "y": 273,
+        "x2": 911.2,
+        "y2": 300,
+        "w": 119.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 792.1,
+      "direita": 168.8,
+      "cima": 273,
+      "baixo": 1050
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "“Eis que pus / diante de ti uma / porta aberta, / que ninguém / pode fechar.” / Ap 3,8",
+     "tam": 58,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 312.1,
+      "y": 435.7,
+      "x2": 768.4,
+      "y2": 873.4,
+      "w": 456.3,
+      "h": 437.7
+     },
+     "linhas": [
+      {
+       "texto": "“Eis que pus",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 375.1,
+        "y": 435.7,
+        "x2": 704.5,
+        "y2": 483.7,
+        "w": 329.4,
+        "h": 48
+       }
+      },
+      {
+       "texto": "diante de ti uma",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 312.1,
+        "y": 500.6,
+        "x2": 768.4,
+        "y2": 538.6,
+        "w": 456.3,
+        "h": 38
+       }
+      },
+      {
+       "texto": "porta aberta,",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 331,
+        "y": 565.6,
+        "x2": 748.9,
+        "y2": 613.6,
+        "w": 417.9,
+        "h": 48
+       }
+      },
+      {
+       "texto": "que ninguém",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 373.7,
+        "y": 627.5,
+        "x2": 706.6,
+        "y2": 678.5,
+        "w": 332.9,
+        "h": 51
+       }
+      },
+      {
+       "texto": "pode fechar.”",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 351.5,
+        "y": 695.5,
+        "x2": 728.1,
+        "y2": 743.5,
+        "w": 376.6,
+        "h": 48
+       }
+      },
+      {
+       "texto": "Ap 3,8",
+       "tam": 58,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 460.5,
+        "y": 825.4,
+        "x2": 619.1,
+        "y2": 873.4,
+        "w": 158.6,
+        "h": 48
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 312.1,
+      "direita": 311.6,
+      "cima": 435.7,
+      "baixo": 476.6
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.77,
+      "de": 105
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "Comenta",
+     "tam": 44,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 162,
+      "y": 996.6,
+      "x2": 355.3,
+      "y2": 1026.6,
+      "w": 193.3,
+      "h": 30
+     },
+     "linhas": [
+      {
+       "texto": "Comenta",
+       "tam": 44,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 162,
+        "y": 996.6,
+        "x2": 355.3,
+        "y2": 1026.6,
+        "w": 193.3,
+        "h": 30
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 162,
+      "direita": 724.7,
+      "cima": 996.6,
+      "baixo": 323.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "texto",
+     "classe": "div",
+     "texto": "Reposta",
+     "tam": 44,
+     "fonte": "Pixelify Sans",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 729.8,
+      "y": 996.6,
+      "x2": 917.6,
+      "y2": 1033.6,
+      "w": 187.8,
+      "h": 37
+     },
+     "linhas": [
+      {
+       "texto": "Reposta",
+       "tam": 44,
+       "fonte": "Pixelify Sans",
+       "caixa": {
+        "x": 729.8,
+        "y": 996.6,
+        "x2": 917.6,
+        "y2": 1033.6,
+        "w": 187.8,
+        "h": 37
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 729.8,
+      "direita": 162.4,
+      "cima": 996.6,
+      "baixo": 316.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.69,
+      "de": 105
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "@chagas_catolico",
+     "tam": 30,
+     "fonte": "Inter Tight",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 701,
+      "y": 1239,
+      "x2": 953.7,
+      "y2": 1270,
+      "w": 252.7,
+      "h": 31
+     },
+     "linhas": [
+      {
+       "texto": "@chagas_catolico",
+       "tam": 30,
+       "fonte": "Inter Tight",
+       "caixa": {
+        "x": 701,
+        "y": 1239,
+        "x2": 953.7,
+        "y2": 1270,
+        "w": 252.7,
+        "h": 31
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 701,
+      "direita": 126.3,
+      "cima": 1239,
+      "baixo": 80
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 7.5,
+      "de": 103
+     }
+    }
+   ],
+   "titulo": null,
+   "elementos": [
+    {
+     "id": "atras-1",
+     "arq": "papel-azul",
+     "camada": "atras",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 1080,
+      "h": 1350
+     },
+     "largura": 1080,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": 1080,
+     "vetor": false,
+     "escala": 1,
+     "especie": "papel",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": null,
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  }
+ ]
+}
