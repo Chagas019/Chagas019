@@ -63,7 +63,7 @@ Ainda não preenchido. A receita 03 (meu estilo) preenche este resumo. O detalhe
 
 ## Andamento das receitas
 
-- [x] 01 comece aqui (2026-12-03), parcial: ferramentas em `ferramentas/` e `design/modelo/{mapas.js,larga.js,modelo.css}` chegaram; faltam o nome, as skills, `modelo.html`, `modelo.js`, `blocos-editor.js`, `estilo.css`, `conteudos/` e `ferramentas/editor/editor.html`; `npm install` (puppeteer, sharp, onnxruntime-node) ainda não rodado
+- [x] 01 comece aqui (2026-12-03), parcial: ferramentas em `ferramentas/` e `design/modelo/{mapas.js,larga.js,modelo.css}` chegaram; faltam o nome, as skills, `modelo.html`, `modelo.js`, `blocos-editor.js`, `estilo.css`, `conteudos/` e `ferramentas/editor/editor.html`; `npm install` feito na nuvem em 2026-12-03 (puppeteer sem navegador próprio: aqui usa `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`); modelos BiRefNet e Depth ainda não baixados
 - [ ] 02 liberar acessos
 - [ ] 03 meu estilo
 - [ ] 04 radar
