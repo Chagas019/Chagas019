@@ -12,7 +12,7 @@ Quando algo mudar, peça ao Claude: "atualiza meu perfil: ...".
 | O que o público quer | Aprender a servir na Pascom e fotografar a Igreja (missas, eventos, religiosos) |
 | O que trava o público | a confirmar |
 | Objetivo do perfil | Engajamento: que a pessoa acompanhe o perfil, comente nos posts e reposte. Resposta: "Me acompanha comentar no post reposta". (Por isso a chamada final pede comentário e repost.) |
-| O que vende | Presets (destaques: Presets reetro, Presets católicos, Presets Emaús, Presets Mercy), venda pelo link da bio (Cakto). Parcerias com cupom CHAGAS: @use.mariae e @use.dons. Preços: a confirmar |
+| O que vende | Presets (destaques: Presets reetro, Presets católicos, Presets Emaús, Presets Mercy), venda pelo link da bio (Cakto). Parcerias com cupom CHAGAS: @use.mariae e @use.dons. Preços: não informados. **A pessoa pediu para deixar os presets quieto: não falar de presets nem vender nos posts.** |
 | Fala em | a confirmar (pergunta 8) |
 
 Visto no print: post fixado "No final, somos jovens salvando jovens."; post do Encontro Pascom; post "JESUS" com foto
