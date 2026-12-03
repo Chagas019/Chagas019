@@ -37,3 +37,7 @@ recortada sobre fundo azul e amarelo (bate com o estilo pop da ficha `estilo/vis
 ## Assuntos proibidos
 
 - (a confirmar, pergunta 13)
+
+## Respostas para a voz (vão para `estilo/voz.md` na Parte 3)
+
+- Pergunta 7, como fala: **jovem, animado e próximo**. Frase dele já vista no perfil: "No final, somos jovens salvando jovens."
