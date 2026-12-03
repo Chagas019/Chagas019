@@ -25,7 +25,11 @@ os exemplos reais abaixo são poucos e crescem com ela. As lições de cada corr
 | --- | --- | ---: |
 | Frase curta de identidade | "No final, somos jovens salvando jovens." (post fixado, o que mais deu certo) | não medido |
 
-Para testar: erro comum, lista com número, antes e depois, se eu fosse você, amador x profissional.
+| Erro comum | "Você fotografa a coroa do Advento *errado*. Olha isso 📸" (aprovado no teste de 03/12/2026) | teste |
+
+No teste, ficaram de fora: amador x profissional ("A mesma vela, o mesmo celular...") e frase de identidade sobre Pascom e Natal.
+
+Para testar: lista com número, antes e depois, se eu fosse você, amador x profissional.
 
 ## Chamadas (como fecha)
 
