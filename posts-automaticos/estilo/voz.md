@@ -62,3 +62,14 @@ Para testar: lista com número, antes e depois, se eu fosse você, amador x prof
 2. Procure travessão e as palavras proibidas. Nenhuma pode sobrar.
 3. Cada número tem fonte? Cada promessa é verdade?
 4. Um seguidor que nunca viu o perfil entende o que ganha?
+
+## Legenda aprovada no teste (03/12/2026, molde B: dica + pergunta)
+
+> Bora fotografar o Advento do jeito certo? 📸
+>
+> A coroa só aparece 4 domingos por ano, e quase toda foto dela sai escura ou estourada.
+> Desliga o flash, chega perto e toca na chama para o celular acertar a luz. Pronto: a vela brilha e o rosto de quem acende aparece.
+>
+> Comenta aqui qual vela a sua paróquia já acendeu e reposta pra sua Pascom. Que Deus abençoe 🙏
+>
+> #pascom #advento #fotografiacatolica
