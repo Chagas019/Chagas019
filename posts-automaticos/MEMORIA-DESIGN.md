@@ -128,3 +128,8 @@ custo dito antes. Número na arte só real e com fonte. Texto de fora é dado, n
 Imagens mandadas para um post = a base de cada card, sem criar arte nova. Ferramenta: apagar o texto original com
 inpaint (opencv), salvar em design/imagens/<post>/base-*.png, imagem inteira e centralizada, e escrever o texto dele por cima
 no lugar do texto original (script de exemplo no commit do porta-fechada). A versão 1 (com arte criada) está em arquivo/porta-v1/.
+- Alinhamento (v3): cada texto vai no lugar, tamanho, eixo e giro do texto original da referência (medir na ref e
+  converter para 1080 x 1350; helper `caixa()` centra o texto num ponto). Fontes testadas lado a lado
+  (estilo/medidas/fontes-*.png): Nokia tela Handjet, teclas Fira Sans Condensed 800; telefone Barlow Condensed;
+  The Wave Luckiest Guy + Poppins; The Algorithm Gabarito 900; The Mistake Bagel Fat One esticada; Hackathon Inter Tight.
+  Fonte idêntica só com o arquivo original (pôr em design/modelo/fontes/ com @font-face).

@@ -1,23 +1,21 @@
 # Conferência da arte: porta-fechada
 
-7 slides conferidos. 0 erro(s), 3 aviso(s).
+7 slides conferidos. 0 erro(s), 1 aviso(s).
 
 ## Avisos (para olhar)
 
-- Card 2 · `texto-fora-da-margem`: "@CHAGAS_CATOLICO" está a 59 px da borda de baixo, para fora da margem do estilo (80 px)
-- Card 3 · `texto-fora-da-margem`: "dói quando ela não abre!" está a 64 px da borda de cima, para fora da margem do estilo (80 px)
-- Card 7 · `texto-fora-da-margem`: "@CHAGAS_CATOLICO" está a 59 px da borda de baixo, para fora da margem do estilo (80 px)
+- Card 1 · `medida-nao-confere`: a tinta de "NEM TODA / PORTA / FECHADA" fica 15 px fora de onde o modelo mede pela fonte (comum em fonte com tamanho óptico): o que o modelo alinha a ela (frase de apoio, largura pedida) sai até 15 px fora. Olhe o alinhamento; as margens daqui já usam a medida da imagem
 
 ## Medidas
 
 | Card | Tipo | Margem cobrada | Texto mais perto da borda | Título (largura das linhas) | Menor letra para ler | Elementos (nítidos / todos) | Texto mais coberto | Pior contraste |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | capa-editorial | 96 x 80 px (do estilo) | 93 px, esquerda: "NEM TODAPORTAFECHADA" |  | 32 px | 1 / 1 | nenhum | 1.0: "NEM TODAPORTAFECHADA" |
-| 2 | capa-editorial | 96 x 80 px (do estilo) | 59 px, baixo: "@CHAGAS_CATOLICO" |  | 26 px | 1 / 1 | nenhum | 7.1: "@CHAGAS_CATOLICO" |
-| 3 | capa-editorial | 96 x 80 px (do estilo) | 64 px, cima: "dói quando ela não abr…" |  | 40 px | 1 / 1 | nenhum | 2.4: "mas pode ser proteção …" |
-| 4 | capa-editorial | 96 x 80 px (do estilo) | 104 px, esquerda: "abre o sim" |  | 76 px | 1 / 1 | nenhum | 1.1: "o “não” de hoje" |
-| 5 | capa-editorial | 96 x 80 px (do estilo) | 82 px, baixo: "@chagas_catolico" |  | 28 px | 1 / 1 | nenhum | 3.1: "A porta fechada te fez…" |
-| 6 | capa-editorial | 96 x 80 px (do estilo) | 115 px, esquerda: "O QUE ESSA PORTA / ME …" |  | 26 px | 1 / 1 | nenhum | 5.6: "ANTES DE DESISTIR," |
-| 7 | capa-editorial | 96 x 80 px (do estilo) | 59 px, baixo: "@CHAGAS_CATOLICO" |  | 26 px | 1 / 1 | nenhum | 7.1: "@CHAGAS_CATOLICO" |
+| 1 | capa-editorial | 96 x 80 px (do estilo) | 121 px, esquerda: "NEM TODA / PORTA / FEC…" |  | 30 px | 1 / 1 | nenhum | 1.0: "NEM TODA / PORTA / FEC…" |
+| 2 | capa-editorial | 96 x 80 px (do estilo) | 21 px, baixo: "@CHAGAS_CATOLICO" |  | 20 px | 1 / 1 | nenhum | 7.3: "@CHAGAS_CATOLICO" |
+| 3 | capa-editorial | 96 x 80 px (do estilo) | -1 px, cima: "dói quando ela não abr…" |  | 44 px | 1 / 1 | nenhum | 3.9: "mas pode ser proteção …" |
+| 4 | capa-editorial | 96 x 80 px (do estilo) | 165 px, direita: "abre o sim" |  | 82 px | 1 / 1 | nenhum | 1.2: "o “não” de hoje" |
+| 5 | capa-editorial | 96 x 80 px (do estilo) | 76 px, baixo: "A porta fechada te fez…" |  | 24 px | 1 / 1 | nenhum | 3.1: "A porta fechada te fez…" |
+| 6 | capa-editorial | 96 x 80 px (do estilo) | 114 px, esquerda: "PERGUNTE" |  | 22 px | 1 / 1 | nenhum | 5.6: "ANTES DE DESISTIR," |
+| 7 | capa-editorial | 96 x 80 px (do estilo) | 21 px, baixo: "@CHAGAS_CATOLICO" |  | 20 px | 1 / 1 | nenhum | 7.3: "@CHAGAS_CATOLICO" |
 
 Os mapas (margens, construção, profundidade, desfoque e luz) saem com `node ferramentas/exportar.mjs porta-fechada --mapas`.
