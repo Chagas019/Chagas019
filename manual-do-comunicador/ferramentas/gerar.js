@@ -1,4 +1,6 @@
 // Gera os QR Codes (qr/*.svg) e o PDF final do MANUAL DO COMUNICADOR.
+// Monta livro-fonte.html + capitulos/*.html, pagina o texto corrido em A4,
+// grava livro.html (usado pelo site) e exporta o PDF.
 // Uso: node ferramentas/gerar.js            (precisa de "qrcode" e "playwright")
 //      node ferramentas/gerar.js --checar   (só confere se algum texto passou da página)
 const fs = require('fs');
@@ -22,7 +24,9 @@ function servir() {
   const tipos = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript', '.json': 'application/json', '.pdf': 'application/pdf' };
   return new Promise((ok) => {
     const s = http.createServer((req, res) => {
-      const f = path.join(raiz, decodeURIComponent(req.url.split('?')[0]));
+      const rota = decodeURIComponent(req.url.split('?')[0]);
+      if (rota === '/montado.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(montar()); }
+      const f = path.join(raiz, rota);
       if (!f.startsWith(raiz) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { 'Content-Type': tipos[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(res);
@@ -30,15 +34,30 @@ function servir() {
   });
 }
 
+function montar() {
+  return fs.readFileSync(path.join(raiz, 'livro-fonte.html'), 'utf8')
+    .replace(/<!--INCLUIR ([^>]+)-->/g, (_, arq) => fs.existsSync(path.join(raiz, arq)) ? fs.readFileSync(path.join(raiz, arq), 'utf8') : '');
+}
+
 async function main() {
   const soChecar = process.argv.includes('--checar');
   if (!soChecar) await gerarQR();
   const { chromium } = require('playwright');
   const srv = await servir();
-  const url = `http://localhost:${srv.address().port}/livro.html`;
+  const base = `http://localhost:${srv.address().port}`;
   const nav = await chromium.launch();
-  const pg = await nav.newPage();
-  await pg.goto(url, { waitUntil: 'networkidle' });
+  let pg = await nav.newPage();
+  pg.on('console', (m) => m.type() === 'warning' && console.log('aviso:', m.text()));
+  await pg.goto(base + '/montado.html', { waitUntil: 'networkidle' });
+  await pg.evaluate(() => document.fonts.ready);
+  await pg.addScriptTag({ path: path.join(__dirname, 'paginar.js') });
+  const total = await pg.evaluate(() => paginar());
+  const html = '<!DOCTYPE html>\n' + await pg.evaluate(() => { document.querySelectorAll('script').forEach((s) => s.remove()); return document.documentElement.outerHTML; });
+  fs.writeFileSync(path.join(raiz, 'livro.html'), html);
+  console.log('livro.html:', total, 'páginas');
+  await pg.close();
+  pg = await nav.newPage();
+  await pg.goto(base + '/livro.html', { waitUntil: 'networkidle' });
   await pg.evaluate(() => document.fonts.ready);
   // Confere estouro de conteúdo em cada página
   const problemas = await pg.evaluate(() => {

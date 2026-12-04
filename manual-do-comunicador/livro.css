@@ -209,3 +209,28 @@ code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--azu
 .cc-rodape{position:absolute;left:18mm;right:18mm;bottom:16mm;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding-top:6mm}
 .cc-rodape b{font-family:var(--serif);font-style:italic;font-size:16pt;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cc-rodape span{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+
+/* ---------- páginas de fluxo (capítulos 2–17) ---------- */
+.corpo > p:not([class]){font-size:10.2pt;line-height:1.58;margin:0 0 2.6mm;text-align:justify;hyphens:auto}
+.corpo > .rotulo{margin-top:5mm}
+.corpo > .rotulo:first-child{margin-top:0}
+.corpo > .titulo-sec{margin-bottom:4mm}
+.corpo > h3.sub{margin:4.5mm 0 2mm}
+.corpo > .box,.corpo > .grade-2,.corpo > .tabela,.corpo > .diagrama,.corpo > .qr-linha{margin-top:3.5mm;margin-bottom:3.5mm}
+.corpo > .legenda{margin:-1.5mm 0 3mm}
+.corpo .lista{padding-left:5mm;margin:0 0 3mm}
+.corpo .lista li{font-size:10pt;line-height:1.5;margin-bottom:1.3mm}
+.corpo > .caso{margin-top:3mm}
+.corpo > .nivel{margin-top:3mm}
+.proximo.est{position:relative;margin-top:6mm}
+.grade-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.mini-card{background:var(--azul-claro);border-radius:3mm;padding:3.5mm 4mm;font-size:9pt;line-height:1.45}
+.mini-card b{display:block;color:var(--azul);font-size:10pt;margin-bottom:1mm}
+.mini-card.lar{background:var(--creme)}
+.mini-card.esc{background:var(--azul);color:#fff}
+.mini-card.esc b{color:#FFB13B}
+.ab-conteudo h2.longo{font-size:31pt}
+.chk{list-style:none;padding:0;margin:0 0 3mm}
+.chk li{font-size:9.8pt;line-height:1.45;padding:1.4mm 0 1.4mm 8mm;position:relative;border-bottom:1px solid #EEF1F6}
+.chk li::before{content:"";position:absolute;left:0;top:2mm;width:4mm;height:4mm;border:1.5px solid var(--azul);border-radius:1mm}
+.chk-tit{font-weight:800;color:var(--laranja2);font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;margin:4mm 0 1mm}
