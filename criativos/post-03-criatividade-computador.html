@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+.art{position:relative;width:1080px;height:1350px;overflow:hidden;background:#33C93B}
+svg.full{position:absolute;inset:0;width:1080px;height:1350px}
+.tl{position:absolute;left:57px;top:46px;font:700 32px/1.17 'Manrope',sans-serif;color:#2B2F94;letter-spacing:-.01em}
+.tr{position:absolute;right:52px;top:46px;font:700 32px 'Manrope',sans-serif;color:#F3E22C}
+.cap{position:absolute;left:0;right:0;top:1222px;text-align:center;font:700 25px/1.3 'Manrope',sans-serif;color:#F3E22C;padding:0 90px}
+.grain{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div class="art">
+<svg class="full" viewBox="0 0 1080 1350" id="bg"></svg>
+
+<svg class="full" viewBox="0 0 1000 1250" preserveAspectRatio="none">
+ <defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <filter id="felt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="9" result="t"/><feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 .1  0 0 0 -2.6 1.2" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="dk"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dk"/></feMerge></filter>
+  <g id="pc">
+   <!-- monitor traseira -->
+   <path d="M760 238 L848 300 L842 565 L768 610 Z" fill="#D8204F"/>
+   <path d="M733 230 L768 236 L762 640 L726 640 Z" fill="#8E3FA8"/>
+   <path d="M722 232 L736 232 L730 640 L716 638 Z" fill="#7C7A8A"/>
+   <!-- base / pé -->
+   <path d="M362 612 L645 626 L648 668 L362 655 Z" fill="#C8285E"/>
+   <!-- gabinete -->
+   <path d="M232 668 L338 622 L885 626 L700 694 Z" fill="#ECBA30"/>
+   <path d="M700 694 L885 626 L884 818 L702 892 Z" fill="#D8204F"/>
+   <path d="M232 668 L700 694 L702 892 L230 812 Z" fill="#F2C437"/>
+   <!-- monitor frente -->
+   <path d="M285 207 L726 228 L720 642 L276 612 Z" fill="#F2C437"/>
+   <!-- teclado -->
+   <path d="M90 918 L690 1010 L692 1055 L86 958 Z" fill="#D8204F"/>
+   <path d="M205 822 L805 912 L690 1010 L90 918 Z" fill="#F2C437"/>
+  </g>
+ </defs>
+
+ <!-- adesivo: borda creme + fundo azul -->
+ <g filter="url(#rough)">
+  <use href="#pc" stroke="#EFE6CF" stroke-width="128" stroke-linejoin="round"/>
+  <use href="#pc" stroke="#2F62C9" stroke-width="100" stroke-linejoin="round"/>
+ </g>
+
+ <g filter="url(#felt)" opacity="1"><g filter="url(#rough)">
+  <use href="#pc"/>
+  <!-- tela -->
+  <path d="M328 250 L688 266 L682 578 L318 558 Z" fill="#2F5FCB" stroke="#C8285E" stroke-width="10" stroke-linejoin="round"/>
+  <!-- botão monitor -->
+  <path d="M606 607 L652 609" stroke="#D8204F" stroke-width="6"/>
+  <!-- gabinete detalhes -->
+  <path d="M360 712 L440 716 L440 806 L360 796 Z" fill="none" stroke="#C99A1E" stroke-width="4"/>
+  <path d="M450 728 L692 742 L692 772 L450 760 Z" fill="#C8285E" opacity=".9"/>
+  <path d="M450 780 L692 792 L692 842 L450 822 Z" fill="none" stroke="#C99A1E" stroke-width="4"/>
+  <path d="M598 828 C620 808 650 806 664 828 Z" fill="#D8204F"/>
+  <path d="M240 760 L350 768" stroke="#C99A1E" stroke-width="4"/>
+  <!-- teclas -->
+  <g id="keys" transform="matrix(600 90 -115 96 205 822)"></g>
+  <circle cx="200" cy="836" r="5" fill="#D8204F"/><circle cx="765" cy="935" r="5" fill="#D8204F"/>
+ </g></g>
+
+ <!-- texto na tela -->
+ <g transform="translate(332 258) rotate(2.4) skewX(-1.5)" font-family="Archivo Black" font-size="41" letter-spacing="-.5" id="scr"></g>
+</svg>
+
+<div class="tl">Criatividade não é<br>fazer diferente.<br>É enxergar além.</div>
+<div class="tr">@seuperfil</div>
+<div class="cap">Quando colocamos nossos talentos a serviço de um propósito, até as ideias mais simples podem transformar realidades.</div>
+
+<svg class="grain" viewBox="0 0 1080 1350" style="mix-blend-mode:multiply;opacity:.5"><filter id="g1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .15  0 0 0 -1.7 1.1"/></filter><rect width="100%" height="100%" filter="url(#g1)"/></svg>
+<svg class="grain" viewBox="0 0 1080 1350" style="mix-blend-mode:screen;opacity:.5"><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .92  0 0 0 2.4 -1.6"/></filter><rect width="100%" height="100%" filter="url(#g2)"/></svg>
+<svg class="grain" viewBox="0 0 1080 1350" style="mix-blend-mode:multiply;opacity:.25"><filter id="g3"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .4  0 0 0 1.4 -.2"/></filter><rect width="100%" height="100%" filter="url(#g3)"/></svg>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+// estrelas explosivas do fundo
+function star(cx,cy,R,r,n,rot,seed){let s=seed,rnd=()=>{s=(s*9301+49297)%233280;return s/233280};let p=[];
+ for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n;const rad=(i%2?r:R)*(0.82+0.3*rnd());p.push((cx+Math.cos(a)*rad).toFixed(1)+','+(cy+Math.sin(a)*rad).toFixed(1));}return p.join(' ');}
+document.getElementById('bg').innerHTML=`
+ <polygon points="${star(120,90,470,250,9,0.2,4)}" fill="#F3E22C"/>
+ <polygon points="${star(120,90,400,225,9,0.27,4)}" fill="none" stroke="#2B3FD0" stroke-width="11" stroke-linejoin="miter"/>
+ <polygon points="${star(540,1250,980,560,11,-0.05,7)}" fill="#F3E22C"/>
+ <polygon points="${star(540,1270,900,520,11,0.02,7)}" fill="#2B3FD0"/>`;
+// teclas
+const k=document.getElementById('keys');let h='';
+for(let r=0;r<6;r++)for(let c=0;c<17;c++){
+ if(r==5&&c>5&&c<12){if(c==6)h+=`<rect x="${0.04+c*0.054}" y="${0.1+r*0.135}" width="${0.054*6-0.014}" height="0.095" fill="#2F5FCB"/>`;continue;}
+ h+=`<rect x="${0.04+c*0.054}" y="${0.1+r*0.135}" width="0.04" height="0.095" fill="#2F5FCB"/>`;}
+k.innerHTML=h;
+// tela repetida
+const t=document.getElementById('scr');let s='';
+for(let i=0;i<6;i++){const y=48+i*48.5;
+ s+=`<text x="22" y="${y+3}" fill="#F3E22C">CRIATIVIDADE</text><text x="19" y="${y}" fill="#F0306E">CRIATIVIDADE</text>`;}
+t.innerHTML=s;
+</script>
+</body></html>
