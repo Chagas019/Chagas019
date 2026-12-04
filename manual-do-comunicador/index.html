@@ -16,7 +16,7 @@
   main{overflow-x:clip}
   body.site{margin:0;background:var(--fundo);transition:background-color .6s cubic-bezier(.65,0,.35,1);font-family:var(--sans);color:var(--texto);-webkit-tap-highlight-color:transparent}
   /* topo */
-  .topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+  .topo{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
   .bt-red{width:46px;height:46px;border-radius:14px;background:var(--bar);color:#fff;display:grid;place-items:center;border:0;cursor:pointer}
   .marca{font-family:var(--serif);font-weight:900;color:var(--bar);font-size:15px;letter-spacing:.02em;text-align:center;line-height:1.05}
   .marca small{display:block;font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#FF4D1A}
@@ -142,8 +142,99 @@
   .pil-g.branca{background:#fff}.pil-g.clara{background:#FFE7A3}
   @media (min-width:760px){.capa-app{min-height:330px}.lente{right:0}}
 </style>
+
+<style>
+  /* ===== Abertura (splash + slides) ===== */
+  .onb{position:fixed;inset:0;z-index:100;background:#fff}
+  .onb.sai{animation:onbSai .5s forwards}
+  @keyframes onbSai{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+  .splash{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#FFB13B,#FF6A00 50%,#FF4D1A);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+  .splash.fora{transform:translateY(-100%)}
+  .splash-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:clamp(54px,17vw,110px);line-height:.82;color:#fff;text-align:center;letter-spacing:-.02em;margin-bottom:28vh;animation:sobe .8s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sobe{from{opacity:0;transform:translateY(30px)}}
+  .mascote-espia{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:min(80vw,380px);animation:espia 1s .3s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes espia{from{transform:translate(-50%,100%)}}
+  .mascote{width:100%;display:block;overflow:visible}
+  .slides{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom));overflow:hidden}
+  .pular{align-self:flex-end;margin-right:22px;border:0;background:none;color:#8A96AE;font:500 14px var(--sans);cursor:pointer;padding:8px}
+  .slide-trilho{flex:1;display:flex;transition:transform .55s cubic-bezier(.65,0,.35,1);touch-action:pan-y}
+  .slide{flex:0 0 100%;padding:0 28px;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:0 auto;box-sizing:border-box}
+  .blob svg{width:min(88vw,380px);height:auto;display:block;margin:0 auto 24px;overflow:visible}
+  .blob-p{fill:#0A1F44}
+  .slide h2{font-family:var(--sans);font-weight:800;font-size:28px;line-height:1.1;color:#0A1F44;margin:0 0 10px}
+  .slide p{margin:0;color:#5B6A86;font-size:15px;line-height:1.5;max-width:300px}
+  .slide-rodape{display:flex;align-items:center;justify-content:space-between;padding:0 28px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+  .progresso{display:flex;align-items:center;gap:8px;font:700 12px var(--sans);color:#0A1F44}
+  .progresso i{width:70px;height:4px;border-radius:4px;background:#E1E6F0;overflow:hidden}
+  .progresso b{display:block;height:100%;width:33%;background:#0A1F44;border-radius:4px;transition:width .5s}
+  .seta{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 24px -10px rgba(255,77,26,.8);transition:transform .2s}
+  .seta:active{transform:scale(.92)}
+  .pupila{transition:transform .12s linear}
+
+  /* ===== Laboratório ===== */
+  .lab-card{background:#fff;border-radius:26px;padding:18px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(10,31,68,.35)}
+  .lab-cab{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .lab-cab b{display:block;color:#0A1F44;font-size:17px}
+  .lab-cab small{color:#5B6A86;font-size:13px}
+  .lab-ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+  .cena{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:400/260;background:#000;isolation:isolate}
+  .cena svg,.cena canvas{position:absolute;inset:0;width:100%;height:100%}
+  .cena-fundo{transform:scale(1.06)}
+  .cena-ruido{mix-blend-mode:overlay;image-rendering:pixelated}
+  .cena-hud{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;font:700 11px "JetBrains Mono",monospace;color:#fff;text-shadow:0 1px 3px #000}
+  .cena.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .35s forwards}
+  @keyframes flash{from{opacity:.9}to{opacity:0}}
+  .ctrl{margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:700;color:#0A1F44;font-size:14px}
+  .ctrl label b{font-family:"JetBrains Mono",monospace;color:#FF4D1A}
+  .ctrl input{width:100%;accent-color:#FF6A00;margin:8px 0 2px}
+  .ctrl small{color:#8A96AE;font-size:12px}
+  .veredito{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#F1F4FA;color:#0A1F44;font-size:14px;line-height:1.45}
+  .veredito.ok{background:#E7F8EE;color:#0d5f34}
+  .veredito.mal{background:#FFF0EA;color:#9a2a08}
+  .bt-lab{margin-top:12px;width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);color:#fff;font:800 16px var(--sans);cursor:pointer}
+  .bt-lab.claro{background:#0A1F44}
+  .lt-slots{display:grid;gap:6px;margin-bottom:12px}
+  .lt-slot{min-height:44px;border:2px dashed #C9D7F2;border-radius:14px;display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:14px;color:#8A96AE}
+  .lt-slot.cheio{border-style:solid;border-color:#0A1F44;color:#0A1F44;background:#E8EEF9;animation:entra .4s}
+  .lt-slot.cheio b{font-family:"Barlow Condensed",var(--sans);font-style:italic;font-size:20px;color:#FF4D1A}
+  .lt-cartas{display:flex;flex-wrap:wrap;gap:8px}
+  .lt-carta{border:2px solid #0A1F44;background:#fff;border-radius:999px;padding:10px 14px;font:600 13px var(--sans);color:#0A1F44;cursor:pointer;transition:transform .2s}
+  .lt-carta:active{transform:scale(.95)}
+  .lt-carta.erro{animation:treme .4s;border-color:#E11D2E;color:#E11D2E}
+  @keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
 </head>
 <body class="site">
+
+
+<div class="onb" id="onb" aria-label="Apresentação do manual">
+  <section class="splash" id="splash">
+    <div class="splash-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+    <div class="mascote-espia"><svg class="mascote" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#fff"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="72" cy="78" r="10" fill="#fff"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="128" cy="78" r="10" fill="#fff"/></g><path d="M100 22v22M90 32h20" stroke="#FF6A00" stroke-width="6" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="slides" id="slides">
+    <button class="pular" id="pular">Pular</button>
+    <div class="slide-trilho" id="trilho">
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(70 70) scale(.8)"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="url(#gl-onb)"/><g class="olho"><ellipse cx="72" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="9" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="9" fill="#0A1F44"/></g></g><defs><linearGradient id="gl-onb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg></div>
+        <h2>Comunicar<br>é servir!</h2><p>Formação completa para agentes da PASCOM de todo o Brasil.</p>
+      </article>
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(150 150) rotate(-12)"><rect x="-80" y="-50" width="160" height="104" rx="18" fill="url(#gl-onb)"/><rect x="-50" y="-66" width="44" height="22" rx="6" fill="#FF6A00"/><circle r="38" fill="#0A1F44"/><circle r="26" fill="#1B3F86" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-9" r="7" fill="#fff" opacity=".8"/><circle cx="56" cy="-30" r="7" fill="#fff"/></g></svg></div>
+        <h2>Imagem, vídeo<br>e digital</h2><p>Fotografia, audiovisual e redes sociais — do primeiro clique ao nível profissional.</p>
+      </article>
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(150 150) rotate(8)"><rect x="-66" y="-84" width="120" height="160" rx="10" fill="#fff"/><rect x="-50" y="-66" width="88" height="10" rx="4" fill="#FF6A00"/><rect x="-50" y="-48" width="70" height="6" rx="3" fill="#C9D7F2"/><rect x="-50" y="-38" width="80" height="6" rx="3" fill="#C9D7F2"/><g fill="#0A1F44"><rect x="-50" y="-18" width="40" height="40"/></g><g fill="#fff"><rect x="-44" y="-12" width="10" height="10"/><rect x="-26" y="2" width="10" height="10"/></g><rect x="-2" y="-18" width="40" height="6" rx="3" fill="#C9D7F2"/><rect x="-2" y="-6" width="30" height="6" rx="3" fill="#C9D7F2"/></g><g transform="translate(206 210)"><circle r="30" fill="url(#gl-onb)"/><path d="M-12 0l8 9 16-18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+        <h2>Aprenda<br>praticando</h2><p>Exemplos reais da paróquia, exercícios, checklists e QR Codes para os documentos.</p>
+      </article>
+    </div>
+    <div class="slide-rodape">
+      <div class="progresso"><span id="pg-a">01</span><i><b id="pg-barra"></b></i><span>03</span></div>
+      <button class="seta" id="seta" aria-label="Próximo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+</div>
 
 <header class="topo">
   <button class="avatar" onclick="ir(1)" aria-label="Início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="url(#ga)" stroke-width="3.5"/><rect x="18.6" y="9" width="2.8" height="22" rx="1" fill="#fff"/><rect x="12.5" y="15.6" width="15" height="2.8" rx="1" fill="#fff"/><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg></button>
@@ -171,7 +262,7 @@
     <div class="pilulas" role="tablist">
       <button class="pil on" onclick="ir(1)">Partes do manual</button>
       <button class="pil" onclick="ir(3,7)">Capítulo 1</button>
-      <button class="pil" onclick="ir(4)">Recursos</button>
+      <button class="pil" onclick="ir(4)">Laboratório</button>
       <button class="pil" onclick="ir(0)">Sumário</button>
     </div>
     <div class="pilha" id="pilha"></div>
@@ -199,8 +290,51 @@
 
   <!-- 4 · RECURSOS -->
   <section class="tela" id="t4">
-    <p class="k2">Recursos visuais</p>
-    <h2 class="tit">Diagramas, QR Codes e downloads</h2>
+
+    <p class="k2">Laboratório</p>
+    <h2 class="tit">Aprenda brincando</h2>
+
+    <!-- Simulador de câmera -->
+    <div class="lab-card">
+      <div class="lab-cab"><span class="lab-ic">◉</span><div><b>Simulador de exposição</b><small>Fotografe a celebração: ajuste abertura, velocidade e ISO.</small></div></div>
+      <div class="cena" id="cena">
+        <svg class="cena-fundo" id="cena-fundo" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cf-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#8a6a45"/></linearGradient>
+            <radialGradient id="cf-l" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="260" fill="url(#cf-p)"/>
+          <path d="M120 260V90a80 80 0 0 1 160 0v170z" fill="#5b4330"/>
+          <path d="M140 260V96a60 60 0 0 1 120 0v164z" fill="#2b1f15"/>
+          <rect width="400" height="260" fill="url(#cf-l)"/>
+          <rect x="194" y="58" width="12" height="90" rx="2" fill="#e9c46a"/><rect x="172" y="80" width="56" height="12" rx="2" fill="#e9c46a"/>
+          <rect x="90" y="190" width="220" height="70" fill="#f4efe6"/><rect x="90" y="190" width="220" height="10" fill="#c9a227"/>
+          <g fill="#fff"><rect x="110" y="150" width="8" height="40"/><rect x="282" y="150" width="8" height="40"/></g>
+          <g fill="#ffb13b"><ellipse cx="114" cy="144" rx="4" ry="8"/><ellipse cx="286" cy="144" rx="4" ry="8"/></g>
+        </svg>
+        <svg class="cena-pessoa" id="cena-pessoa" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g id="pessoa"><circle cx="200" cy="150" r="24" fill="#e0b48c"/><path d="M150 260c0-50 22-76 50-76s50 26 50 76z" fill="#0A1F44"/><path d="M186 186h28l-14 40z" fill="#fff"/></g>
+        </svg>
+        <canvas class="cena-ruido" id="ruido" width="200" height="130"></canvas>
+        <div class="cena-hud"><span id="hud-ev">0 EV</span><span id="hud-cfg">f/2.8 · 1/60 · ISO 1600</span></div>
+      </div>
+      <div class="ctrl"><label>Abertura <b id="v-ab"></b></label><input type="range" id="r-ab" min="0" max="7" value="2"><small>f/1.8 desfoca o fundo · f/16 deixa tudo nítido, mas escurece</small></div>
+      <div class="ctrl"><label>Velocidade <b id="v-vel"></b></label><input type="range" id="r-vel" min="0" max="7" value="4"><small>lenta borra quem se mexe · rápida congela, mas escurece</small></div>
+      <div class="ctrl"><label>ISO <b id="v-iso"></b></label><input type="range" id="r-iso" min="0" max="6" value="4"><small>alto clareia, mas aumenta o ruído (granulado)</small></div>
+      <p class="veredito" id="veredito"></p>
+      <button class="bt-lab" id="bt-clique">Fotografar 📸</button>
+    </div>
+
+    <!-- Jogo da linha do tempo -->
+    <div class="lab-card">
+      <div class="lab-cab"><span class="lab-ic">⏳</span><div><b>Linha do tempo · Capítulo 1</b><small>Toque nos fatos do mais antigo para o mais recente.</small></div></div>
+      <div class="lt-slots" id="lt-slots"></div>
+      <div class="lt-cartas" id="lt-cartas"></div>
+      <p class="veredito" id="lt-msg"></p>
+      <button class="bt-lab claro" id="lt-novo">Embaralhar de novo</button>
+    </div>
+
+    <h3 class="tit" style="font-size:24px;margin-top:26px">Diagramas do manual</h3>
     <div class="grade" id="diagramas"></div>
     <h3 class="tit" style="font-size:24px;margin-top:26px">Documentos para ler na íntegra</h3>
     <div class="qr-g" id="qrs"></div>
@@ -220,7 +354,7 @@
     <button data-i="1" aria-label="Início"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/></svg><span>Início</span></button>
     <button data-i="2" aria-label="Partes"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><span>Partes</span></button>
     <button data-i="3" aria-label="Ler"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg><span>Ler</span></button>
-    <button data-i="4" aria-label="Recursos"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 15l-5-5L5 20"/></svg><span>Recursos</span></button>
+    <button data-i="4" aria-label="Laboratório"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 15l-5-5L5 20"/></svg><span>Laboratório</span></button>
   </div>
 </nav>
 
@@ -370,6 +504,104 @@ carregarLivro();
 
 const inicial = {'#sumario':0,'#inicio':1,'#partes':2,'#ler':3,'#recursos':4}[location.hash];
 requestAnimationFrame(()=>ir(inicial ?? 1));
+</script>
+
+<script>
+/* ---------- Olhos do mascote seguem o dedo/cursor ---------- */
+addEventListener('pointermove', e => {
+  document.querySelectorAll('.pupila').forEach(p => {
+    const r = p.closest('svg').getBoundingClientRect(); if (!r.width) return;
+    const cx = parseFloat(p.getAttribute('cx')), cy = parseFloat(p.getAttribute('cy'));
+    const vb = p.closest('svg').viewBox.baseVal, k = r.width / vb.width;
+    const px = r.left + cx * k, py = r.top + cy * k;
+    const a = Math.atan2(e.clientY - py, e.clientX - px), d = Math.min(9, Math.hypot(e.clientX - px, e.clientY - py) / 25);
+    p.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`;
+  });
+});
+
+/* ---------- Abertura ---------- */
+(function(){
+  const onb = document.getElementById('onb');
+  if (localStorage.getItem('mdc-onb') === 'visto' && !location.search.includes('abertura')) { onb.remove(); return; }
+  const trilho = document.getElementById('trilho'), seta = document.getElementById('seta');
+  let i = 0;
+  const mostrar = () => { trilho.style.transform = `translateX(${-i * 100}%)`; document.getElementById('pg-a').textContent = '0' + (i + 1); document.getElementById('pg-barra').style.width = ((i + 1) / 3 * 100) + '%'; };
+  const fechar = () => { localStorage.setItem('mdc-onb', 'visto'); onb.classList.add('sai'); setTimeout(() => onb.remove(), 600); };
+  seta.onclick = () => { if (i < 2) { i++; mostrar(); } else fechar(); };
+  document.getElementById('pular').onclick = fechar;
+  let x0 = null;
+  trilho.addEventListener('pointerdown', e => x0 = e.clientX);
+  trilho.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null;
+    if (d < -40 && i < 2) { i++; mostrar(); } else if (d > 40 && i > 0) { i--; mostrar(); } });
+  setTimeout(() => document.getElementById('splash').classList.add('fora'), 2300);
+  document.getElementById('splash').onclick = e => e.currentTarget.classList.add('fora');
+})();
+
+/* ---------- Simulador de exposição ----------
+   Valores em "stops" (paradas). Exposição correta de referência para o interior
+   de uma igreja iluminada: f/2.8 · 1/60 s · ISO 1600. Cada parada dobra ou reduz
+   pela metade a luz que chega ao sensor. */
+(function(){
+  const AB = ['1.8','2','2.8','4','5.6','8','11','16'];
+  const VEL = [['1/8',1/8],['1/15',1/15],['1/30',1/30],['1/45',1/45],['1/60',1/60],['1/125',1/125],['1/250',1/250],['1/500',1/500]];
+  const ISO = [100,200,400,800,1600,3200,6400];
+  const $ = id => document.getElementById(id);
+  const ruido = $('ruido'), cx = ruido.getContext('2d');
+  function desenharRuido(){ const d = cx.createImageData(200,130); for (let k=0;k<d.data.length;k+=4){ const v=Math.random()*255; d.data[k]=d.data[k+1]=d.data[k+2]=v; d.data[k+3]=255; } cx.putImageData(d,0,0); }
+  function atualizar(){
+    const a = +$('r-ab').value, v = +$('r-vel').value, s = +$('r-iso').value;
+    const N = parseFloat(AB[a]), t = VEL[v][1], iso = ISO[s];
+    // diferença em paradas em relação à referência (f/2.8, 1/60, ISO 1600)
+    const ev = Math.log2((2.8*2.8)/(N*N)) + Math.log2(t/(1/60)) + Math.log2(iso/1600);
+    const evR = Math.round(ev*10)/10;
+    $('v-ab').textContent = 'f/' + AB[a]; $('v-vel').textContent = VEL[v][0] + ' s'; $('v-iso').textContent = iso;
+    $('hud-cfg').textContent = `f/${AB[a]} · ${VEL[v][0]} · ISO ${iso}`;
+    $('hud-ev').textContent = (evR > 0 ? '+' : '') + evR.toFixed(1).replace('.', ',') + ' EV';
+    const brilho = Math.pow(2, Math.max(-3, Math.min(3, ev)));
+    $('cena').style.filter = `brightness(${brilho})`;
+    // fundo desfocado: quanto menor o número f, menor a profundidade de campo
+    $('cena-fundo').style.filter = `blur(${Math.max(0, (16 / N) - 1.2).toFixed(1)}px)`;
+    // pessoa em movimento: borrão quando a velocidade é mais lenta que 1/60
+    const borrao = t > 1/60 ? Math.log2(t*60) * 4 : 0;
+    $('cena-pessoa').style.filter = borrao ? `blur(${borrao/2}px) drop-shadow(${borrao}px 0 0 rgba(10,31,68,.45))` : 'none';
+    ruido.style.opacity = Math.max(0, (Math.log2(iso/100) - 1) * 0.045).toFixed(2);
+    const msg = [];
+    if (ev > 0.7) msg.push('Foto clara demais: feche o diafragma, use velocidade maior ou ISO menor.');
+    else if (ev < -0.7) msg.push('Foto escura: abra o diafragma, use velocidade mais lenta ou suba o ISO.');
+    if (t > 1/60) msg.push('Velocidade lenta: quem se move sai borrado (e há risco de tremer sem tripé).');
+    if (iso >= 3200) msg.push('ISO alto: imagem com mais ruído.');
+    const v_ = $('veredito');
+    v_.className = 'veredito ' + (msg.length ? 'mal' : 'ok');
+    v_.textContent = msg.length ? msg.join(' ') : 'Exposição equilibrada! Fundo suave, pessoa nítida e pouco ruído.';
+  }
+  ['r-ab','r-vel','r-iso'].forEach(id => $(id).addEventListener('input', atualizar));
+  $('bt-clique').onclick = () => { const c = $('cena'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); desenharRuido(); };
+  desenharRuido(); atualizar();
+})();
+
+/* ---------- Jogo da linha do tempo (fatos do Capítulo 1) ---------- */
+(function(){
+  const FATOS = [[1861,'Surge L’Osservatore Romano'],[1931,'Pio XI inaugura a Rádio Vaticano'],[1963,'Concílio promulga o Inter Mirifica'],[1971,'Instrução Communio et Progressio'],[2014,'Diretório de Comunicação da CNBB'],[2023,'Rumo a uma presença plena']];
+  const slots = document.getElementById('lt-slots'), cartas = document.getElementById('lt-cartas'), msg = document.getElementById('lt-msg');
+  let prox = 0, erros = 0;
+  function novo(){
+    prox = 0; erros = 0; msg.className = 'veredito'; msg.textContent = 'Comece pelo fato mais antigo.';
+    slots.innerHTML = FATOS.map((_, k) => `<div class="lt-slot">${k + 1}º</div>`).join('');
+    cartas.innerHTML = '';
+    [...FATOS].sort(() => Math.random() - .5).forEach(([ano, txt]) => {
+      const b = document.createElement('button'); b.className = 'lt-carta'; b.textContent = txt;
+      b.onclick = () => {
+        if (ano === FATOS[prox][0]) {
+          slots.children[prox].className = 'lt-slot cheio'; slots.children[prox].innerHTML = `<b>${ano}</b>${txt}`;
+          b.remove(); prox++;
+          if (prox === FATOS.length) { msg.className = 'veredito ok'; msg.textContent = erros ? `Concluído com ${erros} erro(s). Releia a linha do tempo da página 9 e tente de novo!` : 'Perfeito! Você domina a história da comunicação na Igreja. 🎉'; }
+        } else { erros++; b.classList.remove('erro'); void b.offsetWidth; b.classList.add('erro'); msg.className = 'veredito mal'; msg.textContent = 'Ainda não — há um fato mais antigo.'; }
+      };
+      cartas.appendChild(b);
+    });
+  }
+  document.getElementById('lt-novo').onclick = novo; novo();
+})();
 </script>
 </body>
 </html>
