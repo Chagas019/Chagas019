@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Manrope:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#F03306;--red2:#D42B02;--mint:#72EDAA;--cream:#FDE1DA;--ink:#0B0B0B;--white:#FFFFFF;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:var(--red)}
+.art{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--red)}
+#waves{position:absolute;inset:0}
+.ticker{position:absolute;top:-6px;left:0;right:0;display:flex;gap:46px;white-space:nowrap;font:700 22px 'Space Mono',monospace;letter-spacing:.14em;color:var(--cream);opacity:.9}
+.bridge{position:absolute;left:0;right:0;text-align:center;font:500 64px 'Manrope',sans-serif;letter-spacing:-.02em;color:var(--white)}
+.bridge span{position:relative;display:inline-block;padding:0 6px}
+.bridge span::after{content:"";position:absolute;left:-4px;right:-14px;bottom:-8px;height:4px;background:var(--white)}
+.win{position:absolute;left:150px;top:420px;width:780px;height:420px}
+.bar{position:absolute;left:0;top:0;width:100%;height:78px;background:var(--cream);border:7px solid var(--ink);border-radius:26px;display:flex;align-items:center;gap:12px;padding-left:28px}
+.dot{width:34px;height:34px;border-radius:50%;border:6px solid var(--ink)}
+.body{position:absolute;left:0;top:88px;width:100%;bottom:0;background:var(--mint);border:7px solid var(--ink);border-radius:30px}
+.big{position:absolute;left:0;right:0;top:490px;text-align:center;font:400 262px/1 'Archivo Black',sans-serif;letter-spacing:-.03em;color:var(--white);
+ -webkit-text-stroke:14px var(--ink);paint-order:stroke fill;transform:rotate(-4deg);display:flex;justify-content:center;align-items:flex-end}
+.big .ch{display:inline-block;text-shadow:EXTRUDE}
+.bolt{width:104px;height:262px;margin:0 -4px 0 2px;overflow:visible}
+.spark{position:absolute;width:70px;height:70px}
+.script{position:absolute;left:0;right:0;top:1035px;text-align:center;font:400 210px/1 'Kaushan Script',cursive;color:var(--white);
+ -webkit-text-stroke:12px var(--ink);paint-order:stroke fill;transform:rotate(-6deg);text-shadow:EXTRUDE2}
+.notif{position:absolute;left:600px;top:770px;width:410px;padding:20px 22px;background:rgba(255,255,255,.94);border:6px solid var(--ink);border-radius:26px;display:flex;gap:16px;align-items:center;transform:rotate(4deg);box-shadow:-10px 12px 0 var(--ink)}
+.ico{flex:none;width:72px;height:72px;border-radius:18px;background:var(--ink);display:grid;place-items:center}
+.nt{font:700 25px 'Manrope';color:var(--ink);display:flex;justify-content:space-between}
+.nt small{font:500 18px 'Manrope';color:#8a8a8a}
+.nb{font:500 20px/1.2 'Manrope';color:#333;margin-top:4px}
+.cta{position:absolute;bottom:40px;left:0;right:0;text-align:center;font:700 22px 'Space Mono',monospace;letter-spacing:.18em;color:var(--cream)}
+</style></head><body>
+<div class="art" id="art">
+ <svg id="waves" viewBox="0 0 1080 1350"></svg>
+ <div class="ticker" id="ticker"></div>
+
+ <div class="bridge" style="top:300px"><span>Seu post</span></div>
+
+ <div class="win">
+  <div class="bar"><div class="dot" style="background:var(--red)"></div><div class="dot" style="background:#fff"></div><div class="dot" style="background:var(--mint)"></div></div>
+  <div class="body"></div>
+ </div>
+
+ <div class="big"><span class="ch">SUM</span><svg class="bolt" viewBox="0 0 120 300">
+   <path d="M86 6 L20 170 L62 170 L30 296 L112 120 L68 120 L98 6 Z" fill="#0B0B0B" transform="translate(-6,22)"/>
+   <path d="M86 6 L20 170 L62 170 L30 296 L112 120 L68 120 L98 6 Z" fill="#fff" stroke="#0B0B0B" stroke-width="12" stroke-linejoin="round"/>
+  </svg><span class="ch">U</span></div>
+
+ <div class="notif">
+  <div class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="none" stroke="#72EDAA" stroke-width="2.4"/></svg></div>
+  <div style="flex:1"><div class="nt">Alcance <small>agora</small></div><div class="nb">0 curtidas · 0 comentários<br>nas últimas 24h.</div></div>
+ </div>
+
+ <div class="bridge" style="top:935px"><span>e ninguém</span></div>
+ <div class="script">curtiu?</div>
+
+ <div class="cta">SALVA ESSE POST →</div>
+</div>
+<script>
+// extrusão 3D (desce levemente para a esquerda, como na referência)
+const ex=(n,s)=>Array.from({length:n},(_,i)=>`${-(i+1)*0.35*s}px ${(i+1)*s}px 0 #0B0B0B`).join(',');
+document.querySelectorAll('.big .ch').forEach(e=>e.style.textShadow=ex(26,1));
+document.querySelector('.script').style.textShadow=ex(18,1);
+// ticker
+const t=document.getElementById('ticker');t.innerHTML=Array(8).fill('<span>ALGORITMO ✦ ALCANCE</span>').join('');
+// faixas onduladas
+const svg=document.getElementById('waves');let d='';
+for(let k=-8;k<22;k++){
+  let p='';const base=k*95;
+  for(let x=-100;x<=1180;x+=20){
+    const warp=60*Math.sin(x/260+k*0.35)+40*Math.sin(x/120+k);
+    const y=base+x*0.55+warp+ (x>620? (x-620)*0.5*Math.sin(k/3):0);
+    p+=(x===-100?'M':'L')+x+' '+y.toFixed(1);
+  }
+  d+=`<path d="${p}" fill="none" stroke="#D42B02" stroke-width="${46+12*Math.sin(k)}" stroke-linecap="round"/>`;
+}
+svg.innerHTML=d;
+// brilhos 4 pontas
+const sp=[[95,455,66],[985,700,56],[520,880,58],[880,420,48],[70,1180,54]];
+sp.forEach(([x,y,s])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 100 100');e.setAttribute('class','spark');
+ e.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`;
+ e.innerHTML='<path d="M50 4 C54 38 62 46 96 50 C62 54 54 62 50 96 C46 62 38 54 4 50 C38 46 46 38 50 4Z" fill="#fff" stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round"/>';
+ document.getElementById('art').appendChild(e);});
+</script>
+</body></html>
