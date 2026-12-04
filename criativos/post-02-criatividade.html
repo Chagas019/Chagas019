@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Kaushan+Script&family=Manrope:wght@500;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E5363A;--red2:#B81E2A;--orange:#F27A3E;--yellow:#F6E52B;--blue:#2F7BF0;--blue2:#1B4FC4;--cream:#F4EAD8;--ink:#1A1A1A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:var(--red)}
+.art{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--red)}
+.layer{position:absolute;inset:0}
+.ticker{position:absolute;top:-7px;left:-20px;display:flex;gap:44px;white-space:nowrap;font:700 21px 'Space Mono',monospace;letter-spacing:.16em;color:var(--yellow)}
+.bridge{position:absolute;font:500 46px 'Manrope',sans-serif;letter-spacing:-.02em;color:var(--cream)}
+.bridge::after{content:"";position:absolute;left:-4px;right:-16px;bottom:-6px;height:4px;background:var(--cream)}
+.bub{position:absolute;font-family:'Modak',cursive;line-height:.72;color:var(--yellow);letter-spacing:-.01em;
+  -webkit-text-stroke:5px var(--orange);paint-order:stroke fill;text-shadow:-9px 10px 0 var(--red2)}
+.script{position:absolute;font:400 118px/1 'Kaushan Script',cursive;color:var(--yellow);transform:rotate(-6deg);text-shadow:-6px 7px 0 var(--red2)}
+.strike{position:absolute;left:50px;top:400px;width:900px;height:90px;overflow:visible}
+.lens{clip-path:circle(172px at 690px 905px)}
+.lens .bg{position:absolute;inset:0;background:var(--cream)}
+.lens .mag{position:absolute;inset:0;transform:scale(1.38);transform-origin:690px 905px}
+.lens .bub{color:var(--blue);-webkit-text-stroke:5px var(--blue2);text-shadow:-9px 10px 0 rgba(27,79,196,.35)}
+.copy{position:absolute;left:66px;top:1188px;width:470px;font:500 21px/1.32 'Manrope',sans-serif;color:var(--ink)}
+.copy b{font-weight:800}
+.copy .box{outline:2.5px solid var(--ink);outline-offset:2px;padding:0 3px}
+.copy u{text-decoration-thickness:2.5px;text-underline-offset:4px}
+.spark{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+.grain2{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.35}
+</style></head><body>
+<div class="art" id="art">
+ <div class="ticker" id="ticker"></div>
+
+ <div class="layer" id="type">
+  <div class="bridge" style="left:72px;top:96px">Criatividade não é</div>
+  <div class="bub" style="left:52px;top:182px;font-size:250px">fazer</div>
+  <div class="bub" style="left:52px;top:376px;font-size:200px">diferente.</div>
+  <div class="script" style="left:70px;top:576px">é enxergar</div>
+  <div class="bub" style="left:34px;top:752px;font-size:372px">além</div>
+ </div>
+
+ <svg class="strike" viewBox="0 0 900 90"><path d="M10 62 C180 30 340 58 520 34 S800 22 890 40" fill="none" stroke="#2F7BF0" stroke-width="20" stroke-linecap="round"/><path d="M40 78 C260 52 480 70 700 50" fill="none" stroke="#2F7BF0" stroke-width="9" stroke-linecap="round" opacity=".85"/></svg>
+
+ <!-- lente: o que se vê "além" -->
+ <div class="layer lens"><div class="bg"></div><div class="mag" id="mag"></div><div style="position:absolute;left:540px;top:1022px;width:300px;text-align:center;font:400 38px/1 'Kaushan Script',cursive;color:#E5363A;transform:rotate(-6deg)">possibilidades</div></div>
+
+ <!-- lupa em gravura azul -->
+ <svg class="layer" viewBox="0 0 1080 1350">
+  <defs>
+   <pattern id="eng" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="7" height="7" fill="#2F7BF0"/><rect y="0" width="7" height="2.2" fill="#9CC4FF" opacity=".75"/></pattern>
+   <pattern id="ring" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><rect width="6" height="6" fill="#2F7BF0"/><rect width="6" height="2" fill="#B9D6FF" opacity=".8"/></pattern>
+   <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E2F8A" stop-opacity=".55"/><stop offset=".45" stop-color="#0E2F8A" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#0E2F8A" stop-opacity=".5"/></linearGradient>
+   <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </defs>
+  <g filter="url(#rough)">
+   <g transform="translate(690 905) rotate(-38)">
+    <rect x="-46" y="190" width="92" height="96" rx="14" fill="url(#ring)"/>
+    <rect x="-46" y="190" width="92" height="96" rx="14" fill="url(#shade)"/>
+    <rect x="-58" y="276" width="116" height="440" rx="56" fill="url(#eng)"/>
+    <rect x="-58" y="276" width="116" height="440" rx="56" fill="url(#shade)"/>
+    <path d="M-30 316 V676" stroke="#DCEAFF" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+   </g>
+   <circle cx="690" cy="905" r="196" fill="none" stroke="url(#ring)" stroke-width="44"/>
+   <circle cx="690" cy="905" r="196" fill="none" stroke="#0E2F8A" stroke-opacity=".35" stroke-width="44" stroke-dasharray="560 820" transform="rotate(100 690 905)"/>
+   <circle cx="690" cy="905" r="174" fill="none" stroke="#1B4FC4" stroke-width="5"/>
+   <g transform="translate(-14 -78)"><path d="M600 880 A170 170 0 0 1 690 840" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+   <path d="M585 925 A170 170 0 0 1 592 905" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/></g>
+  </g>
+ </svg>
+
+ <div class="copy"><b>Quando colocamos nossos <span class="box">talentos</span></b> a serviço de um <u>propósito</u>, até as ideias mais simples podem <b>transformar realidades.</b></div>
+
+ <svg class="grain" viewBox="0 0 1080 1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .1  0 0 0 0 .1  0 0 0 -1.6 1.05"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+ <svg class="grain2" viewBox="0 0 1080 1350"><filter id="n2"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 2.2 -1.35"/></filter><rect width="100%" height="100%" filter="url(#n2)"/></svg>
+</div>
+<script>
+document.getElementById('ticker').innerHTML=Array(8).fill('<span>CRIATIVIDADE ✦ PROPÓSITO</span>').join('');
+document.getElementById('mag').innerHTML=document.getElementById('type').innerHTML;
+const sp=[[905,640,60],[968,712,32],[440,1120,38]];
+sp.forEach(([x,y,s])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 100 100');e.setAttribute('class','spark');
+ e.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`;
+ e.innerHTML='<path d="M50 2 C54 38 62 46 98 50 C62 54 54 62 50 98 C46 62 38 54 2 50 C38 46 46 38 50 2Z" fill="#F6E52B"/>';
+ document.getElementById('art').insertBefore(e,document.querySelector('.grain'));});
+</script>
+</body></html>
