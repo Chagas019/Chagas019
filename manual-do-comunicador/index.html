@@ -8,11 +8,15 @@
 <meta name="theme-color" content="#0A1F44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:ital,wght@1,600;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&family=Pixelify+Sans:wght@400;600;700&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,600;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="livro.css">
+<link rel="stylesheet" href="sprites.css">
+<link rel="stylesheet" href="tema-retro.css">
 <style>
   :root{--fundo:#FFE3C2;--ativo:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);--bar:#0A1F44;--item:72px}
-  html,body{overflow-x:clip}
+  html,body{overflow-x:clip;font-family:"Inter",system-ui,sans-serif;color:#0A1F44}
+  :root{--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--grad:linear-gradient(135deg,#FFB13B 0%,#FF6A00 50%,#FF4D1A 100%)}
+  .folha{--grad:#FF6A00;--serif:"Pixelify Sans",monospace;--sans:"IBM Plex Mono",monospace;font-family:var(--sans);color:#0A1F44}
   main{overflow-x:clip}
   body.site{margin:0;background:var(--fundo);transition:background-color .6s cubic-bezier(.65,0,.35,1);font-family:var(--sans);color:var(--texto);-webkit-tap-highlight-color:transparent}
   /* topo */
@@ -268,7 +272,7 @@
     <div class="slide-trilho" id="trilho">
       <article class="slide">
         <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(70 70) scale(.8)"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="url(#gl-onb)"/><g class="olho"><ellipse cx="72" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="9" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="9" fill="#0A1F44"/></g></g><defs><linearGradient id="gl-onb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg></div>
-        <h2>Comunicar<br>é servir!</h2><p>Formação completa para agentes da PASCOM de todo o Brasil.</p>
+        <h2>Comunicar<br>é servir!</h2><p>MANUAL DO COMUNICADOR — formação completa para agentes de comunicação.</p>
       </article>
       <article class="slide">
         <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(150 150) rotate(-12)"><rect x="-80" y="-50" width="160" height="104" rx="18" fill="url(#gl-onb)"/><rect x="-50" y="-66" width="44" height="22" rx="6" fill="#FF6A00"/><circle r="38" fill="#0A1F44"/><circle r="26" fill="#1B3F86" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-9" r="7" fill="#fff" opacity=".8"/><circle cx="56" cy="-30" r="7" fill="#fff"/></g></svg></div>
@@ -434,15 +438,15 @@
 <script>
 const ESTRUTURA = [
   ['I','A missão de comunicar','Raízes históricas, identidade, documentos e espiritualidade.',[
-    ['01','História da comunicação na Igreja',7],['02','Identidade e missão da PASCOM'],['03','Documentos oficiais e fundamentos da comunicação católica'],['04','Espiritualidade e perfil do comunicador']]],
+    ['01','História da comunicação na Igreja',7],['02','Identidade e missão da PASCOM',20],['03','Documentos oficiais e fundamentos da comunicação católica',27],['04','Espiritualidade e perfil do comunicador',35]]],
   ['II','A linguagem da imagem','Fotografia do básico ao profissional, no Android e no iPhone.',[
-    ['05','Fundamentos da fotografia'],['06','Fotografia com Android'],['07','Fotografia com iPhone'],['08','Iluminação, composição e fotografia litúrgica']]],
+    ['05','Fundamentos da fotografia',43],['06','Fotografia com Android',51],['07','Fotografia com iPhone',58],['08','Iluminação, composição e fotografia litúrgica',64]]],
   ['III','A linguagem do vídeo','Audiovisual, videomaker na Igreja e edição.',[
-    ['09','Fundamentos do audiovisual'],['10','Videomaker na Igreja'],['11','Edição de fotos e vídeos']]],
+    ['09','Fundamentos do audiovisual',72],['10','Videomaker na Igreja',78],['11','Edição de fotos e vídeos',85]]],
   ['IV','A comunicação digital','Design, redes sociais, storytelling e ética.',[
-    ['12','Design e identidade visual'],['13','Redes sociais e evangelização digital'],['14','Criatividade e storytelling'],['15','Ética, responsabilidade e direitos de imagem']]],
+    ['12','Design e identidade visual',93],['13','Redes sociais e evangelização digital',99],['14','Criatividade e storytelling',106],['15','Ética, responsabilidade e direitos de imagem',112]]],
   ['V','A organização da missão','Gestão da equipe, checklists e formação de novos agentes.',[
-    ['16','Organização e gestão da PASCOM'],['17','Guias práticos, checklists e formação de novos agentes']]],
+    ['16','Organização e gestão da PASCOM',120],['17','Guias práticos, checklists e formação de novos agentes',126]]],
 ];
 // cor do fundo e da bola em cada aba (como no vídeo, cada item tem a sua cor)
 const TEMAS = [
@@ -514,7 +518,7 @@ const CARTOES = [
 ];
 document.getElementById('pilha').innerHTML = ESTRUTURA.map(([n,t,d,caps],k)=>{
   const pub = caps.filter(x=>x[2]).length;
-  return `<article class="pl ${pub?'':'off'}" onclick="${pub?'ir(3,7)':'ir(0)'}" tabindex="0">
+  return `<article class="pl ${pub?'':'off'}" onclick="ir(3,${caps[0][2]})" tabindex="0">
     <span class="pl-blob"><svg viewBox="0 0 300 300"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="${k%2?'#FF6A00':'#0A1F44'}"/></svg><b>${n}</b></span>
     <div><h3>${t}</h3><p>${d}</p><span class="prog"><b>0${pub}</b><i><em style="width:${Math.max(6,pub/caps.length*100)}%"></em></i><b>0${caps.length}</b></span></div>
     <span class="seta-p">→</span></article>`;}).join('');
@@ -529,10 +533,6 @@ function carregarLivro(){
     const box = document.getElementById('folhas'), sel = document.getElementById('ir-pag');
     box.innerHTML = '';
     pags.forEach((p,i)=>{
-      if (p.classList.contains('miolo')){
-        const f = document.createElement('footer'); f.className='rodape';
-        f.innerHTML = `<span>MANUAL DO COMUNICADOR · ${p.dataset.titulo||''}</span><b>${i+1}</b>`; p.appendChild(f);
-      }
       const w = document.createElement('div'); w.className='folha'; w.id='pag'+(i+1);
       w.appendChild(document.importNode(p,true)); box.appendChild(w);
       sel.add(new Option(`${i+1} · ${p.dataset.titulo||''}`, i+1));
