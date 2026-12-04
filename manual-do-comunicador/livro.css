@@ -234,3 +234,4 @@ code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--azu
 .chk li{font-size:9.8pt;line-height:1.45;padding:1.4mm 0 1.4mm 8mm;position:relative;border-bottom:1px solid #EEF1F6}
 .chk li::before{content:"";position:absolute;left:0;top:2mm;width:4mm;height:4mm;border:1.5px solid var(--azul);border-radius:1mm}
 .chk-tit{font-weight:800;color:var(--laranja2);font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;margin:4mm 0 1mm}
+h4.sub{font-size:12.5pt;margin:3.5mm 0 1.5mm}
