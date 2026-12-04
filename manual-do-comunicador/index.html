@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual do Comunicador — Comunicar é servir.</title>
+<meta name="description" content="MANUAL DO COMUNICADOR — Guia Nacional de Comunicação, Fotografia, Audiovisual e Evangelização Digital para agentes da PASCOM.">
+<meta name="theme-color" content="#0A1F44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&family=Pixelify+Sans:wght@400;600;700&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,600;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="livro.css">
+<link rel="stylesheet" href="sprites.css">
+<link rel="stylesheet" href="tema-retro.css">
+<style>
+  :root{--fundo:#FFE3C2;--ativo:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);--bar:#0A1F44;--item:72px}
+  html,body{overflow-x:clip;font-family:"Inter",system-ui,sans-serif;color:#0A1F44}
+  :root{--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--grad:linear-gradient(135deg,#FFB13B 0%,#FF6A00 50%,#FF4D1A 100%)}
+  .folha{--grad:#FF6A00;--serif:"Pixelify Sans",monospace;--sans:"IBM Plex Mono",monospace;font-family:var(--sans);color:#0A1F44}
+  main{overflow-x:clip}
+  body.site{margin:0;background:var(--fundo);transition:background-color .6s cubic-bezier(.65,0,.35,1);font-family:var(--sans);color:var(--texto);-webkit-tap-highlight-color:transparent}
+  /* topo */
+  .topo{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+  .bt-red{width:46px;height:46px;border-radius:14px;background:var(--bar);color:#fff;display:grid;place-items:center;border:0;cursor:pointer}
+  .marca{font-family:var(--serif);font-weight:900;color:var(--bar);font-size:15px;letter-spacing:.02em;text-align:center;line-height:1.05}
+  .marca small{display:block;font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#FF4D1A}
+  /* telas */
+  main{max-width:980px;margin:0 auto;padding:4px 18px 150px}
+  .tela{display:none;animation:entra .55s cubic-bezier(.2,.8,.2,1)}
+  .tela.on{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .cartao{background:#fff;border-radius:28px;padding:24px;box-shadow:0 18px 40px -18px rgba(10,31,68,.25)}
+  .hero{background:radial-gradient(120% 90% at 85% 0%,#1B3F86,#0A1F44 60%,#06132B);color:#fff;border-radius:32px;padding:34px 26px 28px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;border:26px solid transparent;background:var(--ativo) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
+  .hero .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#FFC58A;margin:0 0 14px}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,11vw,78px);line-height:.92;margin:0}
+  .hero h1 span{font-style:italic;font-weight:400;font-size:.55em;background:var(--ativo);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sl{font-family:var(--serif);font-style:italic;font-size:22px;margin:16px 0 4px;background:var(--ativo);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero p.sub{margin:0 0 22px;opacity:.85;max-width:460px;line-height:1.5}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .bt{border:0;border-radius:16px;padding:14px 20px;font:800 15px var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .bt.lar{background:var(--ativo);color:#fff}
+  .bt.esc{background:rgba(255,255,255,.12);color:#fff}
+  .bt.az{background:var(--bar);color:#fff}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .tit{font-family:var(--serif);font-weight:900;color:var(--bar);font-size:clamp(28px,6vw,40px);line-height:1.05;margin:10px 0 6px}
+  .k2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#FF4D1A;margin:12px 0 0}
+  .lema{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--bar);margin:0}
+  .lema b{background:var(--ativo);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* sumário */
+  .s-parte{margin-top:16px}
+  .s-parte h3{margin:0 0 8px;background:var(--bar);color:#fff;border-radius:16px;padding:12px 16px;font-size:15px}
+  .s-parte h3 em{font-style:normal;color:#FFB13B;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-right:8px}
+  .cap{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:8px;border:0;width:100%;text-align:left;font:600 15px var(--sans);color:var(--texto)}
+  .cap .n{font-family:var(--serif);font-weight:900;color:#B8C3D8;font-size:20px;width:34px}
+  .cap .st{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A96AE;white-space:nowrap}
+  .cap.ok{cursor:pointer;box-shadow:0 10px 24px -14px rgba(255,77,26,.6)}
+  .cap.ok .n{background:var(--ativo);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cap.ok .st{color:#fff;background:var(--ativo);padding:6px 10px;border-radius:999px}
+  /* partes */
+  .parte-c{border-radius:26px;padding:24px;color:#fff;background:var(--bar);position:relative;overflow:hidden;min-height:180px}
+  .parte-c b{font-family:var(--serif);font-size:64px;line-height:1;background:var(--ativo);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .parte-c h3{font-family:var(--serif);font-size:24px;margin:6px 0 8px}
+  .parte-c p{margin:0;opacity:.8;font-size:14px;line-height:1.5}
+  .parte-c:nth-child(even){background:#12306B}
+  /* leitor */
+  .leitor-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+  .leitor-barra select{font:600 14px var(--sans);border-radius:12px;border:0;padding:10px 12px;background:#fff;color:var(--bar);max-width:60vw}
+  .folha{margin:0 auto 18px;border-radius:10px;overflow:hidden;box-shadow:0 20px 45px -20px rgba(10,31,68,.45);background:#fff}
+  .folha .page{margin:0;transform-origin:0 0}
+  /* recursos */
+  .rec{background:#fff;border-radius:22px;padding:18px}
+  .rec svg,.rec img{width:100%;height:auto;display:block}
+  .rec h4{margin:12px 0 4px;color:var(--bar)}
+  .rec p{margin:0;font-size:13px;color:var(--suave)}
+  .qr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+  .qr-g a{background:#fff;border-radius:18px;padding:12px;text-decoration:none;color:var(--bar);font-weight:700;font-size:13px;text-align:center}
+  .qr-g img{width:100%;display:block;margin-bottom:8px}
+
+  /* ================= BARRA DE NAVEGAÇÃO (como no vídeo) ================= */
+  .nav{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:calc(var(--item)*5 + 24px);max-width:calc(100vw - 24px)}
+  .nav-bar{position:relative;height:66px;background:var(--bar);display:flex;padding:0 12px;box-shadow:0 18px 40px -14px rgba(10,31,68,.6)}
+  .nav-bump{position:absolute;top:-26px;left:12px;width:var(--item);height:28px;transition:transform .6s cubic-bezier(.65,0,.35,1);pointer-events:none}
+  .nav-bump svg{position:absolute;left:50%;top:0;width:150px;height:28px;transform:translateX(-50%);fill:var(--bar)}
+  .nav-bola{position:absolute;top:-20px;left:12px;width:var(--item);height:62px;display:grid;place-items:center;transition:transform .6s cubic-bezier(.65,0,.35,1);pointer-events:none}
+  .nav-bola i{width:56px;height:56px;border-radius:50%;background:var(--cor-bola,var(--ativo));display:grid;place-items:center;color:#fff;box-shadow:0 8px 22px -6px rgba(255,77,26,.7);transition:background .6s}
+  .nav-bola i svg{animation:gira .6s cubic-bezier(.65,0,.35,1)}
+  @keyframes gira{from{transform:scale(.4) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+  .nav button{flex:1;min-width:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
+  .nav button svg{transition:opacity .3s,transform .5s cubic-bezier(.65,0,.35,1)}
+  .nav button.on svg{opacity:0;transform:translateY(-18px)}
+  .nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav button:focus-visible{outline:2px solid #FFB13B;outline-offset:-6px;border-radius:10px}
+  .ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ====== layout "cartões empilhados" ====== */
+  .topo{padding:14px 18px 6px}
+  .avatar{width:54px;height:54px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 30% 30%,#1B3F86,#0A1F44);display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(10,31,68,.7);cursor:pointer}
+  .avatar svg{width:40px;height:40px}
+  .topo-dir{display:flex;gap:10px}
+  .redondo{position:relative;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #0A1F44;color:#0A1F44;display:grid;place-items:center;cursor:pointer}
+  .redondo .ic{width:24px;height:24px}
+  .pontinho{position:absolute;top:10px;right:12px;width:9px;height:9px;border-radius:50%;background:#FF4D1A;border:2px solid #fff}
+  .capa-app{position:relative;padding:6px 0 0;min-height:250px}
+  .mega{margin:0;font-family:"Barlow Condensed",var(--sans);font-style:italic;line-height:.84;position:relative;z-index:2}
+  .mega .m1{display:block;font-weight:600;font-size:clamp(46px,14vw,96px);color:rgba(10,31,68,.42);letter-spacing:-.02em}
+  .mega .m1 em{font-size:.5em;color:#FF4D1A;font-weight:800}
+  .mega .m2{display:block;font-weight:900;font-size:clamp(70px,22vw,160px);color:#0A1F44;letter-spacing:-.035em}
+  .slogan-app{margin:10px 0 0;font-family:var(--serif);font-style:italic;font-size:20px;color:#0A1F44}
+  .lente{position:absolute;right:-48px;top:38px;width:min(48vw,280px);aspect-ratio:1;z-index:3;animation:flutua 5s ease-in-out infinite;filter:drop-shadow(-14px 22px 22px rgba(10,31,68,.35))}
+  .lente i{position:absolute;border-radius:50%}
+  .l-anel{inset:0;background:conic-gradient(from 200deg,#0A1F44,#2D5BA8,#0A1F44 40%,#12306B,#06132B 75%,#0A1F44);box-shadow:inset 0 0 0 7px #06132B}
+  .l-anel::after{content:"";position:absolute;inset:11%;border-radius:50%;background:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A)}
+  .l-vidro{inset:17%;background:radial-gradient(circle at 38% 35%,#5B7CFA 0,#1B3F86 30%,#06132B 62%,#000 100%);box-shadow:inset 0 0 0 5px #0A1F44,inset 0 -10px 24px rgba(255,106,0,.35)}
+  .l-brilho{inset:24% 40% 52% 26%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);filter:blur(2px)}
+  @keyframes flutua{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+  .pilulas{display:flex;gap:10px;overflow-x:auto;padding:22px 2px 10px;margin:0 -18px;padding-left:18px;scrollbar-width:none}
+  .pilulas::-webkit-scrollbar{display:none}
+  .pil{flex:none;border:2px solid #0A1F44;background:#fff;color:#5B6A86;border-radius:999px;padding:13px 22px;font:italic 700 16px var(--sans);cursor:pointer}
+  .pil.on{background:#FFE7A3;color:#0A1F44}
+  .pilha{margin-top:42px;padding-bottom:8px}
+  .pc{--c:#FF8A3D;--t:#0A1F44;position:relative;background:var(--c);color:var(--t);margin-top:-30px;padding:30px 20px 70px;border-radius:30px 30px 0 0;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .pc:first-child{margin-top:0}
+  .pc:last-child{border-radius:30px;padding-bottom:28px}
+  .pc:hover{transform:translateY(-6px)}
+  .pc::before{content:"";position:absolute;right:0;top:-28px;width:50%;height:60px;background:var(--c);border-radius:30px 30px 0 0}
+  .pc .junta{position:absolute;right:50%;top:-28px;width:28px;height:28px;background:radial-gradient(circle at 0 0,transparent 27.5px,var(--c) 28px)}
+  .pc .alca{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:120px;height:6px;border-radius:9px;background:rgba(10,31,68,.55);z-index:2}
+  .pc .rot-e{position:absolute;left:24px;top:10px;font:italic 700 15px var(--sans)}
+  .pc .rot-d{position:absolute;right:24px;top:-16px;font:italic 800 16px var(--sans);z-index:2}
+  .pc .linha{position:absolute;left:0;right:0;top:40px;height:1px;background:currentColor;opacity:.12}
+  .pc .conteudo{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:22px}
+  .pc .num{font-family:"Barlow Condensed",var(--sans);font-style:italic;font-weight:900;font-size:56px;line-height:1;min-width:64px}
+  .pc .duo{display:flex;align-items:flex-start;justify-content:center;gap:8px}
+  .pc .duo figure{margin:0;text-align:center;font:italic 600 11px var(--sans)}
+  .pc .duo .bolinha{width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid var(--t);display:grid;place-items:center;margin:0 auto 4px;color:#0A1F44;position:relative}
+  .pc .duo .bolinha svg{width:26px;height:26px}
+  .pc .vs{font:italic 900 15px var(--sans);margin-top:16px}
+  .pc .novo{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:#fff;color:#E11D2E;border:1.5px solid #E11D2E;border-radius:999px;font:italic 800 9px var(--sans);padding:1px 6px}
+  .pc .st small{display:block;font:italic 600 12px var(--sans);opacity:.6}
+  .pc .st b{font:italic 800 17px var(--sans);display:block;max-width:110px;line-height:1.1}
+  .pc .cap-t{position:relative;z-index:2;margin:14px 0 0;font-size:13px;opacity:.85;line-height:1.4}
+  .acoes-app{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-6px;position:relative;z-index:5}
+  .pil-g{display:grid;place-items:center;border:2px solid #0A1F44;border-radius:999px;height:60px;font:italic 800 17px var(--sans);color:#0A1F44;text-decoration:none;cursor:pointer}
+  .pil-g.branca{background:#fff}.pil-g.clara{background:#FFE7A3}
+  @media (min-width:760px){.capa-app{min-height:330px}.lente{right:0}}
+
+  /* ===== Tela inicial (referência: onboarding + outdoor) ===== */
+  .painel{background:#1E2230;border-radius:32px;padding:22px 20px 24px;color:#fff;position:relative;overflow:hidden;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100% 100%,33.3% 100%;background-color:#1E2230}
+  .painel-topo{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-bottom:26px}
+  .quad{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#FFB13B,#FF4D1A);display:grid;place-items:center}
+  .painel-tit{font:700 30px var(--sans);margin:14px 0 8px;letter-spacing:-.01em}
+  .painel-txt{margin:0;color:#A9B1C4;font-size:14px;line-height:1.5;max-width:420px}
+  .painel-txt b{color:#fff;font-weight:600}
+  .vitrine{display:flex;gap:16px;overflow-x:auto;margin:24px -20px -4px;padding:6px 20px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vitrine::-webkit-scrollbar{display:none}
+  .tela-mini{flex:0 0 210px;height:420px;border-radius:34px;background:#fff;border:7px solid #0d0f15;box-shadow:0 0 0 2px #3a3f4e,0 24px 40px -18px #000;position:relative;overflow:hidden;color:#0A1F44;padding:30px 16px 16px;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s}
+  .tela-mini:hover{transform:translateY(-6px) rotate(-1deg)}
+  .tela-mini::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#0d0f15}
+  .tela-mini.laranja{background:linear-gradient(160deg,#FFB13B,#FF6A00 50%,#FF4D1A);align-items:center;justify-content:center}
+  .tm-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:42px;line-height:.82;color:#fff;text-align:center;margin-bottom:120px}
+  .tm-masc{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);width:200px}
+  .tm-pular{align-self:flex-end;font-size:10px;color:#8A96AE}
+  .tm-blob{width:100%;margin:6px 0 10px;overflow:visible}
+  .tela-mini h3{font:800 17px/1.15 var(--sans);margin:0 0 4px}
+  .tela-mini p{margin:0;font-size:11px;color:#5B6A86}
+  .tm-rod{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+  .prog{display:flex;align-items:center;gap:5px;font-size:9px}
+  .prog i{width:40px;height:3px;background:#E1E6F0;border-radius:3px;overflow:hidden}
+  .prog em{display:block;height:100%;background:#0A1F44}
+  .seta-p{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-weight:800}
+  .outdoor{margin-top:16px;border-radius:32px;background:linear-gradient(135deg,#FFB13B,#FF6A00 45%,#FF4D1A);padding:26px 20px 22px;position:relative;overflow:hidden;min-height:400px;color:#fff;transform:perspective(900px) rotateX(4deg) rotateZ(-2deg);box-shadow:0 30px 50px -28px rgba(10,31,68,.6)}
+  .out-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:clamp(58px,17vw,120px);line-height:.8;letter-spacing:-.02em}
+  .out-slogan{font:italic 700 20px var(--sans);margin:12px 0 0}
+  .out-m1,.out-m2{position:absolute;width:190px;bottom:-60px}
+  .out-m1{right:-30px;transform:rotate(-10deg)} .out-m2{left:-40px;width:150px;bottom:-56px;transform:rotate(12deg)}
+  .aviso{position:relative;z-index:2;margin:22px 0 0 auto;max-width:330px;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#0A1F44;animation:pinga 4s ease-in-out infinite}
+  @keyframes pinga{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .aviso-ic{width:36px;height:36px;border-radius:10px;flex:none;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-weight:900}
+  .aviso b{display:block;font-size:13px}.aviso small{font-size:11px;color:#3B4A66;line-height:1.3;display:block}
+  .aviso em{font-style:normal;font-size:10px;color:#8A96AE;align-self:flex-start}
+  .selos{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;align-items:flex-end;margin-top:20px}
+  .selo-b{display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 16px;text-decoration:none;font:700 18px var(--sans);cursor:pointer;min-width:200px}
+  .selo-b span{text-align:left;line-height:1.05}.selo-b small{display:block;font-size:10px;font-weight:500;opacity:.85}
+  .sec-h{font:800 22px var(--sans);color:#0A1F44;margin:28px 0 12px}
+  .partes-l{display:grid;gap:12px}
+  .pl{display:flex;gap:14px;align-items:center;background:#fff;border-radius:24px;padding:12px 14px 12px 12px;box-shadow:0 14px 30px -22px rgba(10,31,68,.5);cursor:pointer;border:1px solid #EEF1F6;transition:transform .25s}
+  .pl:hover{transform:translateX(4px)}
+  .pl-blob{width:74px;height:74px;flex:none;position:relative;display:grid;place-items:center}
+  .pl-blob svg{position:absolute;inset:0;width:100%;height:100%}
+  .pl-blob b{position:relative;font-family:"Barlow Condensed",var(--sans);font-style:italic;font-weight:900;font-size:28px;color:#fff}
+  .pl h3{margin:0 0 2px;font:800 16px var(--sans);color:#0A1F44}
+  .pl p{margin:0 0 6px;font-size:12px;color:#5B6A86}
+  .pl .seta-p{margin-left:auto;flex:none}
+  .pl.off .seta-p{background:#E8EEF9;color:#8A96AE}
+</style>
+
+<style>
+  /* ===== Abertura (splash + slides) ===== */
+  .onb{position:fixed;inset:0;z-index:100;background:#fff}
+  .onb.sai{animation:onbSai .5s forwards}
+  @keyframes onbSai{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+  .splash{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#FFB13B,#FF6A00 50%,#FF4D1A);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+  .splash.fora{transform:translateY(-100%)}
+  .splash-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:clamp(54px,17vw,110px);line-height:.82;color:#fff;text-align:center;letter-spacing:-.02em;margin-bottom:28vh;animation:sobe .8s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sobe{from{opacity:0;transform:translateY(30px)}}
+  .mascote-espia{position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:min(80vw,380px);animation:espia 1s .3s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes espia{from{transform:translate(-50%,100%)}}
+  .mascote{width:100%;display:block;overflow:visible}
+  .slides{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom));overflow:hidden}
+  .pular{align-self:flex-end;margin-right:22px;border:0;background:none;color:#8A96AE;font:500 14px var(--sans);cursor:pointer;padding:8px}
+  .slide-trilho{flex:1;display:flex;transition:transform .55s cubic-bezier(.65,0,.35,1);touch-action:pan-y}
+  .slide{flex:0 0 100%;padding:0 28px;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:0 auto;box-sizing:border-box}
+  .blob svg{width:min(88vw,380px);height:auto;display:block;margin:0 auto 24px;overflow:visible}
+  .blob-p{fill:#0A1F44}
+  .slide h2{font-family:var(--sans);font-weight:800;font-size:28px;line-height:1.1;color:#0A1F44;margin:0 0 10px}
+  .slide p{margin:0;color:#5B6A86;font-size:15px;line-height:1.5;max-width:300px}
+  .slide-rodape{display:flex;align-items:center;justify-content:space-between;padding:0 28px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+  .progresso{display:flex;align-items:center;gap:8px;font:700 12px var(--sans);color:#0A1F44}
+  .progresso i{width:70px;height:4px;border-radius:4px;background:#E1E6F0;overflow:hidden}
+  .progresso b{display:block;height:100%;width:33%;background:#0A1F44;border-radius:4px;transition:width .5s}
+  .seta{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 24px -10px rgba(255,77,26,.8);transition:transform .2s}
+  .seta:active{transform:scale(.92)}
+  .pupila{transition:transform .12s linear}
+
+  /* ===== Laboratório ===== */
+  .lab-card{background:#fff;border-radius:26px;padding:18px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(10,31,68,.35)}
+  .lab-cab{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .lab-cab b{display:block;color:#0A1F44;font-size:17px}
+  .lab-cab small{color:#5B6A86;font-size:13px}
+  .lab-ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+  .cena{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:400/260;background:#000;isolation:isolate}
+  .cena svg,.cena canvas{position:absolute;inset:0;width:100%;height:100%}
+  .cena-fundo{transform:scale(1.06)}
+  .cena-ruido{mix-blend-mode:overlay;image-rendering:pixelated}
+  .cena-hud{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;font:700 11px "JetBrains Mono",monospace;color:#fff;text-shadow:0 1px 3px #000}
+  .cena.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .35s forwards}
+  @keyframes flash{from{opacity:.9}to{opacity:0}}
+  .ctrl{margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:700;color:#0A1F44;font-size:14px}
+  .ctrl label b{font-family:"JetBrains Mono",monospace;color:#FF4D1A}
+  .ctrl input{width:100%;accent-color:#FF6A00;margin:8px 0 2px}
+  .ctrl small{color:#8A96AE;font-size:12px}
+  .veredito{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#F1F4FA;color:#0A1F44;font-size:14px;line-height:1.45}
+  .veredito.ok{background:#E7F8EE;color:#0d5f34}
+  .veredito.mal{background:#FFF0EA;color:#9a2a08}
+  .bt-lab{margin-top:12px;width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A);color:#fff;font:800 16px var(--sans);cursor:pointer}
+  .bt-lab.claro{background:#0A1F44}
+  .lt-slots{display:grid;gap:6px;margin-bottom:12px}
+  .lt-slot{min-height:44px;border:2px dashed #C9D7F2;border-radius:14px;display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:14px;color:#8A96AE}
+  .lt-slot.cheio{border-style:solid;border-color:#0A1F44;color:#0A1F44;background:#E8EEF9;animation:entra .4s}
+  .lt-slot.cheio b{font-family:"Barlow Condensed",var(--sans);font-style:italic;font-size:20px;color:#FF4D1A}
+  .lt-cartas{display:flex;flex-wrap:wrap;gap:8px}
+  .lt-carta{border:2px solid #0A1F44;background:#fff;border-radius:999px;padding:10px 14px;font:600 13px var(--sans);color:#0A1F44;cursor:pointer;transition:transform .2s}
+  .lt-carta:active{transform:scale(.95)}
+  .lt-carta.erro{animation:treme .4s;border-color:#E11D2E;color:#E11D2E}
+  @keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body class="site">
+
+
+<div class="onb" id="onb" aria-label="Apresentação do manual">
+  <section class="splash" id="splash">
+    <div class="splash-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+    <div class="mascote-espia"><svg class="mascote" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#fff"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="72" cy="78" r="10" fill="#fff"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="128" cy="78" r="10" fill="#fff"/></g><path d="M100 22v22M90 32h20" stroke="#FF6A00" stroke-width="6" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="slides" id="slides">
+    <button class="pular" id="pular">Pular</button>
+    <div class="slide-trilho" id="trilho">
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(70 70) scale(.8)"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="url(#gl-onb)"/><g class="olho"><ellipse cx="72" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="9" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="20" ry="26" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="9" fill="#0A1F44"/></g></g><defs><linearGradient id="gl-onb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg></div>
+        <h2>Comunicar<br>é servir!</h2><p>MANUAL DO COMUNICADOR — formação completa para agentes de comunicação.</p>
+      </article>
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(150 150) rotate(-12)"><rect x="-80" y="-50" width="160" height="104" rx="18" fill="url(#gl-onb)"/><rect x="-50" y="-66" width="44" height="22" rx="6" fill="#FF6A00"/><circle r="38" fill="#0A1F44"/><circle r="26" fill="#1B3F86" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-9" r="7" fill="#fff" opacity=".8"/><circle cx="56" cy="-30" r="7" fill="#fff"/></g></svg></div>
+        <h2>Imagem, vídeo<br>e digital</h2><p>Fotografia, audiovisual e redes sociais — do primeiro clique ao nível profissional.</p>
+      </article>
+      <article class="slide">
+        <div class="blob"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="blob-p" d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z"/><g transform="translate(150 150) rotate(8)"><rect x="-66" y="-84" width="120" height="160" rx="10" fill="#fff"/><rect x="-50" y="-66" width="88" height="10" rx="4" fill="#FF6A00"/><rect x="-50" y="-48" width="70" height="6" rx="3" fill="#C9D7F2"/><rect x="-50" y="-38" width="80" height="6" rx="3" fill="#C9D7F2"/><g fill="#0A1F44"><rect x="-50" y="-18" width="40" height="40"/></g><g fill="#fff"><rect x="-44" y="-12" width="10" height="10"/><rect x="-26" y="2" width="10" height="10"/></g><rect x="-2" y="-18" width="40" height="6" rx="3" fill="#C9D7F2"/><rect x="-2" y="-6" width="30" height="6" rx="3" fill="#C9D7F2"/></g><g transform="translate(206 210)"><circle r="30" fill="url(#gl-onb)"/><path d="M-12 0l8 9 16-18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+        <h2>Aprenda<br>praticando</h2><p>Exemplos reais da paróquia, exercícios, checklists e QR Codes para os documentos.</p>
+      </article>
+    </div>
+    <div class="slide-rodape">
+      <div class="progresso"><span id="pg-a">01</span><i><b id="pg-barra"></b></i><span>03</span></div>
+      <button class="seta" id="seta" aria-label="Próximo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+</div>
+
+<header class="topo">
+  <button class="avatar" onclick="ir(1)" aria-label="Início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="url(#ga)" stroke-width="3.5"/><rect x="18.6" y="9" width="2.8" height="22" rx="1" fill="#fff"/><rect x="12.5" y="15.6" width="15" height="2.8" rx="1" fill="#fff"/><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg></button>
+  <div class="topo-dir">
+    <button class="redondo" onclick="ir(1,0,true)" aria-label="Novidades"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="pontinho"></i></button>
+    <button class="redondo" onclick="ir(0)" aria-label="Sumário e busca"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- 0 · SUMÁRIO -->
+  <section class="tela" id="t0">
+    <p class="k2">Sumário</p>
+    <h2 class="tit">O caminho da formação</h2>
+    <div id="sumario"></div>
+  </section>
+
+  <!-- 1 · INÍCIO -->
+  <section class="tela" id="t1">
+    <div class="painel">
+      <div class="painel-topo"><span>Início</span><span>( 01 )</span></div>
+      <span class="quad"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span>
+      <h1 class="painel-tit">Manual do Comunicador</h1>
+      <p class="painel-txt">Guia Nacional para Agentes da PASCOM. Formação em comunicação, fotografia, audiovisual e evangelização digital — <b>comunicar é servir.</b></p>
+      <div class="vitrine">
+        <article class="tela-mini laranja" onclick="ir(3,1)">
+          <div class="tm-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+          <svg class="tm-masc" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#fff"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="72" cy="78" r="10" fill="#fff"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="128" cy="78" r="10" fill="#fff"/></g></svg>
+        </article>
+        <article class="tela-mini" onclick="ir(3,7)">
+          <span class="tm-pular">Novo</span>
+          <svg class="tm-blob" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="#0A1F44"/><g transform="translate(70 75) scale(.8)"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="url(#gl-home)"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></g><defs><linearGradient id="gl-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg>
+          <h3>História da comunicação na Igreja</h3><p>Capítulo 1 · Parte I</p>
+          <div class="tm-rod"><span class="prog"><b>01</b><i><em style="width:6%"></em></i><b>17</b></span><span class="seta-p">→</span></div>
+        </article>
+        <article class="tela-mini" onclick="ir(4)">
+          <span class="tm-pular">Interativo</span>
+          <svg class="tm-blob" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="#0A1F44"/><g transform="translate(150 150) rotate(-12)"><rect x="-80" y="-50" width="160" height="104" rx="18" fill="url(#gl-home)"/><rect x="-50" y="-66" width="44" height="22" rx="6" fill="#FF6A00"/><circle r="38" fill="#0A1F44"/><circle r="26" fill="#1B3F86" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-9" r="7" fill="#fff" opacity=".8"/></g></svg>
+          <h3>Laboratório de fotografia</h3><p>Simulador de câmera e jogos</p>
+          <div class="tm-rod"><span class="prog"><b>02</b><i><em style="width:66%"></em></i><b>03</b></span><span class="seta-p">→</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="outdoor">
+      <div class="out-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+      <p class="out-slogan">Comunicar é servir!</p>
+      <svg class="out-m1" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#0A1F44"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></svg>
+      <svg class="out-m2" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#0A1F44"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></svg>
+      <div class="aviso"><span class="aviso-ic">✚</span><div><b>Novo capítulo disponível</b><small>História da comunicação na Igreja já pode ser lido.</small></div><em>agora</em></div>
+      <div class="selos">
+        <a class="selo-b" href="manual-do-comunicador.pdf" download><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Baixe o e-book</small>PDF completo</span></a>
+        <button class="selo-b" onclick="ir(3,1)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/></svg><span><small>Leia agora</small>Versão on-line</span></button>
+      </div>
+    </div>
+
+    <h2 class="sec-h">As cinco partes</h2>
+    <div class="partes-l" id="pilha"></div>
+  </section>
+
+  <!-- 2 · PARTES -->
+  <section class="tela" id="t2">
+    <p class="k2">Estrutura</p>
+    <h2 class="tit">Cinco partes, dezessete capítulos</h2>
+    <div class="grade" id="partes"></div>
+  </section>
+
+  <!-- 3 · LEITOR -->
+  <section class="tela" id="t3">
+    <div class="leitor-barra">
+      <h2 class="tit" style="margin:0;font-size:26px">Leitura</h2>
+      <select id="ir-pag" aria-label="Ir para a página"></select>
+    </div>
+    <div id="folhas"><p class="cartao">Carregando as páginas…</p></div>
+  </section>
+
+  <!-- 4 · RECURSOS -->
+  <section class="tela" id="t4">
+
+    <p class="k2">Laboratório</p>
+    <h2 class="tit">Aprenda brincando</h2>
+
+    <!-- Simulador de câmera -->
+    <div class="lab-card">
+      <div class="lab-cab"><span class="lab-ic">◉</span><div><b>Simulador de exposição</b><small>Fotografe a celebração: ajuste abertura, velocidade e ISO.</small></div></div>
+      <div class="cena" id="cena">
+        <svg class="cena-fundo" id="cena-fundo" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cf-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#8a6a45"/></linearGradient>
+            <radialGradient id="cf-l" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="260" fill="url(#cf-p)"/>
+          <path d="M120 260V90a80 80 0 0 1 160 0v170z" fill="#5b4330"/>
+          <path d="M140 260V96a60 60 0 0 1 120 0v164z" fill="#2b1f15"/>
+          <rect width="400" height="260" fill="url(#cf-l)"/>
+          <rect x="194" y="58" width="12" height="90" rx="2" fill="#e9c46a"/><rect x="172" y="80" width="56" height="12" rx="2" fill="#e9c46a"/>
+          <rect x="90" y="190" width="220" height="70" fill="#f4efe6"/><rect x="90" y="190" width="220" height="10" fill="#c9a227"/>
+          <g fill="#fff"><rect x="110" y="150" width="8" height="40"/><rect x="282" y="150" width="8" height="40"/></g>
+          <g fill="#ffb13b"><ellipse cx="114" cy="144" rx="4" ry="8"/><ellipse cx="286" cy="144" rx="4" ry="8"/></g>
+        </svg>
+        <svg class="cena-pessoa" id="cena-pessoa" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g id="pessoa"><circle cx="200" cy="150" r="24" fill="#e0b48c"/><path d="M150 260c0-50 22-76 50-76s50 26 50 76z" fill="#0A1F44"/><path d="M186 186h28l-14 40z" fill="#fff"/></g>
+        </svg>
+        <canvas class="cena-ruido" id="ruido" width="200" height="130"></canvas>
+        <div class="cena-hud"><span id="hud-ev">0 EV</span><span id="hud-cfg">f/2.8 · 1/60 · ISO 1600</span></div>
+      </div>
+      <div class="ctrl"><label>Abertura <b id="v-ab"></b></label><input type="range" id="r-ab" min="0" max="7" value="2"><small>f/1.8 desfoca o fundo · f/16 deixa tudo nítido, mas escurece</small></div>
+      <div class="ctrl"><label>Velocidade <b id="v-vel"></b></label><input type="range" id="r-vel" min="0" max="7" value="4"><small>lenta borra quem se mexe · rápida congela, mas escurece</small></div>
+      <div class="ctrl"><label>ISO <b id="v-iso"></b></label><input type="range" id="r-iso" min="0" max="6" value="4"><small>alto clareia, mas aumenta o ruído (granulado)</small></div>
+      <p class="veredito" id="veredito"></p>
+      <button class="bt-lab" id="bt-clique">Fotografar 📸</button>
+    </div>
+
+    <!-- Jogo da linha do tempo -->
+    <div class="lab-card">
+      <div class="lab-cab"><span class="lab-ic">⏳</span><div><b>Linha do tempo · Capítulo 1</b><small>Toque nos fatos do mais antigo para o mais recente.</small></div></div>
+      <div class="lt-slots" id="lt-slots"></div>
+      <div class="lt-cartas" id="lt-cartas"></div>
+      <p class="veredito" id="lt-msg"></p>
+      <button class="bt-lab claro" id="lt-novo">Embaralhar de novo</button>
+    </div>
+
+    <h3 class="tit" style="font-size:24px;margin-top:26px">Diagramas do manual</h3>
+    <div class="grade" id="diagramas"></div>
+    <h3 class="tit" style="font-size:24px;margin-top:26px">Documentos para ler na íntegra</h3>
+    <div class="qr-g" id="qrs"></div>
+    <div class="cartao" style="margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div><b style="color:var(--bar)">E-book completo em PDF</b><br><small style="color:var(--suave)">Formato A4, pronto para imprimir ou compartilhar.</small></div>
+      <a class="bt lar" href="manual-do-comunicador.pdf" download>Baixar PDF</a>
+    </div>
+  </section>
+</main>
+
+<!-- Barra inferior animada -->
+<nav class="nav" aria-label="Navegação principal">
+  <div class="nav-bar" id="navbar">
+    <div class="nav-bump" id="bump"><svg viewBox="0 0 150 28" preserveAspectRatio="none"><path d="M0 28 C30 28 40 0 75 0 C110 0 120 28 150 28 Z"/></svg></div>
+    <div class="nav-bola" id="bola"><i id="bola-ic"></i></div>
+    <button data-i="0" aria-label="Sumário"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Sumário</span></button>
+    <button data-i="1" aria-label="Início"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/></svg><span>Início</span></button>
+    <button data-i="2" aria-label="Partes"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><span>Partes</span></button>
+    <button data-i="3" aria-label="Ler"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg><span>Ler</span></button>
+    <button data-i="4" aria-label="Laboratório"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 15l-5-5L5 20"/></svg><span>Laboratório</span></button>
+  </div>
+</nav>
+
+<script>
+const ESTRUTURA = [
+  ['I','A missão de comunicar','Raízes históricas, identidade, documentos e espiritualidade.',[
+    ['01','História da comunicação na Igreja',7],['02','Identidade e missão da PASCOM',20],['03','Documentos oficiais e fundamentos da comunicação católica',27],['04','Espiritualidade e perfil do comunicador',35]]],
+  ['II','A linguagem da imagem','Fotografia do básico ao profissional, no Android e no iPhone.',[
+    ['05','Fundamentos da fotografia',43],['06','Fotografia com Android',51],['07','Fotografia com iPhone',58],['08','Iluminação, composição e fotografia litúrgica',64]]],
+  ['III','A linguagem do vídeo','Audiovisual, videomaker na Igreja e edição.',[
+    ['09','Fundamentos do audiovisual',72],['10','Videomaker na Igreja',78],['11','Edição de fotos e vídeos',85]]],
+  ['IV','A comunicação digital','Design, redes sociais, storytelling e ética.',[
+    ['12','Design e identidade visual',93],['13','Redes sociais e evangelização digital',99],['14','Criatividade e storytelling',106],['15','Ética, responsabilidade e direitos de imagem',112]]],
+  ['V','A organização da missão','Gestão da equipe, checklists e formação de novos agentes.',[
+    ['16','Organização e gestão da PASCOM',120],['17','Guias práticos, checklists e formação de novos agentes',126]]],
+];
+// cor do fundo e da bola em cada aba (como no vídeo, cada item tem a sua cor)
+const TEMAS = [
+  ['#DCE6FA','linear-gradient(135deg,#2D5BA8,#12306B)'],
+  ['#FFFFFF','linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A)'],
+  ['#C9D7F2','linear-gradient(135deg,#3F6FD1,#1B3F86)'],
+  ['#FFF1E2','linear-gradient(135deg,#FF8A00,#FF4D1A)'],
+  ['#FFD6BF','linear-gradient(135deg,#FFB13B,#FF6A00)'],
+];
+const botoes = [...document.querySelectorAll('.nav button')];
+const bump = document.getElementById('bump'), bola = document.getElementById('bola'), bolaIc = document.getElementById('bola-ic');
+let atual = -1;
+
+function posicionar(i){
+  if (!botoes[i]) return;
+  const b = botoes[i], bar = document.getElementById('navbar');
+  const x = b.offsetLeft - 12 + (b.offsetWidth - bump.offsetWidth) / 2;
+  bump.style.transform = bola.style.transform = `translateX(${x}px)`;
+}
+function ir(i, pagina, novidade){
+  if (novidade){ ir(1); return document.querySelector('.pc')?.scrollIntoView({behavior:'smooth',block:'center'}); }
+  if (i !== atual){
+    atual = i;
+    botoes.forEach((b,k)=>{ b.classList.toggle('on', k===i); b.setAttribute('aria-current', k===i ? 'page' : 'false'); });
+    document.querySelectorAll('.tela').forEach((t,k)=>t.classList.toggle('on', k===i));
+    document.body.style.backgroundColor = TEMAS[i][0];
+    bola.style.setProperty('--cor-bola', TEMAS[i][1]);
+    bolaIc.innerHTML = botoes[i].querySelector('svg').outerHTML;
+    posicionar(i);
+    history.replaceState(null,'','#'+['sumario','inicio','partes','ler','recursos'][i]);
+    window.scrollTo({top:0});
+  }
+  if (i === 3) carregarLivro().then(()=>{ if (pagina) irPagina(pagina); });
+}
+botoes.forEach((b,i)=>b.addEventListener('click',()=>ir(i)));
+addEventListener('resize',()=>{ posicionar(atual); escalar(); });
+
+// Sumário e partes
+document.getElementById('sumario').innerHTML = ESTRUTURA.map(([n,t,,caps])=>`
+  <div class="s-parte"><h3><em>Parte ${n}</em>${t}</h3>
+  ${caps.map(([c,ct,p])=>p
+    ? `<button class="cap ok" onclick="ir(3,${p})"><span class="n">${c}</span>${ct}<span class="st">Ler</span></button>`
+    : `<div class="cap"><span class="n">${c}</span>${ct}<span class="st">Em produção</span></div>`).join('')}
+  </div>`).join('');
+document.getElementById('partes').innerHTML = ESTRUTURA.map(([n,t,d,caps])=>`
+  <div class="parte-c"><b>${n}</b><h3>${t}</h3><p>${d}</p><p style="margin-top:10px;opacity:1;color:#FFC58A;font-weight:700">${caps.length} capítulos · ${caps.filter(c=>c[2]).length} publicado(s)</p></div>`).join('');
+
+
+// Cartões empilhados da tela inicial (um por parte)
+const ICONES = {
+  cruz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>',
+  mega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  sol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg>',
+  corte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5l12 9M8 15.5l12-9"/></svg>',
+  design:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+  rede:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  equipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M15 14.5c3 0 5 1.4 5 4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',
+};
+const CARTOES = [
+  // cor, cor do texto, ícones, rótulos
+  ['#FF8A3D','#0A1F44',['cruz','mega'],['Missão','Anúncio']],
+  ['#5B7CFA','#0A1F44',['camera','sol'],['Foto','Luz']],
+  ['#C9F0FF','#0A1F44',['video','corte'],['Vídeo','Edição']],
+  ['#FFB13B','#0A1F44',['design','rede'],['Design','Redes']],
+  ['#2D5BA8','#ffffff',['equipe','check'],['Equipe','Checklists']],
+];
+document.getElementById('pilha').innerHTML = ESTRUTURA.map(([n,t,d,caps],k)=>{
+  const pub = caps.filter(x=>x[2]).length;
+  return `<article class="pl ${pub?'':'off'}" onclick="ir(3,${caps[0][2]})" tabindex="0">
+    <span class="pl-blob"><svg viewBox="0 0 300 300"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="${k%2?'#FF6A00':'#0A1F44'}"/></svg><b>${n}</b></span>
+    <div><h3>${t}</h3><p>${d}</p><span class="prog"><b>0${pub}</b><i><em style="width:${Math.max(6,pub/caps.length*100)}%"></em></i><b>0${caps.length}</b></span></div>
+    <span class="seta-p">→</span></article>`;}).join('');
+
+// Leitor: as páginas vêm do próprio livro.html (fonte única do PDF)
+let livro;
+function carregarLivro(){
+  if (livro) return livro;
+  livro = fetch('livro.html').then(r=>r.text()).then(html=>{
+    const doc = new DOMParser().parseFromString(html,'text/html');
+    const pags = [...doc.querySelectorAll('.page')];
+    const box = document.getElementById('folhas'), sel = document.getElementById('ir-pag');
+    box.innerHTML = '';
+    pags.forEach((p,i)=>{
+      const w = document.createElement('div'); w.className='folha'; w.id='pag'+(i+1);
+      w.appendChild(document.importNode(p,true)); box.appendChild(w);
+      sel.add(new Option(`${i+1} · ${p.dataset.titulo||''}`, i+1));
+    });
+    sel.onchange = ()=>irPagina(+sel.value);
+    // diagramas e QR Codes na aba Recursos
+    document.getElementById('diagramas').innerHTML = [...doc.querySelectorAll('svg.diagrama')].map(s=>{
+      const leg = s.parentElement.querySelector('.legenda');
+      return `<div class="rec">${s.outerHTML}<p>${leg?leg.innerHTML:''}</p></div>`;}).join('');
+    escalar();
+  }).catch(()=>{ document.getElementById('folhas').innerHTML='<p class="cartao">Não foi possível abrir as páginas aqui. <a href="manual-do-comunicador.pdf">Abra o PDF</a>.</p>'; });
+  return livro;
+}
+function escalar(){
+  const larg = Math.min(document.querySelector('main').clientWidth - 36, 794);
+  const s = larg / 794;
+  document.querySelectorAll('.folha').forEach(f=>{
+    f.style.width = larg+'px'; f.style.height = (1123*s)+'px';
+    f.firstElementChild.style.transform = `scale(${s})`;
+  });
+}
+function irPagina(n){
+  const el = document.getElementById('pag'+n); if (!el) return;
+  document.getElementById('ir-pag').value = n;
+  window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 80, behavior:'smooth'});
+}
+fetch('ferramentas/links.json').then(r=>r.json()).then(l=>{
+  const nomes = {'inter-mirifica':'Inter Mirifica','communio-et-progressio':'Communio et Progressio','aetatis-novae':'Aetatis Novae','dia-mundial':'Mensagens do Dia Mundial','vatican-news':'Vatican News','cnbb':'CNBB'};
+  document.getElementById('qrs').innerHTML = Object.entries(l).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener"><img src="qr/${k}.svg" alt="">${nomes[k]||k}</a>`).join('');
+}).catch(()=>{});
+carregarLivro();
+
+const inicial = {'#sumario':0,'#inicio':1,'#partes':2,'#ler':3,'#recursos':4}[location.hash];
+requestAnimationFrame(()=>ir(inicial ?? 1));
+</script>
+
+<script>
+/* ---------- Olhos do mascote seguem o dedo/cursor ---------- */
+addEventListener('pointermove', e => {
+  document.querySelectorAll('.pupila').forEach(p => {
+    const r = p.closest('svg').getBoundingClientRect(); if (!r.width) return;
+    const cx = parseFloat(p.getAttribute('cx')), cy = parseFloat(p.getAttribute('cy'));
+    const vb = p.closest('svg').viewBox.baseVal, k = r.width / vb.width;
+    const px = r.left + cx * k, py = r.top + cy * k;
+    const a = Math.atan2(e.clientY - py, e.clientX - px), d = Math.min(9, Math.hypot(e.clientX - px, e.clientY - py) / 25);
+    p.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`;
+  });
+});
+
+/* ---------- Abertura ---------- */
+(function(){
+  const onb = document.getElementById('onb');
+  let visto=false; try{visto=localStorage.getItem('mdc-onb')==='visto'}catch(e){}
+  if (visto && !location.search.includes('abertura')) { onb.remove(); return; }
+  const trilho = document.getElementById('trilho'), seta = document.getElementById('seta');
+  let i = 0;
+  const mostrar = () => { trilho.style.transform = `translateX(${-i * 100}%)`; document.getElementById('pg-a').textContent = '0' + (i + 1); document.getElementById('pg-barra').style.width = ((i + 1) / 3 * 100) + '%'; };
+  const fechar = () => { try{localStorage.setItem('mdc-onb','visto')}catch(e){} onb.classList.add('sai'); setTimeout(() => onb.remove(), 600); };
+  seta.onclick = () => { if (i < 2) { i++; mostrar(); } else fechar(); };
+  document.getElementById('pular').onclick = fechar;
+  let x0 = null;
+  trilho.addEventListener('pointerdown', e => x0 = e.clientX);
+  trilho.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null;
+    if (d < -40 && i < 2) { i++; mostrar(); } else if (d > 40 && i > 0) { i--; mostrar(); } });
+  setTimeout(() => document.getElementById('splash').classList.add('fora'), 2300);
+  document.getElementById('splash').onclick = e => e.currentTarget.classList.add('fora');
+})();
+
+/* ---------- Simulador de exposição ----------
+   Valores em "stops" (paradas). Exposição correta de referência para o interior
+   de uma igreja iluminada: f/2.8 · 1/60 s · ISO 1600. Cada parada dobra ou reduz
+   pela metade a luz que chega ao sensor. */
+(function(){
+  const AB = ['1.8','2','2.8','4','5.6','8','11','16'];
+  const VEL = [['1/8',1/8],['1/15',1/15],['1/30',1/30],['1/45',1/45],['1/60',1/60],['1/125',1/125],['1/250',1/250],['1/500',1/500]];
+  const ISO = [100,200,400,800,1600,3200,6400];
+  const $ = id => document.getElementById(id);
+  const ruido = $('ruido'), cx = ruido.getContext('2d');
+  function desenharRuido(){ const d = cx.createImageData(200,130); for (let k=0;k<d.data.length;k+=4){ const v=Math.random()*255; d.data[k]=d.data[k+1]=d.data[k+2]=v; d.data[k+3]=255; } cx.putImageData(d,0,0); }
+  function atualizar(){
+    const a = +$('r-ab').value, v = +$('r-vel').value, s = +$('r-iso').value;
+    const N = parseFloat(AB[a]), t = VEL[v][1], iso = ISO[s];
+    // diferença em paradas em relação à referência (f/2.8, 1/60, ISO 1600)
+    const ev = Math.log2((2.8*2.8)/(N*N)) + Math.log2(t/(1/60)) + Math.log2(iso/1600);
+    const evR = Math.round(ev*10)/10;
+    $('v-ab').textContent = 'f/' + AB[a]; $('v-vel').textContent = VEL[v][0] + ' s'; $('v-iso').textContent = iso;
+    $('hud-cfg').textContent = `f/${AB[a]} · ${VEL[v][0]} · ISO ${iso}`;
+    $('hud-ev').textContent = (evR > 0 ? '+' : '') + evR.toFixed(1).replace('.', ',') + ' EV';
+    const brilho = Math.pow(2, Math.max(-3, Math.min(3, ev)));
+    $('cena').style.filter = `brightness(${brilho})`;
+    // fundo desfocado: quanto menor o número f, menor a profundidade de campo
+    $('cena-fundo').style.filter = `blur(${Math.max(0, (16 / N) - 1.2).toFixed(1)}px)`;
+    // pessoa em movimento: borrão quando a velocidade é mais lenta que 1/60
+    const borrao = t > 1/60 ? Math.log2(t*60) * 4 : 0;
+    $('cena-pessoa').style.filter = borrao ? `blur(${borrao/2}px) drop-shadow(${borrao}px 0 0 rgba(10,31,68,.45))` : 'none';
+    ruido.style.opacity = Math.max(0, (Math.log2(iso/100) - 1) * 0.045).toFixed(2);
+    const msg = [];
+    if (ev > 0.7) msg.push('Foto clara demais: feche o diafragma, use velocidade maior ou ISO menor.');
+    else if (ev < -0.7) msg.push('Foto escura: abra o diafragma, use velocidade mais lenta ou suba o ISO.');
+    if (t > 1/60) msg.push('Velocidade lenta: quem se move sai borrado (e há risco de tremer sem tripé).');
+    if (iso >= 3200) msg.push('ISO alto: imagem com mais ruído.');
+    const v_ = $('veredito');
+    v_.className = 'veredito ' + (msg.length ? 'mal' : 'ok');
+    v_.textContent = msg.length ? msg.join(' ') : 'Exposição equilibrada! Fundo suave, pessoa nítida e pouco ruído.';
+  }
+  ['r-ab','r-vel','r-iso'].forEach(id => $(id).addEventListener('input', atualizar));
+  $('bt-clique').onclick = () => { const c = $('cena'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); desenharRuido(); };
+  desenharRuido(); atualizar();
+})();
+
+/* ---------- Jogo da linha do tempo (fatos do Capítulo 1) ---------- */
+(function(){
+  const FATOS = [[1861,'Surge L’Osservatore Romano'],[1931,'Pio XI inaugura a Rádio Vaticano'],[1963,'Concílio promulga o Inter Mirifica'],[1971,'Instrução Communio et Progressio'],[2014,'Diretório de Comunicação da CNBB'],[2023,'Rumo a uma presença plena']];
+  const slots = document.getElementById('lt-slots'), cartas = document.getElementById('lt-cartas'), msg = document.getElementById('lt-msg');
+  let prox = 0, erros = 0;
+  function novo(){
+    prox = 0; erros = 0; msg.className = 'veredito'; msg.textContent = 'Comece pelo fato mais antigo.';
+    slots.innerHTML = FATOS.map((_, k) => `<div class="lt-slot">${k + 1}º</div>`).join('');
+    cartas.innerHTML = '';
+    [...FATOS].sort(() => Math.random() - .5).forEach(([ano, txt]) => {
+      const b = document.createElement('button'); b.className = 'lt-carta'; b.textContent = txt;
+      b.onclick = () => {
+        if (ano === FATOS[prox][0]) {
+          slots.children[prox].className = 'lt-slot cheio'; slots.children[prox].innerHTML = `<b>${ano}</b>${txt}`;
+          b.remove(); prox++;
+          if (prox === FATOS.length) { msg.className = 'veredito ok'; msg.textContent = erros ? `Concluído com ${erros} erro(s). Releia a linha do tempo da página 9 e tente de novo!` : 'Perfeito! Você domina a história da comunicação na Igreja. 🎉'; }
+        } else { erros++; b.classList.remove('erro'); void b.offsetWidth; b.classList.add('erro'); msg.className = 'veredito mal'; msg.textContent = 'Ainda não — há um fato mais antigo.'; }
+      };
+      cartas.appendChild(b);
+    });
+  }
+  document.getElementById('lt-novo').onclick = novo; novo();
+})();
+</script>
+<script>
+{ // Baixar o PDF: dentro do visualizador de artefatos usa a capacidade "downloads"; fora dele, o link comum
+  let dl = null;
+  if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('a[href$="manual-do-comunicador.pdf"]');
+    if (!a || !dl) return;
+    e.preventDefault();
+    const rot = a.querySelector('span') || a, antes = rot.innerHTML;
+    rot.textContent = 'Preparando PDF…';
+    try {
+      const blob = await (await fetch('manual-do-comunicador.pdf')).blob();
+      await dl.save({ filename: 'manual-do-comunicador.pdf', data: blob });
+    } catch (err) { if (err && err.code !== 'declined') alertaPdf(); }
+    finally { rot.innerHTML = antes; }
+  });
+  function alertaPdf(){ const m=document.createElement('div'); m.textContent='Não foi possível baixar aqui. Abra o site em um navegador para salvar o PDF.'; m.style.cssText='position:fixed;left:16px;right:16px;bottom:110px;z-index:99;background:#0A1F44;color:#fff;padding:14px 16px;border-radius:14px;font:15px Inter,sans-serif;text-align:center'; document.body.appendChild(m); setTimeout(()=>m.remove(),4000); }
+}
+</script>
+</body>
+</html>

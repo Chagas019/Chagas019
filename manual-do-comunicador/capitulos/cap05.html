@@ -1,0 +1,189 @@
+<!-- ============================ PARTE II ============================ -->
+<section class="page parte" data-titulo="Parte II">
+  <div class="parte-num">II</div>
+  <div class="parte-conteudo">
+    <p class="rotulo claro">Parte II</p>
+    <h2>A linguagem<br>da imagem</h2>
+    <p class="parte-desc">A fotografia é a forma mais frequente de comunicação da PASCOM. Esta parte ensina do zero — luz, exposição, foco — até o uso avançado do celular Android e do iPhone e a fotografia litúrgica, com respeito ao mistério celebrado.</p>
+    <ol class="parte-lista">
+      <li><b>05</b> Fundamentos da fotografia</li>
+      <li><b>06</b> Fotografia com Android</li>
+      <li><b>07</b> Fotografia com iPhone</li>
+      <li><b>08</b> Iluminação, composição e fotografia litúrgica</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 5 ============================ -->
+<section class="page abertura" id="cap05" data-titulo="Capítulo 5">
+  <div class="ab-num">05</div>
+  <div class="ab-conteudo">
+    <p class="rotulo claro">Parte II · Capítulo 5</p>
+    <h2>Fundamentos da fotografia</h2>
+    <p class="ab-citacao">“A lâmpada do corpo é o olho.”<br><span>Mateus 6,22</span></p>
+    <div class="ab-objetivos">
+      <p class="box-tit">Ao final deste capítulo você será capaz de</p>
+      <ul>
+        <li>explicar como a luz forma a imagem em uma câmera ou celular;</li>
+        <li>dominar o triângulo de exposição: abertura, velocidade e ISO;</li>
+        <li>ler um histograma e ajustar o balanço de branco;</li>
+        <li>controlar foco, profundidade de campo e distância focal;</li>
+        <li>escolher o formato de arquivo adequado (JPEG, HEIF ou RAW).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fluxo" data-titulo="Cap. 5 · Fundamentos da fotografia">
+  <p class="rotulo">5.1 · Introdução</p>
+  <h2 class="titulo-sec">Fotografar é escrever com luz</h2>
+  <p>A palavra <i>fotografia</i> vem do grego: <i>phos</i>, luz, e <i>graphein</i>, escrever. Toda câmera — de um celular simples a um equipamento profissional — faz a mesma coisa: deixa a luz entrar por uma abertura, durante um tempo, até um material sensível. Entender esse processo é o que separa quem “tira fotos” de quem <b>faz fotografias</b>.</p>
+  <p>Este capítulo é a base técnica de toda a Parte II. Os conceitos valem para qualquer equipamento. Nos capítulos 6 e 7, eles serão aplicados ao Android e ao iPhone.</p>
+
+  <p class="rotulo">5.2 · Fundamentação técnica</p>
+  <h3 class="sub">Como a câmera forma a imagem</h3>
+  <p>A luz refletida pela cena atravessa a <b>lente</b>, que a concentra. O <b>diafragma</b> controla o tamanho da abertura por onde ela passa. O <b>obturador</b> (mecânico, nas câmeras, ou eletrônico, nos celulares) controla por quanto tempo o sensor recebe luz. O <b>sensor</b>, formado por milhões de pontos sensíveis (pixels), transforma a luz em sinal elétrico. O processador converte esse sinal em um arquivo de imagem — e, nos celulares, ainda aplica processamentos automáticos, como redução de ruído e HDR.</p>
+  <svg class="diagrama" viewBox="0 0 700 170" role="img" aria-label="Caminho da luz na câmera">
+    <defs><linearGradient id="d5l" x1="0" x2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs>
+    <g font-family="Inter, sans-serif" text-anchor="middle" font-size="13">
+      <circle cx="60" cy="80" r="34" fill="#FFE7A3"/><text x="60" y="85" font-weight="800" fill="#0A1F44">Cena</text>
+      <path d="M100 80 H600" stroke="url(#d5l)" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <ellipse cx="200" cy="80" rx="16" ry="52" fill="#C9D7F2" stroke="#0A1F44" stroke-width="3"/><text x="200" y="158" font-weight="800" fill="#0A1F44">Lente</text>
+      <g transform="translate(300 80)"><circle r="46" fill="none" stroke="#0A1F44" stroke-width="10"/><circle r="18" fill="#fff" stroke="#FF6A00" stroke-width="3"/></g><text x="300" y="158" font-weight="800" fill="#0A1F44">Diafragma</text><text x="300" y="20" fill="#5B6A86">abertura (f/)</text>
+      <rect x="390" y="30" width="18" height="100" rx="3" fill="#0A1F44"/><text x="400" y="158" font-weight="800" fill="#0A1F44">Obturador</text><text x="400" y="20" fill="#5B6A86">tempo</text>
+      <rect x="490" y="35" width="70" height="90" rx="6" fill="#12306B"/><g fill="#5B7CFA"><rect x="498" y="43" width="12" height="12"/><rect x="514" y="43" width="12" height="12"/><rect x="530" y="43" width="12" height="12"/><rect x="498" y="59" width="12" height="12"/><rect x="514" y="59" width="12" height="12"/><rect x="530" y="59" width="12" height="12"/></g><text x="525" y="158" font-weight="800" fill="#0A1F44">Sensor</text><text x="525" y="20" fill="#5B6A86">ISO</text>
+      <rect x="610" y="50" width="70" height="60" rx="10" fill="url(#d5l)"/><text x="645" y="85" font-weight="800" fill="#fff">Arquivo</text>
+    </g>
+  </svg>
+  <p class="legenda">Diagrama 5.1 — O caminho da luz até o arquivo digital.</p>
+
+  <p class="rotulo">5.3 · Explicações detalhadas</p>
+  <h3 class="sub">O triângulo de exposição</h3>
+  <p><b>Exposição</b> é a quantidade de luz que forma a imagem. Uma foto “clara demais” está superexposta; “escura demais”, subexposta. Três controles definem a exposição, e cada um tem um efeito colateral criativo. A unidade comum entre eles é o <b>ponto</b> (ou <i>stop</i>): subir um ponto dobra a luz; descer um ponto a reduz pela metade.</p>
+  <svg class="diagrama" viewBox="0 0 700 300" role="img" aria-label="Triângulo de exposição">
+    <defs><linearGradient id="d5t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs>
+    <g font-family="Inter, sans-serif" text-anchor="middle">
+      <path d="M350 20 L620 270 L80 270 Z" fill="#E8EEF9" stroke="#0A1F44" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="350" cy="175" r="52" fill="url(#d5t)"/><text x="350" y="172" font-size="14" font-weight="900" fill="#fff">EXPOSIÇÃO</text><text x="350" y="190" font-size="11" fill="#fff">quantidade de luz</text>
+      <rect x="270" y="0" width="160" height="56" rx="14" fill="#0A1F44"/><text x="350" y="24" font-size="15" font-weight="800" fill="#FFB13B">ABERTURA</text><text x="350" y="44" font-size="11.5" fill="#fff">profundidade de campo</text>
+      <rect x="20" y="248" width="170" height="52" rx="14" fill="#12306B"/><text x="105" y="270" font-size="15" font-weight="800" fill="#FFB13B">VELOCIDADE</text><text x="105" y="289" font-size="11.5" fill="#fff">congela ou borra</text>
+      <rect x="510" y="248" width="170" height="52" rx="14" fill="#2D5BA8"/><text x="595" y="270" font-size="15" font-weight="800" fill="#fff">ISO</text><text x="595" y="289" font-size="11.5" fill="#fff">ruído (granulado)</text>
+    </g>
+  </svg>
+  <p class="legenda">Diagrama 5.2 — Cada vértice controla a luz e produz um efeito visual próprio.</p>
+
+  <h4 class="sub">1. Abertura (f/)</h4>
+  <p>É o tamanho do “buraco” por onde a luz entra, indicado pelo número f. <b>Atenção: o número é inverso ao tamanho.</b> f/1.8 é uma abertura grande (muita luz); f/16 é pequena (pouca luz). A sequência de pontos inteiros é f/1.4 – 2 – 2.8 – 4 – 5.6 – 8 – 11 – 16: cada passo reduz a luz pela metade. A abertura também controla a <b>profundidade de campo</b>, isto é, a faixa da imagem que fica nítida: aberturas grandes desfocam o fundo; aberturas pequenas deixam tudo em foco.</p>
+  <div class="box box-info">
+    <p class="box-tit">E no celular?</p>
+    <p>A maioria das lentes de celular tem abertura fixa. O fundo desfocado do “modo Retrato” é criado por software, que estima a distância de cada ponto da cena. Alguns modelos oferecem abertura variável, mas são exceção.</p>
+  </div>
+  <h4 class="sub">2. Velocidade do obturador</h4>
+  <p>É o tempo em que o sensor fica exposto, medido em frações de segundo. A sequência 1/1000 – 1/500 – 1/250 – 1/125 – 1/60 – 1/30 – 1/15 também anda de ponto em ponto. Velocidades rápidas <b>congelam</b> o movimento; lentas registram mais luz, mas <b>borram</b> quem se move e aumentam o risco de tremer a imagem.</p>
+  <table class="tabela">
+    <thead><tr><th>Velocidade</th><th>Uso típico na paróquia</th></tr></thead>
+    <tbody>
+      <tr><td><b>1/500 ou mais</b></td><td>Crianças correndo, jogos da gincana, gotas de água no batismo.</td></tr>
+      <tr><td><b>1/250 – 1/125</b></td><td>Procissão, pessoas caminhando, entrada da celebração.</td></tr>
+      <tr><td><b>1/60 – 1/125</b></td><td>Pessoas paradas em ambiente interno, homilia, leitura. Sob luz artificial no Brasil (rede de 60 Hz), 1/60 ou 1/120 ajudam a evitar faixas e oscilação de luz.</td></tr>
+      <tr><td><b>1/30 ou menos</b></td><td>Só com apoio firme ou tripé: arquitetura da igreja vazia, presépio, vitral.</td></tr>
+    </tbody>
+  </table>
+  <p class="legenda">Tabela 5.1 — Velocidades de referência. Ajuste conforme a luz disponível e o estabilizador do equipamento.</p>
+  <h4 class="sub">3. ISO</h4>
+  <p>É a amplificação do sinal do sensor. ISO 100 é baixa sensibilidade (imagem limpa, exige muita luz); ISO 1600, 3200 ou mais clareiam ambientes escuros, mas trazem <b>ruído</b>: granulado e perda de detalhes. Cada vez que o ISO dobra (100 → 200 → 400…), a imagem ganha um ponto de luz.</p>
+  <div class="box box-pratica">
+    <p class="box-tit">Na prática: equilibrando o triângulo</p>
+    <p>Imagine uma foto correta em f/2.8, 1/60 s e ISO 1600. Para congelar uma criança correndo, você sobe a velocidade para 1/250 (dois pontos a menos de luz). Para compensar, precisa ganhar dois pontos: abrir o diafragma dois pontos (f/1.4) ou subir o ISO para 6400. Fotografar bem é escolher, a cada cena, qual efeito colateral aceitar.</p>
+  </div>
+
+  <h3 class="sub">Fotometria e compensação de exposição</h3>
+  <p>A câmera mede a luz da cena e decide a exposição tentando deixar tudo num “cinza médio”. Por isso ela erra em cenas muito claras (toalha branca do altar, vestes brancas, céu) — que saem acinzentadas — e em cenas escuras, que saem claras demais. A <b>compensação de exposição</b> (o ícone ±, ou o “sol” do iPhone) corrige isso: <b>+</b> para cenas claras, <b>−</b> para cenas escuras ou para preservar detalhes em vitrais iluminados.</p>
+
+  <h3 class="sub">O histograma</h3>
+  <p>O histograma é um gráfico que mostra a distribuição dos tons: à esquerda, as sombras; à direita, as altas luzes. Ele é mais confiável que a tela do celular, que muda com o brilho e o ambiente.</p>
+  <svg class="diagrama" viewBox="0 0 700 150" role="img" aria-label="Três histogramas">
+    <g font-family="Inter, sans-serif" text-anchor="middle" font-size="12.5">
+      <g transform="translate(20 10)"><rect width="200" height="100" rx="10" fill="#F1F4FA"/><path d="M10 95 C20 20 40 10 60 40 S100 90 190 95 Z" fill="#0A1F44"/><text x="100" y="128" font-weight="800" fill="#0A1F44">Subexposta</text><text x="100" y="144" fill="#5B6A86">tons acumulados à esquerda</text></g>
+      <g transform="translate(250 10)"><rect width="200" height="100" rx="10" fill="#F1F4FA"/><path d="M10 95 C40 80 60 20 100 25 S160 80 190 95 Z" fill="#FF6A00"/><text x="100" y="128" font-weight="800" fill="#0A1F44">Equilibrada</text><text x="100" y="144" fill="#5B6A86">tons distribuídos</text></g>
+      <g transform="translate(480 10)"><rect width="200" height="100" rx="10" fill="#F1F4FA"/><path d="M10 95 C90 90 120 60 150 30 S180 10 190 5 L190 95 Z" fill="#2D5BA8"/><text x="100" y="128" font-weight="800" fill="#0A1F44">Superexposta</text><text x="100" y="144" fill="#5B6A86">“estourada” à direita</text></g>
+    </g>
+  </svg>
+  <p class="legenda">Diagrama 5.3 — Leitura básica do histograma. Uma cena escura de propósito (vigília à luz de velas) terá histograma à esquerda — e isso pode estar correto.</p>
+
+  <h3 class="sub">Balanço de branco</h3>
+  <p>Cada fonte de luz tem uma cor, medida em kelvins (K): a chama de vela é bem quente (alaranjada), lâmpadas incandescentes ficam em torno de 2.700–3.200 K, a luz do dia ao meio-dia em torno de 5.500 K, e o céu nublado ou a sombra são mais frios (azulados). O <b>balanço de branco</b> diz à câmera qual é o “branco” da cena. Em igrejas, é comum a luz mista: janelas frias e lâmpadas quentes ao mesmo tempo. Nesses casos, priorize a cor da pele das pessoas e das vestes brancas.</p>
+
+  <h3 class="sub">Foco, distância focal e enquadramento</h3>
+  <p>O <b>foco</b> define o plano nítido. Em pessoas, foque nos olhos. A <b>distância focal</b> determina o ângulo de visão: grande-angular (no celular, a lente 0,5×) mostra mais espaço e distorce bordas; a lente principal (1×) é a mais versátil e geralmente a de melhor qualidade; teleobjetivas (2×, 3×, 5×) aproximam e “achatam” a perspectiva, ótimas para retratos discretos de longe. O <b>zoom digital</b> (além da lente óptica) apenas recorta a imagem e perde qualidade.</p>
+
+  <h3 class="sub">Formatos de arquivo</h3>
+  <table class="tabela">
+    <thead><tr><th>Formato</th><th>Vantagens</th><th>Limites</th></tr></thead>
+    <tbody>
+      <tr><td><b>JPEG</b></td><td>Universal, leve, pronto para publicar.</td><td>Compressão com perdas; pouca margem de edição.</td></tr>
+      <tr><td><b>HEIF/HEIC</b></td><td>Qualidade semelhante ao JPEG ocupando menos espaço.</td><td>Alguns computadores e sistemas antigos não abrem.</td></tr>
+      <tr><td><b>RAW (DNG)</b></td><td>Guarda os dados do sensor: máxima margem para corrigir exposição e cor.</td><td>Arquivos grandes; exige edição antes de publicar.</td></tr>
+    </tbody>
+  </table>
+  <p class="legenda">Tabela 5.2 — Use RAW em momentos importantes e de luz difícil; JPEG ou HEIF no dia a dia.</p>
+
+  <p class="rotulo">5.4 · Exemplos da rotina de uma paróquia</p>
+  <div class="caso"><span class="caso-n">A</span><div><h4>A noiva acinzentada</h4><p>Nas fotos do casamento, o vestido branco saiu cinza. A câmera tentou “equilibrar” tanta área clara. Com compensação de +0,7 a +1, o vestido voltou a ser branco, sem estourar os detalhes do bordado.</p></div></div>
+  <div class="caso"><span class="caso-n">B</span><div><h4>A procissão borrada</h4><p>À noite, as fotos da procissão saíam tremidas. O agente passou a usar velocidade mínima de 1/125, aceitou ISO mais alto e se apoiou em postes e muretas. As fotos ficaram com algum ruído, mas nítidas — e ruído se trata na edição; borrão, não.</p></div></div>
+  <div class="caso"><span class="caso-n">C</span><div><h4>O vitral sem cor</h4><p>Ao fotografar o vitral, a câmera clareava a igreja escura e o vitral virava uma mancha branca. Tocando no vitral para medir a luz e reduzindo a exposição, as cores apareceram.</p></div></div>
+
+  <p class="rotulo">5.5 · Aplicações práticas</p>
+  <h3 class="sub">Tutorial: os três testes do triângulo</h3>
+  <ol class="tutorial">
+    <li><b>Teste da abertura.</b> No modo manual (ou no modo Retrato), fotografe um objeto próximo com o fundo distante. Compare a menor e a maior abertura disponíveis.</li>
+    <li><b>Teste da velocidade.</b> Peça que alguém caminhe na sua frente. Fotografe a 1/30, 1/125 e 1/500 e observe o movimento.</li>
+    <li><b>Teste do ISO.</b> Na igreja com pouca luz, fotografe a mesma cena com ISO 100, 800 e 3200 (ajustando a velocidade). Amplie as fotos e compare o ruído.</li>
+    <li><b>Anote tudo.</b> Monte uma tabela com a configuração e o resultado. É o seu primeiro “manual pessoal” de exposição.</li>
+  </ol>
+
+  <p class="rotulo">5.6 · Erros comuns</p>
+  <div class="erros">
+    <div class="erro"><span>✕</span><div><h4>Confiar só na tela</h4><p>O brilho da tela engana. Use o histograma e confira as fotos ampliadas.</p></div></div>
+    <div class="erro"><span>✕</span><div><h4>Zoom digital em excesso</h4><p>Aproximar além da lente óptica apenas recorta e degrada a imagem. Aproxime-se com os pés, quando possível.</p></div></div>
+    <div class="erro"><span>✕</span><div><h4>Lente suja</h4><p>Gordura de dedo causa névoa e halos em volta das luzes. Limpe com um pano de microfibra antes de cada celebração.</p></div></div>
+    <div class="erro"><span>✕</span><div><h4>Velocidade lenta em pessoas</h4><p>Abaixo de 1/60, qualquer gesto pode borrar. Prefira mais ISO a perder a nitidez.</p></div></div>
+  </div>
+
+  <p class="rotulo">5.7 · Dicas profissionais</p>
+  <div class="grade-2">
+    <div class="box box-dica"><p class="box-tit">Exponha para as altas luzes</p><p>É mais fácil recuperar sombras do que áreas estouradas. Em cenas de alto contraste, reduza a exposição até preservar os brancos importantes.</p></div>
+    <div class="box box-dica"><p class="box-tit">Respiração e apoio</p><p>Cotovelos junto ao corpo, solte o ar e dispare suavemente. Apoie-se em colunas e bancos.</p></div>
+    <div class="box box-dica"><p class="box-tit">Fotografe em sequência</p><p>Em momentos únicos, faça três ou quatro fotos seguidas: uma delas terá olhos abertos e nitidez.</p></div>
+    <div class="box box-dica"><p class="box-tit">Conheça seu limite de ISO</p><p>Descubra até qual ISO seu aparelho entrega imagens aceitáveis e trate esse valor como o teto da equipe.</p></div>
+  </div>
+
+  <p class="rotulo">5.8 · Exercícios de aprendizagem</p>
+  <div class="nivel"><span class="tag basico">Básico</span><ol>
+    <li>Ordene da maior para a menor abertura: f/8, f/1.8, f/4, f/16.</li>
+    <li>Qual velocidade você usaria para congelar uma criança correndo? E para fotografar a igreja vazia com tripé?</li></ol></div>
+  <div class="nivel"><span class="tag inter">Intermediário</span><ol start="3">
+    <li>Faça os três testes do tutorial 5.5 e monte sua tabela de resultados.</li>
+    <li>Fotografe a toalha do altar sem compensação e com +1. Compare os histogramas.</li></ol></div>
+  <div class="nivel"><span class="tag avanc">Avançado</span><ol start="5">
+    <li>A partir de f/2.8 · 1/60 · ISO 1600, calcule duas combinações equivalentes para fotografar a 1/250.</li>
+    <li>Use o simulador do Laboratório no site do manual e registre as configurações em que a foto fica equilibrada.</li></ol></div>
+
+  <p class="rotulo">5.9 · Resumo do capítulo</p>
+  <div class="resumo">
+    <div><b>1</b><p>A câmera controla a luz com abertura (quanto), velocidade (por quanto tempo) e ISO (amplificação).</p></div>
+    <div><b>2</b><p>Cada ponto dobra ou divide a luz; ajustar um controle exige compensar outro.</p></div>
+    <div><b>3</b><p>Abertura muda a profundidade de campo; velocidade, o movimento; ISO, o ruído.</p></div>
+    <div><b>4</b><p>Histograma, compensação de exposição e balanço de branco garantem imagens fiéis.</p></div>
+    <div><b>5</b><p>Use lentes ópticas em vez de zoom digital e RAW em momentos importantes.</p></div>
+  </div>
+
+  <p class="rotulo">5.10 · Referências e fontes confiáveis</p>
+  <ul class="refs">
+    <li>APPLE. <i>Manual do Usuário do iPhone</i> — seções sobre a Câmera. support.apple.com.</li>
+    <li>SAMSUNG; GOOGLE. Páginas de suporte da câmera dos aparelhos Galaxy e Pixel. samsung.com/br/support; support.google.com.</li>
+    <li>LANGFORD, Michael; FOX, Anna; SMITH, Richard Sawdon. <i>Fotografia básica de Langford</i>. Porto Alegre: Bookman.</li>
+    <li>FREEMAN, Michael. <i>O olho do fotógrafo</i>. Porto Alegre: Bookman.</li>
+  </ul>
+  <div class="proximo est"><span>Próximo capítulo</span><b>06 · Fotografia com Android</b></div>
+</section>

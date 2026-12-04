@@ -1,0 +1,224 @@
+/* MANUAL DO COMUNICADOR — tema retrô 8-bit
+   Papel creme com padrão binário, tinta azul profundo, sombras sólidas deslocadas,
+   painéis amarelos com faixa de blocos, títulos em fonte pixel e texto monoespaçado. */
+:root{
+  --tinta:#0A1F44; --papel:#FFF6DC; --papel2:#FFEFC2; --amarelo-px:#FFD45A; --laranja:#FF6A00; --vermelho-px:#E5484D;
+  --serif:"Pixelify Sans","DejaVu Sans Mono",monospace;
+  --sans:"IBM Plex Mono","DejaVu Sans Mono",monospace;
+  --px:"Silkscreen","Pixelify Sans",monospace;
+  --borda:.6mm solid var(--tinta);
+  --sombra:1.6mm 1.6mm 0 var(--tinta);
+  --sombra-l:1.6mm 1.6mm 0 var(--laranja);
+  --grad:var(--laranja);
+}
+body{font-family:var(--sans);color:var(--tinta)}
+.page{background:var(--papel) var(--spr-binario) repeat;background-size:auto}
+.grad{background:none!important;color:var(--laranja)!important;-webkit-text-fill-color:currentColor}
+
+/* ---------- HUD (topo) e barra de XP (rodapé) ---------- */
+.miolo::before,.miolo::after{display:none}
+.miolo .corpo{top:19mm;bottom:19mm;left:17mm;right:17mm}
+.hud{position:absolute;top:6mm;left:12mm;right:12mm;height:8mm;display:flex;align-items:center;gap:6mm;padding:0 4mm;
+  background:var(--tinta);color:#fff;font-family:var(--px);font-size:8pt;letter-spacing:.06em;box-shadow:1.2mm 1.2mm 0 var(--laranja)}
+.hud .vidas{width:18mm;height:4.3mm;background:var(--spr-vidas) no-repeat left center/contain;flex:none}
+.hud span{white-space:nowrap}
+.hud b{color:var(--amarelo-px);font-weight:400}
+.hud .titulo{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;color:#C9D7F2;font-size:7pt}
+.rodape{left:12mm;right:12mm;bottom:6mm;border:0;padding:0;gap:4mm;font-family:var(--px);font-size:6.5pt;letter-spacing:.08em;color:var(--tinta)}
+.rodape span{white-space:nowrap}
+.rodape .xp{flex:1;height:3.6mm;border:var(--borda);background:#fff;position:relative}
+.rodape .xp i{position:absolute;left:0;top:0;bottom:0;background:var(--laranja)}
+.rodape .xp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 2.2mm,#fff 2.2mm 2.8mm)}
+.rodape b{background:var(--amarelo-px);color:var(--tinta);border:var(--borda);border-radius:0;min-width:10mm;height:7mm;font-family:var(--px);font-size:9pt;font-weight:400;box-shadow:1mm 1mm 0 var(--tinta)}
+
+/* ---------- tipografia ---------- */
+.rotulo{display:inline-block;font-family:var(--px);font-weight:400;font-size:7.5pt;letter-spacing:.06em;color:#fff;background:var(--tinta);padding:1mm 2.6mm;box-shadow:1mm 1mm 0 var(--laranja)}
+.rotulo::before{content:"► ";color:var(--amarelo-px)}
+.rotulo.claro{color:var(--tinta);background:#fff;box-shadow:1mm 1mm 0 var(--tinta);border:var(--borda)}
+.rotulo.claro::before{color:var(--laranja)}
+.corpo > .rotulo{margin-top:6mm;margin-bottom:3mm}
+.titulo-sec{font-family:var(--serif);font-weight:700;font-size:22pt;line-height:1.05;color:var(--tinta);letter-spacing:0;text-shadow:.8mm .8mm 0 var(--amarelo-px)}
+.sub,h3.sub,h4.sub{font-family:var(--serif);font-weight:600;color:var(--tinta)}
+h3.sub{font-size:14pt}
+h3.sub::before,h4.sub::before{content:"";display:inline-block;width:2.6mm;height:2.6mm;background:var(--laranja);margin-right:2mm;vertical-align:.4mm;box-shadow:.6mm .6mm 0 var(--tinta)}
+.lead{font-family:var(--sans);font-size:10.4pt;font-weight:600;color:var(--tinta);background:var(--papel2);border-left:1.6mm solid var(--laranja);padding:2.6mm 3.5mm}
+.corpo > p:not([class]),.texto p,.texto li{font-size:9.1pt;line-height:1.6}
+.corpo .lista li{font-size:9pt}
+.colunas-2{column-gap:7mm}
+.colunas-2 h4.int{font-family:var(--serif);font-weight:600;font-size:11pt}
+.capitular::first-letter{font-family:var(--serif);font-weight:700;color:#fff;background:var(--laranja);padding:1mm 1.6mm;margin:.6mm 2mm 0 0;font-size:24pt;line-height:.9;box-shadow:.8mm .8mm 0 var(--tinta)}
+code{font-family:var(--sans);background:var(--amarelo-px);border-radius:0;border:.3mm solid var(--tinta)}
+.legenda,.pequeno{font-size:7.4pt;color:#3B4A66}
+.lacuna{color:var(--vermelho-px)}
+
+/* ---------- caixas ---------- */
+.box{border-radius:0;border:var(--borda)!important;box-shadow:var(--sombra);font-size:8.6pt;padding:3.6mm 4.2mm;margin-right:1.6mm}
+.box-tit{font-family:var(--px);font-weight:400!important;font-size:7.5pt!important;letter-spacing:.06em}
+.box-info{background:#E3ECFF}
+.box-info .box-tit{color:var(--tinta)}
+.box-info .box-tit::before{content:"i ";background:var(--tinta);color:#fff;padding:0 1.2mm;margin-right:1mm}
+.box-dica{background:var(--amarelo-px)}
+.box-dica .box-tit{color:var(--tinta)}
+.box-dica .box-tit::before{content:"★ ";color:var(--laranja)}
+.box-alerta{background:#FFE0D3}
+.box-alerta .box-tit{color:#B3261E}
+.box-alerta .box-tit::before{content:"! ";background:var(--vermelho-px);color:#fff;padding:0 1.2mm;margin-right:1mm}
+.box-pratica{background:#fff}
+.box-pratica .box-tit{color:var(--laranja)}
+.box-pratica .box-tit::before{content:"▶ "}
+.box.mini{font-size:8pt}
+.legenda-boxes{gap:4mm}
+
+/* ---------- cartões e grades ---------- */
+.mini-card{border-radius:0;border:var(--borda);box-shadow:1.2mm 1.2mm 0 var(--tinta);background:#fff;font-size:8.3pt}
+.mini-card b{font-family:var(--serif);font-weight:600;font-size:10pt}
+.mini-card.lar{background:var(--amarelo-px)}
+.mini-card.esc{background:var(--tinta)}
+.mini-card.esc b{color:var(--amarelo-px)}
+.grade-2,.grade-3{gap:4.5mm}
+.passo .n,.caso-n,.resumo b{border-radius:0;background:var(--laranja);color:#fff;font-family:var(--px);font-weight:400;border:var(--borda);box-shadow:.9mm .9mm 0 var(--tinta)}
+.passo h4,.caso h4,.erro h4{font-family:var(--serif);font-weight:600}
+.passo p,.caso p{font-size:8.8pt}
+.caso-n{font-size:13pt}
+.resumo b{background:var(--amarelo-px);color:var(--tinta);font-size:10pt}
+.resumo div{border-bottom:.4mm dashed var(--tinta)}
+.resumo p{font-size:9pt}
+.destaque-data{border-radius:0;border:var(--borda);box-shadow:var(--sombra-l)}
+.destaque-data b{background:none;color:var(--amarelo-px);-webkit-text-fill-color:currentColor;font-family:var(--serif)}
+
+/* ---------- tabelas ---------- */
+.tabela{border:var(--borda);box-shadow:var(--sombra);font-size:8.2pt;width:calc(100% - 1.6mm)}
+.tabela th{font-family:var(--px);font-weight:400;font-size:7pt;letter-spacing:.04em;background:var(--tinta)}
+.tabela td{border-bottom:.3mm solid var(--tinta)}
+.tabela tbody tr:nth-child(even) td{background:var(--papel2)}
+.tabela tbody tr:nth-child(odd) td{background:#fff}
+
+/* ---------- tutorial, erros, exercícios ---------- */
+.tutorial li{font-size:9pt}
+.tutorial li::before{border-radius:0;background:var(--tinta);color:var(--amarelo-px);font-family:var(--px);font-weight:400;font-size:8.5pt;box-shadow:.8mm .8mm 0 var(--laranja)}
+.tutorial li::after{width:0;border-left:.6mm dashed var(--tinta);background:none}
+.erros{gap:4.5mm}
+.erro{border-radius:0;background:#fff;border:var(--borda);box-shadow:1.2mm 1.2mm 0 var(--vermelho-px)}
+.erro span{border-radius:0;background:var(--vermelho-px);font-family:var(--px);font-weight:400}
+.erro p{font-size:8.2pt}
+.nivel ol{font-size:9pt}
+.tag{border-radius:0;font-family:var(--px);font-weight:400;font-size:7pt;letter-spacing:.04em;border:var(--borda);box-shadow:.8mm .8mm 0 var(--tinta)}
+.tag.basico{background:#2D5BA8} .tag.inter{background:var(--tinta)} .tag.avanc{background:var(--laranja)}
+.tag::before{content:"LV "}
+.ad{border-radius:0;border:var(--borda);font-size:8.4pt}
+.ad b{font-family:var(--px);font-weight:400}
+.ad.antes{background:#ECE7DA;color:#4A5161}
+.ad.depois{box-shadow:var(--sombra-l)}
+.ad.depois strong{font-family:var(--serif)}
+.antes-depois{margin-right:1.6mm}
+
+/* ---------- checklists, referências, QR ---------- */
+.chk li{font-size:9pt;border-bottom:.3mm dashed #B9AF95}
+.chk li::before{border-radius:0;border:.5mm solid var(--tinta);background:#fff;box-shadow:.6mm .6mm 0 var(--laranja)}
+.chk-tit{font-family:var(--px);font-weight:400;color:var(--laranja)}
+.refs li{font-size:8.2pt;border-bottom:.3mm dashed #B9AF95}
+.refs li::before{border-radius:0;background:var(--laranja);box-shadow:.4mm .4mm 0 var(--tinta)}
+.qr{font-family:var(--px);font-weight:400;font-size:6.8pt}
+.qr img{border-radius:0;border:var(--borda);box-shadow:1.2mm 1.2mm 0 var(--tinta)}
+.qr small{font-family:var(--sans);font-size:6.6pt}
+
+/* ---------- próximo capítulo ---------- */
+.proximo{border-radius:0;background:var(--amarelo-px) var(--spr-faixa) no-repeat left bottom/100% 4mm;color:var(--tinta);border:var(--borda);box-shadow:var(--sombra);padding:4mm 5mm 7mm 22mm;margin-right:1.6mm}
+.proximo::before{content:"";position:absolute;left:5mm;top:50%;transform:translateY(-62%);width:12mm;height:12mm;background:var(--spr-nave) no-repeat center/contain}
+.proximo span{font-family:var(--px);font-weight:400;font-size:7pt}
+.proximo span::after{content:" ▶▶"}
+.proximo b{font-family:var(--serif);font-weight:700;font-size:13pt}
+
+/* ---------- expediente e sumário ---------- */
+.expediente h4{font-family:var(--px);font-weight:400;font-size:7pt;color:var(--laranja)}
+.expediente p{font-size:8.8pt}
+.sumario{font-size:8.8pt}
+.sum-pre span{font-family:var(--serif);font-weight:600;font-size:10pt}
+.sum-pre i,.sum-cap i{border-bottom:.5mm dotted var(--tinta)}
+.sum-pre b,.sum-cap b{font-family:var(--px);font-weight:400}
+.sum-cap{padding:1mm 0 1mm 4mm}
+.sum-cap::before{border-radius:0;border:.4mm solid var(--tinta);width:2.4mm;height:2.4mm}
+.sum-cap.ok::before{background:var(--laranja);border:.4mm solid var(--tinta)}
+.sum-parte{border-radius:0;font-family:var(--serif);font-weight:600;font-size:10.5pt;letter-spacing:0;box-shadow:1.2mm 1.2mm 0 var(--laranja);margin:3.6mm 1.2mm 1mm 0}
+.sum-parte em{font-family:var(--px);font-weight:400;color:var(--amarelo-px);font-size:7pt}
+.nota-sum{font-size:7.6pt}
+.assinatura{font-family:var(--serif)}
+
+/* ---------- abertura de parte ---------- */
+.parte{background:var(--tinta);color:#fff}
+.parte::before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;opacity:1;background:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.55) 1px,transparent 1.4px) 0 0/9mm 9mm,
+  radial-gradient(circle at 1px 1px,rgba(255,212,90,.5) 1px,transparent 1.4px) 4mm 5mm/17mm 13mm}
+.parte::after{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:16mm;border-radius:0;background:var(--spr-faixa) no-repeat center/100% 100%}
+.parte-num{right:auto;left:16mm;top:16mm;font-family:var(--serif);font-weight:700;font-size:150pt;color:var(--amarelo-px);text-shadow:3mm 3mm 0 var(--laranja)}
+.parte-num::after{content:"";position:absolute;left:calc(100% + 14mm);top:16mm;width:44mm;height:44mm;background:var(--spr-nave) no-repeat center/contain}
+.parte-conteudo{left:14mm;right:14mm;bottom:28mm;background:var(--papel);color:var(--tinta);border:.8mm solid #000;box-shadow:2.4mm 2.4mm 0 var(--laranja);padding:8mm 9mm}
+.parte .rotulo.claro{background:var(--tinta);color:#fff}
+.parte h2{font-family:var(--serif);font-weight:700;font-size:38pt;color:var(--tinta);text-shadow:1mm 1mm 0 var(--amarelo-px);margin-bottom:5mm}
+.parte-desc{font-size:9.6pt;opacity:1;margin-bottom:6mm}
+.parte-lista{border-top:var(--borda)}
+.parte-lista li{border-bottom:.3mm dashed var(--tinta);font-size:10pt;padding:2.4mm 0}
+.parte-lista b{font-family:var(--px);font-weight:400;color:var(--laranja)}
+
+/* ---------- abertura de capítulo ---------- */
+.abertura{background:var(--papel) var(--spr-binario) repeat}
+.abertura .ab-conteudo{top:12mm;left:14mm;right:14mm;bottom:12mm;display:flex;flex-direction:column;gap:7mm}
+.ab-cartao{position:relative;background:var(--amarelo-px) var(--spr-faixa) no-repeat left bottom/100% 9mm;border:.8mm solid var(--tinta);box-shadow:2.4mm 2.4mm 0 var(--tinta);padding:9mm 9mm 16mm;overflow:hidden;min-height:120mm;display:flex;flex-direction:column;justify-content:flex-end}
+.ab-cartao .ab-num{position:absolute;top:-6mm;right:4mm;font-family:var(--serif);font-weight:700;font-size:150pt;line-height:1;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:rgba(10,31,68,.13);-webkit-text-fill-color:currentColor}
+.ab-cartao .ab-sprite{position:absolute;top:10mm;left:9mm;width:16mm;height:16mm;background:no-repeat center/contain}
+.abertura .rotulo.claro{align-self:flex-start;background:var(--tinta);color:#fff;border:0;box-shadow:1mm 1mm 0 var(--laranja)}
+.abertura h2{font-family:var(--serif);font-weight:700;color:var(--tinta);font-size:34pt;line-height:1.02;margin:4mm 0 6mm;text-shadow:1mm 1mm 0 #fff}
+.ab-conteudo h2.longo{font-size:27pt}
+.ab-citacao{color:var(--tinta);font-family:var(--sans);font-style:italic;font-size:11pt;border-left:1.6mm solid var(--laranja);margin:0}
+.ab-citacao span{font-family:var(--px);font-weight:400;color:var(--laranja);font-size:7pt;letter-spacing:.06em}
+.ab-objetivos{border-radius:0;border:var(--borda);border-top:var(--borda);box-shadow:var(--sombra);background:#fff;padding:5mm 6mm}
+.ab-objetivos .box-tit::before{content:"◆ MISSÃO · ";color:var(--laranja)}
+.ab-objetivos ul{font-size:9pt;line-height:1.55;list-style:none;padding-left:0}
+.ab-objetivos li{padding-left:6mm;position:relative}
+.ab-objetivos li::before{content:"";position:absolute;left:0;top:1.6mm;width:2.4mm;height:2.4mm;background:var(--laranja);box-shadow:.5mm .5mm 0 var(--tinta)}
+.ab-xp{margin-top:auto;display:flex;align-items:center;gap:4mm;font-family:var(--px);font-size:7.5pt;color:var(--tinta)}
+.ab-xp .seg{flex:1;display:grid;grid-template-columns:repeat(17,1fr);gap:.8mm;border:var(--borda);padding:.9mm;background:#fff;box-shadow:1mm 1mm 0 var(--tinta)}
+.ab-xp .seg i{height:4mm;background:#E7DFC8}
+.ab-xp .seg i.ok{background:var(--laranja)}
+.ab-xp .seg i.atual{background:var(--tinta)}
+.ab-xp b{font-weight:400;background:var(--tinta);color:var(--amarelo-px);padding:1mm 2mm}
+
+/* ---------- capa e contracapa ---------- */
+.capa,.contracapa{background:var(--papel) var(--spr-binario) repeat;color:var(--tinta)}
+.capa .hud{top:12mm;left:14mm;right:14mm;height:10mm;font-size:9pt}
+.capa .hud .vidas{width:22mm;height:5.3mm}
+.capa-centro{top:40mm;left:14mm;right:14mm}
+.capa-kicker{display:inline-block;font-family:var(--px);font-weight:400;font-size:8pt;line-height:1.5;color:#fff;background:var(--laranja);padding:2mm 3mm;border:var(--borda);box-shadow:1.2mm 1.2mm 0 var(--tinta);letter-spacing:.04em}
+.capa-titulo{font-family:var(--serif);font-weight:700;font-size:66pt;line-height:.92;color:var(--tinta);text-shadow:2mm 2mm 0 var(--amarelo-px),3.6mm 3.6mm 0 var(--laranja);letter-spacing:0;margin-top:2mm}
+.capa-titulo span{font-size:.5em;font-style:normal;font-weight:600;background:none;color:var(--laranja);-webkit-text-fill-color:currentColor;text-shadow:1mm 1mm 0 var(--tinta)}
+.capa-slogan{display:inline-block;margin-top:9mm;font-family:var(--serif);font-style:normal;font-weight:600;font-size:20pt;background:var(--tinta);color:var(--amarelo-px);-webkit-text-fill-color:currentColor;padding:2mm 5mm;box-shadow:1.6mm 1.6mm 0 var(--laranja)}
+.capa-palco{position:absolute;left:14mm;right:14mm;top:146mm;height:96mm;background:var(--amarelo-px) var(--spr-faixa) no-repeat left bottom/100% 12mm;border:.8mm solid var(--tinta);box-shadow:2.4mm 2.4mm 0 var(--tinta);overflow:hidden}
+.capa-palco i{position:absolute;background:no-repeat center/contain}
+.capa-palco .nave{left:76mm;top:14mm;width:30mm;height:30mm;background-image:var(--spr-nave)}
+.capa-palco .camera{left:12mm;top:34mm;width:34mm;height:28mm;background-image:var(--spr-camera)}
+.capa-palco .mic{right:16mm;top:30mm;width:20mm;height:30mm;background-image:var(--spr-mic)}
+.capa-palco .cruz{left:56mm;top:22mm;width:11mm;height:17mm;background-image:var(--spr-cruz)}
+.capa-palco .balao{right:50mm;top:12mm;width:18mm;height:16mm;background-image:var(--spr-balao)}
+.capa-palco .tiro{left:90.6mm;width:1.6mm;height:4mm;background:var(--laranja)}
+.capa-palco .start{position:absolute;left:0;right:0;bottom:16mm;text-align:center;font-family:var(--px);font-size:10pt;color:var(--tinta);letter-spacing:.08em}
+.capa-rodape{left:14mm;right:14mm;bottom:14mm;border-top:var(--borda);padding-top:4mm}
+.capa-sub{font-family:var(--serif);font-weight:600;font-size:13pt}
+.capa-partes{font-family:var(--px);font-size:7pt;opacity:1;letter-spacing:.04em}
+.capa-raios,.capa-ilustra{display:none}
+.contracapa{background:var(--tinta);color:#fff}
+.contracapa::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.5) 1px,transparent 1.4px) 0 0/9mm 9mm,
+  radial-gradient(circle at 1px 1px,rgba(255,212,90,.5) 1px,transparent 1.4px) 4mm 5mm/17mm 13mm}
+.contracapa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16mm;background:var(--spr-faixa) no-repeat center/100% 100%}
+.cc-conteudo{top:22mm;left:14mm;right:14mm;background:var(--papel);color:var(--tinta);border:.8mm solid #000;box-shadow:2.4mm 2.4mm 0 var(--laranja);padding:9mm;z-index:1}
+.contracapa h2{font-family:var(--serif);font-weight:700;font-size:36pt;text-shadow:1mm 1mm 0 var(--amarelo-px);margin-bottom:6mm}
+.cc-texto{font-size:9.8pt;opacity:1}
+.cc-partes{font-family:var(--serif);font-weight:500;font-size:11pt;margin-bottom:8mm}
+.cc-partes li{border-bottom:.3mm dashed var(--tinta)}
+.cc-partes li::before{content:"■ ";color:var(--laranja)}
+.cc-lema{font-family:var(--serif);font-size:16pt}
+.cc-lema span{background:none;color:var(--laranja);-webkit-text-fill-color:currentColor}
+.cc-rodape{left:14mm;right:14mm;bottom:24mm;border-top:.6mm solid #fff;z-index:1}
+.cc-rodape b{font-family:var(--serif);font-style:normal;background:none;color:var(--amarelo-px);-webkit-text-fill-color:currentColor}
+.cc-rodape span{font-family:var(--px);font-size:7pt}
+.cc-nave{position:absolute;right:20mm;bottom:44mm;width:28mm;height:28mm;background:var(--spr-nave) no-repeat center/contain;z-index:1}
