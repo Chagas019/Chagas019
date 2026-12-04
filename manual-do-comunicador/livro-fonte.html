@@ -6,40 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="livro.css">
+<link rel="stylesheet" href="sprites.css">
+<link rel="stylesheet" href="tema-retro.css">
 </head>
 <body>
 
 <!-- ============================ CAPA ============================ -->
 <section class="page capa" data-titulo="Capa">
-  <div class="capa-raios"></div>
-  <div class="capa-topo">
-    <span class="selo">PASCOM · Brasil</span>
-    <span class="edicao">1ª edição · 2026</span>
-  </div>
+  <header class="hud"><i class="vidas"></i><span>PASCOM <b>BRASIL</b></span><span class="titulo">GUIA NACIONAL</span><span>NÍVEL <b>01</b></span><span>ED. <b>2026</b></span></header>
   <div class="capa-centro">
     <p class="capa-kicker">Guia Nacional de Comunicação, Fotografia,<br>Audiovisual e Evangelização Digital</p>
     <h1 class="capa-titulo">MANUAL<br><span>DO</span> COMUNICADOR</h1>
     <p class="capa-slogan">Comunicar é servir.</p>
   </div>
-  <svg class="capa-ilustra" viewBox="0 0 600 360" aria-hidden="true">
-    <defs>
-      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient>
-    </defs>
-    <!-- ondas de transmissão -->
-    <g fill="none" stroke="url(#gl)" stroke-linecap="round">
-      <path d="M300 250 m-70 0 a70 70 0 0 1 140 0" stroke-width="6" opacity=".95"/>
-      <path d="M300 250 m-120 0 a120 120 0 0 1 240 0" stroke-width="5" opacity=".7"/>
-      <path d="M300 250 m-170 0 a170 170 0 0 1 340 0" stroke-width="4" opacity=".45"/>
-      <path d="M300 250 m-220 0 a220 220 0 0 1 440 0" stroke-width="3" opacity=".25"/>
-    </g>
-    <!-- cruz/lente -->
-    <circle cx="300" cy="250" r="44" fill="#0A1F44" stroke="#fff" stroke-width="4"/>
-    <circle cx="300" cy="250" r="26" fill="none" stroke="url(#gl)" stroke-width="6"/>
-    <rect x="296" y="212" width="8" height="76" rx="3" fill="#fff"/>
-    <rect x="276" y="236" width="48" height="8" rx="3" fill="#fff"/>
-  </svg>
+  <div class="capa-palco" aria-hidden="true">
+    <i class="nave"></i><i class="tiro" style="top:6mm"></i><i class="tiro" style="top:0"></i>
+    <i class="camera"></i><i class="cruz"></i><i class="balao"></i><i class="mic"></i>
+    <p class="start">▶ PRESSIONE START PARA SERVIR</p>
+  </div>
   <div class="capa-rodape">
     <p class="capa-sub">Guia Nacional para Agentes da PASCOM</p>
     <p class="capa-partes">Missão · Imagem · Vídeo · Digital · Organização</p>
@@ -194,10 +180,8 @@
   </div>
 </section>
 
-<!-- ============================ 1.1 / 1.2 ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Introdução">
-  <div class="corpo">
-    <p class="rotulo">1.1 · Introdução</p>
+<section class="fluxo" data-titulo="Cap. 1 · História da comunicação na Igreja">
+<p class="rotulo">1.1 · Introdução</p>
     <h2 class="titulo-sec">Uma Igreja que nasce do anúncio</h2>
     <div class="colunas-2 texto">
       <p class="capitular">A comunicação não é um departamento que a Igreja criou recentemente para acompanhar a moda das redes sociais. Ela está no centro da sua identidade. O cristianismo nasce de uma notícia — o Evangelho, a “boa-nova” — e se espalha porque pessoas a contam a outras pessoas.</p>
@@ -216,13 +200,7 @@
       <p class="box-tit">Para guardar</p>
       <p>A fé vem da escuta (cf. Rm 10,17). Por isso, comunicar não é um acessório da evangelização: é a forma pela qual a mensagem chega às pessoas. O comunicador católico serve a essa escuta.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ LINHA DO TEMPO ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Linha do tempo">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">Dois mil anos em uma linha</h2>
     <p class="lead">Cada época teve o seu “meio novo”. Em todas, a Igreja precisou aprender uma nova linguagem sem mudar o conteúdo do anúncio.</p>
     <svg class="diagrama" viewBox="0 0 700 560" role="img" aria-label="Linha do tempo da comunicação na Igreja">
@@ -240,13 +218,7 @@
       </g>
     </svg>
     <p class="legenda">Diagrama 1.1 — Marcos da comunicação na história da Igreja. Os pontos em laranja indicam mudanças de “meio” que transformaram a forma de evangelizar.</p>
-  </div>
-</section>
-
-<!-- ============================ ANTIGUIDADE A IMPRENSA ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Das origens à imprensa">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">Das cartas aos livros impressos</h2>
     <div class="colunas-2 texto">
       <h4 class="int">As primeiras comunidades</h4>
@@ -262,13 +234,7 @@
       <p class="box-tit">Na prática: o que isso ensina ao agente da PASCOM</p>
       <p>O vitral medieval e o card de hoje para o Instagram têm a mesma função: <b>comunicar com a imagem a quem não vai ler um texto longo</b>. A pergunta de um artista do século XIII e a de um designer da PASCOM é a mesma: que imagem resume esta mensagem?</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ ERA MODERNA ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Jornal, cinema e rádio">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">Jornal, cinema, rádio e televisão</h2>
     <div class="colunas-2 texto">
       <p>No século XIX, a imprensa periódica se torna o grande meio de formação da opinião pública. Em 1º de julho de 1861 surge <i>L’Osservatore Romano</i>, jornal que até hoje divulga a atividade do Papa e da Santa Sé.</p>
@@ -287,13 +253,7 @@
       </tbody>
     </table>
     <p class="legenda">Tabela 1.1 — Cada meio trouxe uma nova linguagem — e uma nova responsabilidade.</p>
-  </div>
-</section>
-
-<!-- ============================ VATICANO II ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Concílio Vaticano II">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">O Concílio e a comunicação social</h2>
     <div class="destaque-data"><b>4 de dezembro de 1963</b><span>Paulo VI promulga o decreto <i>Inter Mirifica</i>, do Concílio Vaticano II.</span></div>
     <div class="colunas-2 texto">
@@ -311,13 +271,7 @@
       <figure class="qr"><img src="qr/communio-et-progressio.svg" alt="QR Code para a instrução Communio et Progressio"><figcaption>Communio et Progressio<br><small>texto oficial · vatican.va (inglês)</small></figcaption></figure>
       <div class="box box-dica"><p class="box-tit">Dica profissional</p><p>Planeje a pauta do Dia Mundial com antecedência: a mensagem do Papa costuma ser divulgada em 24 de janeiro, memória de São Francisco de Sales. Há tempo para estudá-la com a equipe antes da celebração.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ============================ ERA DIGITAL ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Era digital">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">Da “aldeia global” ao ambiente digital</h2>
     <div class="colunas-2 texto">
       <p>Em 1990, na encíclica <i>Redemptoris Missio</i>, São João Paulo II escreveu que “o primeiro areópago dos tempos modernos é o mundo das comunicações” (n. 37). A imagem lembra o discurso de Paulo no Areópago de Atenas (At 17): anunciar o Evangelho no lugar onde as ideias da sociedade são debatidas.</p>
@@ -337,13 +291,7 @@
       </g>
     </svg>
     <p class="legenda">Diagrama 1.2 — O movimento proposto por <i>Rumo a uma presença plena</i>: da presença à proximidade.</p>
-  </div>
-</section>
-
-<!-- ============================ BRASIL ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Brasil e PASCOM">
-  <div class="corpo">
-    <p class="rotulo">1.3 · Explicação detalhada</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
     <h2 class="titulo-sec">A comunicação da Igreja no Brasil</h2>
     <div class="colunas-2 texto">
       <p>A Conferência Nacional dos Bispos do Brasil (CNBB) foi fundada em 14 de outubro de 1952. Ao longo das décadas, a comunicação ganhou espaço nas suas assembleias, planos e publicações.</p>
@@ -360,13 +308,7 @@
       </g>
     </svg>
     <p class="legenda">Diagrama 1.3 — A PASCOM paroquial está ligada a uma rede mais ampla de comunicação eclesial. A organização concreta varia de diocese para diocese.</p>
-  </div>
-</section>
-
-<!-- ============================ EXEMPLOS ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Exemplos">
-  <div class="corpo">
-    <p class="rotulo">1.4 · Exemplos da rotina de uma paróquia</p>
+<p class="rotulo">1.4 · Exemplos da rotina de uma paróquia</p>
     <h2 class="titulo-sec">A história acontece na sua comunidade</h2>
     <p class="lead">Três situações comuns na vida paroquial — e o que a história da comunicação na Igreja ensina sobre cada uma.</p>
     <div class="caso">
@@ -388,13 +330,7 @@
       <p class="box-tit">Atenção</p>
       <p>Ao digitalizar fotos antigas de famílias, peça autorização para publicá-las. Guardar no arquivo da paróquia é diferente de divulgar nas redes. O tema de direitos de imagem será tratado no Capítulo 15.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ APLICAÇÕES PRÁTICAS ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Aplicações práticas">
-  <div class="corpo">
-    <p class="rotulo">1.5 · Aplicações práticas</p>
+<p class="rotulo">1.5 · Aplicações práticas</p>
     <h2 class="titulo-sec">Tutorial: a linha do tempo da sua paróquia</h2>
     <p class="lead">Uma atividade para a equipe da PASCOM que une estudo da história, pesquisa, fotografia e produção de conteúdo.</p>
     <ol class="tutorial">
@@ -416,13 +352,7 @@
         </tbody></table></div>
       <div class="box box-dica"><p class="box-tit">Dica profissional</p><p>Dê nomes padronizados aos arquivos desde o início: <code>AAAA-MM-DD_evento_01.jpg</code>. Em poucos anos a equipe terá milhares de fotos, e um bom nome vale mais que qualquer aplicativo de busca.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ============================ ERROS E DICAS ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Erros e dicas">
-  <div class="corpo">
-    <p class="rotulo">1.6 · Erros comuns</p>
+<p class="rotulo">1.6 · Erros comuns</p>
     <h2 class="titulo-sec">O que evitar</h2>
     <div class="erros">
       <div class="erro"><span>✕</span><div><h4>Achar que a comunicação “começou com a internet”</h4><p>Leva a equipe a correr atrás de tendências sem critério. A Igreja tem séculos de experiência e um ensino consolidado sobre o tema.</p></div></div>
@@ -437,13 +367,7 @@
       <div class="box box-dica"><p class="box-tit">Conte a história com rostos</p><p>Uma entrevista de dois minutos com a primeira catequista da comunidade comunica mais do que um texto com dez datas.</p></div>
       <div class="box box-dica"><p class="box-tit">Pense em gerações</p><p>Os meios mudam a cada década. Documente processos e guarde arquivos em formatos abertos (JPG, PDF, MP4) para que a próxima equipe consiga usá-los.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ============================ EXERCÍCIOS ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Exercícios">
-  <div class="corpo">
-    <p class="rotulo">1.8 · Exercícios de aprendizagem</p>
+<p class="rotulo">1.8 · Exercícios de aprendizagem</p>
     <h2 class="titulo-sec">Hora de praticar</h2>
     <div class="exercicios">
       <div class="nivel"><span class="tag basico">Básico</span>
@@ -471,13 +395,7 @@
       </div>
       <p class="pequeno">Reescreva um aviso real da sua paróquia aplicando o mesmo princípio: título, informação essencial, ação clara.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================ RESUMO ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Resumo">
-  <div class="corpo">
-    <p class="rotulo">1.9 · Resumo do capítulo</p>
+<p class="rotulo">1.9 · Resumo do capítulo</p>
     <h2 class="titulo-sec">O essencial em uma página</h2>
     <div class="resumo">
       <div><b>1</b><p>A Igreja comunica desde a origem: nasce do anúncio do Evangelho e do mandato de Cristo (Mc 16,15).</p></div>
@@ -492,14 +410,8 @@
       <p class="box-tit">Para rezar com a equipe</p>
       <p>Leiam juntos Romanos 10,14-17. Depois, cada pessoa completa a frase: “Na minha comunidade, alguém só vai ouvir falar de Jesus se…”. Encerrem com um Pai-Nosso pelas pessoas que serão alcançadas pelo trabalho da PASCOM.</p>
     </div>
-    <div class="proximo"><span>Próximo capítulo</span><b>02 · Identidade e missão da PASCOM</b></div>
-  </div>
-</section>
-
-<!-- ============================ REFERÊNCIAS ============================ -->
-<section class="page miolo" data-titulo="Cap. 1 · Referências">
-  <div class="corpo">
-    <p class="rotulo">1.10 · Referências e fontes confiáveis</p>
+    <div class="proximo est"><span>Próximo capítulo</span><b>02 · Identidade e missão da PASCOM</b></div>
+<p class="rotulo">1.10 · Referências e fontes confiáveis</p>
     <h2 class="titulo-sec">Referências do capítulo</h2>
     <ul class="refs">
       <li>BÍBLIA SAGRADA. Tradução oficial da CNBB. Brasília: Edições CNBB.</li>
@@ -524,7 +436,6 @@
       <figure class="qr"><img src="qr/cnbb.svg" alt="QR Code para o site da CNBB"><figcaption>CNBB<br><small>cnbb.org.br</small></figcaption></figure>
     </div>
     <p class="pequeno">Os endereços dos QR Codes estão listados no arquivo <code>ferramentas/links.json</code>. Antes de imprimir, confira se continuam ativos.</p>
-  </div>
 </section>
 
 <!--INCLUIR capitulos/cap02.html-->
@@ -547,7 +458,6 @@
 
 <!-- ============================ CONTRACAPA ============================ -->
 <section class="page contracapa" data-titulo="Contracapa">
-  <div class="capa-raios"></div>
   <div class="cc-conteudo">
     <h2>MANUAL<br>DO COMUNICADOR</h2>
     <p class="cc-texto">Um itinerário nacional de formação para agentes da Pastoral da Comunicação. Da história da Igreja às redes sociais; da primeira foto com o celular à organização de uma equipe — com fundamentação, técnica, exemplos reais, exercícios e fontes confiáveis.</p>
@@ -560,6 +470,7 @@
     </ul>
     <p class="cc-lema">A tecnologia é uma ferramenta.<br>A comunicação é um serviço.<br><span>A evangelização é a missão.</span></p>
   </div>
+  <i class="cc-nave" aria-hidden="true"></i>
   <div class="cc-rodape"><b>Comunicar é servir.</b><span>Guia Nacional para Agentes da PASCOM</span></div>
 </section>
 

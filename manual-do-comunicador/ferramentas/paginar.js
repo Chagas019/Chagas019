@@ -31,12 +31,38 @@ function paginar() {
     f.remove();
   });
   const pags = [...document.querySelectorAll('.page')];
+  const total = pags.length;
+  const nivel = (t) => { const m = /Cap\. (\d+)/.exec(t || ''); return m ? m[1].padStart(2, '0') : (/Bibliografia/.test(t) ? 'FIM' : '00'); };
   pags.forEach((p, i) => {
     if (!p.classList.contains('miolo') || p.querySelector('.rodape')) return;
+    const t = p.dataset.titulo || '';
+    const hud = document.createElement('header');
+    hud.className = 'hud';
+    hud.innerHTML = `<i class="vidas"></i><span>NÍVEL <b>${nivel(t)}</b></span><span class="titulo">${t.replace(/^Cap\. \d+ · /, '')}</span><span>PÁG <b>${String(i + 1).padStart(3, '0')}</b></span>`;
+    p.appendChild(hud);
     const ft = document.createElement('footer');
     ft.className = 'rodape';
-    ft.innerHTML = `<span>MANUAL DO COMUNICADOR · ${p.dataset.titulo || ''}</span><b>${i + 1}</b>`;
+    ft.innerHTML = `<span>MANUAL DO COMUNICADOR</span><div class="xp"><i style="width:${((i + 1) / total * 100).toFixed(1)}%"></i></div><b>${i + 1}</b>`;
     p.appendChild(ft);
+  });
+  // Abertura de capítulo: cartão amarelo + barra de progresso dos 17 níveis
+  const SPR = ['cruz', 'balao', 'mic', 'coracao', 'camera', 'camera', 'camera', 'camera', 'mic', 'mic', 'camera', 'balao', 'balao', 'balao', 'cruz', 'coracao', 'nave'];
+  document.querySelectorAll('.abertura').forEach((ab) => {
+    const c = ab.querySelector('.ab-conteudo');
+    if (!c || c.querySelector('.ab-cartao')) return;
+    const n = parseInt((ab.id || '').replace('cap', ''), 10) || 0;
+    const obj = c.querySelector('.ab-objetivos');
+    const cart = document.createElement('div');
+    cart.className = 'ab-cartao';
+    const spr = document.createElement('i');
+    spr.className = 'ab-sprite';
+    spr.style.backgroundImage = `var(--spr-${SPR[n - 1] || 'nave'})`;
+    cart.append(ab.querySelector('.ab-num'), spr, ...[...c.children].filter((x) => x !== obj));
+    c.prepend(cart);
+    const xp = document.createElement('div');
+    xp.className = 'ab-xp';
+    xp.innerHTML = `<span>PROGRESSO</span><div class="seg">${Array.from({ length: 17 }, (_, k) => `<i class="${k + 1 < n ? 'ok' : k + 1 === n ? 'atual' : ''}"></i>`).join('')}</div><b>${String(n).padStart(2, '0')}/17</b>`;
+    c.append(xp);
   });
   document.querySelectorAll('[data-sum]').forEach((el) => {
     const alvo = document.querySelector(el.dataset.sum);
