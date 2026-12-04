@@ -141,6 +141,56 @@
   .pil-g{display:grid;place-items:center;border:2px solid #0A1F44;border-radius:999px;height:60px;font:italic 800 17px var(--sans);color:#0A1F44;text-decoration:none;cursor:pointer}
   .pil-g.branca{background:#fff}.pil-g.clara{background:#FFE7A3}
   @media (min-width:760px){.capa-app{min-height:330px}.lente{right:0}}
+
+  /* ===== Tela inicial (referência: onboarding + outdoor) ===== */
+  .painel{background:#1E2230;border-radius:32px;padding:22px 20px 24px;color:#fff;position:relative;overflow:hidden;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100% 100%,33.3% 100%;background-color:#1E2230}
+  .painel-topo{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-bottom:26px}
+  .quad{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#FFB13B,#FF4D1A);display:grid;place-items:center}
+  .painel-tit{font:700 30px var(--sans);margin:14px 0 8px;letter-spacing:-.01em}
+  .painel-txt{margin:0;color:#A9B1C4;font-size:14px;line-height:1.5;max-width:420px}
+  .painel-txt b{color:#fff;font-weight:600}
+  .vitrine{display:flex;gap:16px;overflow-x:auto;margin:24px -20px -4px;padding:6px 20px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vitrine::-webkit-scrollbar{display:none}
+  .tela-mini{flex:0 0 210px;height:420px;border-radius:34px;background:#fff;border:7px solid #0d0f15;box-shadow:0 0 0 2px #3a3f4e,0 24px 40px -18px #000;position:relative;overflow:hidden;color:#0A1F44;padding:30px 16px 16px;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s}
+  .tela-mini:hover{transform:translateY(-6px) rotate(-1deg)}
+  .tela-mini::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#0d0f15}
+  .tela-mini.laranja{background:linear-gradient(160deg,#FFB13B,#FF6A00 50%,#FF4D1A);align-items:center;justify-content:center}
+  .tm-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:42px;line-height:.82;color:#fff;text-align:center;margin-bottom:120px}
+  .tm-masc{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);width:200px}
+  .tm-pular{align-self:flex-end;font-size:10px;color:#8A96AE}
+  .tm-blob{width:100%;margin:6px 0 10px;overflow:visible}
+  .tela-mini h3{font:800 17px/1.15 var(--sans);margin:0 0 4px}
+  .tela-mini p{margin:0;font-size:11px;color:#5B6A86}
+  .tm-rod{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+  .prog{display:flex;align-items:center;gap:5px;font-size:9px}
+  .prog i{width:40px;height:3px;background:#E1E6F0;border-radius:3px;overflow:hidden}
+  .prog em{display:block;height:100%;background:#0A1F44}
+  .seta-p{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-weight:800}
+  .outdoor{margin-top:16px;border-radius:32px;background:linear-gradient(135deg,#FFB13B,#FF6A00 45%,#FF4D1A);padding:26px 20px 22px;position:relative;overflow:hidden;min-height:400px;color:#fff;transform:perspective(900px) rotateX(4deg) rotateZ(-2deg);box-shadow:0 30px 50px -28px rgba(10,31,68,.6)}
+  .out-marca{font-family:"Barlow Condensed",var(--sans);font-weight:900;font-size:clamp(58px,17vw,120px);line-height:.8;letter-spacing:-.02em}
+  .out-slogan{font:italic 700 20px var(--sans);margin:12px 0 0}
+  .out-m1,.out-m2{position:absolute;width:190px;bottom:-60px}
+  .out-m1{right:-30px;transform:rotate(-10deg)} .out-m2{left:-40px;width:150px;bottom:-56px;transform:rotate(12deg)}
+  .aviso{position:relative;z-index:2;margin:22px 0 0 auto;max-width:330px;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#0A1F44;animation:pinga 4s ease-in-out infinite}
+  @keyframes pinga{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .aviso-ic{width:36px;height:36px;border-radius:10px;flex:none;background:linear-gradient(135deg,#FFB13B,#FF4D1A);color:#fff;display:grid;place-items:center;font-weight:900}
+  .aviso b{display:block;font-size:13px}.aviso small{font-size:11px;color:#3B4A66;line-height:1.3;display:block}
+  .aviso em{font-style:normal;font-size:10px;color:#8A96AE;align-self:flex-start}
+  .selos{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;align-items:flex-end;margin-top:20px}
+  .selo-b{display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 16px;text-decoration:none;font:700 18px var(--sans);cursor:pointer;min-width:200px}
+  .selo-b span{text-align:left;line-height:1.05}.selo-b small{display:block;font-size:10px;font-weight:500;opacity:.85}
+  .sec-h{font:800 22px var(--sans);color:#0A1F44;margin:28px 0 12px}
+  .partes-l{display:grid;gap:12px}
+  .pl{display:flex;gap:14px;align-items:center;background:#fff;border-radius:24px;padding:12px 14px 12px 12px;box-shadow:0 14px 30px -22px rgba(10,31,68,.5);cursor:pointer;border:1px solid #EEF1F6;transition:transform .25s}
+  .pl:hover{transform:translateX(4px)}
+  .pl-blob{width:74px;height:74px;flex:none;position:relative;display:grid;place-items:center}
+  .pl-blob svg{position:absolute;inset:0;width:100%;height:100%}
+  .pl-blob b{position:relative;font-family:"Barlow Condensed",var(--sans);font-style:italic;font-weight:900;font-size:28px;color:#fff}
+  .pl h3{margin:0 0 2px;font:800 16px var(--sans);color:#0A1F44}
+  .pl p{margin:0 0 6px;font-size:12px;color:#5B6A86}
+  .pl .seta-p{margin-left:auto;flex:none}
+  .pl.off .seta-p{background:#E8EEF9;color:#8A96AE}
 </style>
 
 <style>
@@ -254,22 +304,45 @@
 
   <!-- 1 · INÍCIO -->
   <section class="tela" id="t1">
-    <div class="capa-app">
-      <h1 class="mega"><span class="m1">MANUAL <em>do</em></span><span class="m2">COMUNI<br>CADOR</span></h1>
-      <div class="lente" aria-hidden="true"><i class="l-anel"></i><i class="l-vidro"></i><i class="l-brilho"></i></div>
-      <p class="slogan-app">Comunicar é servir.</p>
+    <div class="painel">
+      <div class="painel-topo"><span>Início</span><span>( 01 )</span></div>
+      <span class="quad"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span>
+      <h1 class="painel-tit">Manual do Comunicador</h1>
+      <p class="painel-txt">Guia Nacional para Agentes da PASCOM. Formação em comunicação, fotografia, audiovisual e evangelização digital — <b>comunicar é servir.</b></p>
+      <div class="vitrine">
+        <article class="tela-mini laranja" onclick="ir(3,1)">
+          <div class="tm-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+          <svg class="tm-masc" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#fff"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="72" cy="78" r="10" fill="#fff"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#0A1F44"/><circle class="pupila" cx="128" cy="78" r="10" fill="#fff"/></g></svg>
+        </article>
+        <article class="tela-mini" onclick="ir(3,7)">
+          <span class="tm-pular">Novo</span>
+          <svg class="tm-blob" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="#0A1F44"/><g transform="translate(70 75) scale(.8)"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="url(#gl-home)"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></g><defs><linearGradient id="gl-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs></svg>
+          <h3>História da comunicação na Igreja</h3><p>Capítulo 1 · Parte I</p>
+          <div class="tm-rod"><span class="prog"><b>01</b><i><em style="width:6%"></em></i><b>17</b></span><span class="seta-p">→</span></div>
+        </article>
+        <article class="tela-mini" onclick="ir(4)">
+          <span class="tm-pular">Interativo</span>
+          <svg class="tm-blob" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="#0A1F44"/><g transform="translate(150 150) rotate(-12)"><rect x="-80" y="-50" width="160" height="104" rx="18" fill="url(#gl-home)"/><rect x="-50" y="-66" width="44" height="22" rx="6" fill="#FF6A00"/><circle r="38" fill="#0A1F44"/><circle r="26" fill="#1B3F86" stroke="#fff" stroke-width="5"/><circle cx="-9" cy="-9" r="7" fill="#fff" opacity=".8"/></g></svg>
+          <h3>Laboratório de fotografia</h3><p>Simulador de câmera e jogos</p>
+          <div class="tm-rod"><span class="prog"><b>02</b><i><em style="width:66%"></em></i><b>03</b></span><span class="seta-p">→</span></div>
+        </article>
+      </div>
     </div>
-    <div class="pilulas" role="tablist">
-      <button class="pil on" onclick="ir(1)">Partes do manual</button>
-      <button class="pil" onclick="ir(3,7)">Capítulo 1</button>
-      <button class="pil" onclick="ir(4)">Laboratório</button>
-      <button class="pil" onclick="ir(0)">Sumário</button>
+
+    <div class="outdoor">
+      <div class="out-marca">MANUAL<br>DO COMU<br>NICADOR</div>
+      <p class="out-slogan">Comunicar é servir!</p>
+      <svg class="out-m1" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#0A1F44"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></svg>
+      <svg class="out-m2" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 8c50 0 88 32 88 78 0 30-16 54-42 66l8 18-30-12c-8 2-16 2-24 2-50 0-88-32-88-74S50 8 100 8z" fill="#0A1F44"/><g class="olho"><ellipse cx="72" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="72" cy="78" r="10" fill="#0A1F44"/></g><g class="olho"><ellipse cx="128" cy="78" rx="22" ry="28" fill="#fff"/><circle class="pupila" cx="128" cy="78" r="10" fill="#0A1F44"/></g></svg>
+      <div class="aviso"><span class="aviso-ic">✚</span><div><b>Novo capítulo disponível</b><small>História da comunicação na Igreja já pode ser lido.</small></div><em>agora</em></div>
+      <div class="selos">
+        <a class="selo-b" href="manual-do-comunicador.pdf" download><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><small>Baixe o e-book</small>PDF completo</span></a>
+        <button class="selo-b" onclick="ir(3,1)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/></svg><span><small>Leia agora</small>Versão on-line</span></button>
+      </div>
     </div>
-    <div class="pilha" id="pilha"></div>
-    <div class="acoes-app">
-      <a class="pil-g branca" href="manual-do-comunicador.pdf" download>Baixar PDF</a>
-      <button class="pil-g clara" onclick="ir(3,7)">Ler agora</button>
-    </div>
+
+    <h2 class="sec-h">As cinco partes</h2>
+    <div class="partes-l" id="pilha"></div>
   </section>
 
   <!-- 2 · PARTES -->
@@ -374,7 +447,7 @@ const ESTRUTURA = [
 // cor do fundo e da bola em cada aba (como no vídeo, cada item tem a sua cor)
 const TEMAS = [
   ['#DCE6FA','linear-gradient(135deg,#2D5BA8,#12306B)'],
-  ['#FFD49A','linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A)'],
+  ['#FFFFFF','linear-gradient(135deg,#FFB13B,#FF6A00 55%,#FF4D1A)'],
   ['#C9D7F2','linear-gradient(135deg,#3F6FD1,#1B3F86)'],
   ['#FFF1E2','linear-gradient(135deg,#FF8A00,#FF4D1A)'],
   ['#FFD6BF','linear-gradient(135deg,#FFB13B,#FF6A00)'],
@@ -439,22 +512,12 @@ const CARTOES = [
   ['#FFB13B','#0A1F44',['design','rede'],['Design','Redes']],
   ['#2D5BA8','#ffffff',['equipe','check'],['Equipe','Checklists']],
 ];
-document.getElementById('pilha').innerHTML = ESTRUTURA.map(([n,t,,caps],k)=>{
-  const [c,tx,ic,lb] = CARTOES[k], pub = caps.filter(x=>x[2]).length;
-  return `<article class="pc" style="--c:${c};--t:${tx}" onclick="${pub?'ir(3,7)':'ir(0)'}" tabindex="0" aria-label="Parte ${n}: ${t}">
-    <i class="junta"></i>${k?'<i class="alca"></i>':''}
-    <span class="rot-e">Parte ${n}</span><span class="rot-d">${caps.length} capítulos</span><span class="linha"></span>
-    <div class="conteudo">
-      <span class="num">${n}</span>
-      <div class="duo">
-        <figure><span class="bolinha">${ICONES[ic[0]]}</span>${lb[0]}</figure>
-        <span class="vs">+</span>
-        <figure><span class="bolinha">${ICONES[ic[1]]}${pub?'<em class="novo">Novo</em>':''}</span>${lb[1]}</figure>
-      </div>
-      <div class="st"><small>Status</small><b>${pub?'Cap. 01 no ar':'Em produção'}</b></div>
-    </div>
-    <p class="cap-t"><b>${t}</b> · ${caps.map(x=>x[0]).join(' · ')}</p>
-  </article>`;}).join('');
+document.getElementById('pilha').innerHTML = ESTRUTURA.map(([n,t,d,caps],k)=>{
+  const pub = caps.filter(x=>x[2]).length;
+  return `<article class="pl ${pub?'':'off'}" onclick="${pub?'ir(3,7)':'ir(0)'}" tabindex="0">
+    <span class="pl-blob"><svg viewBox="0 0 300 300"><path d="M150 16c34 0 48 24 72 28s56 8 64 40-14 46-8 68 28 42 12 70-50 20-70 38-34 30-70 26-46-26-70-30-56 4-66-28 12-44 6-68-26-44-10-72 48-18 68-32 36-40 72-40z" fill="${k%2?'#FF6A00':'#0A1F44'}"/></svg><b>${n}</b></span>
+    <div><h3>${t}</h3><p>${d}</p><span class="prog"><b>0${pub}</b><i><em style="width:${Math.max(6,pub/caps.length*100)}%"></em></i><b>0${caps.length}</b></span></div>
+    <span class="seta-p">→</span></article>`;}).join('');
 
 // Leitor: as páginas vêm do próprio livro.html (fonte única do PDF)
 let livro;
