@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MOBILE CAMERA LAB — Seu olhar. Sua câmera. Sem limites.</title>
+  <meta name="description" content="Laboratório interativo de fotografia mobile. Aprenda exposição, luz e composição, experimente simuladores reais e domine a câmera do seu iPhone ou Android. Comece grátis.">
+  <meta name="theme-color" content="#05060a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MOBILE CAMERA LAB — Seu olhar. Sua câmera. Sem limites.">
+  <meta property="og:description" content="Aprenda fotografia mobile com simuladores interativos, trilhas do iniciante ao avançado e conteúdo para iPhone e Android.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"MOBILE CAMERA LAB","description":"Laboratório interativo de fotografia mobile: simuladores, trilhas de aprendizagem e conteúdo para iPhone e Android.","inLanguage":"pt-BR"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="intro" aria-hidden="true"><span class="intro__flash"></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label"></span></div>
+  <div class="topbar" aria-hidden="true"><span></span></div>
+
+  <header class="nav" data-nav>
+    <a class="logo" href="#inicio" aria-label="MOBILE CAMERA LAB — início">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__txt">MOBILE <i>/</i> CAMERA LAB</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#aprenda">Trilhas</a>
+      <a href="#experimente">Experimente</a>
+      <a href="#dispositivos">iPhone &amp; Android</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__login" href="#comecar">Entrar</a>
+      <a class="btn btn--pill" href="#comecar" data-magnetic>Começar grátis</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu principal">
+      <a href="#manifesto"><small>02</small>Manifesto</a>
+      <a href="#laboratorio"><small>03</small>Laboratório</a>
+      <a href="#aprenda"><small>04</small>Trilhas</a>
+      <a href="#experimente"><small>05</small>Experimente</a>
+      <a href="#dispositivos"><small>06</small>Sua câmera</a>
+      <a href="#evolucao"><small>07</small>Evolução</a>
+      <a href="#comecar"><small>08</small>Começar</a>
+    </nav>
+  </div>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail__num">01</span>
+    <span class="rail__bar"><i></i></span>
+    <span class="rail__total">08</span>
+    <span class="rail__label">Início</span>
+  </aside>
+
+  <main id="conteudo">
+
+    <!-- 01 HERO -->
+    <section class="hero" id="inicio" data-section="01" data-label="Início">
+      <div class="hero__stage">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <h1 class="hero__title" aria-label="Seu olhar. Sua câmera. Sem limites.">
+          <span class="hl hl--1" aria-hidden="true"><span class="hl__in">Seu olhar.</span></span>
+          <span class="hl hl--2" aria-hidden="true"><span class="hl__in">Sua câmera.</span></span>
+          <span class="hl hl--3" aria-hidden="true"><span class="hl__in">Sem <em>limites.</em></span></span>
+        </h1>
+        <canvas class="hero__lens" aria-hidden="true"></canvas>
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot"></span> Laboratório de fotografia mobile</p>
+          <p class="hero__lead">Descubra o poder da fotografia mobile. Aprenda técnicas, experimente ferramentas e transforme a maneira como você enxerga o mundo.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#laboratorio" data-magnetic>Explorar a plataforma <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#experimente">Testar o simulador</a>
+          </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true"><span>Role para entrar na lente</span><i></i></div>
+        <div class="hero__veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 02 MANIFESTO -->
+    <section class="manifesto" id="manifesto" data-section="02" data-label="Manifesto">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track"><span>Luz · Sombra · Foco · Tempo · Cor · Olhar · </span><span>Luz · Sombra · Foco · Tempo · Cor · Olhar · </span></div>
+      </div>
+      <div class="manifesto__inner">
+        <p class="eyebrow">02 — Manifesto</p>
+        <h2 class="manifesto__text" data-words>Fotografia não começa na câmera. Começa no <em>olhar.</em> Na luz que atravessa a janela às cinco da tarde. No reflexo que ninguém notou. No segundo exato antes de tudo mudar. Você já carrega uma câmera poderosa no bolso. O que falta é <em>aprender a enxergar.</em></h2>
+        <div class="manifesto__sign">
+          <span class="mono">ISO 100 · 1/250 · ƒ/1.8</span>
+          <span>Escrito com luz — MOBILE CAMERA LAB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 LABORATÓRIO -->
+    <section class="lab" id="laboratorio" data-section="03" data-label="Laboratório">
+      <div class="lab__pin">
+        <div class="lab__count mono" aria-hidden="true"><b>01</b> / 06</div>
+        <div class="lab__track">
+          <header class="lab__head">
+          <p class="eyebrow">03 — Explore o laboratório</p>
+          <h2 class="h2" data-reveal>Ferramentas para <em>sentir</em> a fotografia.</h2>
+          <p class="lab__intro" data-reveal>Seis simuladores que transformam teoria em gesto. Mexa, erre, repita — a câmera responde em tempo real.</p>
+          </header>
+          <article class="tool tool--a">
+            <div class="tool__media" data-cursor="Explorar">
+              <canvas data-scene="landscape" data-seed="11" aria-label="Lago na hora azul com montanhas" role="img"></canvas>
+              <div class="tool__overlay tool__meter" aria-hidden="true"><span>-2</span><span>-1</span><span class="on">0</span><span>+1</span><span>+2</span><i></i></div>
+            </div>
+            <div class="tool__info"><span class="tool__num">01</span><h3>Simulador de exposição</h3><p>ISO, obturador e abertura conversando entre si. Veja o histograma reagir a cada ajuste.</p><a class="link" href="#experimente">Abrir simulador <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="tool tool--b">
+            <div class="tool__media tool__media--light" data-cursor="Mova a luz">
+              <canvas class="lightlab" aria-label="Esfera iluminada por uma fonte de luz que segue o ponteiro" role="img"></canvas>
+              <div class="tool__overlay tool__hint mono" aria-hidden="true">Você é a fonte de luz</div>
+            </div>
+            <div class="tool__info"><span class="tool__num">02</span><h3>Laboratório de luz</h3><p>Luz dura, luz suave, contraluz. Mova o cursor (ou o dedo) e entenda de onde vem cada sombra.</p></div>
+          </article>
+          <article class="tool tool--a">
+            <div class="tool__media" data-cursor="Explorar">
+              <canvas data-scene="city" data-seed="23" aria-label="Cidade à noite com rastros de luz" role="img"></canvas>
+              <svg class="tool__overlay tool__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+                <g class="g-thirds"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>
+                <g class="g-golden"><path d="M300 200 A185 185 0 0 0 115 15 A115 115 0 0 0 0 130 A70 70 0 0 0 70 200 A44 44 0 0 0 114 156 A27 27 0 0 0 87 129"/></g>
+                <g class="g-diag"><line x1="0" y1="200" x2="300" y2="0"/><line x1="0" y1="0" x2="160" y2="200"/></g>
+              </svg>
+            </div>
+            <div class="tool__info"><span class="tool__num">03</span><h3>Grade de composição</h3><p>Terços, espiral áurea, diagonais. Treine o olho para encontrar o ponto de força antes do clique.</p></div>
+          </article>
+          <article class="tool tool--b">
+            <div class="tool__media" data-cursor="Explorar">
+              <canvas data-scene="bokeh" data-seed="5" aria-label="Luzes desfocadas em bokeh azul" role="img"></canvas>
+              <div class="tool__overlay tool__fstop mono" aria-hidden="true">ƒ/1.4</div>
+            </div>
+            <div class="tool__info"><span class="tool__num">04</span><h3>Profundidade de campo</h3><p>Toque para escolher o foco e veja o fundo derreter em bokeh — como o modo retrato faz por dentro.</p></div>
+          </article>
+          <article class="tool tool--a">
+            <div class="tool__media" data-cursor="Explorar">
+              <canvas data-scene="astro" data-seed="41" aria-label="Via Láctea sobre montanhas" role="img"></canvas>
+              <div class="tool__overlay tool__rec mono" aria-hidden="true"><i></i> 30s · ISO 3200</div>
+            </div>
+            <div class="tool__info"><span class="tool__num">05</span><h3>Modo noturno</h3><p>Longa exposição, tripé e paciência. Fotografe estrelas com o celular sem perder o céu no ruído.</p></div>
+          </article>
+          <article class="tool tool--b">
+            <div class="tool__media tool__media--raw" data-cursor="Revelar">
+              <canvas data-scene="landscape" data-seed="77" aria-label="Paisagem passando de RAW para editada" role="img"></canvas>
+              <div class="tool__overlay tool__raw mono" aria-hidden="true"><span>RAW</span><span>EDITADA</span></div>
+            </div>
+            <div class="tool__info"><span class="tool__num">06</span><h3>Revelação RAW</h3><p>Curvas, cor e contraste em camadas. Do arquivo cru à imagem com intenção.</p><a class="link" href="#revelacao">Comparar antes e depois <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 APRENDA -->
+    <section class="paths" id="aprenda" data-section="04" data-label="Trilhas">
+      <header class="paths__head">
+        <p class="eyebrow">04 — Aprenda fotografia</p>
+        <h2 class="h2" data-reveal>Três caminhos.<br>Um <em>olhar</em> que evolui.</h2>
+      </header>
+      <ol class="paths__list">
+        <li class="path" data-scene="landscape" data-seed="3">
+          <button class="path__row" type="button" aria-expanded="false" aria-controls="path-1" data-cursor="Abrir">
+            <span class="path__num mono">N1</span>
+            <span class="path__name">Iniciante</span>
+            <span class="path__meta mono">12 aulas · 3h40</span>
+            <span class="path__icon" aria-hidden="true"></span>
+          </button>
+          <div class="path__body" id="path-1" hidden>
+            <p class="path__desc">Fundamentos do olhar. Para quem fotografa no automático e quer entender o que acontece por trás do botão.</p>
+            <ul class="path__mods">
+              <li><span class="mono">01</span>Conheça a sua câmera</li><li><span class="mono">02</span>Luz natural e horários</li><li><span class="mono">03</span>Regra dos terços na prática</li><li><span class="mono">04</span>Foco e exposição com um toque</li><li><span class="mono">05</span>Primeiras edições</li>
+            </ul>
+          </div>
+        </li>
+        <li class="path" data-scene="city" data-seed="9">
+          <button class="path__row" type="button" aria-expanded="false" aria-controls="path-2" data-cursor="Abrir">
+            <span class="path__num mono">N2</span>
+            <span class="path__name">Intermediário</span>
+            <span class="path__meta mono">18 aulas · 6h10</span>
+            <span class="path__icon" aria-hidden="true"></span>
+          </button>
+          <div class="path__body" id="path-2" hidden>
+            <p class="path__desc">Controle criativo. Saia do automático e decida cada parâmetro da imagem.</p>
+            <ul class="path__mods">
+              <li><span class="mono">01</span>Modo Pro e controles manuais</li><li><span class="mono">02</span>Triângulo de exposição</li><li><span class="mono">03</span>Fotografia noturna urbana</li><li><span class="mono">04</span>Retrato e profundidade</li><li><span class="mono">05</span>Curvas, HSL e máscaras</li>
+            </ul>
+          </div>
+        </li>
+        <li class="path" data-scene="astro" data-seed="15">
+          <button class="path__row" type="button" aria-expanded="false" aria-controls="path-3" data-cursor="Abrir">
+            <span class="path__num mono">N3</span>
+            <span class="path__name">Avançado</span>
+            <span class="path__meta mono">22 aulas · 9h30</span>
+            <span class="path__icon" aria-hidden="true"></span>
+          </button>
+          <div class="path__body" id="path-3" hidden>
+            <p class="path__desc">Linguagem autoral. Técnica a serviço de uma assinatura visual reconhecível.</p>
+            <ul class="path__mods">
+              <li><span class="mono">01</span>RAW, ProRAW e DNG</li><li><span class="mono">02</span>Longa exposição criativa</li><li><span class="mono">03</span>Astrofotografia mobile</li><li><span class="mono">04</span>Color grading cinematográfico</li><li><span class="mono">05</span>Projeto e portfólio</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <div class="paths__preview" aria-hidden="true"><canvas></canvas></div>
+    </section>
+
+    <!-- 05 EXPERIMENTE -->
+    <section class="sim" id="experimente" data-section="05" data-label="Experimente">
+      <header class="sim__head">
+        <p class="eyebrow">05 — Experimente</p>
+        <h2 class="h2" data-reveal>Assuma o <em>controle</em> da exposição.</h2>
+        <p data-reveal>Uma câmera de verdade, na sua tela. Toque na imagem para escolher o foco, ajuste os três pilares e observe o histograma.</p>
+      </header>
+
+      <div class="sim__grid">
+        <figure class="viewfinder" data-cursor="Focar">
+          <canvas class="viewfinder__canvas" aria-label="Visor do simulador: cidade à noite com poste em primeiro plano" role="img"></canvas>
+          <svg class="viewfinder__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+            <g data-grid="thirds"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>
+            <g data-grid="golden"><path d="M300 200 A185 185 0 0 0 115 15 A115 115 0 0 0 0 130 A70 70 0 0 0 70 200 A44 44 0 0 0 114 156 A27 27 0 0 0 87 129"/></g>
+          </svg>
+          <span class="viewfinder__focus" aria-hidden="true"></span>
+          <div class="viewfinder__hud mono" aria-hidden="true">
+            <span class="hud-tl"><i class="rec"></i> RAW · 12MP</span>
+            <span class="hud-tr" data-out="focus">FOCO: PRIMEIRO PLANO</span>
+            <span class="hud-bl" data-out="triad">ISO 400 · 1/30 · ƒ/2.8</span>
+            <span class="hud-br" data-out="ev">±0.0 EV</span>
+          </div>
+          <figcaption class="sr-only">Toque no poste para focar o primeiro plano, ou no fundo para focar a cidade.</figcaption>
+        </figure>
+
+        <div class="console" role="group" aria-label="Controles da câmera">
+          <div class="meter" aria-hidden="true">
+            <div class="meter__scale"><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
+            <div class="meter__ticks"></div>
+            <i class="meter__needle"></i>
+          </div>
+          <p class="console__status" aria-live="polite" data-out="status">Exposição correta.</p>
+
+          <div class="ctrl">
+            <label for="c-iso">ISO <output data-out="iso">400</output></label>
+            <input id="c-iso" type="range" min="0" max="7" step="1" value="3" data-ctrl="iso">
+          </div>
+          <div class="ctrl">
+            <label for="c-shutter">Obturador <output data-out="shutter">1/30</output></label>
+            <input id="c-shutter" type="range" min="0" max="14" step="1" value="7" data-ctrl="shutter">
+          </div>
+          <div class="ctrl">
+            <label for="c-aperture">Abertura <output data-out="aperture">ƒ/2.8</output></label>
+            <input id="c-aperture" type="range" min="0" max="8" step="1" value="3" data-ctrl="aperture">
+          </div>
+          <div class="ctrl">
+            <label for="c-wb">Temperatura <output data-out="wb">5200K</output></label>
+            <input id="c-wb" type="range" min="-100" max="100" step="1" value="0" data-ctrl="wb" class="range--wb">
+          </div>
+
+          <div class="console__row">
+            <button type="button" class="chip" aria-pressed="false" data-toggle="tripod">Tripé</button>
+            <button type="button" class="chip" aria-pressed="false" data-toggle="zebra">Alerta de realces</button>
+            <button type="button" class="chip" data-cycle="grid">Grade: <b>terços</b></button>
+          </div>
+
+          <div class="histo">
+            <span class="mono">Histograma</span>
+            <canvas class="histo__canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="console__presets">
+            <span class="mono">Cenários</span>
+            <div>
+              <button type="button" class="chip chip--ghost" data-preset="trails">Rastros de luz</button>
+              <button type="button" class="chip chip--ghost" data-preset="portrait">Fundo desfocado</button>
+              <button type="button" class="chip chip--ghost" data-preset="freeze">Congelar o movimento</button>
+              <button type="button" class="chip chip--accent" data-preset="auto">Auto</button>
+            </div>
+          </div>
+          <p class="console__tip" data-out="tip">Dica: abertura maior (ƒ menor) deixa entrar mais luz e desfoca o fundo.</p>
+        </div>
+      </div>
+
+      <div class="compare" id="revelacao">
+        <div class="compare__text">
+          <p class="eyebrow">Revelação</p>
+          <h3 class="h3" data-reveal>Do arquivo cru à imagem com <em>intenção.</em></h3>
+          <p>Arraste para comparar o RAW original com a edição final: contraste, curva de tons e separação de cor.</p>
+        </div>
+        <div class="compare__frame" data-cursor="Arraste">
+          <canvas class="compare__img compare__img--after" aria-hidden="true"></canvas>
+          <canvas class="compare__img compare__img--before" aria-hidden="true"></canvas>
+          <span class="compare__tag compare__tag--l mono" aria-hidden="true">RAW</span>
+          <span class="compare__tag compare__tag--r mono" aria-hidden="true">Editada</span>
+          <div class="compare__handle" aria-hidden="true"><span>⟷</span></div>
+          <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: porcentagem da imagem original visível">
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DOMINE SUA CÂMERA -->
+    <section class="device" id="dispositivos" data-section="06" data-label="Sua câmera">
+      <div class="device__giant" aria-hidden="true"><span data-word>iPhone</span></div>
+      <header class="device__head">
+        <p class="eyebrow">06 — Domine sua câmera</p>
+        <h2 class="h2" data-reveal>Cada câmera tem<br>seus <em>segredos.</em></h2>
+        <div class="seg" role="tablist" aria-label="Escolha seu sistema">
+          <button role="tab" type="button" aria-selected="true" aria-controls="dev-panel" id="tab-ios" data-platform="ios">iPhone</button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="dev-panel" id="tab-android" data-platform="android">Android</button>
+          <i class="seg__pill" aria-hidden="true"></i>
+        </div>
+      </header>
+      <div class="device__grid">
+        <div class="phone" aria-hidden="true">
+          <div class="phone__frame">
+            <div class="phone__island"></div>
+            <div class="phone__screen">
+              <canvas class="phone__view"></canvas>
+              <div class="phone__top mono"><span>⚡︎</span><span class="phone__badge">RAW</span><span>◐</span></div>
+              <div class="phone__pro mono"><span>ISO <b>800</b></span><span>S <b>1/15</b></span><span>WB <b>4800K</b></span><span>MF</span></div>
+              <span class="phone__focus"></span>
+              <div class="phone__modes mono"></div>
+              <div class="phone__bottom"><span class="phone__thumb"></span><button class="phone__shutter" tabindex="-1"></button><span class="phone__flip">↻</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="device__panel" id="dev-panel" role="tabpanel" aria-labelledby="tab-ios">
+          <ol class="feats"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 EVOLUÇÃO -->
+    <section class="journey" id="evolucao" data-section="07" data-label="Evolução">
+      <div class="journey__side">
+        <p class="eyebrow">07 — Sua evolução</p>
+        <h2 class="h2" data-reveal>Cada clique te leva <em>mais longe.</em></h2>
+        <div class="level" aria-live="polite">
+          <svg class="level__ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="level__fill" cx="60" cy="60" r="52"/></svg>
+          <div class="level__txt">
+            <span class="mono">Nível <b data-out="lvl">1</b></span>
+            <strong data-out="lvlname">Olhar curioso</strong>
+            <span class="mono"><b data-out="xp">0</b> XP</span>
+          </div>
+        </div>
+        <div class="badges" aria-label="Conquistas"></div>
+      </div>
+      <ol class="journey__steps">
+        <li class="step" data-xp="50" data-badge="◎"><span class="step__when mono">Dia 1</span><h3>Primeiro clique consciente</h3><p>Você para, observa a luz e decide o enquadramento antes de tocar no botão.</p></li>
+        <li class="step" data-xp="120" data-badge="☀"><span class="step__when mono">Semana 1</span><h3>Domínio da luz natural</h3><p>Hora dourada, hora azul e janela lateral viram ferramentas, não acaso.</p></li>
+        <li class="step" data-xp="200" data-badge="⌗"><span class="step__when mono">Semana 3</span><h3>Composição intencional</h3><p>Linhas, terços e espaço negativo guiam o olhar de quem vê.</p></li>
+        <li class="step" data-xp="350" data-badge="ƒ"><span class="step__when mono">Mês 2</span><h3>Controle manual total</h3><p>ISO, obturador e foco no modo Pro — sem medo do manual.</p></li>
+        <li class="step" data-xp="500" data-badge="✦"><span class="step__when mono">Mês 3</span><h3>Noite e longa exposição</h3><p>Rastros de luz, céu estrelado e cidades que brilham no escuro.</p></li>
+        <li class="step" data-xp="800" data-badge="◆"><span class="step__when mono">Mês 6</span><h3>Portfólio autoral</h3><p>Uma série coesa, com assinatura própria, pronta para ser mostrada.</p></li>
+      </ol>
+    </section>
+
+    <!-- 08 CTA -->
+    <section class="cta" id="comecar" data-section="08" data-label="Começar">
+      <canvas class="cta__lens" aria-hidden="true"></canvas>
+      <h2 class="cta__title"><span>Comece a</span> <span><em>enxergar.</em></span></h2>
+      <p class="cta__lead">Acesso gratuito às trilhas iniciais, ao laboratório e aos simuladores. Sem cartão de crédito.</p>
+      <form class="cta__form" novalidate>
+        <label class="sr-only" for="cta-email">Seu e-mail</label>
+        <input id="cta-email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        <button class="btn btn--primary" type="submit" data-magnetic>Começar gratuitamente <span class="btn__arrow" aria-hidden="true">→</span></button>
+        <p class="cta__msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand"><span class="logo__mark" aria-hidden="true"></span> MOBILE / CAMERA LAB</div>
+    <nav class="foot__links" aria-label="Rodapé"><a href="#laboratorio">Laboratório</a><a href="#aprenda">Trilhas</a><a href="#experimente">Simulador</a><a href="#dispositivos">iPhone &amp; Android</a></nav>
+    <p class="mono">© 2026 MOBILE CAMERA LAB · Feito com luz.</p>
+  </footer>
+
+  <script src="js/scenes.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
