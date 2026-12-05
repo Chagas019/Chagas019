@@ -134,87 +134,72 @@
       <section class="lab" id="laboratorio">
         <div class="lab__head">
           <h2 class="h2">O laboratório</h2>
-          <p>Ferramentas para sentir a fotografia com as mãos. Arraste, toque, erre e repita.</p>
+          <p>Seis missões com fotos reais. Cada uma treina uma decisão que você toma na câmera do celular, e você recebe nota e correção na hora.</p>
           <div class="lab__nav">
-            <button class="arrow arrow--line" type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button class="arrow" type="button" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button class="arrow arrow--line" type="button" data-dir="-1" aria-label="Missões anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-dir="1" aria-label="Próximas missões"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           </div>
         </div>
-        <div class="tiles" tabindex="0" aria-label="Ferramentas do laboratório">
-          <article class="tile">
-            <div class="tile__img tile__img--light"><canvas class="lightlab" role="img" aria-label="Retrato de um homem na sombra; arraste para mover a luz sobre o rosto"></canvas><span class="tag">Arraste a luz</span></div>
-            <h3>Luz e sombra</h3><p>Mova a fonte de luz e veja a sombra mudar de lugar e de dureza.</p>
-          </article>
-          <article class="tile">
-            <div class="tile__img tile__img--drag" data-bokeh><canvas role="img" aria-label="Retrato de uma mulher diante de um alambrado; arraste para mudar o desfoque do fundo"></canvas><span class="tag" data-fstop>ƒ/1.4 · arraste</span></div>
-            <h3>Profundidade de campo</h3><p>Arraste para o lado: do fundo derretido ao tudo nítido.</p>
-          </article>
-          <article class="tile">
-            <div class="tile__img" data-grid><canvas data-photo="retrato-portao" data-fy="0.4" role="img" aria-label="Retrato de uma mulher de óculos diante de um portão de ferro"></canvas>
-              <svg class="grid" viewBox="0 0 300 225" preserveAspectRatio="none" aria-hidden="true">
-                <g data-g="0"><line x1="100" y1="0" x2="100" y2="225"/><line x1="200" y1="0" x2="200" y2="225"/><line x1="0" y1="75" x2="300" y2="75"/><line x1="0" y1="150" x2="300" y2="150"/></g>
-                <g data-g="1"><path d="M300 225 A190 190 0 0 0 110 35 A115 115 0 0 0 0 150 A72 72 0 0 0 72 222 A44 44 0 0 0 116 178"/></g>
-                <g data-g="2"><line x1="0" y1="225" x2="300" y2="0"/><line x1="0" y1="0" x2="150" y2="225"/></g>
-              </svg>
-              <span class="tag" data-gname>Toque: terços</span>
+        <ol class="tiles missions" tabindex="0" aria-label="Missões do laboratório"></ol>
+      </section>
+
+      <section class="sim" id="simulador" aria-labelledby="m-title">
+        <div class="sim__grid">
+          <div class="cam" data-cam>
+            <div class="cam__top" aria-hidden="true">
+              <span class="cam__mode">PRO</span>
+              <span class="cam__ev"><i data-out="evbar"></i><b data-out="ev">0.0</b></span>
+              <span class="cam__rec" data-out="tripodhud"></span>
             </div>
-            <h3>Composição</h3><p>Toque na foto para trocar a grade: terços, espiral áurea, diagonais.</p>
-          </article>
-          <article class="tile">
-            <div class="tile__img" data-raw><canvas data-photo="por-do-sol" data-fy="0.5" role="img" aria-label="Pessoa em contraluz diante do pôr do sol no mar"></canvas><span class="tag">Toque: RAW / editada</span></div>
-            <h3>Revelação</h3><p>Toque para alternar entre o arquivo cru e a edição final.</p>
-          </article>
+            <figure class="cam__view">
+              <canvas class="cam__canvas" role="img" data-out="viewlabel" aria-label="Visor da câmera"></canvas>
+              <svg class="cam__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><g><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g></svg>
+              <span class="cam__focus" aria-hidden="true"></span>
+              <span class="cam__flash" aria-hidden="true"></span>
+              <span class="cam__hint" data-out="focushint">Toque para focar</span>
+            </figure>
+            <div class="cam__params" role="tablist" aria-label="Ajustes manuais">
+              <button type="button" role="tab" data-p="iso"><small>ISO</small><b data-v="iso"></b></button>
+              <button type="button" role="tab" data-p="shutter"><small>S</small><b data-v="shutter"></b></button>
+              <button type="button" role="tab" data-p="aperture"><small>ƒ</small><b data-v="aperture"></b></button>
+              <button type="button" role="tab" data-p="wb"><small>WB</small><b data-v="wb"></b></button>
+            </div>
+            <div class="dial" role="slider" tabindex="0" aria-label="ISO"><div class="dial__track"></div><i class="dial__mark" aria-hidden="true"></i></div>
+            <div class="cam__actions">
+              <button type="button" class="cam__thumb" aria-label="Última foto"><img alt="" hidden></button>
+              <button type="button" class="cam__shutter" aria-label="Fotografar"><span></span></button>
+              <div class="cam__toggles">
+                <button type="button" aria-pressed="false" data-toggle="tripod">Tripé</button>
+                <button type="button" aria-pressed="false" data-toggle="zebra">Zebra</button>
+                <button type="button" aria-pressed="true" data-toggle="grid">Grade</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="mission" aria-live="polite">
+            <p class="mission__kicker" data-out="kicker">Missão 1 de 6</p>
+            <h2 class="mission__title" id="m-title" data-out="mtitle">Missão</h2>
+            <p class="mission__brief" data-out="brief"></p>
+            <h3 class="mission__h">Para passar</h3>
+            <ul class="goals" data-out="goals"></ul>
+            <div class="mission__live">
+              <div><span>Fotômetro</span><b data-out="evtext">Exposição correta</b></div>
+              <canvas class="histo__canvas" aria-hidden="true"></canvas>
+            </div>
+            <details class="mission__tip"><summary>Preciso de uma dica</summary><p data-out="tip"></p></details>
+            <div class="result" hidden>
+              <div class="result__score"><b data-out="score">0</b><span>/100</span></div>
+              <p class="result__verdict" data-out="verdict"></p>
+              <div class="result__btns">
+                <button type="button" class="pill pill--line" data-act="retry">Tentar de novo</button>
+                <button type="button" class="pill pill--blue" data-act="next">Próxima missão</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- SIMULADOR -->
-      <section class="sim" id="simulador">
-        <div class="sim__head">
-          <h2 class="h2">Teste na prática</h2>
-          <p>Uma câmera de verdade na sua tela. Toque na imagem para escolher o foco e ajuste ISO, obturador e abertura.</p>
-        </div>
-        <div class="sim__grid">
-          <figure class="viewfinder">
-            <canvas class="viewfinder__canvas" role="img" aria-label="Visor: retrato de uma mulher na rua à noite, com luzes ao fundo"></canvas>
-            <svg class="viewfinder__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
-              <g data-grid="thirds"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>
-              <g data-grid="golden"><path d="M300 200 A185 185 0 0 0 115 15 A115 115 0 0 0 0 130 A70 70 0 0 0 70 200 A44 44 0 0 0 114 156"/></g>
-            </svg>
-            <span class="viewfinder__focus" aria-hidden="true"></span>
-            <div class="viewfinder__hud" aria-hidden="true">
-              <span class="hud-tl" data-out="focus">Foco: primeiro plano</span>
-              <span class="hud-bl" data-out="triad">ISO 400 · 1/30 · ƒ/2.8</span>
-              <span class="hud-br" data-out="ev">±0.0 EV</span>
-            </div>
-          </figure>
-
-          <div class="console" role="group" aria-label="Controles da câmera">
-            <div class="meter" aria-hidden="true">
-              <div class="meter__scale"><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
-              <div class="meter__ticks"></div>
-              <i class="meter__needle"></i>
-            </div>
-            <p class="console__status" aria-live="polite" data-out="status">Exposição correta.</p>
-            <div class="ctrl"><label for="c-iso">ISO <output data-out="iso">400</output></label><input id="c-iso" type="range" min="0" max="7" step="1" value="3" data-ctrl="iso"></div>
-            <div class="ctrl"><label for="c-shutter">Obturador <output data-out="shutter">1/30</output></label><input id="c-shutter" type="range" min="0" max="14" step="1" value="7" data-ctrl="shutter"></div>
-            <div class="ctrl"><label for="c-aperture">Abertura <output data-out="aperture">ƒ/2.8</output></label><input id="c-aperture" type="range" min="0" max="8" step="1" value="3" data-ctrl="aperture"></div>
-            <div class="ctrl"><label for="c-wb">Temperatura <output data-out="wb">5200K</output></label><input id="c-wb" type="range" min="-100" max="100" step="1" value="0" data-ctrl="wb" class="range--wb"></div>
-            <div class="chips">
-              <button type="button" class="chip" aria-pressed="false" data-toggle="tripod">Tripé</button>
-              <button type="button" class="chip" aria-pressed="false" data-toggle="zebra">Alerta de realces</button>
-              <button type="button" class="chip" data-cycle="grid">Grade: <b>terços</b></button>
-            </div>
-            <div class="histo"><span>Histograma</span><canvas class="histo__canvas" aria-hidden="true"></canvas></div>
-            <div class="chips">
-              <button type="button" class="chip chip--soft" data-preset="trails">Longa exposição</button>
-              <button type="button" class="chip chip--soft" data-preset="portrait">Fundo desfocado</button>
-              <button type="button" class="chip chip--soft" data-preset="freeze">Congelar</button>
-              <button type="button" class="chip chip--blue" data-preset="auto">Auto</button>
-            </div>
-            <p class="console__tip" data-out="tip">Abertura maior (ƒ menor) deixa entrar mais luz e desfoca o fundo.</p>
-          </div>
-        </div>
-
+      <section class="reveal">
         <div class="compare" id="revelacao">
           <div class="compare__frame">
             <canvas class="compare__img compare__img--after" aria-hidden="true"></canvas>

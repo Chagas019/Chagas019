@@ -240,204 +240,201 @@
     });
   }
 
-  /* ---------- laboratório ---------- */
+  /* ---------- laboratório: missões com fotos reais e câmera manual ---------- */
+  const ISO = [50, 100, 200, 400, 800, 1600, 3200, 6400];
+  const SH = [1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 60, 1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2, 1];
+  const SHL = ['1/4000', '1/2000', '1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4', '1/2', '1"'];
+  const FS = [1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16];
+  const WB = []; for (let k = 2500; k <= 9000; k += 100) WB.push(k);
+  const camE = (iso, t, f) => Math.log2(iso / 100) + Math.log2(t) - 2 * Math.log2(f);
+  const idx = (arr, v) => { let b = 0; arr.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(arr[b] - v)) b = i; }); return b; };
+
+  // Cada missão: cena (foto real, luz, temperatura), ajustes iniciais "errados" e critérios.
+  const MISSIONS = [
+    { photo: 'retrato-quadra', title: 'Fundo que derrete', skill: 'Abertura', level: 'Iniciante', fy: 0.4,
+      brief: 'Retrato na sombra de uma quadra. O alambrado atrás dela distrai. Deixe a pessoa nítida e o fundo bem desfocado, sem errar a exposição.',
+      tip: 'Abra o diafragma (ƒ menor, como ƒ/1.8). Entra mais luz: compense com obturador mais rápido ou ISO menor. Toque no rosto para focar.',
+      light: 5600, ref: [100, 1 / 250, 2.8], mask: [0.5, 0.55, 0.3, 0.62], start: { iso: 400, shutter: 1 / 250, aperture: 8, wb: 5600, focus: 'bg' },
+      goals: ['focus', 'fWide', 'expo', 'clip'] },
+    { photo: 'rua-noite', title: 'Noite, na mão', skill: 'Exposição', level: 'Intermediário', fy: 0.5, noTripod: true,
+      brief: 'Rua à noite, sem tripé. A foto precisa ficar clara, sem tremer e sem ruído exagerado. A luz dos postes é amarelada.',
+      tip: 'Na mão, não passe de 1/60. Abra o diafragma ao máximo e suba o ISO só o necessário. Para a cor, baixe o WB para perto de 3400K.',
+      light: 3400, ref: [1600, 1 / 60, 2], mask: [0.45, 0.64, 0.3, 0.58], start: { iso: 200, shutter: 1 / 30, aperture: 4, wb: 5600, focus: 'fg' },
+      goals: ['expo', 'shake', 'noise3200', 'wb', 'focus'] },
+    { photo: 'por-do-sol', title: 'Contraluz sem estourar', skill: 'Realces', level: 'Intermediário', fy: 0.5,
+      brief: 'Pôr do sol com a pessoa contra a luz. O céu é o que importa: não deixe o sol e as nuvens estourarem. A silhueta pode ficar escura.',
+      tip: 'Ligue a Zebra: ela marca o que estourou. Escureça a foto (obturador mais rápido ou ISO menor) até as listras quase sumirem.',
+      light: 5600, ref: [100, 1 / 1000, 8], mask: [0.52, 0.62, 0.14, 0.4], start: { iso: 200, shutter: 1 / 500, aperture: 8, wb: 5600, focus: 'fg' },
+      goals: ['under', 'clipSky'] },
+    { photo: 'rua-carros', title: 'Rua inteira nítida', skill: 'Profundidade', level: 'Intermediário', fy: 0.45, moving: true,
+      brief: 'Retrato de rua: a pessoa, os carros e a fachada precisam aparecer nítidos. Tem gente passando, então nada de rastro de movimento.',
+      tip: 'Feche o diafragma (ƒ/8 ou mais) para tudo ficar em foco. Isso escurece: compense com ISO, mas mantenha o obturador em 1/125 ou mais rápido.',
+      light: 5600, ref: [200, 1 / 250, 8], mask: [0.5, 0.6, 0.2, 0.55], start: { iso: 100, shutter: 1 / 1000, aperture: 2.8, wb: 5600, focus: 'fg' },
+      goals: ['fDeep', 'motion', 'expo', 'noise800'] },
+    { photo: 'retrato-sorriso', title: 'Pele natural', skill: 'Balanço de branco', level: 'Iniciante', fy: 0.3,
+      brief: 'Retrato em ambiente interno com lâmpada quente. Do jeito que está, a pele fica laranja. Acerte a cor e a exposição.',
+      tip: 'Baixe o WB até a parede ficar amarela clara e a pele natural, perto de 3000K. Mantenha o obturador em 1/60 ou mais rápido.',
+      light: 3000, ref: [400, 1 / 125, 2.8], mask: [0.5, 0.55, 0.26, 0.6], start: { iso: 400, shutter: 1 / 125, aperture: 2.8, wb: 6500, focus: 'fg' },
+      goals: ['wb', 'expo', 'shake', 'focus'] },
+    { photo: 'retrato-sombra', title: 'Luz dramática', skill: 'Low key', level: 'Avançado', fy: 0.35,
+      brief: 'Retrato com luz dura. O clima vem das sombras pretas. Exponha para o rosto iluminado: sombras pretas, sem estourar a pele e sem ruído.',
+      tip: 'Subexponha de leve (entre −1.2 e −0.2 no fotômetro). O fotômetro “quer” clarear as sombras, mas aqui elas são a foto. ISO baixo.',
+      light: 5000, ref: [200, 1 / 125, 4], mask: [0.5, 0.5, 0.28, 0.6], start: { iso: 800, shutter: 1 / 125, aperture: 4, wb: 5000, focus: 'fg' },
+      goals: ['lowkey', 'clip', 'noise800', 'focus'] }
+  ];
+
+  // Critérios: [texto, teste(st, ctx) → true/false, correção quando falha]
+  const GOALS = {
+    focus: ['Foco no rosto', (s) => s.focus === 'fg', () => 'O foco ficou no fundo. Toque no rosto antes de fotografar.'],
+    fWide: ['Fundo desfocado (ƒ/2 ou menor)', (s) => FS[s.aperture] <= 2, (s) => 'Em ƒ/' + FS[s.aperture] + ' o fundo ainda aparece. Abra para ƒ/2 ou ƒ/1.8.'],
+    fDeep: ['Tudo nítido (ƒ/8 ou mais)', (s) => FS[s.aperture] >= 8, (s) => 'Em ƒ/' + FS[s.aperture] + ' o fundo desfoca. Feche para ƒ/8.'],
+    expo: ['Exposição correta (±0,5)', (s, r) => Math.abs(r.dEV) <= 0.5, (s, r) => r.dEV < 0 ? 'Ficou escura em ' + fmtEV(r.dEV) + '. Clareie com ISO, obturador ou abertura.' : 'Ficou clara demais em ' + fmtEV(r.dEV) + '.'],
+    under: ['Céu preservado (entre −1,5 e 0)', (s, r) => r.dEV <= 0.05 && r.dEV >= -1.5, (s, r) => r.dEV > 0 ? 'Exposta para a sombra: o céu lavou. Escureça ' + fmtEV(-r.dEV) + ' ou mais.' : 'Escura demais (' + fmtEV(r.dEV) + '): perdeu a cor do céu.'],
+    lowkey: ['Subexposição leve (−1,2 a −0,2)', (s, r) => r.dEV <= -0.2 && r.dEV >= -1.2, (s, r) => r.dEV > -0.2 ? 'As sombras ficaram cinzas (' + fmtEV(r.dEV) + '). Escureça um pouco.' : 'Escura demais (' + fmtEV(r.dEV) + '): o rosto sumiu.'],
+    clip: ['Sem realces estourados', (s, r) => r.clip < 0.012, (s, r) => (r.clip * 100).toFixed(1) + '% da imagem estourou. Ligue a Zebra e escureça.'],
+    clipSky: ['Sol e nuvens com detalhe', (s, r) => r.clip < 0.02, (s, r) => (r.clip * 100).toFixed(1) + '% estourou, quase tudo no céu. Escureça até a Zebra sumir das nuvens.'],
+    shake: ['Sem tremido (1/60 ou mais rápido)', (s) => s.tripod || SH[s.shutter] <= 1 / 60 + 1e-9, (s) => 'Em ' + SHL[s.shutter] + ' a mão treme. Use 1/60 ou mais rápido.'],
+    motion: ['Pessoas sem rastro (1/125 ou mais rápido)', (s) => SH[s.shutter] <= 1 / 125 + 1e-9, (s) => 'Em ' + SHL[s.shutter] + ' quem passa vira borrão. Use 1/125 ou mais rápido.'],
+    noise3200: ['Ruído aceitável (ISO até 3200)', (s) => ISO[s.iso] <= 3200, (s) => 'ISO ' + ISO[s.iso] + ' deixa a foto granulada. Abra o diafragma e baixe o ISO.'],
+    noise800: ['Ruído baixo (ISO até 800)', (s) => ISO[s.iso] <= 800, (s) => 'ISO ' + ISO[s.iso] + ' traz ruído. Compense com abertura ou obturador.'],
+    wb: ['Cor natural (WB certo)', (s, r, m) => Math.abs(WB[s.wb] - m.light) <= 400, (s, r, m) => WB[s.wb] > m.light ? 'A cor puxou para o laranja (' + WB[s.wb] + 'K). Baixe o WB.' : 'Ficou azulada (' + WB[s.wb] + 'K). Suba o WB.']
+  };
+  function fmtEV(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' EV'; }
+
+  let loadMission = () => {};
   function initLab() {
-    const sec = $('.lab'), tiles = $('.tiles');
-    const paint = () => $$('canvas[data-photo]', sec).forEach(c => paintPhoto(c, c.dataset.photo, 0.5, +(c.dataset.fy || 0.4)));
-    lazy(sec, paint);
-    resizers.push(wc => { if (wc) paint(); });
+    const list = $('.missions'), tiles = list;
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem('mcl-missions') || '{}'); } catch (e) { done = {}; }
+    list.innerHTML = MISSIONS.map((m, i) => '<li class="tile mcard" data-m="' + i + '"><button type="button" class="mcard__btn" aria-label="Começar missão ' + (i + 1) + ': ' + m.title + '">' +
+      '<span class="tile__img"><img src="img/fotos/' + m.photo + '.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% ' + (m.fy * 100) + '%"><span class="tag">' + m.skill + '</span><span class="mcard__score" hidden></span></span>' +
+      '<span class="mcard__meta"><span>Missão ' + String(i + 1).padStart(2, '0') + '</span><span>' + m.level + '</span></span>' +
+      '<span class="mcard__title">' + m.title + '</span><span class="mcard__brief">' + m.brief + '</span></button></li>').join('');
+    function paintDone() {
+      $$('.mcard', list).forEach((li, i) => {
+        const sc = $('.mcard__score', li), v = done[i];
+        sc.hidden = v == null;
+        if (v != null) { sc.textContent = v + '/100'; li.classList.toggle('passed', v >= 100); }
+      });
+    }
+    paintDone();
+    window.addEventListener('mcl:mission', e => { const { i, score } = e.detail; done[i] = Math.max(done[i] || 0, score); try { localStorage.setItem('mcl-missions', JSON.stringify(done)); } catch (err) { /* sem armazenamento */ } paintDone(); });
+    $$('.mcard__btn', list).forEach((b, i) => b.addEventListener('click', () => {
+      loadMission(i);
+      const t = $('#simulador');
+      window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 70, behavior: RM ? 'auto' : 'smooth' });
+    }));
     $$('.lab__nav button').forEach(b => b.addEventListener('click', () => {
       const t = $('.tile', tiles).getBoundingClientRect().width + 20;
       tiles.scrollBy({ left: +b.dataset.dir * t, behavior: RM ? 'auto' : 'smooth' });
     }));
-    tiles.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tiles.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 300, behavior: 'smooth' }); }
-    });
-
-    // composição: toque troca a grade
-    const gbox = $('[data-grid]'), gs = $$('.grid g', gbox), gname = $('[data-gname]');
-    const GN = ['terços', 'espiral áurea', 'diagonais'];
-    let gi = 0;
-    const setG = i => { gi = i; gs.forEach((g, j) => g.classList.toggle('on', j === i)); gname.textContent = 'Toque: ' + GN[i]; };
-    setG(0);
-    gbox.addEventListener('click', () => setG((gi + 1) % gs.length));
-
-    // revelação: toque alterna RAW/editada
-    const raw = $('[data-raw]');
-    raw.addEventListener('click', () => { raw.classList.toggle('edited'); $('.tag', raw).textContent = raw.classList.contains('edited') ? 'Editada · toque' : 'RAW · toque'; });
-
-    // profundidade: arraste muda ƒ e o quanto o fundo desfoca (foto real)
-    const bk = $('[data-bokeh]'), bc = $('canvas', bk), tag = $('[data-fstop]');
-    const F = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
-    let fi = -1, down = false, bsrc = null, bsub = null;
-    const blurCache = {};
-    function drawBokeh() {
-      if (!bsrc || fi < 0) return;
-      const ctx = bc.getContext('2d'), w = bc.width, h = bc.height;
-      const px = lerp(16, 0, fi / (F.length - 1)) * (w / 400);
-      if (!blurCache[fi]) {
-        const c = mkc(w, h), x = c.getContext('2d');
-        if (px > 0.5) x.filter = 'blur(' + px.toFixed(1) + 'px)';
-        x.drawImage(bsrc, -px * 2, -px * 2, w + px * 4, h + px * 4);
-        blurCache[fi] = c;
-      }
-      ctx.drawImage(blurCache[fi], 0, 0);
-      ctx.drawImage(bsub, 0, 0);
-    }
-    const setF = rx => {
-      const i = Math.round(clamp(rx, 0, 1) * (F.length - 1));
-      if (i === fi) return;
-      fi = i;
-      tag.textContent = 'ƒ/' + F[i] + ' · arraste';
-      drawBokeh();
-    };
-    lazy(bk, () => photo('retrato-quadra').then(img => {
-      const d = canvasFit(bc, 2);
-      bsrc = mkc(d.w, d.h); cover(bsrc.getContext('2d'), img, d.w, d.h, 0.5, 0.4);
-      bsub = subjectMask(bsrc, 0.5, 0.56, 0.3, 0.62);
-      const k = fi < 0 ? 0 : fi; fi = -1; setF(k / (F.length - 1));
-    }));
-    const fx = e => { const r = bk.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
-    bk.addEventListener('pointerdown', e => { down = true; setF(fx(e)); });
-    bk.addEventListener('pointermove', e => { if (down || e.pointerType === 'mouse') setF(fx(e)); });
-    addEventListener('pointerup', () => { down = false; });
-
-    // luz e sombra: arraste a luz sobre um retrato real
-    const c = $('.lightlab'), ctx = c.getContext('2d'), media = c.parentElement;
-    let dims = null, lx = 0.25, ly = 0.25, tlx = 0.25, tly = 0.25, active = false, ldown = false, dark = null, lit = null, tmp = null, limg = null;
-    photo('retrato-sombra').then(img => { limg = img; dims = null; });
-    const pos = e => { const r = media.getBoundingClientRect(); tlx = clamp((e.clientX - r.left) / r.width, 0, 1); tly = clamp((e.clientY - r.top) / r.height, 0, 1); };
-    media.addEventListener('pointerdown', e => { ldown = true; active = true; media.setPointerCapture(e.pointerId); pos(e); });
-    media.addEventListener('pointermove', e => { if (ldown || e.pointerType === 'mouse') { active = true; pos(e); } });
-    media.addEventListener('pointerup', () => { ldown = false; });
-    media.addEventListener('pointerleave', () => { if (!ldown) active = false; });
-    resizers.push(() => { dims = null; });
-    tickers.push((dt, now) => {
-      if (!limg || !visible(c)) return;
-      if (!dims) {
-        dims = canvasFit(c, 2);
-        const w = dims.w, h = dims.h;
-        dark = mkc(w, h); let x = dark.getContext('2d'); x.filter = 'brightness(0.28) saturate(0.8)'; cover(x, limg, w, h, 0.5, 0.35);
-        lit = mkc(w, h); x = lit.getContext('2d'); x.filter = 'brightness(1.35) contrast(1.05) saturate(1.1)'; cover(x, limg, w, h, 0.5, 0.35);
-        tmp = mkc(w, h);
-      }
-      if (!active && !RM) { tlx = 0.5 + Math.cos(now / 1800) * 0.3; tly = 0.35 + Math.sin(now / 1800) * 0.2; }
-      lx = lerp(lx, tlx, Math.min(1, dt * 8)); ly = lerp(ly, tly, Math.min(1, dt * 8));
-      const w = dims.w, h = dims.h, Lx = lx * w, Ly = ly * h, R = Math.max(w, h) * 0.55;
-      const t = tmp.getContext('2d');
-      t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h); t.drawImage(lit, 0, 0);
-      t.globalCompositeOperation = 'destination-in';
-      const g = t.createRadialGradient(Lx, Ly, 0, Lx, Ly, R);
-      g.addColorStop(0, '#000'); g.addColorStop(0.35, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      t.fillStyle = g; t.fillRect(0, 0, w, h);
-      ctx.drawImage(dark, 0, 0); ctx.drawImage(tmp, 0, 0);
-      const s2 = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, R * 0.12);
-      s2.addColorStop(0, 'rgba(255,248,225,0.9)'); s2.addColorStop(1, 'rgba(255,240,200,0)');
-      ctx.fillStyle = s2; ctx.fillRect(Lx - R * 0.12, Ly - R * 0.12, R * 0.24, R * 0.24);
-    });
   }
 
   function initSim() {
-    const cv = $('.viewfinder__canvas');
-    const ctx = cv.getContext('2d', { willReadFrequently: true });
-    const vf = $('.viewfinder'), focusEl = $('.viewfinder__focus');
+    const cam = $('[data-cam]'), cv = $('.cam__canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
+    const view = $('.cam__view'), focusEl = $('.cam__focus'), flashEl = $('.cam__flash');
     const hc = $('.histo__canvas'), hctx = hc.getContext('2d');
-    const ISO = [50, 100, 200, 400, 800, 1600, 3200, 6400];
-    const SH = [1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 60, 1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4];
-    const SHL = ['1/4000', '1/2000', '1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4', '1/2', '1"', '2"', '4"'];
-    const FS = [1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16];
-    const st = { iso: 3, shutter: 7, aperture: 3, wb: 0, tripod: false, zebra: false, grid: 0, focus: 'fg' };
-    const GRIDS = ['terços', 'áurea', 'nenhuma'];
-    const out = {};
-    $$('[data-out]').forEach(el => { out[el.dataset.out] = el; });
-    const inputs = {};
-    $$('[data-ctrl]').forEach(el => { inputs[el.dataset.ctrl] = el; });
-
-    let IW = 960, IH = 600, bg, fg, cache = new Map(), simImg = null;
-    photo('rua-noite').then(img => { simImg = img; request(); });
+    const dial = $('.dial'), track = $('.dial__track');
+    const resultBox = $('.result'), thumb = $('.cam__thumb img');
+    const out = {}; $$('[data-out]', $('#simulador')).forEach(el => { out[el.dataset.out] = el; });
+    const vals = {}; $$('[data-v]').forEach(el => { vals[el.dataset.v] = el; });
+    const LISTS = { iso: ISO, shutter: SH, aperture: FS, wb: WB };
+    const LABEL = { iso: i => ISO[i], shutter: i => SHL[i], aperture: i => 'ƒ' + FS[i], wb: i => WB[i] + 'K' };
+    const NAMES = { iso: 'ISO', shutter: 'Obturador', aperture: 'Abertura', wb: 'Balanço de branco' };
+    const st = { iso: 3, shutter: 7, aperture: 3, wb: 31, tripod: false, zebra: false, grid: true, focus: 'fg', param: 'iso' };
+    let M = MISSIONS[0], mi = 0, img = null, IW = 900, IH = 600, base = null, subj = null, cache = new Map(), noiseTex = null, last = { dEV: 0, clip: 0 };
     const hasFilter = (() => { const t = document.createElement('canvas').getContext('2d'); t.filter = 'blur(2px)'; return t.filter === 'blur(2px)'; })();
-    function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-    function blur(src, px) {
-      if (px < 0.6) return src;
-      const c = mk(src.width, src.height), x = c.getContext('2d');
-      if (hasFilter) { x.filter = 'blur(' + px.toFixed(1) + 'px)'; x.drawImage(src, 0, 0); return c; }
-      const s = 1 / (1 + px / 2.2), t = mk(Math.max(1, src.width * s | 0), Math.max(1, src.height * s | 0));
-      const tx = t.getContext('2d'); tx.imageSmoothingQuality = 'high';
-      tx.drawImage(src, 0, 0, t.width, t.height);
-      x.imageSmoothingQuality = 'high';
-      x.drawImage(t, 0, 0, c.width, c.height);
+
+    // conversões sRGB <-> linear por tabela (rápido)
+    const toLin = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const c = i / 255; toLin[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    const toSRGB = new Uint8ClampedArray(4097);
+    for (let i = 0; i <= 4096; i++) { const l = i / 4096; toSRGB[i] = Math.round(255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055)); }
+    // ombro de filme: realces chegam ao branco suavemente em vez de cortar seco
+    const shoulder = v => v < 0.85 ? v : v > 6 ? 1 : 0.85 + 0.15 * (1 - Math.exp(-(v - 0.85) / 0.15));
+
+    function blurOf(src, px) {
+      if (px < 0.4) return src;
+      const c = mkc(src.width, src.height), x = c.getContext('2d');
+      if (hasFilter) { x.filter = 'blur(' + px.toFixed(1) + 'px)'; x.drawImage(src, -px, -px, src.width + px * 2, src.height + px * 2); return c; }
+      const s = 1 / (1 + px / 2), t = mkc(Math.max(1, src.width * s | 0), Math.max(1, src.height * s | 0));
+      t.getContext('2d').drawImage(src, 0, 0, t.width, t.height);
+      x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, c.width, c.height);
       return c;
     }
-    function build() {
-      const r = vf.getBoundingClientRect();
-      const ar = r.width / Math.max(1, r.height);
-      IW = MOBILE.matches ? 720 : 960; IH = Math.round(IW / ar);
-      cv.width = IW; cv.height = IH;
-      bg = mk(IW, IH); cover(bg.getContext('2d'), simImg, IW, IH, 0.5, 0.5);
-      fg = subjectMask(bg, 0.45, 0.64, 0.3, 0.58);
-      cache = new Map();
+    function streak(src, len, angle) {
+      if (len < 0.8) return src;
+      const c = mkc(src.width, src.height), x = c.getContext('2d'), n = Math.min(14, Math.ceil(len / 1.5) + 2);
+      const dx = Math.cos(angle) * len, dy = Math.sin(angle) * len;
+      for (let i = 0; i < n; i++) { const k = i / (n - 1) - 0.5; x.globalAlpha = 1 / (i + 1); x.drawImage(src, dx * k, dy * k); }
+      return c;
     }
-    function cached(key, fn) { if (!cache.has(key)) cache.set(key, fn()); return cache.get(key); }
+    const cached = (k, fn) => { if (!cache.has(k)) cache.set(k, fn()); return cache.get(k); };
 
-    const ev = () => Math.log2(ISO[st.iso] / 400) + Math.log2(SH[st.shutter] / (1 / 30)) - 2 * Math.log2(FS[st.aperture] / 2.8);
+    function build() {
+      const r = view.getBoundingClientRect();
+      IW = Math.round(Math.min(1000, r.width * Math.min(DPR(), 1.5))); IH = Math.round(IW * r.height / Math.max(1, r.width));
+      cv.width = IW; cv.height = IH;
+      base = mkc(IW, IH); cover(base.getContext('2d'), img, IW, IH, 0.5, M.fy);
+      subj = subjectMask(base, M.mask[0], M.mask[1] + (0.5 - M.fy) * 0, M.mask[2], M.mask[3]);
+      cache = new Map();
+      // textura de ruído gaussiano fixa (grão do sensor), deslocada a cada quadro
+      noiseTex = new Float32Array(IW * IH);
+      for (let i = 0; i < noiseTex.length; i++) noiseTex[i] = (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
+    }
 
+    const dEV = () => camE(ISO[st.iso], SH[st.shutter], FS[st.aperture]) - camE(M.ref[0], M.ref[1], M.ref[2]);
     let queued = false;
-    function request() { if (!queued) { queued = true; requestAnimationFrame(render); } }
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
 
     function render() {
       queued = false;
-      if (!simImg) return;
-      if (!bg) build();
-      const f = FS[st.aperture], k = 2.8 / f;
-      const bgBlur = st.focus === 'fg' ? 7 * k : 0;
-      const fgBlur = st.focus === 'bg' ? 9 * k : 0;
-      const t = SH[st.shutter];
-
-      const B = cached('bg' + bgBlur.toFixed(1), () => blur(bg, bgBlur));
-      const F = cached('fg' + fgBlur.toFixed(1), () => blur(fg, fgBlur));
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-      ctx.drawImage(B, 0, 0);
-      ctx.drawImage(F, 0, 0);
-
-      // tremido de mão: exposições longas sem tripé
-      if (!st.tripod && t > 1 / 30) {
-        const shake = clamp(Math.log2(t * 30) / 5, 0, 1);
-        const snap = mk(IW, IH); snap.getContext('2d').drawImage(cv, 0, 0);
-        for (let i = 1; i <= 3; i++) {
-          ctx.globalAlpha = 0.42 / i;
-          ctx.drawImage(snap, shake * 7 * i, -shake * 4 * i);
-          ctx.drawImage(snap, -shake * 5 * i, shake * 3 * i);
-        }
-        ctx.globalAlpha = 1;
+      if (!img) return;
+      if (!base) build();
+      const f = FS[st.aperture], t = SH[st.shutter], u = IW / 900;
+      const dof = 13 * u * (1.4 / f) * (1.4 / f) * 2 + (f >= 8 ? 0 : 0.3);
+      const bgB = st.focus === 'fg' ? dof : 0, fgB = st.focus === 'bg' ? dof * 0.8 + 1.2 * u : 0;
+      const mv = M.moving && t > 1 / 125 ? Math.log2(t * 125) * 7 * u : 0;
+      const B = cached('b' + bgB.toFixed(1) + '-' + mv.toFixed(1), () => streak(blurOf(base, bgB), mv, 0));
+      const F = cached('f' + fgB.toFixed(1), () => blurOf(subj, fgB));
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(B, 0, 0); ctx.drawImage(F, 0, 0);
+      // tremido da mão: obturador lento sem apoio
+      if (!st.tripod && t > 1 / 60) {
+        const len = Math.min(26, Math.log2(t * 60) * 5.5 + 2) * u;
+        const snap = mkc(IW, IH); snap.getContext('2d').drawImage(cv, 0, 0);
+        ctx.drawImage(streak(snap, len, -0.5), 0, 0);
       }
-
-      // revelação: exposição, temperatura, ruído, alerta de realces e histograma
-      const img = ctx.getImageData(0, 0, IW, IH), d = img.data;
-      const gain = Math.pow(2, ev());
-      const wb = st.wb / 100;
-      const rg = gain * (1 + 0.2 * wb), gg = gain * (1 + 0.03 * wb), bgn = gain * (1 - 0.22 * wb);
-      const iso = ISO[st.iso];
-      const noise = iso > 200 ? Math.log2(iso / 200) * 7 : 0;
+      const im = ctx.getImageData(0, 0, IW, IH), d = im.data;
+      const e = dEV(), gain = Math.pow(2, e);
+      const k = Math.log2(WB[st.wb] / M.light);
+      const gr = gain * Math.pow(2, 0.5 * k), gg = gain * Math.pow(2, 0.06 * k), gb = gain * Math.pow(2, -0.72 * k);
+      const iso = ISO[st.iso], sig = iso <= 100 ? 0.6 : 1.4 * Math.sqrt(iso / 100) * (1 + Math.max(0, -e) * 0.35);
+      const off = (Math.random() * noiseTex.length) | 0, N = noiseTex, NL = N.length;
       const hist = new Uint32Array(64);
+      let clip = 0;
+      const cx = IW / 2, cy = IH / 2, rr = 1 / (cx * cx + cy * cy);
       for (let i = 0, px = 0; i < d.length; i += 4, px++) {
-        let r = d[i] * rg, g = d[i + 1] * gg, b = d[i + 2] * bgn;
-        if (noise) {
-          const n = (Math.random() - 0.5) * noise * 2;
-          r += n + (Math.random() - 0.5) * noise; g += n; b += n + (Math.random() - 0.5) * noise;
+        const x = px % IW, y = (px / IW) | 0;
+        const vig = 1 - 0.22 * ((x - cx) * (x - cx) + (y - cy) * (y - cy)) * rr;
+        let r = shoulder(toLin[d[i]] * gr * vig), g = shoulder(toLin[d[i + 1]] * gg * vig), b = shoulder(toLin[d[i + 2]] * gb * vig);
+        let R = toSRGB[(r * 4096) | 0], G = toSRGB[(g * 4096) | 0], Bc = toSRGB[(b * 4096) | 0];
+        const l = 0.2126 * R + 0.7152 * G + 0.0722 * Bc;
+        // ruído: mais forte nas sombras, como num sensor pequeno
+        const s = sig * (1.25 - l / 340);
+        const n = N[(px + off) % NL] * s, nc = N[(px * 7 + off) % NL] * s * 0.45;
+        R += n + nc; G += n; Bc += n - nc;
+        R = R < 0 ? 0 : R > 255 ? 255 : R; G = G < 0 ? 0 : G > 255 ? 255 : G; Bc = Bc < 0 ? 0 : Bc > 255 ? 255 : Bc;
+        const L = 0.2126 * R + 0.7152 * G + 0.0722 * Bc;
+        hist[(L / 4.01) | 0]++;
+        if (R > 247 || G > 247 || Bc > 247) {
+          clip++;
+          if (st.zebra && (((x + y) >> 2) & 3) === 0) { R = 20; G = 20; Bc = 20; }
         }
-        r = r > 255 ? 255 : r < 0 ? 0 : r;
-        g = g > 255 ? 255 : g < 0 ? 0 : g;
-        b = b > 255 ? 255 : b < 0 ? 0 : b;
-        const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        hist[(l / 4.01) | 0]++;
-        if (st.zebra && l > 247) {
-          const x = px % IW, y = (px / IW) | 0;
-          if (((x + y) >> 3) & 1) { r = 255; g = 40; b = 90; }
-        }
-        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+        d[i] = R; d[i + 1] = G; d[i + 2] = Bc;
       }
-      ctx.putImageData(img, 0, 0);
+      ctx.putImageData(im, 0, 0);
+      last = { dEV: e, clip: clip / (IW * IH) };
       drawHist(hist);
       updateUI();
     }
@@ -448,91 +445,142 @@
       let max = 1;
       for (let i = 1; i < 63; i++) max = Math.max(max, hist[i]);
       const bw = w / 64;
-      for (let i = 0; i < 64; i++) {
-        const v = Math.min(1, hist[i] / max);
-        const clip = (i === 0 || i === 63) && hist[i] > max * 0.15;
-        hctx.fillStyle = clip ? '#ff3b6a' : 'rgba(95,178,255,' + (0.35 + 0.65 * (i / 64)) + ')';
-        hctx.fillRect(i * bw, h - v * h, bw - 1, v * h);
-      }
+      hctx.fillStyle = 'rgba(17,18,20,0.75)';
+      for (let i = 0; i < 64; i++) { const v = Math.min(1, hist[i] / max); hctx.fillRect(i * bw, h - v * h, bw + 0.5, v * h); }
+      if (hist[63] > max * 0.08) { hctx.fillStyle = '#ff3b30'; hctx.fillRect(w - bw * 1.5, 0, bw * 1.5, h); }
+      if (hist[0] > max * 0.3) { hctx.fillStyle = '#1f46f5'; hctx.fillRect(0, 0, bw * 1.5, h); }
     }
 
     function updateUI() {
-      const e = ev();
-      out.iso.textContent = ISO[st.iso];
-      out.shutter.textContent = SHL[st.shutter];
-      out.aperture.textContent = 'ƒ/' + FS[st.aperture];
-      out.wb.textContent = Math.round(5200 + st.wb * 18) + 'K';
-      out.triad.textContent = 'ISO ' + ISO[st.iso] + ' · ' + SHL[st.shutter] + ' · ƒ/' + FS[st.aperture];
-      out.ev.textContent = (e >= 0 ? '+' : '−') + Math.abs(e).toFixed(1) + ' EV';
-      out.focus.textContent = 'FOCO: ' + (st.focus === 'fg' ? 'PRIMEIRO PLANO' : 'FUNDO');
-      $('.meter__needle').style.left = (50 + (clamp(e, -3, 3) / 3) * 50) + '%';
-      const a = Math.abs(e);
-      out.status.textContent = a < 0.4 ? 'Exposição correta.' : e < -1.5 ? 'Muito escura — subexposta.' : e < 0 ? 'Um pouco escura.' : e > 1.5 ? 'Estourada — superexposta.' : 'Um pouco clara.';
-      const t = SH[st.shutter], f = FS[st.aperture], iso = ISO[st.iso];
-      out.tip.textContent = (!st.tripod && t >= 1 / 15) ? 'Velocidade lenta sem apoio: a foto tremeu. Ative o tripé ou use 1/60 ou mais rápido.'
-        : iso >= 1600 ? 'ISO alto clareia a cena, mas traz ruído. Se der, abra o diafragma ou use tripé.'
-        : t >= 0.5 ? 'Longa exposição: com tripé a cena fica nítida; o que se move vira rastro. Compense fechando o diafragma ou baixando o ISO.'
-        : f <= 2 ? 'Abertura ampla: entra muita luz e o fundo desfoca. Toque no fundo para inverter o foco.'
-        : f >= 8 ? 'Abertura fechada: mais nitidez em profundidade, porém menos luz no sensor.'
-        : t <= 1 / 500 ? 'Velocidade alta: o movimento congela — ótimo para pessoas andando na rua.'
-        : 'Dica: abertura maior (ƒ menor) deixa entrar mais luz e desfoca o fundo.';
-      Object.keys(inputs).forEach(k => {
-        const el = inputs[k];
-        el.value = st[k];
-        el.style.setProperty('--fill', ((st[k] - el.min) / (el.max - el.min)) * 100 + '%');
-      });
-      el$('tripod').setAttribute('aria-pressed', String(st.tripod));
-      el$('zebra').setAttribute('aria-pressed', String(st.zebra));
-      $('[data-cycle=grid] b').textContent = GRIDS[st.grid];
-      $$('.viewfinder__grid g').forEach(g => g.classList.toggle('on', g.dataset.grid === ['thirds', 'golden', ''][st.grid]));
+      const e = last.dEV;
+      Object.keys(vals).forEach(p => { vals[p].textContent = LABEL[p](st[p]); });
+      out.ev.textContent = (e >= 0 ? '+' : '−') + Math.abs(e).toFixed(1);
+      out.evbar.style.left = (50 + clamp(e, -3, 3) / 3 * 50) + '%';
+      out.evtext.textContent = Math.abs(e) < 0.3 ? 'Exposição no ponto' : e < 0 ? 'Subexposta ' + fmtEV(e) : 'Superexposta ' + fmtEV(e);
+      out.tripodhud.textContent = st.tripod ? 'TRIPÉ' : SH[st.shutter] > 1 / 60 ? 'RISCO DE TREMER' : '';
+      $$('[data-toggle]', cam).forEach(b => b.setAttribute('aria-pressed', String(!!st[b.dataset.toggle])));
+      cam.classList.toggle('grid-on', st.grid);
     }
-    const el$ = n => $('[data-toggle=' + n + ']');
 
-    Object.keys(inputs).forEach(k => inputs[k].addEventListener('input', () => { st[k] = +inputs[k].value; request(); }));
-    $$('[data-toggle]').forEach(b => b.addEventListener('click', () => { st[b.dataset.toggle] = !st[b.dataset.toggle]; request(); }));
-    $('[data-cycle=grid]').addEventListener('click', () => { st.grid = (st.grid + 1) % 3; updateUI(); });
-    $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
-      const p = b.dataset.preset;
-      if (p === 'trails') Object.assign(st, { iso: 1, shutter: 13, aperture: 7, tripod: true, focus: 'bg' });
-      if (p === 'portrait') Object.assign(st, { iso: 3, shutter: 5, aperture: 0, tripod: false, focus: 'fg' });
-      if (p === 'freeze') Object.assign(st, { iso: 6, shutter: 3, aperture: 2, focus: 'bg' });
-      if (p === 'auto') {
-        let best = st.iso, bv = 99;
-        for (let i = 0; i < ISO.length; i++) { st.iso = i; const v = Math.abs(ev()); if (v < bv) { bv = v; best = i; } }
-        st.iso = best;
-        if (bv > 0.6) {
-          let bs = st.shutter; bv = 99;
-          const maxS = st.tripod ? SH.length - 1 : 7;
-          for (let i = 0; i <= maxS; i++) { st.shutter = i; const v = Math.abs(ev()); if (v < bv) { bv = v; bs = i; } }
-          st.shutter = bs;
-        }
-      }
-      setFocusMark();
-      request();
+    /* ----- disco de ajuste (como o modo Pro do celular) ----- */
+    const stepOf = p => p === 'wb' ? 11 : 48;
+    let STEP = 48;
+    let pos = 0, dragging = false;
+    function buildDial() {
+      const p = st.param, L = LISTS[p];
+      STEP = stepOf(p);
+      track.innerHTML = L.map((v, i) => {
+        const major = p !== 'wb' || i % 5 === 0;
+        return '<span class="' + (major ? 'mj' : '') + '"><i></i>' + (major ? '<b>' + LABEL[p](i) + '</b>' : '') + '</span>';
+      }).join('');
+      track.style.setProperty('--step', STEP + 'px');
+      pos = st[p];
+      placeDial(false);
+      dial.setAttribute('aria-label', NAMES[p]);
+      $$('[data-p]', cam).forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === p)));
+    }
+    function placeDial(anim) {
+      track.style.transition = anim ? 'transform 0.25s var(--ease)' : 'none';
+      track.style.transform = 'translateX(' + (dial.clientWidth / 2 - STEP / 2 - pos * STEP) + 'px)';
+      const p = st.param;
+      dial.setAttribute('aria-valuemin', 0); dial.setAttribute('aria-valuemax', LISTS[p].length - 1);
+      dial.setAttribute('aria-valuenow', st[p]); dial.setAttribute('aria-valuetext', String(LABEL[p](st[p])));
+      $$('span', track).forEach((s, i) => s.classList.toggle('on', i === st[p]));
+    }
+    function setVal(i, anim) {
+      const p = st.param, n = clamp(Math.round(i), 0, LISTS[p].length - 1);
+      if (n !== st[p]) { st[p] = n; request(); hideResult(); }
+      if (anim !== null) { pos = n; placeDial(anim); }
+    }
+    let sx = 0, sp = 0;
+    dial.addEventListener('pointerdown', e => { dragging = true; sx = e.clientX; sp = pos; dial.setPointerCapture(e.pointerId); });
+    dial.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      pos = clamp(sp - (e.clientX - sx) / STEP, 0, LISTS[st.param].length - 1);
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(' + (dial.clientWidth / 2 - STEP / 2 - pos * STEP) + 'px)';
+      setVal(pos, null);
+      $$('span', track).forEach((s, i) => s.classList.toggle('on', i === st[st.param]));
+    });
+    const endDrag = () => { if (!dragging) return; dragging = false; setVal(pos, true); };
+    dial.addEventListener('pointerup', endDrag); dial.addEventListener('pointercancel', endDrag);
+    dial.addEventListener('wheel', e => { e.preventDefault(); setVal(st[st.param] + Math.sign(e.deltaY || e.deltaX), true); }, { passive: false });
+    dial.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (k) { e.preventDefault(); setVal(st[st.param] + k, true); }
+    });
+    $$('[data-p]', cam).forEach(b => b.addEventListener('click', () => { st.param = b.dataset.p; buildDial(); }));
+    $$('[data-toggle]', cam).forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      st[b.dataset.toggle] = !st[b.dataset.toggle];
+      if (b.dataset.toggle === 'grid') updateUI(); else { request(); hideResult(); }
     }));
 
-    function setFocusMark(x, y) {
-      if (x == null) { x = st.focus === 'fg' ? 0.43 : 0.84; y = st.focus === 'fg' ? 0.5 : 0.3; }
-      focusEl.style.left = (x * 100) + '%';
-      focusEl.style.top = (y * 100) + '%';
+    /* ----- foco por toque ----- */
+    view.addEventListener('click', e => {
+      if (!subj) return;
+      const r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const a = subj.getContext('2d').getImageData(clamp(x * IW | 0, 0, IW - 1), clamp(y * IH | 0, 0, IH - 1), 1, 1).data[3];
+      st.focus = a > 90 ? 'fg' : 'bg';
+      placeFocus(x, y);
+      out.focushint.textContent = st.focus === 'fg' ? 'Foco no rosto' : 'Foco no fundo';
+      request(); hideResult();
+    });
+    function placeFocus(x, y) {
+      focusEl.style.left = x * 100 + '%'; focusEl.style.top = y * 100 + '%';
       focusEl.classList.remove('pulse'); void focusEl.offsetWidth; focusEl.classList.add('pulse');
     }
-    vf.addEventListener('click', e => {
-      if (!fg) return;
-      const r = vf.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      const px = fg.getContext('2d').getImageData(clamp(x * IW | 0, 0, IW - 1), clamp(y * IH | 0, 0, IH - 1), 1, 1).data;
-      st.focus = px[3] > 40 ? 'fg' : 'bg';
-      setFocusMark(x, y);
-      request();
+
+    /* ----- fotografar e avaliar ----- */
+    function hideResult() { if (!resultBox.hidden) { resultBox.hidden = true; renderGoals(null); } }
+    function renderGoals(res) {
+      out.goals.innerHTML = M.goals.map((g, i) => {
+        const G = GOALS[g], ok = res ? res[i] : null;
+        const cls = ok == null ? '' : ok ? 'ok' : 'no';
+        const fix = ok === false ? '<small>' + G[2](st, last, M) + '</small>' : '';
+        return '<li class="' + cls + '"><i aria-hidden="true"></i><span>' + G[0] + fix + '</span>' + (ok == null ? '' : '<em class="sr-only">' + (ok ? 'cumprido' : 'não cumprido') + '</em>') + '</li>';
+      }).join('');
+    }
+    $('.cam__shutter').addEventListener('click', () => {
+      if (!img) return;
+      render();
+      flashEl.classList.remove('go'); void flashEl.offsetWidth; if (!RM) flashEl.classList.add('go');
+      const res = M.goals.map(g => !!GOALS[g][1](st, last, M));
+      const pass = res.filter(Boolean).length, score = Math.round(pass / res.length * 100);
+      renderGoals(res);
+      out.score.textContent = score;
+      out.verdict.textContent = score === 100 ? 'Foto aprovada. Você decidiu como um fotógrafo.' : score >= 50 ? 'Quase lá. Corrija o que está marcado e fotografe de novo.' : 'Ainda não. Leia as correções, ajuste e tente outra vez.';
+      resultBox.hidden = false;
+      resultBox.classList.toggle('win', score === 100);
+      $('[data-act=next]', resultBox).textContent = mi < MISSIONS.length - 1 ? 'Próxima missão' : 'Recomeçar';
+      thumb.src = cv.toDataURL('image/jpeg', 0.7); thumb.hidden = false;
+      window.dispatchEvent(new CustomEvent('mcl:mission', { detail: { i: mi, score } }));
+      if (MOBILE.matches) resultBox.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
     });
+    $('[data-act=retry]', resultBox).addEventListener('click', () => { hideResult(); view.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); });
+    $('[data-act=next]', resultBox).addEventListener('click', () => { loadMission((mi + 1) % MISSIONS.length); view.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); });
+    $('.cam__thumb').addEventListener('click', () => { if (!thumb.hidden) window.open(thumb.src, '_blank', 'noopener'); });
 
-    resizers.push(() => { const r = vf.getBoundingClientRect(); if (Math.abs(r.width / r.height - IW / IH) > 0.02) { bg = null; request(); } });
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { request(); o.disconnect(); } }, { rootMargin: '60% 0px' }).observe(vf);
-    updateUI();
+    loadMission = function (i) {
+      mi = i; M = MISSIONS[i];
+      const s0 = M.start;
+      Object.assign(st, { iso: idx(ISO, s0.iso), shutter: idx(SH, s0.shutter), aperture: idx(FS, s0.aperture), wb: idx(WB, s0.wb), focus: s0.focus, tripod: false, zebra: false });
+      const tb = $('[data-toggle=tripod]', cam);
+      tb.disabled = !!M.noTripod; tb.title = M.noTripod ? 'Missão sem tripé' : '';
+      out.kicker.textContent = 'Missão ' + (i + 1) + ' de ' + MISSIONS.length + ' · ' + M.skill + ' · ' + M.level;
+      out.mtitle.textContent = M.title; out.brief.textContent = M.brief; out.tip.textContent = M.tip;
+      $('.mission__tip').open = false;
+      out.focushint.textContent = 'Toque para focar';
+      cv.setAttribute('aria-label', 'Visor da câmera: ' + M.brief);
+      resultBox.hidden = true; renderGoals(null);
+      placeFocus(st.focus === 'fg' ? M.mask[0] : 0.86, st.focus === 'fg' ? M.mask[1] - M.mask[3] * 0.35 : 0.22);
+      img = null; base = null;
+      photo(M.photo).then(im => { if (MISSIONS[mi] === M) { img = im; request(); } });
+      buildDial();
+    };
+    resizers.push(() => { base = null; request(); buildDial(); });
+    loadMission(0);
   }
-
-  /* ---------- antes / depois ---------- */
 
   /* ---------- antes / depois ---------- */
   function initCompare() {
