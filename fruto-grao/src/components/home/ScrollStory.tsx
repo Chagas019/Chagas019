@@ -15,8 +15,8 @@ import { money } from "@/lib/format";
 const font: CSSProperties = { fontFamily: "Shrikhand, Georgia, serif" };
 
 // Progresso da rolagem → cena na tela (0..4). Trechos planos são as pausas.
-const PAN_P = [0, 0.06, 0.2, 0.26, 0.4, 0.48, 0.62, 0.68, 0.82, 1];
-const PAN_V = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+const PAN_P = [0, 0.04, 0.44, 0.5, 0.63, 0.69, 0.82, 1];
+const PAN_V = [0, 0, 2, 2, 3, 3, 4, 4];
 
 // Cor do fundo de cada foto, usada para emendar uma cena na outra.
 const BG = ["#ece9e5", "#eeece7", "#f3c3a2", "#1a0904", "#d8d2cb"];
@@ -31,17 +31,14 @@ export function ScrollStory() {
     <section ref={ref} className="relative h-[640vh]" aria-label="Do grão à xícara">
       <div className="sticky top-0 h-svh overflow-hidden" style={{ backgroundColor: BG[0] }}>
         <motion.div style={{ y }} className="absolute inset-x-0 top-0 will-change-transform">
-          <SceneGrind pan={pan} />
-          <SceneGround pan={pan} />
           <ScenePour pan={pan} />
           <SceneSip pan={pan} />
           <SceneFind pan={pan} />
           {/* emendas suaves entre as fotos */}
-          <Seam at={1} from={BG[0]} to={BG[1]} h={10} />
-          <Seam at={2} from={BG[1]} to={BG[2]} h={34} />
           <Seam at={3} from={BG[2]} to={BG[3]} h={30} />
           <Seam at={4} from={BG[3]} to={BG[4]} h={36} />
         </motion.div>
+        <VideoPhase pan={pan} />
         <Effects pan={pan} />
         <Progress p={p} />
       </div>
@@ -94,27 +91,112 @@ const Kicker = ({ children, light }: { children: ReactNode; light?: boolean }) =
   <p className={`text-[0.62rem] font-semibold uppercase tracking-[0.28em] ${light ? "text-creme/70" : "text-torra/60"}`}>{children}</p>
 );
 
-/* ——— Cena 1: MOER (grãos caindo no moedor) ——— */
-function SceneGrind({ pan }: { pan: MotionValue<number> }) {
-  const drift = useDrift(pan, 0, 18);
-  const sx = useSlide(pan, 0, 30);
-  const o = useShow(pan, 0);
-  return (
-    <Panel
-      i={0}
-      img="/img/story-moedor.webp"
-      alt="Moedor de café com grãos caindo"
-      mTop={13}
-      behind={
-        <>
-        <motion.p style={{ y: drift, x: sx, ...font }} aria-hidden="true" className="absolute right-[4%] top-[30%] text-[clamp(3rem,13vw,12rem)] leading-none text-[#b8693e] md:right-[8%]">
-          na hora
-        </motion.p>
-        </>
+/* ——— Cenas 1 e 2: vídeo rolando quadro a quadro (moedor moendo → pó caindo → coado) ——— */
+
+const FRAMES = 122;
+const frameSrc = (k: number) => `/story/${String(k).padStart(3, "0")}.webp`;
+
+function VideoPhase({ pan }: { pan: MotionValue<number> }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const o = useTransform(pan, [1.94, 2], [1, 0]);
+  const vis = useTransform(pan, (v) => (v >= 2 ? "hidden" : "visible"));
+  // textos da cena 1
+  const t1 = useTransform(pan, [0, 0.35, 0.55], [1, 1, 0]);
+  const t1y = useTransform(pan, [0, 0.6], ["0svh", "-18svh"]);
+  const w1x = useTransform(pan, [0, 0.6], ["0vw", "-12vw"]);
+  // palavras da cena 2
+  const w2o = useTransform(pan, [0.45, 0.75, 1.35, 1.6], [0, 1, 1, 0]);
+  const w2y = useTransform(pan, [0.45, 1.6], ["22svh", "-26svh"]);
+  const s1 = useTransform(pan, [0.45, 0.85], ["-40vw", "0vw"]);
+  const s2 = useTransform(pan, [0.55, 0.95], ["40vw", "0vw"]);
+  // textos da cena 3 entram ainda no vídeo
+  const w3o = useTransform(pan, [1.55, 1.85], [0, 1]);
+  const s3 = useTransform(pan, [1.5, 1.95], ["40vw", "0vw"]);
+
+  useEffect(() => {
+    const c = canvas.current!;
+    const ctx = c.getContext("2d")!;
+    const imgs: HTMLImageElement[] = [];
+    let W = 0, H = 0, last = -1, raf = 0;
+    const load = (k: number) => {
+      if (imgs[k]) return;
+      const im = new window.Image();
+      im.decoding = "async";
+      im.src = frameSrc(k);
+      im.onload = () => { if (k === want()) last = -1; };
+      imgs[k] = im;
+    };
+    // primeiro quadro na hora; o resto em seguida, espaçado para carregar a cena toda cedo
+    load(0);
+    const order: number[] = [];
+    for (const step of [16, 8, 4, 2, 1]) for (let k = 0; k < FRAMES; k += step) if (!order.includes(k)) order.push(k);
+    let qi = 0;
+    const pump = () => { for (let n = 0; n < 6 && qi < order.length; n++) load(order[qi++]); if (qi < order.length) setTimeout(pump, 60); };
+    setTimeout(pump, 200);
+
+    const want = () => Math.max(0, Math.min(FRAMES - 1, Math.round((pan.get() / 2) * (FRAMES - 1))));
+    const resize = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * d; c.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      last = -1;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const mix = (a: number[], b: number[], t: number, al = 1) => `rgba(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")},${al})`;
+
+    const draw = () => {
+      let k = want();
+      if (k !== last) {
+        // usa o quadro carregado mais próximo enquanto o certo não chega
+        let f = imgs[k];
+        for (let d = 1; (!f || !f.complete || !f.naturalWidth) && d < FRAMES; d++) f = imgs[k - d] ?? imgs[k + d];
+        if (f && f.complete && f.naturalWidth) {
+          const t = k / (FRAMES - 1);
+          const tt = Math.max(0, (t - 0.72) / 0.28);
+          const bg = mix([236, 233, 229], [243, 195, 162], tt);
+          const clear = mix([236, 233, 229], [243, 195, 162], tt, 0);
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          // mesmo enquadramento da foto da cena seguinte, para a troca não "pular"
+          const desk = W >= 768;
+          const top = desk ? 0 : 0.15 * H, bh = desk ? H : 0.64 * H;
+          const s = Math.max(W / 1536, bh / 1024);
+          const dw = 1536 * s, dh = 864 * s;
+          const x = (W - dw) / 2, y = top + (bh - 1024 * s) / 2 + 80 * s;
+          ctx.drawImage(f, 0, 8, f.naturalWidth, f.naturalHeight - 16, x, y, dw, dh); // corta a borda escura do vídeo
+          // bordas suaves em cima e embaixo
+          const fe = dh * (desk ? 0.08 : 0.16);
+          let g = ctx.createLinearGradient(0, y, 0, y + fe); g.addColorStop(0, bg); g.addColorStop(1, clear);
+          ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, fe);
+          g = ctx.createLinearGradient(0, y + dh, 0, y + dh - fe); g.addColorStop(0, bg); g.addColorStop(1, clear);
+          ctx.fillStyle = g; ctx.fillRect(0, y + dh - fe, W, fe + 1);
+          last = k;
+          if (f !== imgs[k]) last = -1; // redesenha quando o quadro certo carregar
+          k = -2;
+        }
       }
-    >
-      
-      <motion.div style={{ opacity: o }} className="absolute bottom-[5%] left-5 z-10 md:bottom-auto md:left-[8%] md:top-[30%] md:max-w-[44%]">
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, [pan]);
+
+  return (
+    <motion.div style={{ opacity: o, visibility: vis }} className="absolute inset-0 z-10 isolate overflow-hidden bg-white">
+      {/* palavras gigantes ATRÁS do moedor: o vídeo entra em "multiply" por cima delas */}
+      <motion.p style={{ opacity: t1, y: t1y, x: w1x, ...font }} aria-hidden="true" className="absolute right-[4%] top-[30%] text-[clamp(3rem,13vw,12rem)] leading-none text-[#b8693e] md:right-[8%]">
+        na hora
+      </motion.p>
+      <motion.div style={{ opacity: w2o, y: w2y }} aria-hidden="true" className="absolute inset-0">
+        <motion.p style={{ x: s1, ...font }} className="absolute left-[4%] top-[20%] text-[clamp(5rem,24vw,22rem)] leading-none text-[#8c4a2b]">Seu</motion.p>
+        <motion.p style={{ x: s2, ...font }} className="absolute bottom-[14%] right-[4%] text-[clamp(4rem,19vw,18rem)] leading-none text-[#c47b4c]">café</motion.p>
+      </motion.div>
+      <motion.p style={{ opacity: w3o, x: s3, ...font }} aria-hidden="true" className="absolute inset-x-0 top-[22%] whitespace-nowrap text-center text-[clamp(4rem,17vw,17rem)] leading-none text-[#c9774a]">
+        do seu jeito
+      </motion.p>
+      <canvas ref={canvas} className="absolute inset-0 size-full mix-blend-multiply" role="img" aria-label="Moedor moendo café, o pó caindo no coador" />
+      <motion.div style={{ opacity: t1, y: t1y }} className="absolute bottom-[5%] left-5 z-10 md:bottom-auto md:left-[8%] md:top-[30%] md:max-w-[44%]">
         <Kicker>Torra própria · Do grão</Kicker>
         <h2 style={font} className="mt-2 text-[clamp(3rem,10vw,9rem)] leading-[0.85] text-torra">Moer</h2>
         <p className="mt-4 hidden max-w-xs text-sm leading-relaxed text-torra/70 md:block">
@@ -122,32 +204,11 @@ function SceneGrind({ pan }: { pan: MotionValue<number> }) {
         </p>
         <Link href="/loja?categoria=cafes" className="btn btn-dark mt-5 !px-5 !py-2.5 text-xs">Comprar meu café</Link>
       </motion.div>
-    </Panel>
-  );
-}
-
-/* ——— Cena 2: o pó caindo ——— */
-function SceneGround({ pan }: { pan: MotionValue<number> }) {
-  const d1 = useDrift(pan, 1, 30);
-  const d2 = useDrift(pan, 1, 14);
-  const s1 = useSlide(pan, 1, -45);
-  const s2 = useSlide(pan, 1, 45);
-  return (
-    <Panel
-      i={1}
-      img="/img/story-po.webp"
-      alt="Pó de café saindo do moedor"
-      behind={
-        <>
-          <motion.p style={{ y: d1, x: s1, ...font }} aria-hidden="true" className="absolute left-[4%] top-[18%] text-[clamp(5rem,26vw,24rem)] leading-none text-[#8c4a2b]">
-            Seu
-          </motion.p>
-          <motion.p style={{ y: d2, x: s2, ...font }} aria-hidden="true" className="absolute bottom-[12%] right-[4%] text-[clamp(4rem,20vw,19rem)] leading-none text-[#c47b4c]">
-            café
-          </motion.p>
-        </>
-      }
-    />
+      <motion.div style={{ opacity: w3o }} className="absolute left-5 top-[15%] z-10 md:left-[6%]">
+        <Kicker>Passo 2</Kicker>
+        <h2 style={font} className="mt-1 text-[clamp(2.4rem,6vw,5.5rem)] leading-none text-torra">Prepare</h2>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -155,14 +216,14 @@ function SceneGround({ pan }: { pan: MotionValue<number> }) {
 function ScenePour({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 2, 16);
   const sx = useSlide(pan, 2, 40);
-  const o = useShow(pan, 2);
+  const o = useTransform(pan, [1.97, 2, 2.1, 2.45], [0, 1, 1, 0]);
   return (
     <Panel
       i={2}
       img="/img/story-coado.webp"
       alt="Café passado no coador com chaleira"
       behind={
-        <motion.p style={{ y: drift, x: sx, ...font }} aria-hidden="true" className="absolute inset-x-0 top-[22%] whitespace-nowrap text-center text-[clamp(4rem,17vw,17rem)] leading-none text-[#c9774a]">
+        <motion.p style={{ y: drift, x: sx, opacity: o, ...font }} aria-hidden="true" className="absolute inset-x-0 top-[22%] whitespace-nowrap text-center text-[clamp(4rem,17vw,17rem)] leading-none text-[#c9774a]">
           do seu jeito
         </motion.p>
       }
@@ -314,21 +375,6 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
       const dt = Math.min(48, now - last) / 16.67; last = now;
       ctx.clearRect(0, 0, W, H);
 
-      // 1) grãos caindo no funil do moedor
-      if (near(0)) {
-        const a = at(0, 0.5, 0), b = at(0, 0.5, 0.24);
-        if (Math.random() < 0.28 * dt) {
-          const r = 34 * a.s * (0.8 + Math.random() * 0.4);
-          pts.push({ i: 0, x: a.x + (Math.random() - 0.5) * 60 * a.s, y: -r * 2, vx: (Math.random() - 0.5) * 0.3, vy: 3 + Math.random() * 2, r, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15, life: 0, k: 0, end: 0 });
-        }
-        for (const t of pts) if (t.k === 0) t.end = b.y - off(0);
-      }
-      // 2) pó caindo do bico do moedor
-      if (near(1)) {
-        const a = at(1, 0.5, 0.23);
-        for (let n = 0; n < 5 * dt; n++)
-          pts.push({ i: 1, x: a.x + (Math.random() - 0.5) * 50 * a.s, y: a.y - off(1), vx: (Math.random() - 0.5) * 0.5, vy: 1 + Math.random() * 3, r: (2 + Math.random() * 5) * a.s * 1.6, rot: 0, vr: 0, life: 0, k: 1, end: at(2, 0.5, 0.25).y - off(2) + H });
-      }
       // 3) fio d'água da chaleira e pingos do coador
       if (near(2)) {
         const s0 = at(2, 0.578, 0.085), s1 = at(2, 0.545, 0.14), s2 = at(2, 0.515, 0.28);
