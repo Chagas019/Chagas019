@@ -47,7 +47,7 @@ export function ScrollStory() {
 /* ——— Peças comuns ——— */
 
 /** Uma cena da tira: 1 tela de altura, foto e textos. No celular a foto fica numa faixa central. */
-function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink, fixed, mstyle, zstyle, imgClass = "" }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean; fixed?: boolean; mstyle?: MotionStyle; zstyle?: MotionStyle; imgClass?: string }) {
+function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink, fixed, mstyle, zstyle, imgClass = "", media }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean; fixed?: boolean; mstyle?: MotionStyle; zstyle?: MotionStyle; imgClass?: string; media?: ReactNode }) {
   return (
     <motion.div className="absolute inset-x-0 h-svh overflow-hidden will-change-transform" style={{ top: fixed ? 0 : `${i * 100}svh`, backgroundColor: BG[i], ...mstyle }}>
       <motion.div
@@ -56,7 +56,7 @@ function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrin
       >
         {/* palavras gigantes ficam ATRÁS do objeto: a foto entra em "multiply" e o fundo claro deixa o texto aparecer */}
         {behind}
-        <Image src={img} alt={alt} fill sizes="100vw" priority={i === 0} className={`object-cover ${imgClass} ${behind ? "mix-blend-multiply" : ""} ${shrink ? "origin-bottom md:scale-[.72] md:[mask-image:radial-gradient(ellipse_at_center,#000_50%,transparent_72%)]" : ""}`} style={{ objectPosition: pos }} />
+        {media ?? <Image src={img} alt={alt} fill sizes="100vw" priority={i === 0} className={`object-cover ${imgClass} ${behind ? "mix-blend-multiply" : ""} ${shrink ? "origin-bottom md:scale-[.72] md:[mask-image:radial-gradient(ellipse_at_center,#000_50%,transparent_72%)]" : ""}`} style={{ objectPosition: pos }} />}
       </motion.div>
       {children}
     </motion.div>
@@ -253,15 +253,7 @@ function SceneSip({ pan }: { pan: MotionValue<number> }) {
   const op = useTransform(pan, [2.42, 2.66, 3.3, 3.55], [0, 1, 1, 0]);
   const vis = useTransform(pan, (v) => (v < 2.4 || v > 3.65 ? "hidden" : "visible"));
   return (
-    <Panel i={3} fixed imgClass="story-liquid" img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café" mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: "50% 48%" }}>
-      <svg className="absolute size-0" aria-hidden="true">
-        <filter id="liquid">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="3">
-            <animate attributeName="baseFrequency" dur="7s" values="0.006 0.018;0.008 0.024;0.006 0.018" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale="18" />
-        </filter>
-      </svg>
+    <Panel i={3} fixed img="/img/story-cafe-calmo.webp" alt="Superfície do café com gotas caindo" mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: "50% 48%" }} media={<Ripple src="/img/story-cafe-calmo.webp" active={vis} />}>
       <motion.div style={{ opacity: o, y: drift, x: sx }} className="absolute left-5 top-[52%] z-10 md:left-[6%] md:top-[50%]">
         <Kicker light>Passo 3</Kicker>
         <p style={font} className="text-[clamp(2.2rem,5vw,4.5rem)] leading-none text-creme">Beba</p>
@@ -361,7 +353,6 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
     const ctx = c.getContext("2d")!;
     let W = 0, H = 0, raf = 0, last = performance.now(), dropT = 0, dripT = 0;
     const pts: P[] = [];
-    const rings: { x: number; y: number; t: number; big: number }[] = [];
     const resize = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2);
       W = c.clientWidth; H = c.clientHeight;
@@ -447,26 +438,13 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
         }
       }
 
-      // CENA GOTA: gotas caindo sem parar, respingos e ondas na superfície
+      // CENA GOTA: gotas caindo sem parar; ao bater, avisam a simulação de ondas (Ripple)
       if (a3 > 0) {
         dropT -= dt;
         if (dropT <= 0) {
           dropT = 38 + Math.random() * 18;
           pts.push({ i: 3, x: 760 + (Math.random() - 0.5) * 10, y: -80, vx: 0, vy: 6, r: 30 + Math.random() * 8, life: 0, k: "drop", end: 470, seed: 0 });
         }
-        ctx.save(); ctx.globalAlpha = a3;
-        for (let n = rings.length - 1; n >= 0; n--) {
-          const g = rings[n]; g.t += dt;
-          const c0 = at(3, g.x, g.y);
-          const rr = g.t * 5.5 * c0.s * g.big;
-          const al = Math.max(0, 0.55 - g.t / 120);
-          if (al <= 0) { rings.splice(n, 1); continue; }
-          ctx.strokeStyle = `rgba(255,205,160,${al * 0.28})`; ctx.lineWidth = Math.max(1.5, 5 * c0.s);
-          ctx.beginPath(); ctx.ellipse(c0.x, c0.y, rr, rr * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = `rgba(0,0,0,${al * 0.3})`; ctx.lineWidth = Math.max(1, 3 * c0.s);
-          ctx.beginPath(); ctx.ellipse(c0.x, c0.y + 6 * c0.s, rr * 0.92, rr * 0.27, 0, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.restore();
       }
 
       // CENA XÍCARA: vapor subindo
@@ -491,15 +469,14 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
         t.x += t.vx * dt; t.y += t.vy * dt;
         if (t.y > t.end) {
           if (t.k === "drop") {
-            rings.push({ x: t.x, y: t.end, t: 0, big: 1 });
-            setTimeout(() => rings.push({ x: t.x, y: t.end, t: 0, big: 0.8 }), 220);
-            setTimeout(() => rings.push({ x: t.x, y: t.end, t: 0, big: 0.6 }), 480);
+            window.dispatchEvent(new CustomEvent("story-ripple", { detail: { x: t.x, y: t.end, r: 26, f: 1.6 } }));
             for (let k = 0; k < 9; k++) {
               const ang = Math.PI * (0.15 + 0.7 * Math.random());
               const sp = 7 + Math.random() * 9;
               pts.push({ i: 3, x: t.x, y: t.end - 4, vx: Math.cos(ang) * sp * (Math.random() < 0.5 ? -1 : 1), vy: -Math.sin(ang) * sp * 1.4, r: 5 + Math.random() * 7, life: 0, k: "splash", end: t.end + 10, seed: 0 });
             }
           }
+          if (t.k === "splash" && t.i === 3) window.dispatchEvent(new CustomEvent("story-ripple", { detail: { x: t.x, y: t.end, r: 8, f: 0.5 } }));
           pts.splice(n, 1); continue;
         }
         if (al <= 0) continue;
@@ -522,6 +499,146 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
   }, []);
 
   return <canvas ref={canvas} className="pointer-events-none absolute inset-0 z-20 size-full" aria-hidden="true" />;
+}
+
+/* ——— Física do líquido: simulação de ondas de verdade (equação da onda numa grade) ——— */
+
+const RIPPLE_VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}";
+const RIPPLE_FS = `precision mediump float;varying vec2 v;uniform sampler2D uImg,uH;uniform vec2 uScl,uOff,uPx;
+void main(){
+  vec3 t=texture2D(uH,v).rgb-.5;
+  vec2 g=t.rg;
+  vec2 iuv=uOff+(v+g*vec2(.05,.035))*uScl;
+  vec3 c=texture2D(uImg,iuv).rgb;
+  vec3 n=normalize(vec3(-g.x*9.,-g.y*9.,1.));
+  vec3 L=normalize(vec3(-.35,-.75,.55));
+  vec3 H=normalize(L+vec3(0.,0.,1.));
+  float sp=pow(max(dot(n,H),0.),70.)*1.5;
+  float rim=clamp(-g.y*2.2,0.,1.);
+  c*=1.+g.y*1.6;
+  c+=sp*vec3(1.,.82,.62)+rim*vec3(.55,.33,.18)*.5;
+  gl_FragColor=vec4(c,1.);
+}`;
+
+/** Superfície de café que reage: gotas (evento "story-ripple") e o dedo/mouse criam ondas que se propagam, refletem a luz e somem. */
+function Ripple({ src, active }: { src: string; active: MotionValue<"hidden" | "visible"> }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [ok, setOk] = useState(true);
+  useEffect(() => {
+    const c = ref.current!;
+    const gl = c.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+    if (!gl) { setOk(false); return; }
+    const sh = (type: number, txt: string) => { const o = gl.createShader(type)!; gl.shaderSource(o, txt); gl.compileShader(o); return o; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, RIPPLE_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, RIPPLE_FS));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { setOk(false); return; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+    const tex = (unit: number) => {
+      const t = gl.createTexture()!; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return t;
+    };
+    const tImg = tex(0), tH = tex(1);
+    gl.uniform1i(gl.getUniformLocation(pr, "uImg"), 0); gl.uniform1i(gl.getUniformLocation(pr, "uH"), 1);
+    const uScl = gl.getUniformLocation(pr, "uScl"), uOff = gl.getUniformLocation(pr, "uOff");
+    let iw = 1536, ih = 1024, loaded = false;
+    const img = new window.Image();
+    img.onload = () => { iw = img.naturalWidth; ih = img.naturalHeight; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tImg); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); loaded = true; fit(); };
+    img.src = src;
+
+    // grade da simulação: mais "esticada" na vertical para as ondas saírem achatadas, como vistas de lado
+    let NX = 0, NY = 0, cur = new Float32Array(1), prev = new Float32Array(1), px = new Uint8Array(4);
+    let W = 1, H = 1, sx = 1, sy = 1, ox = 0, oy = 0;
+    const fit = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = c.clientWidth || 1; H = c.clientHeight || 1;
+      c.width = Math.round(W * d); c.height = Math.round(H * d);
+      gl.viewport(0, 0, c.width, c.height);
+      const s = Math.max(W / iw, H / ih);
+      sx = W / (iw * s); sy = H / (ih * s); ox = (1 - sx) / 2; oy = (1 - sy) / 2;
+      gl.uniform2f(uScl, sx, sy); gl.uniform2f(uOff, ox, oy);
+      const nx = W < 768 ? 150 : 230, ny = Math.min(900, Math.round(nx * (H / W) * 2.6));
+      if (nx !== NX || ny !== NY) { NX = nx; NY = ny; cur = new Float32Array(NX * NY); prev = new Float32Array(NX * NY); px = new Uint8Array(NX * NY * 4); }
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(c);
+
+    /** Empurra a superfície no ponto (u, v) da tela, raio em fração da largura. */
+    const poke = (u: number, v: number, rad: number, f: number) => {
+      // círculo na grade = elipse achatada na tela (perspectiva)
+      const cx = u * NX, cy = v * NY, r2 = Math.max(1.5, rad * NX), ry = r2;
+      for (let y = Math.max(1, Math.floor(cy - ry)); y < Math.min(NY - 1, cy + ry); y++)
+        for (let x = Math.max(1, Math.floor(cx - r2)); x < Math.min(NX - 1, cx + r2); x++) {
+          const dx = (x - cx) / r2, dy = (y - cy) / ry, q = dx * dx + dy * dy;
+          if (q < 1) cur[y * NX + x] -= f * (0.5 + 0.5 * Math.cos(Math.PI * Math.sqrt(q)));
+        }
+    };
+    const onDrop = (e: Event) => {
+      const d = (e as CustomEvent<{ x: number; y: number; r: number; f: number }>).detail;
+      poke((d.x / iw - ox) / sx, (d.y / ih - oy) / sy, d.r / iw / sx, d.f);
+    };
+    let lx = -1, ly = -1;
+    const onMove = (e: PointerEvent) => {
+      if (active.get() !== "visible") return;
+      const b = c.getBoundingClientRect();
+      const u = (e.clientX - b.left) / b.width, v = (e.clientY - b.top) / b.height;
+      if (u < 0 || u > 1 || v < 0 || v > 1) { lx = -1; return; }
+      const sp = lx < 0 ? 0 : Math.hypot(u - lx, v - ly);
+      lx = u; ly = v;
+      poke(u, v, 0.012, Math.min(1.4, 0.25 + sp * 40));
+    };
+    const onDown = (e: PointerEvent) => { lx = -1; onMove(e); const b = c.getBoundingClientRect(); const u = (e.clientX - b.left) / b.width, v = (e.clientY - b.top) / b.height; if (u >= 0 && u <= 1 && v >= 0 && v <= 1) poke(u, v, 0.03, 2); };
+    window.addEventListener("story-ripple", onDrop);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+
+    let raf = 0, amb = 0;
+    const step = () => {
+      for (let y = 1; y < NY - 1; y++) {
+        const row = y * NX;
+        for (let x = 1; x < NX - 1; x++) {
+          const k = row + x;
+          prev[k] = ((cur[k - 1] + cur[k + 1] + cur[k - NX] + cur[k + NX]) * 0.5 - prev[k]) * 0.986;
+        }
+      }
+      const t = prev; prev = cur; cur = t;
+    };
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (active.get() !== "visible" || !loaded) return;
+      // brisa: pequenas perturbações aleatórias para a superfície nunca ficar parada
+      if (--amb <= 0) { amb = 14 + Math.random() * 30; poke(Math.random(), 0.15 + Math.random() * 0.8, 0.006 + Math.random() * 0.01, 0.12 + Math.random() * 0.2); }
+      step(); step();
+      for (let y = 0; y < NY; y++)
+        for (let x = 0; x < NX; x++) {
+          const k = y * NX + x;
+          const gx = (cur[x < NX - 1 ? k + 1 : k] - cur[x > 0 ? k - 1 : k]);
+          const gy = (cur[y < NY - 1 ? k + NX : k] - cur[y > 0 ? k - NX : k]);
+          const o = k * 4;
+          px[o] = Math.max(0, Math.min(255, 128 + gx * 90));
+          px[o + 1] = Math.max(0, Math.min(255, 128 + gy * 90));
+          px[o + 2] = Math.max(0, Math.min(255, 128 + cur[k] * 60));
+          px[o + 3] = 255;
+        }
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tH);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, NX, NY, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      window.removeEventListener("story-ripple", onDrop);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [src, active]);
+  if (!ok) return <Image src={src} alt="" fill sizes="100vw" className="object-cover" />;
+  return <canvas ref={ref} className="absolute inset-0 size-full" aria-hidden="true" />;
 }
 
 function Progress({ p }: { p: MotionValue<number> }) {
