@@ -59,7 +59,7 @@ export function CartPage() {
           <div className="mt-5">
             <label htmlFor="cupom" className="label !text-creme/60">Cupom</label>
             <input id="cupom" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase().slice(0, 30))} placeholder="Se tiver, digite aqui" className="field !border-creme/20 !bg-creme/10 !text-creme placeholder:!text-creme/40" />
-            <p className="mt-1.5 text-xs text-creme/55">O cupom é validado pela loja ao confirmar o pedido.</p>
+            <p className="mt-1.5 text-xs text-creme/55">O cupom (10% na primeira compra) vale só para cafés avulsos e é validado pela loja ao confirmar o pedido. Kits e caixas não aceitam cupom.</p>
           </div>
           <Link href="/checkout" className="btn btn-primary mt-6 w-full">Finalizar pedido</Link>
         </div>
