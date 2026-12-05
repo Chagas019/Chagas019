@@ -92,8 +92,8 @@
 
         <div class="split">
           <figure class="split__img">
-            <canvas data-scene="landscape" data-seed="11" role="img" aria-label="Lago na hora azul com montanhas"></canvas>
-            <figcaption>Hora azul · celular apoiado · 1/4 s</figcaption>
+            <canvas role="img" aria-label="Retrato de uma mulher diante de folhagens, com luz natural suave"></canvas>
+            <figcaption>Luz natural de fim de tarde · retrato · ƒ/1.8</figcaption>
           </figure>
           <div class="split__txt">
             <p class="kicker">Qual caminho combina com você? Escolha uma trilha e veja as aulas.</p>
@@ -142,15 +142,15 @@
         </div>
         <div class="tiles" tabindex="0" aria-label="Ferramentas do laboratório">
           <article class="tile">
-            <div class="tile__img tile__img--light"><canvas class="lightlab" role="img" aria-label="Esfera iluminada; arraste para mover a luz"></canvas><span class="tag">Arraste a luz</span></div>
+            <div class="tile__img tile__img--light"><canvas class="lightlab" role="img" aria-label="Retrato de um homem na sombra; arraste para mover a luz sobre o rosto"></canvas><span class="tag">Arraste a luz</span></div>
             <h3>Luz e sombra</h3><p>Mova a fonte de luz e veja a sombra mudar de lugar e de dureza.</p>
           </article>
           <article class="tile">
-            <div class="tile__img tile__img--drag" data-bokeh><canvas data-scene="bokeh" data-seed="5" role="img" aria-label="Luzes desfocadas"></canvas><span class="tag" data-fstop>ƒ/1.4 · arraste</span></div>
+            <div class="tile__img tile__img--drag" data-bokeh><canvas role="img" aria-label="Retrato de uma mulher diante de um alambrado; arraste para mudar o desfoque do fundo"></canvas><span class="tag" data-fstop>ƒ/1.4 · arraste</span></div>
             <h3>Profundidade de campo</h3><p>Arraste para o lado: do fundo derretido ao tudo nítido.</p>
           </article>
           <article class="tile">
-            <div class="tile__img" data-grid><canvas data-scene="city" data-seed="23" role="img" aria-label="Cidade à noite"></canvas>
+            <div class="tile__img" data-grid><canvas data-photo="retrato-portao" data-fy="0.4" role="img" aria-label="Retrato de uma mulher de óculos diante de um portão de ferro"></canvas>
               <svg class="grid" viewBox="0 0 300 225" preserveAspectRatio="none" aria-hidden="true">
                 <g data-g="0"><line x1="100" y1="0" x2="100" y2="225"/><line x1="200" y1="0" x2="200" y2="225"/><line x1="0" y1="75" x2="300" y2="75"/><line x1="0" y1="150" x2="300" y2="150"/></g>
                 <g data-g="1"><path d="M300 225 A190 190 0 0 0 110 35 A115 115 0 0 0 0 150 A72 72 0 0 0 72 222 A44 44 0 0 0 116 178"/></g>
@@ -161,7 +161,7 @@
             <h3>Composição</h3><p>Toque na foto para trocar a grade: terços, espiral áurea, diagonais.</p>
           </article>
           <article class="tile">
-            <div class="tile__img" data-raw><canvas data-scene="astro" data-seed="41" role="img" aria-label="Via Láctea sobre montanhas"></canvas><span class="tag">Toque: RAW / editada</span></div>
+            <div class="tile__img" data-raw><canvas data-photo="por-do-sol" data-fy="0.5" role="img" aria-label="Pessoa em contraluz diante do pôr do sol no mar"></canvas><span class="tag">Toque: RAW / editada</span></div>
             <h3>Revelação</h3><p>Toque para alternar entre o arquivo cru e a edição final.</p>
           </article>
         </div>
@@ -175,7 +175,7 @@
         </div>
         <div class="sim__grid">
           <figure class="viewfinder">
-            <canvas class="viewfinder__canvas" role="img" aria-label="Visor: cidade à noite com um poste em primeiro plano"></canvas>
+            <canvas class="viewfinder__canvas" role="img" aria-label="Visor: retrato de uma mulher na rua à noite, com luzes ao fundo"></canvas>
             <svg class="viewfinder__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
               <g data-grid="thirds"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>
               <g data-grid="golden"><path d="M300 200 A185 185 0 0 0 115 15 A115 115 0 0 0 0 130 A70 70 0 0 0 70 200 A44 44 0 0 0 114 156"/></g>
@@ -206,7 +206,7 @@
             </div>
             <div class="histo"><span>Histograma</span><canvas class="histo__canvas" aria-hidden="true"></canvas></div>
             <div class="chips">
-              <button type="button" class="chip chip--soft" data-preset="trails">Rastros de luz</button>
+              <button type="button" class="chip chip--soft" data-preset="trails">Longa exposição</button>
               <button type="button" class="chip chip--soft" data-preset="portrait">Fundo desfocado</button>
               <button type="button" class="chip chip--soft" data-preset="freeze">Congelar</button>
               <button type="button" class="chip chip--blue" data-preset="auto">Auto</button>
@@ -296,11 +296,10 @@
     <footer class="foot">
       <span class="logo logo--foot"><span class="logo__top">MOBILE CAMERA</span><span class="logo__sub">L A B</span></span>
       <nav aria-label="Rodapé"><a href="#laboratorio">Laboratório</a><a href="#trilhas">Trilhas</a><a href="#simulador">Simulador</a><a href="#dispositivos">iPhone &amp; Android</a></nav>
+      <p class="foot__credits">Fotos reais em domínio público (CC0), do Unsplash via Wikimedia Commons: Christopher Campbell, Alex Lambley, Alesia Kazantceva, Tiago Aguiar, WillSpirit, Anthony Ginsbrook, Chao Yan, Clem Onojeghuo, michael m, Jascha Huisman, Jay Dantinne, Allef Vinicius, Foto Sushi e A. Xromatik.</p>
       <p>© 2026 Mobile Camera Lab</p>
     </footer>
   </div>
-
-  <script src="js/scenes.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

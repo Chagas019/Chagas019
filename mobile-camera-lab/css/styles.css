@@ -408,3 +408,4 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .ps__ring i { width: 72%; aspect-ratio: 1; border-radius: 50%; background: currentColor; transition: transform 0.2s; }
 .phone.flashing .ps__ring i { transform: scale(0.82); }
 .ps__foot { margin-top: 1em; font-size: 5.4em; letter-spacing: 0.04em; opacity: 0.85; }
+.foot__credits { flex-basis: 100%; order: 5; font-size: 0.72rem; color: var(--muted); max-width: 70ch; }

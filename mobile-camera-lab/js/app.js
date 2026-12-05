@@ -2,7 +2,6 @@
 (function () {
   'use strict';
 
-  const S = window.MCLScenes;
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const TAU = Math.PI * 2;
@@ -42,6 +41,32 @@
   function lazy(el, fn, margin) {
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin || '300px 0px' });
     io.observe(el);
+  }
+
+  /* ---------- fotos reais (CC0, Unsplash via Wikimedia Commons) ---------- */
+  const PHOTOS = {};
+  function photo(name) {
+    if (!PHOTOS[name]) PHOTOS[name] = new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = 'img/fotos/' + name + '.jpg'; });
+    return PHOTOS[name];
+  }
+  function cover(ctx, img, w, h, fx, fy) {
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.drawImage(img, (w - dw) * (fx == null ? 0.5 : fx), (h - dh) * (fy == null ? 0.5 : fy), dw, dh);
+  }
+  function paintPhoto(c, name, fx, fy) {
+    return photo(name).then(img => { const d = canvasFit(c, 2); cover(c.getContext('2d'), img, d.w, d.h, fx, fy); return img; });
+  }
+  function mkc(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  // recorta um sujeito com borda suave (elipse em coordenadas relativas)
+  function subjectMask(src, cx, cy, rx, ry) {
+    const w = src.width, h = src.height, c = mkc(w, h), x = c.getContext('2d');
+    x.drawImage(src, 0, 0);
+    x.globalCompositeOperation = 'destination-in';
+    x.save(); x.translate(cx * w, cy * h); x.scale(rx * w, ry * h);
+    const g = x.createRadialGradient(0, 0, 0.55, 0, 0, 1);
+    g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, 1, 0, TAU); x.fill(); x.restore();
+    return c;
   }
 
   /* ---------- palavra gigante que ocupa exatamente a largura ---------- */
@@ -121,7 +146,7 @@
     phone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shoot(); } });
 
     // fotos
-    const SCENES = [['landscape', 11, 'Hora azul'], ['city', 23, 'Rastros de luz'], ['astro', 41, 'Via Láctea'], ['bokeh', 5, 'Bokeh'], ['landscape', 77, 'Lago ao entardecer'], ['city', 9, 'Cidade molhada']];
+    const SCENES = [['retrato-sorriso', 0.3, 'Luz de estúdio'], ['retrato-oculos', 0.3, 'Contraluz'], ['retrato-jardim', 0.4, 'Luz natural'], ['retrato-plantas', 0.35, 'Retrato no campo'], ['retrato-estudio', 0.3, 'Fundo neutro'], ['retrato-pb', 0.3, 'Preto e branco']];
     let n = 0;
     const cards = [];
     function shoot() {
@@ -133,7 +158,7 @@
       card.className = 'shot';
       const c = document.createElement('canvas');
       c.width = 300; c.height = 300;
-      c.getContext('2d').drawImage(S.render(sc[0], 300, 300, { seed: sc[1], sunX: 0.5 }), 0, 0);
+      photo(sc[0]).then(img => cover(c.getContext('2d'), img, 300, 300, 0.5, sc[1]));
       const cap = document.createElement('small');
       cap.textContent = sc[2] + ' · foto ' + (n + 1);
       card.append(c, cap);
@@ -198,8 +223,8 @@
       if (k !== lit) { words.forEach((w, i) => w.classList.toggle('on', i < k)); lit = k; }
     });
     const img = $('.split__img canvas');
-    lazy(img, () => S.paint(img, 'landscape', { seed: 11 }));
-    resizers.push(() => { img.dataset.painted = ''; S.paint(img, 'landscape', { seed: 11 }); });
+    lazy(img, () => paintPhoto(img, 'retrato-folhas', 0.5, 0.3));
+    resizers.push(wc => { if (wc) paintPhoto(img, 'retrato-folhas', 0.5, 0.3); });
   }
 
   /* ---------- trilhas (acordeão) ---------- */
@@ -218,9 +243,9 @@
   /* ---------- laboratório ---------- */
   function initLab() {
     const sec = $('.lab'), tiles = $('.tiles');
-    const paint = () => $$('canvas[data-scene]', sec).forEach(c => S.paint(c, c.dataset.scene, { seed: +c.dataset.seed }));
+    const paint = () => $$('canvas[data-photo]', sec).forEach(c => paintPhoto(c, c.dataset.photo, 0.5, +(c.dataset.fy || 0.4)));
     lazy(sec, paint);
-    resizers.push(() => { $$('canvas[data-scene]', sec).forEach(c => { c.dataset.painted = ''; }); paint(); });
+    resizers.push(wc => { if (wc) paint(); });
     $$('.lab__nav button').forEach(b => b.addEventListener('click', () => {
       const t = $('.tile', tiles).getBoundingClientRect().width + 20;
       tiles.scrollBy({ left: +b.dataset.dir * t, behavior: RM ? 'auto' : 'smooth' });
@@ -241,29 +266,46 @@
     const raw = $('[data-raw]');
     raw.addEventListener('click', () => { raw.classList.toggle('edited'); $('.tag', raw).textContent = raw.classList.contains('edited') ? 'Editada · toque' : 'RAW · toque'; });
 
-    // profundidade: arraste muda ƒ e o tamanho do bokeh
+    // profundidade: arraste muda ƒ e o quanto o fundo desfoca (foto real)
     const bk = $('[data-bokeh]'), bc = $('canvas', bk), tag = $('[data-fstop]');
     const F = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
-    let pend = 0, fi = 0, down = false;
+    let fi = -1, down = false, bsrc = null, bsub = null;
+    const blurCache = {};
+    function drawBokeh() {
+      if (!bsrc || fi < 0) return;
+      const ctx = bc.getContext('2d'), w = bc.width, h = bc.height;
+      const px = lerp(16, 0, fi / (F.length - 1)) * (w / 400);
+      if (!blurCache[fi]) {
+        const c = mkc(w, h), x = c.getContext('2d');
+        if (px > 0.5) x.filter = 'blur(' + px.toFixed(1) + 'px)';
+        x.drawImage(bsrc, -px * 2, -px * 2, w + px * 4, h + px * 4);
+        blurCache[fi] = c;
+      }
+      ctx.drawImage(blurCache[fi], 0, 0);
+      ctx.drawImage(bsub, 0, 0);
+    }
     const setF = rx => {
       const i = Math.round(clamp(rx, 0, 1) * (F.length - 1));
-      if (i === fi && bc.dataset.f) return;
-      fi = i; bc.dataset.f = i;
+      if (i === fi) return;
+      fi = i;
       tag.textContent = 'ƒ/' + F[i] + ' · arraste';
-      cancelAnimationFrame(pend);
-      pend = requestAnimationFrame(() => {
-        const ctx = bc.getContext('2d');
-        ctx.drawImage(S.render('bokeh', bc.width, bc.height, { seed: 5, size: lerp(1.5, 0.15, i / (F.length - 1)) }), 0, 0);
-      });
+      drawBokeh();
     };
+    lazy(bk, () => photo('retrato-quadra').then(img => {
+      const d = canvasFit(bc, 2);
+      bsrc = mkc(d.w, d.h); cover(bsrc.getContext('2d'), img, d.w, d.h, 0.5, 0.4);
+      bsub = subjectMask(bsrc, 0.5, 0.56, 0.3, 0.62);
+      const k = fi < 0 ? 0 : fi; fi = -1; setF(k / (F.length - 1));
+    }));
     const fx = e => { const r = bk.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
     bk.addEventListener('pointerdown', e => { down = true; setF(fx(e)); });
     bk.addEventListener('pointermove', e => { if (down || e.pointerType === 'mouse') setF(fx(e)); });
     addEventListener('pointerup', () => { down = false; });
 
-    // luz e sombra
+    // luz e sombra: arraste a luz sobre um retrato real
     const c = $('.lightlab'), ctx = c.getContext('2d'), media = c.parentElement;
-    let dims = null, lx = 0.25, ly = 0.25, tlx = 0.25, tly = 0.25, active = false, ldown = false;
+    let dims = null, lx = 0.25, ly = 0.25, tlx = 0.25, tly = 0.25, active = false, ldown = false, dark = null, lit = null, tmp = null, limg = null;
+    photo('retrato-sombra').then(img => { limg = img; dims = null; });
     const pos = e => { const r = media.getBoundingClientRect(); tlx = clamp((e.clientX - r.left) / r.width, 0, 1); tly = clamp((e.clientY - r.top) / r.height, 0, 1); };
     media.addEventListener('pointerdown', e => { ldown = true; active = true; media.setPointerCapture(e.pointerId); pos(e); });
     media.addEventListener('pointermove', e => { if (ldown || e.pointerType === 'mouse') { active = true; pos(e); } });
@@ -271,30 +313,27 @@
     media.addEventListener('pointerleave', () => { if (!ldown) active = false; });
     resizers.push(() => { dims = null; });
     tickers.push((dt, now) => {
-      if (!visible(c)) return;
-      if (!dims) dims = canvasFit(c, 2);
-      if (!active && !RM) { tlx = 0.5 + Math.cos(now / 1800) * 0.36; tly = 0.3 + Math.sin(now / 1800) * 0.18; }
+      if (!limg || !visible(c)) return;
+      if (!dims) {
+        dims = canvasFit(c, 2);
+        const w = dims.w, h = dims.h;
+        dark = mkc(w, h); let x = dark.getContext('2d'); x.filter = 'brightness(0.28) saturate(0.8)'; cover(x, limg, w, h, 0.5, 0.35);
+        lit = mkc(w, h); x = lit.getContext('2d'); x.filter = 'brightness(1.35) contrast(1.05) saturate(1.1)'; cover(x, limg, w, h, 0.5, 0.35);
+        tmp = mkc(w, h);
+      }
+      if (!active && !RM) { tlx = 0.5 + Math.cos(now / 1800) * 0.3; tly = 0.35 + Math.sin(now / 1800) * 0.2; }
       lx = lerp(lx, tlx, Math.min(1, dt * 8)); ly = lerp(ly, tly, Math.min(1, dt * 8));
-      const w = dims.w, h = dims.h, sx = w * 0.5, sy = h * 0.58, R = Math.min(w, h) * 0.2, Lx = lx * w, Ly = ly * h;
-      let g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#e9e3d7'); g.addColorStop(0.7, '#ddd5c6'); g.addColorStop(0.701, '#cfc6b5'); g.addColorStop(1, '#bfb5a2');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      g = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, Math.max(w, h) * 0.8);
-      g.addColorStop(0, 'rgba(255,250,235,0.6)'); g.addColorStop(1, 'rgba(255,250,235,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      const dx = sx - Lx, dy = sy - Ly, dl = Math.hypot(dx, dy) || 1, floor = sy + R;
-      const shX = sx + (dx / dl) * R * 1.4 * clamp(dl / (R * 3), 0.2, 1.6), hard = clamp(1 - dl / (w * 0.9), 0.1, 1);
-      ctx.save(); ctx.translate(shX, floor); ctx.scale(1, 0.22);
-      g = ctx.createRadialGradient(0, 0, R * 0.2 * hard, 0, 0, R * (1.4 + (1 - hard)));
-      g.addColorStop(0, 'rgba(40,30,15,0.6)'); g.addColorStop(1, 'rgba(40,30,15,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R * 2.6, 0, TAU); ctx.fill(); ctx.restore();
-      const hx = sx - (dx / dl) * R * 0.55, hy = sy - (dy / dl) * R * 0.55;
-      g = ctx.createRadialGradient(hx, hy, R * 0.02, sx, sy, R);
-      g.addColorStop(0, '#dfe6ff'); g.addColorStop(0.2, '#6e8dff'); g.addColorStop(0.6, '#1f46f5'); g.addColorStop(0.92, '#0a1a6b'); g.addColorStop(1, '#14287f');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, R, 0, TAU); ctx.fill();
-      g = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, R * 0.5);
-      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,240,190,0.9)'); g.addColorStop(1, 'rgba(255,220,150,0)');
-      ctx.fillStyle = g; ctx.fillRect(Lx - R, Ly - R, R * 2, R * 2);
+      const w = dims.w, h = dims.h, Lx = lx * w, Ly = ly * h, R = Math.max(w, h) * 0.55;
+      const t = tmp.getContext('2d');
+      t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h); t.drawImage(lit, 0, 0);
+      t.globalCompositeOperation = 'destination-in';
+      const g = t.createRadialGradient(Lx, Ly, 0, Lx, Ly, R);
+      g.addColorStop(0, '#000'); g.addColorStop(0.35, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      t.fillStyle = g; t.fillRect(0, 0, w, h);
+      ctx.drawImage(dark, 0, 0); ctx.drawImage(tmp, 0, 0);
+      const s2 = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, R * 0.12);
+      s2.addColorStop(0, 'rgba(255,248,225,0.9)'); s2.addColorStop(1, 'rgba(255,240,200,0)');
+      ctx.fillStyle = s2; ctx.fillRect(Lx - R * 0.12, Ly - R * 0.12, R * 0.24, R * 0.24);
     });
   }
 
@@ -314,7 +353,8 @@
     const inputs = {};
     $$('[data-ctrl]').forEach(el => { inputs[el.dataset.ctrl] = el; });
 
-    let IW = 960, IH = 600, bg, fg, cache = new Map();
+    let IW = 960, IH = 600, bg, fg, cache = new Map(), simImg = null;
+    photo('rua-noite').then(img => { simImg = img; request(); });
     const hasFilter = (() => { const t = document.createElement('canvas').getContext('2d'); t.filter = 'blur(2px)'; return t.filter === 'blur(2px)'; })();
     function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
     function blur(src, px) {
@@ -333,8 +373,8 @@
       const ar = r.width / Math.max(1, r.height);
       IW = MOBILE.matches ? 720 : 960; IH = Math.round(IW / ar);
       cv.width = IW; cv.height = IH;
-      bg = S.render('city', IW, IH, { seed: 31, trails: -1, vignette: false, ground: 0.7 });
-      fg = S.render('foreground', IW, IH);
+      bg = mk(IW, IH); cover(bg.getContext('2d'), simImg, IW, IH, 0.5, 0.5);
+      fg = subjectMask(bg, 0.45, 0.64, 0.3, 0.58);
       cache = new Map();
     }
     function cached(key, fn) { if (!cache.has(key)) cache.set(key, fn()); return cache.get(key); }
@@ -346,27 +386,18 @@
 
     function render() {
       queued = false;
+      if (!simImg) return;
       if (!bg) build();
       const f = FS[st.aperture], k = 2.8 / f;
       const bgBlur = st.focus === 'fg' ? 7 * k : 0;
       const fgBlur = st.focus === 'bg' ? 9 * k : 0;
       const t = SH[st.shutter];
-      const len = Math.max(0.006, 0.9 * Math.sqrt(clamp(t / 2, 0, 1)));
 
       const B = cached('bg' + bgBlur.toFixed(1), () => blur(bg, bgBlur));
       const F = cached('fg' + fgBlur.toFixed(1), () => blur(fg, fgBlur));
-      const T = cached('tr' + st.shutter + '-' + (bgBlur * 0.5).toFixed(1), () => {
-        const c = mk(IW, IH);
-        S.drawTrails(c.getContext('2d'), IW, IH, len, IH * 0.7, 31);
-        return blur(c, bgBlur * 0.5);
-      });
-
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.drawImage(B, 0, 0);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(T, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
       ctx.drawImage(F, 0, 0);
 
       // tremido de mão: exposições longas sem tripé
@@ -383,7 +414,7 @@
 
       // revelação: exposição, temperatura, ruído, alerta de realces e histograma
       const img = ctx.getImageData(0, 0, IW, IH), d = img.data;
-      const gain = 1.9 * Math.pow(2, ev());
+      const gain = Math.pow(2, ev());
       const wb = st.wb / 100;
       const rg = gain * (1 + 0.2 * wb), gg = gain * (1 + 0.03 * wb), bgn = gain * (1 - 0.22 * wb);
       const iso = ISO[st.iso];
@@ -440,10 +471,10 @@
       const t = SH[st.shutter], f = FS[st.aperture], iso = ISO[st.iso];
       out.tip.textContent = (!st.tripod && t >= 1 / 15) ? 'Velocidade lenta sem apoio: a foto tremeu. Ative o tripé ou use 1/60 ou mais rápido.'
         : iso >= 1600 ? 'ISO alto clareia a cena, mas traz ruído. Se der, abra o diafragma ou use tripé.'
-        : t >= 0.5 ? 'Longa exposição: os carros viraram rastros de luz. É assim que se fotografa a cidade à noite.'
+        : t >= 0.5 ? 'Longa exposição: com tripé a cena fica nítida; o que se move vira rastro. Compense fechando o diafragma ou baixando o ISO.'
         : f <= 2 ? 'Abertura ampla: entra muita luz e o fundo desfoca. Toque no fundo para inverter o foco.'
         : f >= 8 ? 'Abertura fechada: mais nitidez em profundidade, porém menos luz no sensor.'
-        : t <= 1 / 500 ? 'Velocidade alta: o movimento congela — os faróis viram pontos.'
+        : t <= 1 / 500 ? 'Velocidade alta: o movimento congela — ótimo para pessoas andando na rua.'
         : 'Dica: abertura maior (ƒ menor) deixa entrar mais luz e desfoca o fundo.';
       Object.keys(inputs).forEach(k => {
         const el = inputs[k];
@@ -481,12 +512,13 @@
     }));
 
     function setFocusMark(x, y) {
-      if (x == null) { x = st.focus === 'fg' ? 0.22 : 0.68; y = st.focus === 'fg' ? 0.45 : 0.42; }
+      if (x == null) { x = st.focus === 'fg' ? 0.43 : 0.84; y = st.focus === 'fg' ? 0.5 : 0.3; }
       focusEl.style.left = (x * 100) + '%';
       focusEl.style.top = (y * 100) + '%';
       focusEl.classList.remove('pulse'); void focusEl.offsetWidth; focusEl.classList.add('pulse');
     }
     vf.addEventListener('click', e => {
+      if (!fg) return;
       const r = vf.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       const px = fg.getContext('2d').getImageData(clamp(x * IW | 0, 0, IW - 1), clamp(y * IH | 0, 0, IH - 1), 1, 1).data;
@@ -510,9 +542,7 @@
     function paint() {
       const r = frame.getBoundingClientRect(), d = Math.min(DPR(), 2);
       const w = Math.round(r.width * d), h = Math.round(r.height * d);
-      const src = S.render('landscape', w, h, { seed: 77, sunX: 0.38 });
-      [before, after].forEach(c => { c.width = w; c.height = h; c.getContext('2d').drawImage(src, 0, 0); });
-      painted = true;
+      photo('retrato-folha').then(img => { [before, after].forEach(c => { c.width = w; c.height = h; cover(c.getContext('2d'), img, w, h, 0.5, 0.4); }); painted = true; });
     }
     lazy(frame, paint);
     resizers.push(wc => { if (painted && wc) paint(); });
@@ -591,7 +621,7 @@
     setPlat('ios');
     new IntersectionObserver(es => {
       const on = es[0].isIntersecting;
-      if (on) S.paint(view, 'city', { seed: 23, trails: 0.5 });
+      if (on && !view.dataset.done) { view.dataset.done = '1'; paintPhoto(view, 'rua-carros', 0.5, 0.45); }
       clearInterval(timer);
       if (on && !RM) timer = setInterval(() => { if (auto) setFeat((cur + 1) % DATA[plat].feats.length); }, 3800);
     }, { threshold: 0.3 }).observe(sec);
