@@ -47,7 +47,7 @@ export function ScrollStory() {
 /* ——— Peças comuns ——— */
 
 /** Uma cena da tira: 1 tela de altura, foto e textos. No celular a foto fica numa faixa central. */
-function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink, fixed, mstyle, zstyle }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean; fixed?: boolean; mstyle?: MotionStyle; zstyle?: MotionStyle }) {
+function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink, fixed, mstyle, zstyle, imgClass = "" }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean; fixed?: boolean; mstyle?: MotionStyle; zstyle?: MotionStyle; imgClass?: string }) {
   return (
     <motion.div className="absolute inset-x-0 h-svh overflow-hidden will-change-transform" style={{ top: fixed ? 0 : `${i * 100}svh`, backgroundColor: BG[i], ...mstyle }}>
       <motion.div
@@ -56,7 +56,7 @@ function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrin
       >
         {/* palavras gigantes ficam ATRÁS do objeto: a foto entra em "multiply" e o fundo claro deixa o texto aparecer */}
         {behind}
-        <Image src={img} alt={alt} fill sizes="100vw" priority={i === 0} className={`object-cover ${behind ? "mix-blend-multiply" : ""} ${shrink ? "origin-bottom md:scale-[.72] md:[mask-image:radial-gradient(ellipse_at_center,#000_50%,transparent_72%)]" : ""}`} style={{ objectPosition: pos }} />
+        <Image src={img} alt={alt} fill sizes="100vw" priority={i === 0} className={`object-cover ${imgClass} ${behind ? "mix-blend-multiply" : ""} ${shrink ? "origin-bottom md:scale-[.72] md:[mask-image:radial-gradient(ellipse_at_center,#000_50%,transparent_72%)]" : ""}`} style={{ objectPosition: pos }} />
       </motion.div>
       {children}
     </motion.div>
@@ -253,7 +253,15 @@ function SceneSip({ pan }: { pan: MotionValue<number> }) {
   const op = useTransform(pan, [2.42, 2.66, 3.3, 3.55], [0, 1, 1, 0]);
   const vis = useTransform(pan, (v) => (v < 2.4 || v > 3.65 ? "hidden" : "visible"));
   return (
-    <Panel i={3} fixed img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café" mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: "50% 48%" }}>
+    <Panel i={3} fixed imgClass="story-liquid" img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café" mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: "50% 48%" }}>
+      <svg className="absolute size-0" aria-hidden="true">
+        <filter id="liquid">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="3">
+            <animate attributeName="baseFrequency" dur="7s" values="0.006 0.018;0.008 0.024;0.006 0.018" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="18" />
+        </filter>
+      </svg>
       <motion.div style={{ opacity: o, y: drift, x: sx }} className="absolute left-5 top-[52%] z-10 md:left-[6%] md:top-[50%]">
         <Kicker light>Passo 3</Kicker>
         <p style={font} className="text-[clamp(2.2rem,5vw,4.5rem)] leading-none text-creme">Beba</p>
@@ -332,7 +340,16 @@ const IMG = [
   { w: 1536, h: 1024, py: 0.6, mTop: 34, shrink: 0.72 },
 ];
 
-type P = { i: number; x: number; y: number; vx: number; vy: number; r: number; rot: number; vr: number; life: number; k: number; end: number };
+/** Partícula em pixels da foto i (não da tela): assim acompanha a rolagem e o zoom da câmera. */
+type P = { i: number; x: number; y: number; vx: number; vy: number; r: number; life: number; k: "drip" | "drop" | "splash" | "steam"; end: number; seed: number };
+
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+/** Interpolação por trechos, como o useTransform. */
+const interp = (v: number, xs: number[], ys: number[]) => {
+  if (v <= xs[0]) return ys[0];
+  for (let k = 1; k < xs.length; k++) if (v <= xs[k]) return ys[k - 1] + (ys[k] - ys[k - 1]) * ((v - xs[k - 1]) / (xs[k] - xs[k - 1]));
+  return ys[ys.length - 1];
+};
 
 function Effects({ pan }: { pan: MotionValue<number> }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -344,7 +361,7 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
     const ctx = c.getContext("2d")!;
     let W = 0, H = 0, raf = 0, last = performance.now(), dropT = 0, dripT = 0;
     const pts: P[] = [];
-    const rings: { t: number }[] = [];
+    const rings: { x: number; y: number; t: number; big: number }[] = [];
     const resize = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2);
       W = c.clientWidth; H = c.clientHeight;
@@ -354,122 +371,149 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
     resize();
     window.addEventListener("resize", resize);
 
-    /** Ponto da foto i (u,v em 0..1) → pixel na tela, seguindo o enquadramento "cover". */
-    const at = (i: number, u: number, w: number) => {
+    // mesmos valores do zoom de câmera de cada cena (ver ScenePour, SceneSip e SceneFind)
+    const zoom = (i: number) => {
+      const p = v.current;
+      if (i === 2) return { z: interp(p, [2.08, 2.75], [1, 3.4]), oy: 0.74, top: (2 - Math.min(p, 2)) * H };
+      if (i === 3) return { z: interp(p, [2.4, 3, 3.6], [2.4, 1, 0.92]), oy: 0.48, top: 0 };
+      return { z: interp(p, [3.25, 4], [3.2, 1]), oy: W >= 768 ? 0.47 : 0.19, top: 0 };
+    };
+    // opacidade de cada cena (efeito some junto com a foto)
+    const alpha = (i: number) => {
+      const p = v.current;
+      if (i === 2) return p < 1.94 ? 0 : interp(p, [1.94, 2, 2.5, 2.72], [0, 1, 1, 0]);
+      if (i === 3) return interp(p, [2.42, 2.66, 3.3, 3.55], [0, 1, 1, 0]);
+      return interp(p, [3.28, 3.5], [0, 1]);
+    };
+
+    /** Pixel (px, py) da foto i → pixel na tela, com enquadramento "cover" e zoom da câmera. */
+    const at = (i: number, px: number, py: number) => {
       const m = IMG[i];
       const desk = W >= 768;
-      const top = off(i) + (desk ? 0 : (m.mTop / 100) * H);
+      const zm = zoom(i);
+      const top = zm.top + (desk ? 0 : (m.mTop / 100) * H);
       const bh = desk ? H : 0.64 * H;
-      const s = Math.max(W / m.w, bh / m.h);
+      let s = Math.max(W / m.w, bh / m.h);
       const dw = m.w * s, dh = m.h * s;
-      let x = (W - dw) / 2 + u * dw;
-      let y = top + (bh - dh) * m.py + w * dh;
+      let x = (W - dw) / 2 + px * s;
+      let y = top + (bh - dh) * m.py + py * s;
       if (desk && m.shrink) {
         x = W / 2 + (x - W / 2) * m.shrink;
         y = top + bh + (y - top - bh) * m.shrink;
+        s *= m.shrink;
       }
-      return { x, y, s: s * (desk && m.shrink ? m.shrink : 1) };
+      const ox = W / 2, oy = top + bh * zm.oy;
+      return { x: ox + (x - ox) * zm.z, y: oy + (y - oy) * zm.z, s: s * zm.z };
     };
-    // cada efeito só aparece com a cena parada (fora do zoom de câmera)
-    const near = (i: number) => (i === 2 ? v.current > 1.5 && v.current < 2.1 : i === 3 ? Math.abs(v.current - 3) < 0.12 : v.current > 3.92);
-    const off = (i: number) => (i === 2 ? (2 - Math.min(v.current, 2)) * H : 0); // topo da cena i na tela
 
-    const bean = (x: number, y: number, r: number, rot: number) => {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-      const g = ctx.createRadialGradient(-r * 0.3, -r * 0.4, r * 0.1, 0, 0, r * 1.3);
-      g.addColorStop(0, "#8a4a2a"); g.addColorStop(1, "#2a130b");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.72, r, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(20,8,3,.8)"; ctx.lineWidth = r * 0.16; ctx.beginPath();
-      ctx.moveTo(0, -r * 0.8); ctx.bezierCurveTo(r * 0.35, -r * 0.3, -r * 0.35, r * 0.3, 0, r * 0.8); ctx.stroke();
-      ctx.restore();
+    const drop = (x: number, y: number, r: number, top: string, bottom: string) => {
+      const g = ctx.createLinearGradient(x, y - r * 1.6, x, y + r);
+      g.addColorStop(0, top); g.addColorStop(1, bottom);
+      ctx.fillStyle = g; ctx.beginPath();
+      ctx.moveTo(x, y - r * 1.7);
+      ctx.bezierCurveTo(x + r, y - r * 0.2, x + r, y + r, x, y + r);
+      ctx.bezierCurveTo(x - r, y + r, x - r, y - r * 0.2, x, y - r * 1.7);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,230,200,.55)"; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.15, r * 0.22, 0, Math.PI * 2); ctx.fill();
     };
 
     const tick = (now: number) => {
       const dt = Math.min(48, now - last) / 16.67; last = now;
       ctx.clearRect(0, 0, W, H);
+      const a2 = alpha(2), a3 = alpha(3), a4 = alpha(4);
 
-      // 3) fio d'água da chaleira e pingos do coador
-      if (near(2)) {
-        const s0 = at(2, 0.578, 0.085), s1 = at(2, 0.545, 0.14), s2 = at(2, 0.515, 0.28);
-        ctx.save(); ctx.lineCap = "round";
+      // CENA COADO: fio d'água da chaleira + café pingando do coador na jarra
+      if (a2 > 0) {
+        ctx.save(); ctx.globalAlpha = a2; ctx.lineCap = "round";
+        const s0 = at(2, 888, 87), s1 = at(2, 837, 143), s2 = at(2, 791, 287);
         for (let k = 0; k < 3; k++) {
           ctx.beginPath(); ctx.moveTo(s0.x, s0.y);
-          const wob = Math.sin(now / 90 + k * 2) * 3 * s0.s * 4;
+          const wob = Math.sin(now / 90 + k * 2) * 6 * s0.s;
           ctx.quadraticCurveTo(s1.x + wob, s1.y, s2.x + wob * 0.5, s2.y);
-          ctx.strokeStyle = k === 0 ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.25)";
-          ctx.lineWidth = (k === 0 ? 7 : 3) * s0.s * 3;
-          ctx.setLineDash(k === 0 ? [] : [12, 18]); ctx.lineDashOffset = -now / (k === 1 ? 6 : 9);
+          ctx.strokeStyle = k === 0 ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.3)";
+          ctx.lineWidth = (k === 0 ? 9 : 4) * s0.s;
+          ctx.setLineDash(k === 0 ? [] : [14 * s0.s, 22 * s0.s]); ctx.lineDashOffset = -now / (k === 1 ? 5 : 8);
           ctx.stroke();
         }
+        // filete fino saindo da ponta do coador
+        const t0 = at(2, 768, 560), t1 = at(2, 768, 610);
+        ctx.setLineDash([]); ctx.strokeStyle = "rgba(70,30,10,.85)"; ctx.lineWidth = 4 * t0.s;
+        ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(t1.x + Math.sin(now / 70) * t0.s, t1.y); ctx.stroke();
         ctx.restore();
         dripT -= dt;
         if (dripT <= 0) {
-          dripT = 22 + Math.random() * 10;
-          const d = at(2, 0.5, 0.56), e = at(2, 0.5, 0.73);
-          pts.push({ i: 2, x: d.x, y: d.y - off(2), vx: 0, vy: 1, r: 14 * d.s * 1.5, rot: 0, vr: 0, life: 0, k: 2, end: e.y - off(2) });
+          dripT = 9 + Math.random() * 8;
+          pts.push({ i: 2, x: 768 + (Math.random() - 0.5) * 4, y: 612, vx: 0, vy: 2, r: 9 + Math.random() * 4, life: 0, k: "drip", end: 742, seed: 0 });
         }
       }
-      // 4) gota caindo e ondas na superfície
-      if (near(3)) {
+
+      // CENA GOTA: gotas caindo sem parar, respingos e ondas na superfície
+      if (a3 > 0) {
         dropT -= dt;
         if (dropT <= 0) {
-          dropT = 95;
-          const d = at(3, 0.495, -0.05), e = at(3, 0.495, 0.36);
-          pts.push({ i: 3, x: d.x, y: d.y - off(3), vx: 0, vy: 2, r: 26 * d.s, rot: 0, vr: 0, life: 0, k: 3, end: e.y - off(3) });
+          dropT = 38 + Math.random() * 18;
+          pts.push({ i: 3, x: 760 + (Math.random() - 0.5) * 10, y: -80, vx: 0, vy: 6, r: 30 + Math.random() * 8, life: 0, k: "drop", end: 470, seed: 0 });
         }
-        const o = at(3, 0.497, 0.42);
+        ctx.save(); ctx.globalAlpha = a3;
         for (let n = rings.length - 1; n >= 0; n--) {
           const g = rings[n]; g.t += dt;
-          const rr = g.t * 3.2 * o.s * 2.2;
-          const al = Math.max(0, 0.5 - g.t / 140);
+          const c0 = at(3, g.x, g.y);
+          const rr = g.t * 5.5 * c0.s * g.big;
+          const al = Math.max(0, 0.55 - g.t / 120);
           if (al <= 0) { rings.splice(n, 1); continue; }
-          ctx.strokeStyle = `rgba(255,214,170,${al * 0.7})`; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.ellipse(o.x, o.y, rr, rr * 0.33, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = `rgba(255,205,160,${al * 0.28})`; ctx.lineWidth = Math.max(1.5, 5 * c0.s);
+          ctx.beginPath(); ctx.ellipse(c0.x, c0.y, rr, rr * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = `rgba(0,0,0,${al * 0.3})`; ctx.lineWidth = Math.max(1, 3 * c0.s);
+          ctx.beginPath(); ctx.ellipse(c0.x, c0.y + 6 * c0.s, rr * 0.92, rr * 0.27, 0, 0, Math.PI * 2); ctx.stroke();
         }
+        ctx.restore();
       }
-      // 5) vapor subindo da xícara
-      if (near(4)) {
-        const a = at(4, 0.49, 0.33);
-        if (Math.random() < 0.18 * dt)
-          pts.push({ i: 4, x: a.x + (Math.random() - 0.5) * 90 * a.s, y: a.y - off(4), vx: (Math.random() - 0.5) * 0.2, vy: -0.5 - Math.random() * 0.4, r: 40 * a.s * (0.8 + Math.random() * 0.6), rot: Math.random() * 6, vr: 0, life: 0, k: 4, end: 0 });
-      }
+
+      // CENA XÍCARA: vapor subindo
+      if (a4 > 0 && Math.random() < 0.2 * dt)
+        pts.push({ i: 4, x: 752 + (Math.random() - 0.5) * 140, y: 330, vx: (Math.random() - 0.5) * 0.3, vy: -0.9 - Math.random() * 0.6, r: 50 * (0.8 + Math.random() * 0.6), life: 0, k: "steam", end: 0, seed: Math.random() * 6 });
 
       for (let n = pts.length - 1; n >= 0; n--) {
         const t = pts[n];
+        const al = t.i === 2 ? a2 : t.i === 3 ? a3 : a4;
         t.life += dt;
-        const oy = off(t.i);
-        if (t.k === 4) {
-          t.x += t.vx * dt + Math.sin(t.life / 18 + t.rot) * 0.35; t.y += t.vy * dt; t.r += 0.25 * dt;
-          const al = Math.sin(Math.min(1, t.life / 150) * Math.PI) * 0.16;
-          if (t.life > 150) { pts.splice(n, 1); continue; }
-          const sy = t.y + oy;
-          const g = ctx.createRadialGradient(t.x, sy, 0, t.x, sy, t.r);
-          g.addColorStop(0, `rgba(255,255,255,${al})`); g.addColorStop(1, "rgba(255,255,255,0)");
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(t.x, sy, t.r, 0, Math.PI * 2); ctx.fill();
+        if (t.k === "steam") {
+          t.x += t.vx * dt + Math.sin(t.life / 18 + t.seed) * 0.6; t.y += t.vy * dt; t.r += 0.35 * dt;
+          if (t.life > 160) { pts.splice(n, 1); continue; }
+          const q = at(4, t.x, t.y);
+          const o = Math.sin(Math.min(1, t.life / 160) * Math.PI) * 0.17 * al;
+          const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, t.r * q.s);
+          g.addColorStop(0, `rgba(255,255,255,${o})`); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, t.r * q.s, 0, Math.PI * 2); ctx.fill();
           continue;
         }
-        t.vy += (t.k === 0 ? 0.3 : t.k === 1 ? 0.08 : 0.35) * dt;
-        t.x += t.vx * dt; t.y += t.vy * dt; t.rot += t.vr * dt;
-        if (t.y > t.end || t.y + oy > H + 50) {
-          if (t.k === 3 && Math.abs(oy) < H) { rings.push({ t: 0 }); setTimeout(() => rings.push({ t: 0 }), 260); }
+        t.vy += (t.k === "splash" ? 0.55 : 0.6) * dt;
+        t.x += t.vx * dt; t.y += t.vy * dt;
+        if (t.y > t.end) {
+          if (t.k === "drop") {
+            rings.push({ x: t.x, y: t.end, t: 0, big: 1 });
+            setTimeout(() => rings.push({ x: t.x, y: t.end, t: 0, big: 0.8 }), 220);
+            setTimeout(() => rings.push({ x: t.x, y: t.end, t: 0, big: 0.6 }), 480);
+            for (let k = 0; k < 9; k++) {
+              const ang = Math.PI * (0.15 + 0.7 * Math.random());
+              const sp = 7 + Math.random() * 9;
+              pts.push({ i: 3, x: t.x, y: t.end - 4, vx: Math.cos(ang) * sp * (Math.random() < 0.5 ? -1 : 1), vy: -Math.sin(ang) * sp * 1.4, r: 5 + Math.random() * 7, life: 0, k: "splash", end: t.end + 10, seed: 0 });
+            }
+          }
           pts.splice(n, 1); continue;
         }
-        if (t.y + oy < -60) continue;
-        const y = t.y + oy;
-        if (t.k === 0) {
-          ctx.globalAlpha = Math.min(1, (t.end - t.y) / (t.r * 3)); bean(t.x, y, t.r, t.rot); ctx.globalAlpha = 1;
-        } else if (t.k === 1) {
-          ctx.fillStyle = t.r > 6 ? "#3b1f12" : "#6b3a22"; ctx.fillRect(t.x, y, t.r * 0.6, t.r * 0.6);
+        if (al <= 0) continue;
+        const q = at(t.i, t.x, t.y);
+        ctx.globalAlpha = al;
+        if (t.k === "splash") {
+          ctx.fillStyle = "#5a2a0e"; ctx.beginPath(); ctx.arc(q.x, q.y, t.r * q.s, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(255,210,160,.6)"; ctx.beginPath(); ctx.arc(q.x - t.r * q.s * 0.3, q.y - t.r * q.s * 0.3, t.r * q.s * 0.3, 0, Math.PI * 2); ctx.fill();
+        } else if (t.k === "drop") {
+          drop(q.x, q.y, t.r * q.s, "#8a4a1c", "#1d0a02");
         } else {
-          const g = ctx.createLinearGradient(t.x, y - t.r, t.x, y + t.r);
-          g.addColorStop(0, "#6a3412"); g.addColorStop(1, t.k === 3 ? "#1d0a02" : "#3a1a08");
-          ctx.fillStyle = g; ctx.beginPath();
-          ctx.moveTo(t.x, y - t.r * 1.6);
-          ctx.bezierCurveTo(t.x + t.r, y - t.r * 0.2, t.x + t.r, y + t.r, t.x, y + t.r);
-          ctx.bezierCurveTo(t.x - t.r, y + t.r, t.x - t.r, y - t.r * 0.2, t.x, y - t.r * 1.6);
-          ctx.fill();
-          ctx.fillStyle = "rgba(255,220,180,.5)"; ctx.beginPath(); ctx.arc(t.x - t.r * 0.35, y - t.r * 0.1, t.r * 0.2, 0, Math.PI * 2); ctx.fill();
+          drop(q.x, q.y, t.r * q.s, "#6a3412", "#2a1206");
         }
+        ctx.globalAlpha = 1;
       }
       raf = requestAnimationFrame(tick);
     };
