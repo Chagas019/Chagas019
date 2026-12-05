@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   GUIA PARA MÍDIA DA IGREJA — Design tokens
+   Verde oliva domina. Creme para tipografia e contraste.
+   Laranja, amarelo, azul e petróleo só como acento.
+   ========================================================== */
+
+@theme {
+  /* Cores — base */
+  --color-ink: #171b0f;          /* background */
+  --color-olive: #202a1b;        /* primary / superfícies */
+  --color-olive-2: #2a3523;      /* superfície elevada */
+  --color-olive-3: #3a4730;      /* bordas fortes, hover */
+  --color-petrol: #176c5c;       /* secondary */
+  --color-petrol-2: #1f8a75;
+  --color-ember: #e98b55;        /* accent */
+  --color-sun: #e6c83f;          /* highlight */
+  --color-sky: #2877a8;          /* blue accent */
+  --color-cream: #f3f0df;        /* text */
+  --color-muted: #b7b8a7;
+  --color-rose: #e9a6a0;         /* apoio de ilustração */
+  --color-wine: #8e2f25;         /* apoio de ilustração */
+
+  /* Superfícies claras — alternam o ritmo editorial */
+  --color-paper: #f3f0df;
+  --color-paper-2: #e9e4cc;
+  --color-paper-ink: #1c2214;    /* texto sobre papel */
+  --color-paper-muted: #5b5f4c;
+
+  /* Cores litúrgicas (ferramentas) */
+  --color-lit-verde: #2f7d3a;
+  --color-lit-roxo: #6a3d8f;
+  --color-lit-branco: #f3f0df;
+  --color-lit-vermelho: #b3261e;
+  --color-lit-rosa: #d98ca8;
+  --color-lit-preto: #111;
+
+  /* Tipografia */
+  --font-display: var(--font-bricolage), "Arial Black", sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Escala tipográfica fluida */
+  --text-mega: clamp(5.5rem, 22vw, 23rem);
+  --text-giga: clamp(3.4rem, 11vw, 10.5rem);
+  --text-hero: clamp(2.6rem, 6.4vw, 6.2rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.9rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.9rem);
+  --text-lede: clamp(1.15rem, 1.6vw, 1.45rem);
+
+  /* Espaçamento editorial (além da escala padrão) */
+  --spacing-gutter: clamp(1rem, 3.2vw, 2.75rem);
+  --spacing-section: clamp(4.5rem, 10vw, 9rem);
+
+  /* Larguras */
+  --container-measure: 68ch;
+  --container-page: 96rem;
+
+  /* Raios */
+  --radius-pill: 999px;
+  --radius-card: 1.25rem;
+  --radius-tag: 0.35rem;
+
+  /* Sombras — discretas, quentes */
+  --shadow-lift: 0 1px 0 rgb(243 240 223 / 0.06) inset, 0 24px 60px -30px rgb(0 0 0 / 0.7);
+  --shadow-paper: 0 30px 60px -40px rgb(23 27 15 / 0.45);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+
+  --breakpoint-xs: 26rem;
+
+}
+
+  @keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+  :focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img, svg { display: block; }
+}
+
+@layer components {
+  /* Grão analógico sobre todo o site (referência de impressão) */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.042em;
+    word-spacing: 0.04em;
+    line-height: 0.86;
+    font-variation-settings: "wdth" 100, "opsz" 96;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Tag no estilo "etiqueta de categoria" da referência */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-tag);
+    padding: 0.28rem 0.6rem 0.3rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: background-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial), transform 0.25s var(--ease-editorial);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-editorial);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1.5px; }
+
+  /* Corpo de artigo (MDX) */
+  .prose-guia { max-width: var(--container-measure); font-size: 1.125rem; line-height: 1.72; }
+  .prose-guia > * + * { margin-top: 1.15em; }
+  .prose-guia h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    margin-top: 2.2em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-guia h3 { font-weight: 600; font-size: 1.25rem; margin-top: 1.8em; }
+  .prose-guia a { color: var(--color-sun); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-guia ul, .prose-guia ol { padding-left: 1.25rem; }
+  .prose-guia ul { list-style: none; padding-left: 0; }
+  .prose-guia ul > li { position: relative; padding-left: 1.5rem; }
+  .prose-guia ul > li::before {
+    content: ""; position: absolute; left: 0.2rem; top: 0.72em;
+    width: 0.55rem; height: 0.55rem; border-radius: 50% 0 50% 50%;
+    background: var(--color-ember); transform: rotate(-45deg);
+  }
+  .prose-guia ol { list-style: decimal; }
+  .prose-guia ol > li::marker { font-family: var(--font-mono); color: var(--color-sun); }
+  .prose-guia li + li { margin-top: 0.45em; }
+  .prose-guia strong { color: var(--color-cream); font-weight: 650; }
+  .prose-guia blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.35rem; line-height: 1.4; font-style: italic;
+    border-left: 3px solid var(--color-sun);
+    padding-left: 1.1rem;
+  }
+  .prose-guia code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-olive-2); padding: 0.1em 0.35em; border-radius: 4px; }
+  .prose-guia table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .prose-guia th, .prose-guia td { border-bottom: 1px solid rgb(243 240 223 / 0.14); padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; }
+  .prose-guia th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); font-weight: 500; }
+  .prose-guia hr { border: 0; height: 1px; background: rgb(243 240 223 / 0.14); margin-block: 2.5em; }
+
+  /* Campos de formulário */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid rgb(243 240 223 / 0.22);
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    color: inherit;
+    font: inherit;
+    transition: border-color 0.2s;
+  }
+  .field:hover { border-color: rgb(243 240 223 / 0.4); }
+  .field:focus { outline: none; border-color: var(--color-sun); }
+  .field[aria-invalid="true"] { border-color: var(--color-ember); }
+  select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+  select.field option { color: #111; }
+  .on-paper .field { border-color: rgb(28 34 20 / 0.25); }
+  .on-paper .field:hover { border-color: rgb(28 34 20 / 0.5); }
+  .on-paper .field:focus { border-color: var(--color-petrol); }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .grain::after, header, footer, .no-print { display: none !important; }
+  html, body { background: #fff; color: #000; }
+}
