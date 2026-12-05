@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionStyle, type MotionValue } from "framer-motion";
 import { getProduct } from "@/data/products";
 import { money } from "@/lib/format";
 
@@ -25,19 +25,17 @@ export function ScrollStory() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const pan = useTransform(p, PAN_P, PAN_V);
-  const y = useTransform(pan, (v) => `${-v * 100}svh`);
+  const y = useTransform(pan, (v) => `${-Math.min(v, 2) * 100}svh`);
 
   return (
     <section ref={ref} className="relative h-[640vh]" aria-label="Do grão à xícara">
       <div className="sticky top-0 h-svh overflow-hidden" style={{ backgroundColor: BG[0] }}>
         <motion.div style={{ y }} className="absolute inset-x-0 top-0 will-change-transform">
           <ScenePour pan={pan} />
-          <SceneSip pan={pan} />
-          <SceneFind pan={pan} />
-          {/* emendas suaves entre as fotos */}
-          <Seam at={3} from={BG[2]} to={BG[3]} h={30} />
-          <Seam at={4} from={BG[3]} to={BG[4]} h={36} />
         </motion.div>
+        {/* cenas finais: a câmera mergulha no café e depois se afasta até a xícara */}
+        <SceneSip pan={pan} />
+        <SceneFind pan={pan} />
         <VideoPhase pan={pan} />
         <Effects pan={pan} />
         <Progress p={p} />
@@ -49,30 +47,33 @@ export function ScrollStory() {
 /* ——— Peças comuns ——— */
 
 /** Uma cena da tira: 1 tela de altura, foto e textos. No celular a foto fica numa faixa central. */
-function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean }) {
+function Panel({ i, img, alt, children, behind, pos = "center", mTop = 15, shrink, fixed, mstyle, zstyle }: { i: number; img: string; alt: string; children?: ReactNode; behind?: ReactNode; pos?: string; mTop?: number; shrink?: boolean; fixed?: boolean; mstyle?: MotionStyle; zstyle?: MotionStyle }) {
   return (
-    <div className="absolute inset-x-0 h-svh overflow-hidden" style={{ top: `${i * 100}svh`, backgroundColor: BG[i] }}>
-      <div
+    <motion.div className="absolute inset-x-0 h-svh overflow-hidden will-change-transform" style={{ top: fixed ? 0 : `${i * 100}svh`, backgroundColor: BG[i], ...mstyle }}>
+      <motion.div
         className="story-band absolute inset-x-0 isolate overflow-hidden md:!top-0 md:!h-full"
-        style={{ top: `${mTop}svh`, height: "64svh", backgroundColor: behind ? "#fff" : BG[i] }}
+        style={{ top: `${mTop}svh`, height: "64svh", backgroundColor: behind ? "#fff" : BG[i], ...zstyle }}
       >
         {/* palavras gigantes ficam ATRÁS do objeto: a foto entra em "multiply" e o fundo claro deixa o texto aparecer */}
         {behind}
         <Image src={img} alt={alt} fill sizes="100vw" priority={i === 0} className={`object-cover ${behind ? "mix-blend-multiply" : ""} ${shrink ? "origin-bottom md:scale-[.72] md:[mask-image:radial-gradient(ellipse_at_center,#000_50%,transparent_72%)]" : ""}`} style={{ objectPosition: pos }} />
-      </div>
+      </motion.div>
       {children}
-    </div>
+    </motion.div>
   );
 }
 
-function Seam({ at, from, to, h }: { at: number; from: string; to: string; h: number }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 z-30"
-      style={{ top: `calc(${at * 100}svh - ${h / 2}svh)`, height: `${h}svh`, background: `linear-gradient(180deg, ${from}00 0%, ${from} 30%, ${to} 70%, ${to}00 100%)` }}
-    />
-  );
+/** true no computador (largura >= 768px). */
+function useDesk() {
+  const [d, setD] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 768px)");
+    const f = () => setD(m.matches);
+    f();
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return d;
 }
 
 /** Deslocamento extra (parallax) enquanto a cena i passa pela tela. */
@@ -216,10 +217,14 @@ function VideoPhase({ pan }: { pan: MotionValue<number> }) {
 function ScenePour({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 2, 16);
   const sx = useSlide(pan, 2, 40);
-  const o = useTransform(pan, [1.97, 2, 2.1, 2.45], [0, 1, 1, 0]);
+  const o = useTransform(pan, [1.97, 2, 2.1, 2.3], [0, 1, 1, 0]);
+  const zoom = useTransform(pan, [2.08, 2.75], [1, 3.4]);
+  const fade = useTransform(pan, [2.5, 2.72], [1, 0]);
   return (
     <Panel
       i={2}
+      mstyle={{ opacity: fade }}
+      zstyle={{ scale: zoom, transformOrigin: "50% 74%" }}
       img="/img/story-coado.webp"
       alt="Café passado no coador com chaleira"
       behind={
@@ -244,8 +249,11 @@ function SceneSip({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 3, 12);
   const sx = useSlide(pan, 3, -30);
   const o = useShow(pan, 3);
+  const zoom = useTransform(pan, [2.4, 3, 3.6], [2.4, 1, 0.92]);
+  const op = useTransform(pan, [2.42, 2.66, 3.3, 3.55], [0, 1, 1, 0]);
+  const vis = useTransform(pan, (v) => (v < 2.4 || v > 3.65 ? "hidden" : "visible"));
   return (
-    <Panel i={3} img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café">
+    <Panel i={3} fixed img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café" mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: "50% 48%" }}>
       <motion.div style={{ opacity: o, y: drift, x: sx }} className="absolute left-5 top-[52%] z-10 md:left-[6%] md:top-[50%]">
         <Kicker light>Passo 3</Kicker>
         <p style={font} className="text-[clamp(2.2rem,5vw,4.5rem)] leading-none text-creme">Beba</p>
@@ -271,8 +279,12 @@ function SceneFind({ pan }: { pan: MotionValue<number> }) {
   const ty = useTransform(pan, [3.4, 4], ["14svh", "0svh"]);
   const off = useTransform(pan, [3.5, 4], [90, 0]);
   const offL = useTransform(off, (v) => -v);
+  const zoom = useTransform(pan, [3.25, 4], [3.2, 1]);
+  const op = useTransform(pan, [3.28, 3.5], [0, 1]);
+  const desk = useDesk();
+  const vis = useTransform(pan, (v) => (v < 3.25 ? "hidden" : "visible"));
   return (
-    <Panel i={4} img="/img/story-xicara.webp" alt="Xícara de café" pos="center 60%" mTop={34} shrink>
+    <Panel i={4} fixed img="/img/story-xicara.webp" alt="Xícara de café" pos="center 60%" mTop={34} shrink mstyle={{ opacity: op, visibility: vis }} zstyle={{ scale: zoom, transformOrigin: desk ? "50% 47%" : "50% 19%" }}>
       <motion.div style={{ opacity: o, y: ty }} className="absolute inset-x-0 top-[14%] z-10 text-center md:top-[11%]">
         <h2 style={font} className="text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[0.92] text-torra">
           Encontre
@@ -346,7 +358,7 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
     const at = (i: number, u: number, w: number) => {
       const m = IMG[i];
       const desk = W >= 768;
-      const top = (i - v.current) * H + (desk ? 0 : (m.mTop / 100) * H);
+      const top = off(i) + (desk ? 0 : (m.mTop / 100) * H);
       const bh = desk ? H : 0.64 * H;
       const s = Math.max(W / m.w, bh / m.h);
       const dw = m.w * s, dh = m.h * s;
@@ -358,8 +370,9 @@ function Effects({ pan }: { pan: MotionValue<number> }) {
       }
       return { x, y, s: s * (desk && m.shrink ? m.shrink : 1) };
     };
-    const near = (i: number) => Math.abs(v.current - i) < 1.05;
-    const off = (i: number) => (i - v.current) * H; // topo da cena i na tela
+    // cada efeito só aparece com a cena parada (fora do zoom de câmera)
+    const near = (i: number) => (i === 2 ? v.current > 1.5 && v.current < 2.1 : i === 3 ? Math.abs(v.current - 3) < 0.12 : v.current > 3.92);
+    const off = (i: number) => (i === 2 ? (2 - Math.min(v.current, 2)) * H : 0); // topo da cena i na tela
 
     const bean = (x: number, y: number, r: number, rot: number) => {
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
