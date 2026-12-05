@@ -397,3 +397,14 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
   .hero__hint { margin-top: -6vw; position: relative; z-index: 3; }
 }
 @media (max-width: 900px) { .shot { width: 42%; top: 12%; } }
+
+/* tela do mockup com o nome do app (1em = 1% da largura da tela, definido no JS) */
+.phone__screen { position: absolute; left: 17%; top: 4.3%; width: 47.1%; height: 59.7%; border-radius: 13% / 6%; font-size: 2px; display: flex; flex-direction: column; align-items: center; padding: 24em 6em 9em; color: var(--paper, #fff1e8); pointer-events: none; overflow: hidden; }
+.ps__top { font-family: var(--mono, monospace); font-weight: 600; font-size: 4.6em; line-height: 1; letter-spacing: 0.2em; opacity: 0.75; }
+.ps__name { margin-top: 8em; display: flex; flex-direction: column; align-items: center; font-family: var(--display); font-weight: 900; font-stretch: 62%; line-height: 0.84; text-align: center; }
+.ps__name b { font-size: 31em; font-weight: 900; letter-spacing: -0.01em; }
+.ps__name .ps__lab { margin-top: 0.12em; font-size: 23em; padding: 0.08em 0.3em 0.02em; background: var(--paper, #fff1e8); color: #ff7336; border-radius: 99px; }
+.ps__ring { margin-top: auto; width: 24em; aspect-ratio: 1; border-radius: 50%; border: 1.6em solid currentColor; display: grid; place-items: center; }
+.ps__ring i { width: 72%; aspect-ratio: 1; border-radius: 50%; background: currentColor; transition: transform 0.2s; }
+.phone.flashing .ps__ring i { transform: scale(0.82); }
+.ps__foot { margin-top: 1em; font-size: 5.4em; letter-spacing: 0.04em; opacity: 0.85; }

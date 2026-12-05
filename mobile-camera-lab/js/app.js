@@ -646,8 +646,13 @@
     });
   }
 
+  function sizeScreen() {
+    const sc = $('.phone__screen');
+    if (sc) sc.style.fontSize = (sc.parentElement.getBoundingClientRect().width * 0.471 / 100).toFixed(3) + 'px';
+  }
   function start() {
     fitAll();
+    sizeScreen(); resizers.push(sizeScreen);
     if (document.fonts) document.fonts.ready.then(fitAll);
     resizers.push(fitAll);
     const safe = fn => { try { fn(); } catch (e) { console.error(e); } };
