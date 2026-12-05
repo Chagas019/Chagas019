@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type CSSProperties, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { getProduct } from "@/data/products";
 import { money } from "@/lib/format";
 
@@ -23,12 +23,9 @@ const BG = ["#ece9e5", "#eeece7", "#f3c3a2", "#1a0904", "#d8d2cb"];
 
 export function ScrollStory() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const pan = useTransform(p, PAN_P, PAN_V);
   const y = useTransform(pan, (v) => `${-v * 100}svh`);
-
-  if (reduce) return <StaticStory />;
 
   return (
     <section ref={ref} className="relative h-[640vh]" aria-label="Do grão à xícara">
@@ -45,6 +42,7 @@ export function ScrollStory() {
           <Seam at={3} from={BG[2]} to={BG[3]} h={30} />
           <Seam at={4} from={BG[3]} to={BG[4]} h={36} />
         </motion.div>
+        <Effects pan={pan} />
         <Progress p={p} />
       </div>
     </section>
@@ -84,6 +82,10 @@ function Seam({ at, from, to, h }: { at: number; from: string; to: string; h: nu
 function useDrift(pan: MotionValue<number>, i: number, amount = 22) {
   return useTransform(pan, [i - 1, i, i + 1], [`${amount}svh`, "0svh", `${-amount}svh`]);
 }
+/** Palavra gigante entrando de lado conforme a cena chega. */
+function useSlide(pan: MotionValue<number>, i: number, from: number) {
+  return useTransform(pan, [i - 0.9, i - 0.05, i + 0.6], [`${from}vw`, "0vw", `${-from * 0.4}vw`]);
+}
 function useShow(pan: MotionValue<number>, i: number) {
   return useTransform(pan, [i - 0.45, i - 0.1, i + 0.1, i + 0.45], [0, 1, 1, 0]);
 }
@@ -95,6 +97,7 @@ const Kicker = ({ children, light }: { children: ReactNode; light?: boolean }) =
 /* ——— Cena 1: MOER (grãos caindo no moedor) ——— */
 function SceneGrind({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 0, 18);
+  const sx = useSlide(pan, 0, 30);
   const o = useShow(pan, 0);
   return (
     <Panel
@@ -104,8 +107,7 @@ function SceneGrind({ pan }: { pan: MotionValue<number> }) {
       mTop={13}
       behind={
         <>
-        <FallingBeans />
-        <motion.p style={{ y: drift, ...font }} aria-hidden="true" className="absolute right-[4%] top-[30%] text-[clamp(3rem,13vw,12rem)] leading-none text-[#b8693e] md:right-[8%]">
+        <motion.p style={{ y: drift, x: sx, ...font }} aria-hidden="true" className="absolute right-[4%] top-[30%] text-[clamp(3rem,13vw,12rem)] leading-none text-[#b8693e] md:right-[8%]">
           na hora
         </motion.p>
         </>
@@ -124,33 +126,12 @@ function SceneGrind({ pan }: { pan: MotionValue<number> }) {
   );
 }
 
-/** Grãos caindo sem parar na boca do moedor (só CSS, leve). */
-function FallingBeans() {
-  const beans = [
-    { x: -2.2, d: 0, s: 1 },
-    { x: 1.4, d: 0.35, s: 0.85 },
-    { x: -0.4, d: 0.7, s: 1.1 },
-    { x: 2.6, d: 1.05, s: 0.9 },
-    { x: -2.9, d: 1.4, s: 0.8 },
-    { x: 0.8, d: 1.75, s: 1 },
-  ];
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[26%] w-0">
-      {beans.map((b, k) => (
-        <span
-          key={k}
-          className="absolute top-0 block h-[2.1vmin] w-[1.6vmin] animate-[beanfall_2.1s_cubic-bezier(.45,0,.9,.6)_infinite] rounded-[50%] bg-[radial-gradient(ellipse_at_35%_30%,#8a4a2a,#2a130b_75%)] opacity-0 shadow-[inset_0_0_0_0.15vmin_rgba(0,0,0,.15)]"
-          style={{ left: `${b.x}vmin`, animationDelay: `${b.d}s`, scale: String(b.s) }}
-        />
-      ))}
-    </div>
-  );
-}
-
 /* ——— Cena 2: o pó caindo ——— */
 function SceneGround({ pan }: { pan: MotionValue<number> }) {
   const d1 = useDrift(pan, 1, 30);
   const d2 = useDrift(pan, 1, 14);
+  const s1 = useSlide(pan, 1, -45);
+  const s2 = useSlide(pan, 1, 45);
   return (
     <Panel
       i={1}
@@ -158,10 +139,10 @@ function SceneGround({ pan }: { pan: MotionValue<number> }) {
       alt="Pó de café saindo do moedor"
       behind={
         <>
-          <motion.p style={{ y: d1, ...font }} aria-hidden="true" className="absolute left-[4%] top-[18%] text-[clamp(5rem,26vw,24rem)] leading-none text-[#8c4a2b]">
+          <motion.p style={{ y: d1, x: s1, ...font }} aria-hidden="true" className="absolute left-[4%] top-[18%] text-[clamp(5rem,26vw,24rem)] leading-none text-[#8c4a2b]">
             Seu
           </motion.p>
-          <motion.p style={{ y: d2, ...font }} aria-hidden="true" className="absolute bottom-[12%] right-[4%] text-[clamp(4rem,20vw,19rem)] leading-none text-[#c47b4c]">
+          <motion.p style={{ y: d2, x: s2, ...font }} aria-hidden="true" className="absolute bottom-[12%] right-[4%] text-[clamp(4rem,20vw,19rem)] leading-none text-[#c47b4c]">
             café
           </motion.p>
         </>
@@ -173,6 +154,7 @@ function SceneGround({ pan }: { pan: MotionValue<number> }) {
 /* ——— Cena 3: PREPARE (coado) ——— */
 function ScenePour({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 2, 16);
+  const sx = useSlide(pan, 2, 40);
   const o = useShow(pan, 2);
   return (
     <Panel
@@ -180,7 +162,7 @@ function ScenePour({ pan }: { pan: MotionValue<number> }) {
       img="/img/story-coado.webp"
       alt="Café passado no coador com chaleira"
       behind={
-        <motion.p style={{ y: drift, ...font }} aria-hidden="true" className="absolute inset-x-0 top-[22%] whitespace-nowrap text-center text-[clamp(4rem,17vw,17rem)] leading-none text-[#c9774a]">
+        <motion.p style={{ y: drift, x: sx, ...font }} aria-hidden="true" className="absolute inset-x-0 top-[22%] whitespace-nowrap text-center text-[clamp(4rem,17vw,17rem)] leading-none text-[#c9774a]">
           do seu jeito
         </motion.p>
       }
@@ -199,10 +181,11 @@ function ScenePour({ pan }: { pan: MotionValue<number> }) {
 /* ——— Cena 4: BEBA (gota no café) ——— */
 function SceneSip({ pan }: { pan: MotionValue<number> }) {
   const drift = useDrift(pan, 3, 12);
+  const sx = useSlide(pan, 3, -30);
   const o = useShow(pan, 3);
   return (
     <Panel i={3} img="/img/story-gota.webp" alt="Gota de café caindo na superfície do café">
-      <motion.div style={{ opacity: o, y: drift }} className="absolute left-5 top-[52%] z-10 md:left-[6%] md:top-[50%]">
+      <motion.div style={{ opacity: o, y: drift, x: sx }} className="absolute left-5 top-[52%] z-10 md:left-[6%] md:top-[50%]">
         <Kicker light>Passo 3</Kicker>
         <p style={font} className="text-[clamp(2.2rem,5vw,4.5rem)] leading-none text-creme">Beba</p>
         <p style={font} className="mt-1 text-[clamp(4rem,12vw,10rem)] leading-none text-creme">Beba</p>
@@ -246,7 +229,7 @@ function SceneFind({ pan }: { pan: MotionValue<number> }) {
           <motion.div
             key={c.slug}
             style={{ top: c.top, x: c.side === "l" ? offL : off, opacity: o, rotate: c.r }}
-            className={`absolute z-10 hidden w-48 rounded-2xl bg-white/85 p-3 shadow-[0_24px_40px_-22px_rgba(36,19,13,.55)] backdrop-blur md:block lg:w-56 ${c.side === "l" ? "left-[5%]" : "right-[5%]"}`}
+            className={`absolute z-10 hidden w-48 animate-[bob_5s_ease-in-out_infinite] rounded-2xl bg-white/85 p-3 shadow-[0_24px_40px_-22px_rgba(36,19,13,.55)] backdrop-blur md:block lg:w-56 ${c.side === "l" ? "left-[5%]" : "right-[5%]"}`}
           >
             <Link href={`/produto/${pr.slug}`} className="flex items-center gap-3">
               <span className="relative h-20 w-14 shrink-0">
@@ -265,33 +248,184 @@ function SceneFind({ pan }: { pan: MotionValue<number> }) {
   );
 }
 
+/* ——— Movimento contínuo por cima das fotos: grãos, pó, água, gotas, ondas e vapor ——— */
+
+// Posição (fração da foto) e proporção de cada foto, e como ela está enquadrada.
+const IMG = [
+  { w: 1536, h: 1024, py: 0.5, mTop: 13 },
+  { w: 1024, h: 1536, py: 0.5, mTop: 15 },
+  { w: 1536, h: 1024, py: 0.5, mTop: 15 },
+  { w: 1536, h: 1024, py: 0.5, mTop: 15 },
+  { w: 1536, h: 1024, py: 0.6, mTop: 34, shrink: 0.72 },
+];
+
+type P = { i: number; x: number; y: number; vx: number; vy: number; r: number; rot: number; vr: number; life: number; k: number; end: number };
+
+function Effects({ pan }: { pan: MotionValue<number> }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const v = useRef(0);
+  useMotionValueEvent(pan, "change", (x) => (v.current = x));
+
+  useEffect(() => {
+    const c = canvas.current!;
+    const ctx = c.getContext("2d")!;
+    let W = 0, H = 0, raf = 0, last = performance.now(), dropT = 0, dripT = 0;
+    const pts: P[] = [];
+    const rings: { t: number }[] = [];
+    const resize = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * d; c.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    /** Ponto da foto i (u,v em 0..1) → pixel na tela, seguindo o enquadramento "cover". */
+    const at = (i: number, u: number, w: number) => {
+      const m = IMG[i];
+      const desk = W >= 768;
+      const top = (i - v.current) * H + (desk ? 0 : (m.mTop / 100) * H);
+      const bh = desk ? H : 0.64 * H;
+      const s = Math.max(W / m.w, bh / m.h);
+      const dw = m.w * s, dh = m.h * s;
+      let x = (W - dw) / 2 + u * dw;
+      let y = top + (bh - dh) * m.py + w * dh;
+      if (desk && m.shrink) {
+        x = W / 2 + (x - W / 2) * m.shrink;
+        y = top + bh + (y - top - bh) * m.shrink;
+      }
+      return { x, y, s: s * (desk && m.shrink ? m.shrink : 1) };
+    };
+    const near = (i: number) => Math.abs(v.current - i) < 1.05;
+    const off = (i: number) => (i - v.current) * H; // topo da cena i na tela
+
+    const bean = (x: number, y: number, r: number, rot: number) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      const g = ctx.createRadialGradient(-r * 0.3, -r * 0.4, r * 0.1, 0, 0, r * 1.3);
+      g.addColorStop(0, "#8a4a2a"); g.addColorStop(1, "#2a130b");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.72, r, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(20,8,3,.8)"; ctx.lineWidth = r * 0.16; ctx.beginPath();
+      ctx.moveTo(0, -r * 0.8); ctx.bezierCurveTo(r * 0.35, -r * 0.3, -r * 0.35, r * 0.3, 0, r * 0.8); ctx.stroke();
+      ctx.restore();
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min(48, now - last) / 16.67; last = now;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1) grãos caindo no funil do moedor
+      if (near(0)) {
+        const a = at(0, 0.5, 0), b = at(0, 0.5, 0.24);
+        if (Math.random() < 0.28 * dt) {
+          const r = 34 * a.s * (0.8 + Math.random() * 0.4);
+          pts.push({ i: 0, x: a.x + (Math.random() - 0.5) * 60 * a.s, y: -r * 2, vx: (Math.random() - 0.5) * 0.3, vy: 3 + Math.random() * 2, r, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.15, life: 0, k: 0, end: 0 });
+        }
+        for (const t of pts) if (t.k === 0) t.end = b.y - off(0);
+      }
+      // 2) pó caindo do bico do moedor
+      if (near(1)) {
+        const a = at(1, 0.5, 0.23);
+        for (let n = 0; n < 5 * dt; n++)
+          pts.push({ i: 1, x: a.x + (Math.random() - 0.5) * 50 * a.s, y: a.y - off(1), vx: (Math.random() - 0.5) * 0.5, vy: 1 + Math.random() * 3, r: (2 + Math.random() * 5) * a.s * 1.6, rot: 0, vr: 0, life: 0, k: 1, end: at(2, 0.5, 0.25).y - off(2) + H });
+      }
+      // 3) fio d'água da chaleira e pingos do coador
+      if (near(2)) {
+        const s0 = at(2, 0.578, 0.085), s1 = at(2, 0.545, 0.14), s2 = at(2, 0.515, 0.28);
+        ctx.save(); ctx.lineCap = "round";
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath(); ctx.moveTo(s0.x, s0.y);
+          const wob = Math.sin(now / 90 + k * 2) * 3 * s0.s * 4;
+          ctx.quadraticCurveTo(s1.x + wob, s1.y, s2.x + wob * 0.5, s2.y);
+          ctx.strokeStyle = k === 0 ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.25)";
+          ctx.lineWidth = (k === 0 ? 7 : 3) * s0.s * 3;
+          ctx.setLineDash(k === 0 ? [] : [12, 18]); ctx.lineDashOffset = -now / (k === 1 ? 6 : 9);
+          ctx.stroke();
+        }
+        ctx.restore();
+        dripT -= dt;
+        if (dripT <= 0) {
+          dripT = 22 + Math.random() * 10;
+          const d = at(2, 0.5, 0.56), e = at(2, 0.5, 0.73);
+          pts.push({ i: 2, x: d.x, y: d.y - off(2), vx: 0, vy: 1, r: 14 * d.s * 1.5, rot: 0, vr: 0, life: 0, k: 2, end: e.y - off(2) });
+        }
+      }
+      // 4) gota caindo e ondas na superfície
+      if (near(3)) {
+        dropT -= dt;
+        if (dropT <= 0) {
+          dropT = 95;
+          const d = at(3, 0.495, -0.05), e = at(3, 0.495, 0.36);
+          pts.push({ i: 3, x: d.x, y: d.y - off(3), vx: 0, vy: 2, r: 26 * d.s, rot: 0, vr: 0, life: 0, k: 3, end: e.y - off(3) });
+        }
+        const o = at(3, 0.497, 0.42);
+        for (let n = rings.length - 1; n >= 0; n--) {
+          const g = rings[n]; g.t += dt;
+          const rr = g.t * 3.2 * o.s * 2.2;
+          const al = Math.max(0, 0.5 - g.t / 140);
+          if (al <= 0) { rings.splice(n, 1); continue; }
+          ctx.strokeStyle = `rgba(255,214,170,${al * 0.7})`; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(o.x, o.y, rr, rr * 0.33, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      // 5) vapor subindo da xícara
+      if (near(4)) {
+        const a = at(4, 0.49, 0.33);
+        if (Math.random() < 0.18 * dt)
+          pts.push({ i: 4, x: a.x + (Math.random() - 0.5) * 90 * a.s, y: a.y - off(4), vx: (Math.random() - 0.5) * 0.2, vy: -0.5 - Math.random() * 0.4, r: 40 * a.s * (0.8 + Math.random() * 0.6), rot: Math.random() * 6, vr: 0, life: 0, k: 4, end: 0 });
+      }
+
+      for (let n = pts.length - 1; n >= 0; n--) {
+        const t = pts[n];
+        t.life += dt;
+        const oy = off(t.i);
+        if (t.k === 4) {
+          t.x += t.vx * dt + Math.sin(t.life / 18 + t.rot) * 0.35; t.y += t.vy * dt; t.r += 0.25 * dt;
+          const al = Math.sin(Math.min(1, t.life / 150) * Math.PI) * 0.16;
+          if (t.life > 150) { pts.splice(n, 1); continue; }
+          const sy = t.y + oy;
+          const g = ctx.createRadialGradient(t.x, sy, 0, t.x, sy, t.r);
+          g.addColorStop(0, `rgba(255,255,255,${al})`); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(t.x, sy, t.r, 0, Math.PI * 2); ctx.fill();
+          continue;
+        }
+        t.vy += (t.k === 0 ? 0.3 : t.k === 1 ? 0.08 : 0.35) * dt;
+        t.x += t.vx * dt; t.y += t.vy * dt; t.rot += t.vr * dt;
+        if (t.y > t.end || t.y + oy > H + 50) {
+          if (t.k === 3 && Math.abs(oy) < H) { rings.push({ t: 0 }); setTimeout(() => rings.push({ t: 0 }), 260); }
+          pts.splice(n, 1); continue;
+        }
+        if (t.y + oy < -60) continue;
+        const y = t.y + oy;
+        if (t.k === 0) {
+          ctx.globalAlpha = Math.min(1, (t.end - t.y) / (t.r * 3)); bean(t.x, y, t.r, t.rot); ctx.globalAlpha = 1;
+        } else if (t.k === 1) {
+          ctx.fillStyle = t.r > 6 ? "#3b1f12" : "#6b3a22"; ctx.fillRect(t.x, y, t.r * 0.6, t.r * 0.6);
+        } else {
+          const g = ctx.createLinearGradient(t.x, y - t.r, t.x, y + t.r);
+          g.addColorStop(0, "#6a3412"); g.addColorStop(1, t.k === 3 ? "#1d0a02" : "#3a1a08");
+          ctx.fillStyle = g; ctx.beginPath();
+          ctx.moveTo(t.x, y - t.r * 1.6);
+          ctx.bezierCurveTo(t.x + t.r, y - t.r * 0.2, t.x + t.r, y + t.r, t.x, y + t.r);
+          ctx.bezierCurveTo(t.x - t.r, y + t.r, t.x - t.r, y - t.r * 0.2, t.x, y - t.r * 1.6);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,220,180,.5)"; ctx.beginPath(); ctx.arc(t.x - t.r * 0.35, y - t.r * 0.1, t.r * 0.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, []);
+
+  return <canvas ref={canvas} className="pointer-events-none absolute inset-0 z-20 size-full" aria-hidden="true" />;
+}
+
 function Progress({ p }: { p: MotionValue<number> }) {
   const w = useTransform(p, [0, 1], ["0%", "100%"]);
   return (
     <div className="absolute bottom-0 left-0 z-40 h-1 w-full bg-torra/10" aria-hidden="true">
       <motion.div style={{ width: w }} className="h-full bg-brasa" />
     </div>
-  );
-}
-
-/** Versão sem animação (preferência de movimento reduzido). */
-function StaticStory() {
-  const steps = [
-    { t: "Moer na hora", d: "Moemos só depois do seu pedido, na espessura do seu método.", img: "/img/story-moedor.webp" },
-    { t: "Prepare do seu jeito", d: "Coado, prensa, italiana ou espresso.", img: "/img/story-coado.webp" },
-    { t: "Encontre seu café", d: "Torra escura, torra média e cinco especiais.", img: "/img/story-xicara.webp" },
-  ];
-  return (
-    <section className="bg-kraft py-20" aria-label="Do grão à xícara">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 md:grid-cols-3 md:px-8">
-        {steps.map((s) => (
-          <div key={s.t} className="text-center">
-            <div className="relative mx-auto aspect-[3/2] w-full overflow-hidden rounded-2xl"><Image src={s.img} alt="" fill sizes="400px" className="object-cover" /></div>
-            <h3 style={font} className="mt-4 text-3xl text-torra">{s.t}</h3>
-            <p className="mt-2 text-torra/70">{s.d}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }

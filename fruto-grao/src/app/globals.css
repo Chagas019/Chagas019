@@ -121,3 +121,8 @@
 @media (min-width: 768px) {
   .story-band { mask-image: none; }
 }
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
