@@ -33,7 +33,7 @@ Testes:
 
 ```bash
 npm run typecheck
-npm test                        # 11 testes unitários (Vitest), sempre em modo demonstração
+npm test                        # 15 testes unitários (Vitest), sempre em modo demonstração
 npm run build && npm start &    # depois:
 BASE_URL=http://localhost:3000 npm run e2e   # 8 verificações de ponta a ponta (Playwright)
 ```
@@ -48,7 +48,9 @@ BASE_URL=http://localhost:3000 npm run e2e   # 8 verificações de ponta a ponta
 | `AI_GATEWAY_MODEL` | Padrão: `anthropic/claude-sonnet-5-5`. |
 | `OPENAI_API_KEY` | Ativa a IA via OpenAI. |
 | `OPENAI_MODEL` | Padrão: `gpt-4.1-mini`. |
-| `AI_PROVIDER` | `auto` (padrão: primeiro com chave, na ordem Anthropic → Gateway → OpenAI), `anthropic`, `gateway`, `openai` ou `demo`. Quando definida, vale mais que a escolha feita na tela. |
+| `FREE_AI` | `off` desliga a IA gratuita (Pollinations). Ligada por padrão. |
+| `FREE_AI_MODEL` | Modelo da IA gratuita. Padrão: `openai`. |
+| `AI_PROVIDER` | `auto` (padrão: provedores com chave primeiro; sem chave, a IA gratuita), `anthropic`, `gateway`, `openai`, `free` ou `demo`. Quando definida, vale mais que a escolha feita na tela. |
 | `DATA_DIR` | Pasta do banco SQLite. Padrão: `./data`. |
 | `APP_PASSWORD` | Se definida, exige senha para abrir o painel e chamar a API. |
 | `SESSION_SECRET` | Assina o cookie de sessão. Obrigatória junto com `APP_PASSWORD`. |
@@ -61,7 +63,9 @@ As chaves ficam **somente no servidor**. O navegador recebe apenas se cada prove
 **Funciona sem configuração**: todo o escritório, projetos, tarefas, conversas, notificações, Central de Comando, contratação e edição de agentes, persistência e login.
 Sem chave de IA, o app roda em **modo demonstração**. Isso fica claro em toda a interface: há um selo no topo e um aviso no escritório, cada entrega e mensagem vem marcada com "Demonstração", e o texto abre com o aviso "⚠️ Modo demonstração". As respostas são modelos de estrutura por departamento, não texto gerado por IA.
 
-**Depende de configuração externa**: respostas geradas por IA. É preciso uma das chaves acima e uma conta com crédito no provedor. Depois de configurar, use **Configurações → Testar conexão**. Se o provedor recusar a chamada (chave inválida, sem crédito, limite atingido), a tarefa fica como **Falhou** com a mensagem do provedor e pode ser executada de novo.
+**IA gratuita, sem cadastro**: sem nenhuma chave, os agentes usam o serviço público gratuito [Pollinations](https://pollinations.ai) (`text.pollinations.ai`). Não precisa de conta nem de pagamento, mas os textos dos pedidos são enviados a esse terceiro, a qualidade e a disponibilidade não são garantidas e há limite de uso. Se ele falhar, a resposta sai em modo demonstração com aviso. Para desligar, use `FREE_AI=off` ou escolha outro provedor em Configurações.
+
+**Depende de configuração externa**: IA paga com mais qualidade. É preciso uma das chaves acima e uma conta com crédito no provedor. Depois de configurar, use **Configurações → Testar conexão**. Se o provedor recusar a chamada (chave inválida, sem crédito, limite atingido), a tarefa fica como **Falhou** com a mensagem do provedor e pode ser executada de novo.
 
 ## Hospedagem
 

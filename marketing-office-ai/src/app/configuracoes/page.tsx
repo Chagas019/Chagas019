@@ -103,12 +103,13 @@ export default function SettingsPage() {
           </p>
 
           <form onSubmit={save} className="mt-4 space-y-3">
-            <Field label="Provedor preferido" hint={envLocked ? `A variável AI_PROVIDER=${ai.preference} no servidor tem prioridade sobre esta escolha.` : "Automático usa o primeiro provedor com chave."}>
+            <Field label="Provedor preferido" hint={envLocked ? `A variável AI_PROVIDER=${ai.preference} no servidor tem prioridade sobre esta escolha.` : "Automático usa o primeiro provedor com chave e, se não houver, a IA gratuita."}>
               <select className="input" value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value as Settings["provider"] })}>
                 <option value="auto">Automático</option>
                 <option value="anthropic">Anthropic (Claude)</option>
                 <option value="gateway">Vercel AI Gateway</option>
                 <option value="openai">OpenAI</option>
+                <option value="free">IA gratuita (Pollinations, sem cadastro)</option>
                 <option value="demo">Somente demonstração (sem IA)</option>
               </select>
             </Field>

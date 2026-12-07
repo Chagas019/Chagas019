@@ -107,13 +107,13 @@ export interface Notification {
 
 export interface Settings {
   agencyName: string;
-  provider: "auto" | "anthropic" | "openai" | "gateway" | "demo";
+  provider: "auto" | "anthropic" | "openai" | "gateway" | "free" | "demo";
   tone: string;
   language: string;
 }
 
 export interface ProviderInfo {
-  id: "anthropic" | "openai" | "gateway";
+  id: "anthropic" | "openai" | "gateway" | "free";
   label: string;
   configured: boolean;
   model: string;

@@ -131,7 +131,7 @@ export const messageSchema = z.object({ content: required(8000) });
 
 export const settingsSchema = z.object({
   agencyName: required(80).optional(),
-  provider: z.enum(["auto", "anthropic", "openai", "gateway", "demo"]).optional(),
+  provider: z.enum(["auto", "anthropic", "openai", "gateway", "free", "demo"]).optional(),
   tone: required(160).optional(),
   language: required(60).optional(),
 });

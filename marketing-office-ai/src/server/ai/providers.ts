@@ -82,6 +82,15 @@ export function providerInfos(): ProviderInfo[] {
       model: env("OPENAI_MODEL") || "gpt-4.1-mini",
       envKey: "OPENAI_API_KEY",
     },
+    {
+      // Serviço público gratuito, sem chave nem cadastro. Os textos são enviados a um terceiro.
+      id: "free",
+      label: "IA gratuita (Pollinations)",
+      configured: env("FREE_AI") !== "off",
+      model: env("FREE_AI_MODEL") || "openai",
+      envKey: "sem chave (serviço público gratuito)",
+      unavailable: blockedReason("free"),
+    },
   ];
 }
 
@@ -93,7 +102,9 @@ export function resolveProvider(settings: Settings): ProviderInfo | null {
   if (pref === "demo") return null;
   const usable = (p: ProviderInfo) => p.configured && !p.unavailable;
   if (pref !== "auto") return infos.find((p) => p.id === pref && usable(p)) ?? null;
-  return infos.find(usable) ?? null;
+  // Automático: provedores com chave primeiro; depois a IA gratuita; por último o Gateway via OIDC (exige cartão na Vercel).
+  const rank = (p: ProviderInfo) => (p.id === "free" ? 1 : p.id === "gateway" && !env("AI_GATEWAY_API_KEY") ? 2 : 0);
+  return infos.filter(usable).sort((a, b) => rank(a) - rank(b))[0] ?? null;
 }
 
 /** Motivo de a IA configurada estar fora do ar agora (ex.: conta sem crédito), ou null. */
@@ -146,7 +157,12 @@ async function callAnthropic(p: ProviderInfo, req: CompletionRequest): Promise<s
 /** OpenAI e Vercel AI Gateway usam o mesmo formato (chat completions). */
 async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Promise<string> {
   const isGateway = p.id === "gateway";
-  const url = isGateway ? "https://ai-gateway.vercel.sh/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
+  const isFree = p.id === "free";
+  const url = isGateway
+    ? "https://ai-gateway.vercel.sh/v1/chat/completions"
+    : isFree
+      ? "https://text.pollinations.ai/openai"
+      : "https://api.openai.com/v1/chat/completions";
   let key = isGateway ? env("AI_GATEWAY_API_KEY") : env("OPENAI_API_KEY");
   if (isGateway && !key && onVercel()) {
     const { getVercelOidcToken } = await import("@vercel/oidc");
@@ -155,16 +171,19 @@ async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Pr
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 180_000);
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      signal: ctrl.signal,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model: p.model,
-        max_tokens: req.maxTokens ?? 8000,
-        messages: [{ role: "system", content: req.system }, ...req.messages],
-      }),
+    const body = JSON.stringify({
+      model: p.model,
+      ...(isFree ? {} : { max_tokens: req.maxTokens ?? 8000 }),
+      messages: [{ role: "system", content: req.system }, ...req.messages],
     });
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (!isFree) headers.Authorization = `Bearer ${key}`;
+    let res = await fetch(url, { method: "POST", signal: ctrl.signal, headers, body });
+    // o serviço gratuito limita pedidos simultâneos: espera e tenta de novo
+    for (let i = 0; isFree && (res.status === 429 || res.status >= 500) && i < 3; i++) {
+      await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+      res = await fetch(url, { method: "POST", signal: ctrl.signal, headers, body });
+    }
     const raw = await res.text();
     if (!res.ok) {
       let detail = raw.slice(0, 300);
@@ -202,6 +221,15 @@ async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Pr
 }
 
 export async function complete(p: ProviderInfo, req: CompletionRequest): Promise<CompletionResult> {
+  if (p.id === "free") {
+    // Serviço gratuito sem garantia: se falhar, a resposta cai para o modo demonstração com aviso, em vez de dar erro.
+    try {
+      return { text: await callOpenAICompatible(p, req), provider: p.id, model: p.model };
+    } catch (e) {
+      const msg = e instanceof AiError ? e.message : (e as Error).message;
+      throw new AiError(`IA gratuita indisponível agora (${msg}). Tente de novo em instantes.`, "free", true);
+    }
+  }
   const text = p.id === "anthropic" ? await callAnthropic(p, req) : await callOpenAICompatible(p, req);
   return { text, provider: p.id, model: p.model };
 }
