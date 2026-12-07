@@ -26,7 +26,8 @@ export async function api<T = unknown>(path: string, init: RequestInit & { json?
     data = null;
   }
   if (!res.ok) {
-    if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth")) {
+    // não redireciona se já estiver na tela de login (evita recarregar a página sem parar)
+    if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth") && window.location.pathname !== "/login") {
       window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
     }
     const msg = (data as { error?: string } | null)?.error ?? `Erro ${res.status}`;

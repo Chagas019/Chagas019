@@ -12,7 +12,8 @@ export const POST = handle(async (req) => {
   if (!secret) return json({ error: "SESSION_SECRET não configurado no servidor." }, 500);
   const { password: given } = await body(req, z.object({ password: z.string().max(200) }));
   await new Promise((r) => setTimeout(r, 300)); // dificulta tentativas em massa
-  if (!timingSafeEqualStr(given, password)) return json({ error: "Senha incorreta." }, 401);
+  // tolera espaços e maiúsculas automáticas do teclado do celular
+  if (!timingSafeEqualStr(given.trim().toLowerCase(), password.trim().toLowerCase())) return json({ error: "Senha incorreta." }, 401);
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, await sessionToken(password, secret), {
     httpOnly: true,

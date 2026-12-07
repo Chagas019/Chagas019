@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { AgentWithStats, AiStatus, Notification, Settings, Stats } from "@/lib/types";
 import { api } from "@/lib/api";
@@ -88,11 +90,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, [toast]);
 
   const working = data?.stats.agents.working ?? 0;
+  const pathname = usePathname();
+  const onLogin = pathname === "/login";
   useEffect(() => {
+    if (onLogin) return; // a tela de login não carrega dados do escritório
     refresh();
     const id = setInterval(refresh, working > 0 ? 1500 : 4000);
     return () => clearInterval(id);
-  }, [refresh, working]);
+  }, [refresh, working, onLogin]);
 
   const office = useMemo<OfficeState>(
     () => ({

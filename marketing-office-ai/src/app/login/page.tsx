@@ -33,7 +33,7 @@ function LoginForm() {
         <p className="mt-1 text-sm text-blue-200/80">Sua agência de marketing. Sua equipe. Sua inteligência artificial.</p>
         <label className="mt-5 block text-left">
           <span className="label">Senha de acesso</span>
-          <input className="input" type="password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input className="input" type="password" autoFocus autoCapitalize="none" autoCorrect="off" autoComplete="current-password" spellCheck={false} value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
         {error && <p className="mt-2 text-sm text-red-300" role="alert">{error}</p>}
         <button className="btn btn-primary mt-4 w-full" disabled={busy}>{busy && <Spinner size={14} />} Entrar no escritório</button>
