@@ -1,0 +1,160 @@
+import "server-only";
+import Anthropic from "@anthropic-ai/sdk";
+import type { AiStatus, ProviderInfo, Settings } from "@/lib/types";
+
+// Central de integrações de IA. As chaves vêm SOMENTE de variáveis de ambiente no servidor.
+
+export type ProviderId = ProviderInfo["id"];
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface CompletionRequest {
+  system: string;
+  messages: ChatTurn[];
+  maxTokens?: number;
+}
+
+export interface CompletionResult {
+  text: string;
+  provider: ProviderId;
+  model: string;
+}
+
+export class AiError extends Error {
+  constructor(
+    message: string,
+    public readonly provider: ProviderId,
+  ) {
+    super(message);
+  }
+}
+
+const env = (k: string) => (process.env[k] ?? "").trim();
+
+export function providerInfos(): ProviderInfo[] {
+  return [
+    {
+      id: "anthropic",
+      label: "Anthropic (Claude)",
+      configured: !!env("ANTHROPIC_API_KEY"),
+      model: env("ANTHROPIC_MODEL") || "claude-opus-5-5",
+      envKey: "ANTHROPIC_API_KEY",
+    },
+    {
+      id: "gateway",
+      label: "Vercel AI Gateway",
+      configured: !!env("AI_GATEWAY_API_KEY"),
+      model: env("AI_GATEWAY_MODEL") || "anthropic/claude-sonnet-5-5",
+      envKey: "AI_GATEWAY_API_KEY",
+    },
+    {
+      id: "openai",
+      label: "OpenAI",
+      configured: !!env("OPENAI_API_KEY"),
+      model: env("OPENAI_MODEL") || "gpt-4.1-mini",
+      envKey: "OPENAI_API_KEY",
+    },
+  ];
+}
+
+/** Decide qual provedor usar. Retorna null quando a resposta deve vir do modo demonstração. */
+export function resolveProvider(settings: Settings): ProviderInfo | null {
+  const infos = providerInfos();
+  // A variável de ambiente tem prioridade sobre a preferência salva no painel.
+  const pref = (env("AI_PROVIDER") || "auto") !== "auto" ? (env("AI_PROVIDER") as Settings["provider"]) : settings.provider;
+  if (pref === "demo") return null;
+  if (pref !== "auto") return infos.find((p) => p.id === pref && p.configured) ?? null;
+  return infos.find((p) => p.configured) ?? null;
+}
+
+export function aiStatus(settings: Settings): AiStatus {
+  const p = resolveProvider(settings);
+  const envPref = env("AI_PROVIDER");
+  return {
+    active: p ? { mode: "ai", provider: p.id, model: p.model } : { mode: "demo", provider: null, model: null },
+    providers: providerInfos(),
+    preference: envPref && envPref !== "auto" ? (envPref as Settings["provider"]) : settings.provider,
+  };
+}
+
+async function callAnthropic(p: ProviderInfo, req: CompletionRequest): Promise<string> {
+  const client = new Anthropic({ apiKey: env("ANTHROPIC_API_KEY"), maxRetries: 2, timeout: 180_000 });
+  try {
+    const response = await client.beta.messages.create({
+      model: p.model,
+      max_tokens: req.maxTokens ?? 8000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "medium" },
+      system: req.system,
+      messages: req.messages.map((m) => ({ role: m.role, content: m.content })),
+    });
+    if (response.stop_reason === "refusal") {
+      throw new AiError("O modelo recusou esta solicitação. Reformule o pedido e tente de novo.", "anthropic");
+    }
+    const text = response.content
+      .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
+      .map((b) => b.text)
+      .join("\n")
+      .trim();
+    if (!text) throw new AiError("O modelo não retornou texto.", "anthropic");
+    return text;
+  } catch (e) {
+    if (e instanceof AiError) throw e;
+    if (e instanceof Anthropic.AuthenticationError) throw new AiError("Chave ANTHROPIC_API_KEY inválida.", "anthropic");
+    if (e instanceof Anthropic.RateLimitError) throw new AiError("Limite de uso da Anthropic atingido. Tente em instantes.", "anthropic");
+    if (e instanceof Anthropic.NotFoundError) throw new AiError(`Modelo "${p.model}" não encontrado (ANTHROPIC_MODEL).`, "anthropic");
+    if (e instanceof Anthropic.APIError) throw new AiError(`Erro da Anthropic (${e.status ?? "rede"}): ${e.message}`, "anthropic");
+    throw new AiError(`Falha ao contatar a Anthropic: ${(e as Error).message}`, "anthropic");
+  }
+}
+
+/** OpenAI e Vercel AI Gateway usam o mesmo formato (chat completions). */
+async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Promise<string> {
+  const isGateway = p.id === "gateway";
+  const url = isGateway ? "https://ai-gateway.vercel.sh/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
+  const key = isGateway ? env("AI_GATEWAY_API_KEY") : env("OPENAI_API_KEY");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 180_000);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model: p.model,
+        max_tokens: req.maxTokens ?? 8000,
+        messages: [{ role: "system", content: req.system }, ...req.messages],
+      }),
+    });
+    const raw = await res.text();
+    if (!res.ok) {
+      let detail = raw.slice(0, 300);
+      try {
+        detail = JSON.parse(raw)?.error?.message ?? detail;
+      } catch {}
+      if (res.status === 401 || res.status === 403)
+        throw new AiError(`${p.label} recusou o acesso (${p.envKey}): ${detail}`.slice(0, 400), p.id);
+      if (res.status === 429) throw new AiError(`Limite de uso de ${p.label} atingido. Tente em instantes.`, p.id);
+      throw new AiError(`Erro de ${p.label} (${res.status}): ${detail}`, p.id);
+    }
+    const data = JSON.parse(raw);
+    const text = String(data?.choices?.[0]?.message?.content ?? "").trim();
+    if (!text) throw new AiError("O modelo não retornou texto.", p.id);
+    return text;
+  } catch (e) {
+    if (e instanceof AiError) throw e;
+    if ((e as Error).name === "AbortError") throw new AiError(`${p.label} demorou demais para responder.`, p.id);
+    throw new AiError(`Falha ao contatar ${p.label}: ${(e as Error).message}`, p.id);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function complete(p: ProviderInfo, req: CompletionRequest): Promise<CompletionResult> {
+  const text = p.id === "anthropic" ? await callAnthropic(p, req) : await callOpenAICompatible(p, req);
+  return { text, provider: p.id, model: p.model };
+}

@@ -1,0 +1,77 @@
+# Marketing Office AI
+
+Uma agência de marketing em forma de escritório pixel art. Cada personagem é um agente de IA especialista: você clica nele, dá instruções, conversa, acompanha as tarefas e recebe as entregas.
+
+- **Escritório interativo** (canvas): 9 salas (Recepção, Estratégia, Social Media, Design Studio, Video Studio, Tráfego Pago, Copywriting, Analytics, Lounge), 31 agentes animados. Funciona com zoom, arrastar e pinça no celular. Agentes que estão trabalhando aparecem digitando com o monitor aceso.
+- **Painel do agente**: perfil, status, histórico, conversa, instruções e resultados (copiar e baixar em `.md`). Também dá para editar o agente, mandá-lo para o Lounge e removê-lo.
+- **Painel do departamento**: equipe, entregas e pedido para o departamento inteiro. O pedido vai para o especialista com mais afinidade e a menor fila. O Lounge tem *brainstorm* com 2 a 6 agentes.
+- **Projetos**: criar, editar e excluir; objetivo, prioridade, prazo, progresso, quadro de tarefas (Pendente, Em execução, Concluída, Falhou) e histórico.
+- **Comunicação**: chat individual e pedidos a departamentos, inclusive com **triagem automática** (a Recepção decide o setor).
+- **Central de Comando**: indicadores calculados dos dados reais, sem números inventados. Começa zerada.
+- **Equipe**: busca, filtros e contratação de novos agentes com aparência personalizável (até 6 por sala).
+- **Também**: notificações, busca global de agentes, configurações, senha opcional, layout para celular e confirmação antes de ações destrutivas.
+
+## Como rodar
+
+Requer **Node 22.13+**. Os dados ficam em SQLite nativo do Node (`node:sqlite`), sem banco externo.
+
+```bash
+cd marketing-office-ai
+npm install
+cp .env.example .env.local      # opcional: chaves de IA, senha
+npm run dev                     # http://localhost:3000
+```
+
+Produção:
+
+```bash
+npm run build
+npm start                       # usa $PORT (padrão 3000)
+```
+
+Testes:
+
+```bash
+npm run typecheck
+npm test                        # 11 testes unitários (Vitest), sempre em modo demonstração
+npm run build && npm start &    # depois:
+BASE_URL=http://localhost:3000 npm run e2e   # 8 verificações de ponta a ponta (Playwright)
+```
+
+## Variáveis de ambiente
+
+| Variável | Para quê |
+|---|---|
+| `ANTHROPIC_API_KEY` | Ativa a IA via Anthropic (Claude). |
+| `ANTHROPIC_MODEL` | Modelo usado. Padrão: `claude-opus-5-5`. |
+| `AI_GATEWAY_API_KEY` | Ativa a IA via Vercel AI Gateway. |
+| `AI_GATEWAY_MODEL` | Padrão: `anthropic/claude-sonnet-5-5`. |
+| `OPENAI_API_KEY` | Ativa a IA via OpenAI. |
+| `OPENAI_MODEL` | Padrão: `gpt-4.1-mini`. |
+| `AI_PROVIDER` | `auto` (padrão: primeiro com chave, na ordem Anthropic → Gateway → OpenAI), `anthropic`, `gateway`, `openai` ou `demo`. Quando definida, vale mais que a escolha feita na tela. |
+| `DATA_DIR` | Pasta do banco SQLite. Padrão: `./data`. |
+| `APP_PASSWORD` | Se definida, exige senha para abrir o painel e chamar a API. |
+| `SESSION_SECRET` | Assina o cookie de sessão. Obrigatória junto com `APP_PASSWORD`. |
+
+As chaves ficam **somente no servidor**. O navegador recebe apenas se cada provedor está configurado e qual modelo usa.
+
+## O que funciona sem configurar nada, e o que depende de configuração externa
+
+**Funciona sem configuração**: todo o escritório, projetos, tarefas, conversas, notificações, Central de Comando, contratação e edição de agentes, persistência e login.
+Sem chave de IA, o app roda em **modo demonstração**. Isso fica claro em toda a interface: há um selo no topo e um aviso no escritório, cada entrega e mensagem vem marcada com "Demonstração", e o texto abre com o aviso "⚠️ Modo demonstração". As respostas são modelos de estrutura por departamento, não texto gerado por IA.
+
+**Depende de configuração externa**: respostas geradas por IA. É preciso uma das chaves acima e uma conta com crédito no provedor. Depois de configurar, use **Configurações → Testar conexão**. Se o provedor recusar a chamada (chave inválida, sem crédito, limite atingido), a tarefa fica como **Falhou** com a mensagem do provedor e pode ser executada de novo.
+
+## Hospedagem
+
+O banco é um arquivo SQLite, então o servidor precisa de **disco persistente** e de um processo Node contínuo (`npm start`). Servem, por exemplo, Render ou Railway com volume, uma VPS ou Docker. **Não use funções serverless da Vercel**: o disco é temporário e os dados seriam perdidos.
+
+## Estrutura
+
+```
+src/app/            páginas (/, /central, /projetos, /comunicacao, /equipe, /configuracoes, /login) e API (src/app/api)
+src/components/     escritório (office/: canvas, sprites, cenário, painéis), formulários, chat, cartões
+src/server/         banco (db.ts), acesso a dados (repo.ts), regras (services.ts), IA (ai/: provedores, prompts, demonstração)
+src/lib/            tipos, departamentos, cliente da API
+tests/              Vitest (office.test.ts) e Playwright (e2e.mjs)
+```
