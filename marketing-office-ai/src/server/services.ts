@@ -1,7 +1,7 @@
 import "server-only";
 import { DEPARTMENT_MAP, WORK_DEPARTMENTS, isDepartmentId, type DepartmentId } from "@/lib/departments";
 import type { Agent, Priority, Task } from "@/lib/types";
-import { complete, resolveProvider, AiError } from "./ai/providers";
+import { complete, resolveProvider, unavailableNotice, AiError } from "./ai/providers";
 import { agentSystemPrompt, taskUserPrompt, triageSystemPrompt } from "./ai/prompts";
 import { demoReply } from "./ai/demo";
 import * as repo from "./repo";
@@ -77,8 +77,9 @@ export function pickAgent(departmentId: DepartmentId, text: string): Agent | nul
 // ───────────────────────── Execução de tarefas ─────────────────────────
 
 /** Aviso exibido quando a IA está configurada, mas a conta do provedor não pode ser usada agora. */
-function blockedNotice(e: AiError) {
-  return `> ⚠️ **IA indisponível no momento.** ${e.message}\n> Esta resposta saiu em modo demonstração.\n\n`;
+function blockedNotice(e: AiError | string) {
+  const msg = typeof e === "string" ? e : e.message;
+  return `> ⚠️ **IA indisponível no momento.** ${msg}\n> Esta resposta saiu em modo demonstração.\n\n`;
 }
 
 export async function runTask(taskId: string): Promise<Task> {
@@ -98,7 +99,8 @@ export async function runTask(taskId: string): Promise<Task> {
   try {
     const provider = resolveProvider(settings);
     let out: Awaited<ReturnType<typeof complete>> | null = null;
-    let notice = "";
+    const blocked = provider ? null : unavailableNotice();
+    let notice = blocked ? blockedNotice(blocked) : "";
     if (provider) {
       try {
         out = await complete(provider, {
@@ -145,7 +147,8 @@ export async function chat(agentId: string, content: string) {
   try {
     let reply: { text: string; mode: "ai" | "demo"; provider: string | null };
     let out: Awaited<ReturnType<typeof complete>> | null = null;
-    let notice = "";
+    const blocked = provider ? null : unavailableNotice();
+    let notice = blocked ? blockedNotice(blocked) : "";
     if (provider) {
       const turns = [...history, userMsg].map((m) => ({
         role: m.role === "user" ? ("user" as const) : ("assistant" as const),

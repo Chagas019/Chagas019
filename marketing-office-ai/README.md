@@ -52,6 +52,7 @@ BASE_URL=http://localhost:3000 npm run e2e   # 8 verificações de ponta a ponta
 | `DATA_DIR` | Pasta do banco SQLite. Padrão: `./data`. |
 | `APP_PASSWORD` | Se definida, exige senha para abrir o painel e chamar a API. |
 | `SESSION_SECRET` | Assina o cookie de sessão. Obrigatória junto com `APP_PASSWORD`. |
+| `MOA_STATE_URL`, `MOA_STATE_KEY`, `MOA_STATE_SECRET` | Persistência no Supabase, para hospedagem sem disco (Vercel). |
 
 As chaves ficam **somente no servidor**. O navegador recebe apenas se cada provedor está configurado e qual modelo usa.
 
@@ -64,7 +65,11 @@ Sem chave de IA, o app roda em **modo demonstração**. Isso fica claro em toda 
 
 ## Hospedagem
 
-O banco é um arquivo SQLite, então o servidor precisa de **disco persistente** e de um processo Node contínuo (`npm start`). Servem, por exemplo, Render ou Railway com volume, uma VPS ou Docker. **Não use funções serverless da Vercel**: o disco é temporário e os dados seriam perdidos.
+**Versão no ar (Vercel):** os dados ficam salvos no Supabase pelas variáveis `MOA_STATE_URL`, `MOA_STATE_KEY` e `MOA_STATE_SECRET`. Com elas, o SQLite roda em memória e o estado é gravado após cada alteração; veja `src/server/persist.ts` e a migração `marketing_office_ai_state`, que cria a tabela `moa_state` e as funções `moa_get_state`/`moa_put_state`, que exigem segredo. Na Vercel, o AI Gateway autentica sozinho pelo OIDC do projeto: basta a conta ter crédito ou cartão cadastrado.
+
+**Servidor próprio:** sem essas variáveis, os dados ficam num arquivo SQLite, então é preciso disco persistente.
+
+Servem, por exemplo, Render ou Railway com volume, uma VPS ou Docker, rodando `npm start`.
 
 ## Estrutura
 

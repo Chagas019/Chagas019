@@ -544,7 +544,9 @@ const DEFAULT_SETTINGS: Settings = {
 
 export function getSettings(): Settings {
   const rows = getDb().prepare("SELECT key, value FROM settings").all() as Row[];
-  const stored = Object.fromEntries(rows.map((r) => [String(r.key), JSON.parse(String(r.value))]));
+  const stored = Object.fromEntries(
+    rows.filter((r) => !String(r.key).startsWith("aiBlock:")).map((r) => [String(r.key), JSON.parse(String(r.value))]),
+  );
   return { ...DEFAULT_SETTINGS, ...stored };
 }
 

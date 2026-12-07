@@ -1,6 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import type { AiStatus, ProviderInfo, Settings } from "@/lib/types";
+import { getDb } from "../db";
 
 // Central de integrações de IA. As chaves vêm SOMENTE de variáveis de ambiente no servidor.
 
@@ -39,17 +40,22 @@ const env = (k: string) => (process.env[k] ?? "").trim();
 /** Na Vercel o AI Gateway autentica pelo OIDC do próprio projeto, sem chave. */
 const onVercel = () => !!env("VERCEL");
 
-declare global {
-  // eslint-disable-next-line no-var
-  var __moaBlocked: Partial<Record<ProviderId, { until: number; reason: string }>> | undefined;
-}
+// O bloqueio fica no banco (tabela settings) para valer em todas as instâncias do servidor.
 const BLOCK_MS = 10 * 60 * 1000;
 function blockedReason(id: ProviderId): string | null {
-  const b = globalThis.__moaBlocked?.[id];
-  return b && b.until > Date.now() ? b.reason : null;
+  try {
+    const row = getDb().prepare("SELECT value FROM settings WHERE key=?").get(`aiBlock:${id}`) as { value: string } | undefined;
+    if (!row) return null;
+    const b = JSON.parse(row.value) as { until: number; reason: string };
+    return b.until > Date.now() ? b.reason : null;
+  } catch {
+    return null;
+  }
 }
 function block(id: ProviderId, reason: string) {
-  globalThis.__moaBlocked = { ...globalThis.__moaBlocked, [id]: { until: Date.now() + BLOCK_MS, reason } };
+  getDb()
+    .prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+    .run(`aiBlock:${id}`, JSON.stringify({ until: Date.now() + BLOCK_MS, reason }));
 }
 
 export function providerInfos(): ProviderInfo[] {
@@ -88,6 +94,11 @@ export function resolveProvider(settings: Settings): ProviderInfo | null {
   const usable = (p: ProviderInfo) => p.configured && !p.unavailable;
   if (pref !== "auto") return infos.find((p) => p.id === pref && usable(p)) ?? null;
   return infos.find(usable) ?? null;
+}
+
+/** Motivo de a IA configurada estar fora do ar agora (ex.: conta sem crédito), ou null. */
+export function unavailableNotice(): string | null {
+  return providerInfos().find((p) => p.configured && p.unavailable)?.unavailable ?? null;
 }
 
 export function aiStatus(settings: Settings): AiStatus {
