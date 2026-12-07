@@ -27,12 +27,30 @@ export class AiError extends Error {
   constructor(
     message: string,
     public readonly provider: ProviderId,
+    /** true quando a conta do provedor não pode ser usada agora (sem crédito/cobrança). */
+    public readonly accountBlocked = false,
   ) {
     super(message);
   }
 }
 
 const env = (k: string) => (process.env[k] ?? "").trim();
+
+/** Na Vercel o AI Gateway autentica pelo OIDC do próprio projeto, sem chave. */
+const onVercel = () => !!env("VERCEL");
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __moaBlocked: Partial<Record<ProviderId, { until: number; reason: string }>> | undefined;
+}
+const BLOCK_MS = 10 * 60 * 1000;
+function blockedReason(id: ProviderId): string | null {
+  const b = globalThis.__moaBlocked?.[id];
+  return b && b.until > Date.now() ? b.reason : null;
+}
+function block(id: ProviderId, reason: string) {
+  globalThis.__moaBlocked = { ...globalThis.__moaBlocked, [id]: { until: Date.now() + BLOCK_MS, reason } };
+}
 
 export function providerInfos(): ProviderInfo[] {
   return [
@@ -46,9 +64,10 @@ export function providerInfos(): ProviderInfo[] {
     {
       id: "gateway",
       label: "Vercel AI Gateway",
-      configured: !!env("AI_GATEWAY_API_KEY"),
+      configured: !!env("AI_GATEWAY_API_KEY") || onVercel(),
       model: env("AI_GATEWAY_MODEL") || "anthropic/claude-sonnet-5-5",
-      envKey: "AI_GATEWAY_API_KEY",
+      envKey: env("AI_GATEWAY_API_KEY") || !onVercel() ? "AI_GATEWAY_API_KEY" : "OIDC da Vercel (automático)",
+      unavailable: blockedReason("gateway"),
     },
     {
       id: "openai",
@@ -66,8 +85,9 @@ export function resolveProvider(settings: Settings): ProviderInfo | null {
   // A variável de ambiente tem prioridade sobre a preferência salva no painel.
   const pref = (env("AI_PROVIDER") || "auto") !== "auto" ? (env("AI_PROVIDER") as Settings["provider"]) : settings.provider;
   if (pref === "demo") return null;
-  if (pref !== "auto") return infos.find((p) => p.id === pref && p.configured) ?? null;
-  return infos.find((p) => p.configured) ?? null;
+  const usable = (p: ProviderInfo) => p.configured && !p.unavailable;
+  if (pref !== "auto") return infos.find((p) => p.id === pref && usable(p)) ?? null;
+  return infos.find(usable) ?? null;
 }
 
 export function aiStatus(settings: Settings): AiStatus {
@@ -116,7 +136,11 @@ async function callAnthropic(p: ProviderInfo, req: CompletionRequest): Promise<s
 async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Promise<string> {
   const isGateway = p.id === "gateway";
   const url = isGateway ? "https://ai-gateway.vercel.sh/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
-  const key = isGateway ? env("AI_GATEWAY_API_KEY") : env("OPENAI_API_KEY");
+  let key = isGateway ? env("AI_GATEWAY_API_KEY") : env("OPENAI_API_KEY");
+  if (isGateway && !key && onVercel()) {
+    const { getVercelOidcToken } = await import("@vercel/oidc");
+    key = await getVercelOidcToken();
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 180_000);
   try {
@@ -136,6 +160,18 @@ async function callOpenAICompatible(p: ProviderInfo, req: CompletionRequest): Pr
       try {
         detail = JSON.parse(raw)?.error?.message ?? detail;
       } catch {}
+      const type = (() => {
+        try {
+          return String(JSON.parse(raw)?.error?.type ?? "");
+        } catch {
+          return "";
+        }
+      })();
+      if (res.status === 402 || /customer_verification_required|insufficient_funds|billing/i.test(type)) {
+        const reason = `${p.label}: a conta precisa de crédito ou cartão cadastrado (${detail})`.slice(0, 300);
+        block(p.id, reason);
+        throw new AiError(reason, p.id, true);
+      }
       if (res.status === 401 || res.status === 403)
         throw new AiError(`${p.label} recusou o acesso (${p.envKey}): ${detail}`.slice(0, 400), p.id);
       if (res.status === 429) throw new AiError(`Limite de uso de ${p.label} atingido. Tente em instantes.`, p.id);

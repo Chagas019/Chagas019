@@ -89,10 +89,11 @@ export default function SettingsPage() {
               <li key={p.id} className="panel-flat flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
                   <p className="font-semibold text-white">{p.label}</p>
-                  <p className="truncate text-xs text-blue-200/70">Variável: <code>{p.envKey}</code> · modelo <code>{p.model}</code></p>
+                  <p className="truncate text-xs text-blue-200/70">Acesso: <code>{p.envKey}</code> · modelo <code>{p.model}</code></p>
+                  {p.unavailable && <p className="mt-1 text-xs text-amber-300">{p.unavailable}</p>}
                 </div>
-                <span className={`chip shrink-0 ${p.configured ? "border-emerald-500/50 text-emerald-300" : "border-slate-500/50 text-slate-300"}`}>
-                  {p.configured ? "Configurado" : "Sem chave"}
+                <span className={`chip shrink-0 ${p.unavailable ? "border-amber-500/50 text-amber-300" : p.configured ? "border-emerald-500/50 text-emerald-300" : "border-slate-500/50 text-slate-300"}`}>
+                  {p.unavailable ? "Sem crédito" : p.configured ? "Configurado" : "Sem chave"}
                 </span>
               </li>
             ))}

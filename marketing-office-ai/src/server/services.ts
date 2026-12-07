@@ -5,6 +5,7 @@ import { complete, resolveProvider, AiError } from "./ai/providers";
 import { agentSystemPrompt, taskUserPrompt, triageSystemPrompt } from "./ai/prompts";
 import { demoReply } from "./ai/demo";
 import * as repo from "./repo";
+import * as persist from "./persist";
 
 // ───────────────────────── Roteamento ─────────────────────────
 
@@ -75,8 +76,14 @@ export function pickAgent(departmentId: DepartmentId, text: string): Agent | nul
 
 // ───────────────────────── Execução de tarefas ─────────────────────────
 
+/** Aviso exibido quando a IA está configurada, mas a conta do provedor não pode ser usada agora. */
+function blockedNotice(e: AiError) {
+  return `> ⚠️ **IA indisponível no momento.** ${e.message}\n> Esta resposta saiu em modo demonstração.\n\n`;
+}
+
 export async function runTask(taskId: string): Promise<Task> {
   if (!repo.claimTask(taskId)) return repo.getTask(taskId);
+  await persist.save();
   const task = repo.getTask(taskId);
   if (!task.agentId) {
     repo.finishTask(taskId, { ok: false, error: "A tarefa não tem agente responsável." });
@@ -90,16 +97,25 @@ export async function runTask(taskId: string): Promise<Task> {
   const link = task.projectId ? `/projetos/${task.projectId}` : `/?agente=${agent.id}`;
   try {
     const provider = resolveProvider(settings);
+    let out: Awaited<ReturnType<typeof complete>> | null = null;
+    let notice = "";
     if (provider) {
-      const out = await complete(provider, {
-        system: agentSystemPrompt(agent, settings),
-        messages: [{ role: "user", content: taskUserPrompt(task, project) }],
-      });
+      try {
+        out = await complete(provider, {
+          system: agentSystemPrompt(agent, settings),
+          messages: [{ role: "user", content: taskUserPrompt(task, project) }],
+        });
+      } catch (e) {
+        if (!(e instanceof AiError && e.accountBlocked)) throw e;
+        notice = blockedNotice(e);
+      }
+    }
+    if (out) {
       repo.finishTask(taskId, { ok: true, result: out.text, mode: "ai", provider: out.provider, model: out.model });
     } else {
       // pequeno atraso para o usuário ver o agente "trabalhando" no mapa
       await new Promise((r) => setTimeout(r, 1200));
-      repo.finishTask(taskId, { ok: true, result: demoReply(agent, `${task.title}. ${task.instructions}`), mode: "demo", provider: null, model: null });
+      repo.finishTask(taskId, { ok: true, result: notice + demoReply(agent, `${task.title}. ${task.instructions}`), mode: "demo", provider: null, model: null });
     }
     repo.logActivity("task", `${agent.name} concluiu "${task.title}".`, { agentId: agent.id, taskId, projectId: task.projectId });
     repo.notify("Tarefa concluída", `${agent.name} entregou "${task.title}".`, link);
@@ -110,6 +126,7 @@ export async function runTask(taskId: string): Promise<Task> {
     repo.notify("Tarefa com erro", `"${task.title}": ${msg}`, link);
   } finally {
     repo.releaseAgent(agent.id);
+    await persist.save();
   }
   return repo.getTask(taskId);
 }
@@ -127,16 +144,25 @@ export async function chat(agentId: string, content: string) {
   if (!wasWorking) repo.setAgentStatus(agentId, "working");
   try {
     let reply: { text: string; mode: "ai" | "demo"; provider: string | null };
+    let out: Awaited<ReturnType<typeof complete>> | null = null;
+    let notice = "";
     if (provider) {
       const turns = [...history, userMsg].map((m) => ({
         role: m.role === "user" ? ("user" as const) : ("assistant" as const),
         content: m.content,
       }));
-      const out = await complete(provider, { system: agentSystemPrompt(agent, settings), messages: turns });
+      try {
+        out = await complete(provider, { system: agentSystemPrompt(agent, settings), messages: turns });
+      } catch (e) {
+        if (!(e instanceof AiError && e.accountBlocked)) throw e;
+        notice = blockedNotice(e);
+      }
+    }
+    if (out) {
       reply = { text: out.text, mode: "ai", provider: out.provider };
     } else {
       await new Promise((r) => setTimeout(r, 600));
-      reply = { text: demoReply(agent, content), mode: "demo", provider: null };
+      reply = { text: notice + demoReply(agent, content), mode: "demo", provider: null };
     }
     const agentMsg = repo.addMessage({ agentId, role: "agent", content: reply.text, mode: reply.mode, provider: reply.provider });
     return { user: userMsg, reply: agentMsg };

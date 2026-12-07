@@ -177,7 +177,9 @@ export function openDb(file?: string): DatabaseSyncType {
 }
 
 export function getDb(): DatabaseSyncType {
-  if (!globalThis.__moaDb) globalThis.__moaDb = openDb();
+  // Com persistência remota (hospedagem sem disco), o SQLite fica em memória.
+  const remote = !!(process.env.MOA_STATE_URL && process.env.MOA_STATE_KEY && process.env.MOA_STATE_SECRET);
+  if (!globalThis.__moaDb) globalThis.__moaDb = openDb(remote ? ":memory:" : undefined);
   return globalThis.__moaDb;
 }
 

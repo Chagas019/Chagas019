@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z, ZodError } from "zod";
 import { ConflictError, NotFoundError } from "./repo";
 import { AiError } from "./ai/providers";
+import * as persist from "./persist";
 import { DEPARTMENTS } from "@/lib/departments";
 
 export type Ctx<P> = { params: Promise<P> };
@@ -14,7 +15,10 @@ export function json(data: unknown, status = 200) {
 export function handle<P = Record<string, string>>(fn: (req: Request, ctx: Ctx<P>) => Promise<Response> | Response) {
   return async (req: Request, ctx: Ctx<P>) => {
     try {
-      return await fn(req, ctx);
+      await persist.sync();
+      const res = await fn(req, ctx);
+      if (req.method !== "GET") await persist.save();
+      return res;
     } catch (e) {
       if (e instanceof ZodError) {
         const first = e.issues[0];

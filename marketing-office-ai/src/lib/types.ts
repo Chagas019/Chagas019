@@ -118,6 +118,8 @@ export interface ProviderInfo {
   configured: boolean;
   model: string;
   envKey: string;
+  /** Motivo de o provedor estar temporariamente indisponível (ex.: conta sem crédito). */
+  unavailable?: string | null;
 }
 
 export interface AiStatus {
