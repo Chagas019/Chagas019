@@ -1166,8 +1166,9 @@
     ];
     var HORAS_A = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
     var HORAS_B = ['10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+    var HORAS_V = []; for (var mv = 390; mv <= 1380; mv += 30) HORAS_V.push(('0' + Math.floor(mv / 60)).slice(-2) + ':' + ('0' + mv % 60).slice(-2)); // Vitinho: 06:30 às 23:00
     var BARBEIROS = [
-      {id:'vitinho', nome:'Vitinho', esp:'Degradê e cortes na navalha', dias:[2,3,4,5,6], horas:HORAS_A},
+      {id:'vitinho', nome:'Vitinho', esp:'Degradê e cortes na navalha', dias:[2,3,4,5,6], horas:HORAS_V},
       {id:'mycon',   nome:'Maicon',   esp:'Barba e toalha quente',       dias:[1,2,3,4,5], horas:HORAS_B},
       {id:'rian',    nome:'Rian',    esp:'Cortes clássicos e platinado', dias:[3,4,5,6,0], horas:HORAS_A}
     ];
