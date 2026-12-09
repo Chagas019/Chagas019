@@ -950,5 +950,103 @@ export const LESSON_IMAGES = {
    "alt": "Casal de noivos caminhando de mãos dadas numa praia clara",
    "caption": "Direção com ação: caminhar de mãos dadas gera uma pose natural."
   }
+ ],
+ "sensores": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Motorola_Moto_X4_%28X1900-7%29_-_dual_lens-9174.jpg/1280px-Motorola_Moto_X4_%28X1900-7%29_-_dual_lens-9174.jpg",
+   "w": 1280,
+   "h": 960,
+   "title": "Motorola Moto X4 (X1900-7) - dual lens-9174.jpg",
+   "author": "Raimond Spekking",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Motorola_Moto_X4_(X1900-7)_-_dual_lens-9174.jpg",
+   "alt": "Módulo de câmera dupla de um celular Motorola fora do aparelho, com duas lentes e os cabos de conexão",
+   "caption": "Módulo de câmera de celular desmontado: cada lente tem o seu próprio sensor logo atrás, numa peça de poucos milímetros."
+  }
+ ],
+ "distancia-focal": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Samsung_Galaxy_A34_5G_20231122_HOF01963-HDR_RAW-Export_cens.png/1280px-Samsung_Galaxy_A34_5G_20231122_HOF01963-HDR_RAW-Export_cens.png",
+   "w": 1280,
+   "h": 630,
+   "title": "Samsung Galaxy A34 5G 20231122 HOF01963-HDR RAW-Export cens.png",
+   "author": "PantheraLeo1359531",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A34_5G_20231122_HOF01963-HDR_RAW-Export_cens.png",
+   "alt": "Close das três câmeras traseiras de um celular Samsung Galaxy A34, com o flash ao lado",
+   "caption": "Três câmeras, três distâncias focais: cada lente traseira é uma câmera separada, e o botão 0,5x/1x troca entre elas."
+  }
+ ],
+ "lentes": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/SAMSUNG_Galaxy_S22_Ultra_REAR_CAMERA_MODULES.jpg/1280px-SAMSUNG_Galaxy_S22_Ultra_REAR_CAMERA_MODULES.jpg",
+   "w": 1280,
+   "h": 1998,
+   "title": "SAMSUNG Galaxy S22 Ultra REAR CAMERA MODULES.jpg",
+   "author": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S22_Ultra_REAR_CAMERA_MODULES.jpg",
+   "alt": "Traseira de um Samsung Galaxy S22 Ultra com quatro câmeras, incluindo a janela retangular da teleobjetiva periscópica",
+   "caption": "Galaxy S22 Ultra: a janela quadrada é a tele periscópica, que dobra a luz com um prisma para caber no corpo fino."
+  }
+ ],
+ "difusores": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/001_2021_03_05_Lichtzeltfotografie.jpg/1280px-001_2021_03_05_Lichtzeltfotografie.jpg",
+   "w": 1280,
+   "h": 727,
+   "title": "001 2021 03 05 Lichtzeltfotografie.jpg",
+   "author": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:001_2021_03_05_Lichtzeltfotografie.jpg",
+   "alt": "Caixa de luz caseira com paredes translúcidas iluminando um boneco de tricô, com a câmera fotografando na frente",
+   "caption": "Caixa de luz feita em casa: as paredes translúcidas espalham a luz e deixam as sombras suaves no objeto."
+  }
+ ],
+ "rebatedores": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Photographing_a_model_1.jpg/1280px-Photographing_a_model_1.jpg",
+   "w": 1280,
+   "h": 1001,
+   "title": "Photographing a model 1.jpg",
+   "author": "Brocken Inaglory",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Photographing_a_model_1.jpg",
+   "alt": "Ensaio ao ar livre: uma pessoa segura um rebatedor redondo branco voltado para a modelo enquanto o fotógrafo clica",
+   "caption": "O rebatedor devolve a luz do sol para o rosto da modelo e clareia as sombras, sem nenhum equipamento elétrico."
+  }
+ ],
+ "identidade": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/D%C3%BClmen%2C_Kirchspiel%2C_ehem._Sondermunitionslager_Visbeck%2C_%22Bunker%22_--_2020.jpg/1280px-D%C3%BClmen%2C_Kirchspiel%2C_ehem._Sondermunitionslager_Visbeck%2C_%22Bunker%22_--_2020.jpg",
+   "w": 1280,
+   "h": 914,
+   "title": "Dülmen, Kirchspiel, ehem. Sondermunitionslager Visbeck, \"Bunker\" -- 2020.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_ehem._Sondermunitionslager_Visbeck,_%22Bunker%22_--_2020.jpg",
+   "alt": "Grade de nove fotos de detalhes de bunker em tons dessaturados: canos, portas, correntes e paredes",
+   "caption": "Série com identidade: mesmo tema, mesma paleta dessaturada e mesma luz suave. Lado a lado, as fotos parecem um único trabalho."
+  }
+ ],
+ "portfolio": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/D%C3%BClmen%2C_Kirchspiel%2C_ehem._Munitionslager_Visbeck%2C_%22Natur%22_--_2020.jpg/1280px-D%C3%BClmen%2C_Kirchspiel%2C_ehem._Munitionslager_Visbeck%2C_%22Natur%22_--_2020.jpg",
+   "w": 1280,
+   "h": 914,
+   "title": "Dülmen, Kirchspiel, ehem. Munitionslager Visbeck, \"Natur\" -- 2020.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_ehem._Munitionslager_Visbeck,_%22Natur%22_--_2020.jpg",
+   "alt": "Mosaico de fotos sobre a natureza tomando conta de um antigo depósito: plantas, tampa de bueiro com musgo e luminária",
+   "caption": "Um projeto apresentado como série: várias fotos do mesmo lugar contam uma história melhor do que imagens soltas."
+  }
  ]
 };
