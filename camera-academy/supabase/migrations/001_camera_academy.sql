@@ -109,7 +109,7 @@ drop trigger if exists ca_payment_requests_guard on public.ca_payment_requests;
 create trigger ca_payment_requests_guard before insert on public.ca_payment_requests
   for each row execute function public.ca_payment_requests_guard();
 
--- Duração do Premium (null = sem data de término até decisão do administrador).
+-- Duração do Premium: period_days null = acesso VITALÍCIO (sem data de término).
 create table if not exists public.ca_app_settings (
   key text primary key,
   value jsonb not null

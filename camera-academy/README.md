@@ -80,8 +80,8 @@ Dois caminhos, ambos na página de planos:
    status `approved`, valor e `external_reference`, e ativa o Premium uma única vez.
    Sem `MP_ACCESS_TOKEN`, a função responde “não configurado” e a página não mostra QR Code.
 
-Pendência de produto: a **duração** do acesso Premium não foi definida. Hoje `period_days` é `null`
-(acesso sem data de término). Para mensal, rode
+Duração: o Premium é **vitalício** — pagamento único de R$ 35,00, sem data de término
+(`period_days` = `null` no banco e `PREMIUM_PERIOD_DAYS: null` no front). Se um dia virar mensal, rode
 `update ca_app_settings set value = jsonb_set(value,'{period_days}','30') where key='premium';`
 e ajuste `PREMIUM_PERIOD_DAYS` em `js/config.js`.
 

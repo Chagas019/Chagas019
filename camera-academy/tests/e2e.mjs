@@ -87,6 +87,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   // planos e PIX
   await go('#/planos');
   ok((await page.locator('main').textContent()).replace(/\s/g, ' ').includes('R$ 35,00'), 'preço R$ 35,00');
+  ok((await page.locator('main').textContent()).includes('acesso vitalício'), 'Premium vitalício informado');
   await page.click('#subscribe'); await page.waitForTimeout(200);
   ok((await page.locator('#pix-key').textContent()) === '04439153186', 'chave PIX visível');
   ok(await page.locator('#paid').isDisabled(), 'modo local não registra pagamento');
