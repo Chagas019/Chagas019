@@ -119,6 +119,15 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   ok(await page.locator('.zacc').count() === 6, 'treino: missões em acordeão');
   await go('#/escola'); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.body.classList.contains('zest'))), 'sai do estilo da galeria');
+  await go('#/celulares'); await page.waitForTimeout(300);
+  ok(await page.locator('.cmx tbody tr').count() === 25, 'celulares: tabela do iPhone com 25 linhas');
+  ok(await page.locator('.fam').count() === 11, 'celulares: 11 famílias Android');
+  await page.selectOption('#pk-ios', 'iphone-13-pro'); await page.waitForTimeout(400);
+  ok((await page.locator('h1').textContent()).includes('13 Pro'), 'celulares: seletor abre o modelo');
+  ok(await page.locator('.feat.no').count() > 0 && await page.locator('.feat a[href^="#/aula/"]').count() > 0, 'celulares: recursos ausentes e aulas ligadas');
+  await go('#/celulares'); ok((await page.locator('.cel-pick').textContent()).includes('iPhone 13 Pro'), 'celulares: escolha salva');
+  await go('#/celulares/pixel'); ok(await page.locator('.cfam tr').count() === 7, 'celulares: família Android com 7 recursos');
+  await go('#/celulares/nao-existe'); ok((await page.locator('main').textContent()).includes('não encontrado'), 'celulares: id inválido');
   await go('#/perfil');
   ok((await page.locator('main').textContent()).includes('Desempenho nos quizzes'), 'histórico de desempenho no perfil');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);

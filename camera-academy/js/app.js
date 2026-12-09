@@ -9,6 +9,7 @@ import { LESSON_IMAGES } from './data/lesson-images.js';
 import { PRACTICE } from './data/practice.js';
 import { mountPractice, setFlyer } from './treino.js';
 import { galleryShell, mountGallery, zestNav } from './galeria3d.js';
+import { IPHONES, IOS_FEATURES, ANDROID, ANDROID_FEATURES, STATUS, compatById } from './data/compat.js';
 
 // Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
 const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
@@ -196,7 +197,7 @@ pages.biblioteca = async (_p, qs) => {
   const lines = [...new Set(DEVICES.map((d) => d.line).filter(Boolean))].sort();
   const decades = ['2007-2012', '2013-2017', '2018-2021', '2022-2026'];
   app().innerHTML = `<div class="wrap page"><p class="eyebrow">Mobile Camera Library</p><h1>Biblioteca de celulares</h1>
-    <p class="muted">${DEVICES.length} aparelhos cadastrados de ${new Set(DEVICES.map((d) => d.brand)).size} fabricantes. A biblioteca cresce pelo painel administrativo, sempre com fonte.</p>
+    <p class="muted">${DEVICES.length} aparelhos cadastrados de ${new Set(DEVICES.map((d) => d.brand)).size} fabricantes. A biblioteca cresce pelo painel administrativo, sempre com fonte. Para saber quais recursos de câmera o seu modelo tem, veja <a class="link" href="#/celulares">Seu celular</a>.</p>
     ${searchBox('lib-q', 'Filtrar por nome, linha, ano…')}
     <div class="filters">
       <label>Fabricante<select id="f-brand"><option value="">Todos</option>${MANUFACTURERS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
@@ -297,6 +298,103 @@ function tipsFor(d) {
   if (d.year && d.year < 2015) t.push('Em aparelhos mais antigos, a luz natural abundante compensa a limitação do sensor: fotografe perto de janelas e ao ar livre.');
   t.push('Limpe a lente antes de fotografar — é a melhoria de qualidade mais barata que existe.');
   return t;
+}
+
+// ------------------------------------------------------- seu celular (compatibilidade)
+const lessonLink = (lid) => {
+  const hit = allLessons().find(({ l }) => l.id === lid);
+  return hit ? `<a class="link" href="#/aula/${hit.m.id}/${hit.l.id}">${esc(hit.l.title)}</a>` : '';
+};
+const MYCEL = 'ca.meuCelular';
+const cell = (v) => {
+  if (v === 'y') return '<td class="cx ok" title="Sim"><span aria-hidden="true">●</span><span class="sr">Sim</span></td>';
+  if (v === 'n') return '<td class="cx no" title="Não"><span aria-hidden="true">–</span><span class="sr">Não</span></td>';
+  if (v === 'nc') return '<td class="cx nc" title="Não confirmado">?<span class="sr"> Não confirmado</span></td>';
+  return `<td class="cx ok txt">${esc(v)}</td>`;
+};
+const stBadge = (s) => `<span class="cst ${STATUS[s].cls}">${STATUS[s].label}</span>`;
+
+pages.celulares = async ([id]) => {
+  if (id) return celularCompat(id);
+  setMeta('Seu celular: o que a câmera faz', 'Recursos de câmera do iPhone 7 ao 17 Pro Max e das principais famílias Android, sem inventar recurso.');
+  const mine = compatById(localStorage.getItem(MYCEL) || '');
+  const brandName = (b) => MANUFACTURERS.find((x) => x.id === b)?.name || b;
+  app().innerHTML = `<div class="wrap page cel">
+    <p class="eyebrow">Área de compatibilidade</p><h1>Seu celular: o que a câmera faz</h1>
+    <p class="lead">Antes de aprender uma técnica, saiba se o seu aparelho tem o recurso — e o que fazer quando não tem.</p>
+    <div class="card pad cel-pick"><h2 class="h3">Qual é o seu celular?</h2>
+      <div class="filters"><label>iPhone<select id="pk-ios"><option value="">Escolha o modelo</option>${IPHONES.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>
+      <label>Android<select id="pk-and"><option value="">Escolha a família</option>${ANDROID.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label></div>
+      ${mine ? `<p class="muted">Seu celular salvo: <a class="link" href="#/celulares/${mine.id}">${esc(mine.name)}</a></p>` : '<p class="muted small">A escolha fica salva neste navegador para você voltar direto ao seu aparelho.</p>'}</div>
+    <div class="note">Legenda: <b>●</b> tem o recurso · <b>–</b> não tem · <b>?</b> não confirmado. Recursos que dependem de software podem mudar com atualizações do sistema; confira sempre a <a class="link" href="${SOURCES.apple.url}" target="_blank" rel="noopener">ficha oficial</a>.</div>
+
+    <h2 id="iphone">iPhone 7 ao 17 Pro Max</h2>
+    <p class="muted">${IPHONES.length} linhas, agrupando modelos com o mesmo conjunto de câmeras. Toque no nome para ver o guia do modelo.</p>
+    <div class="cmx-wrap" tabindex="0" role="region" aria-label="Tabela de recursos do iPhone"><table class="cmx"><thead><tr><th scope="col">Modelo</th>${IOS_FEATURES.map((f) => `<th scope="col" title="${esc(f.label)}"><span>${esc(f.short)}</span></th>`).join('')}</tr></thead>
+      <tbody>${IPHONES.map((x) => `<tr><th scope="row"><a href="#/celulares/${x.id}">${esc(x.name)}</a><small>${x.year}${x.lastIOS ? ` · até ${esc(x.lastIOS)}` : ''}</small></th>${IOS_FEATURES.map((f) => cell(x.f[f.k])).join('')}</tr>`).join('')}</tbody></table></div>
+    <details class="cmx-help"><summary>O que significa cada coluna</summary><dl>${IOS_FEATURES.map((f) => `<dt>${esc(f.short)} — ${esc(f.label)}</dt><dd>${esc(f.what)}</dd>`).join('')}</dl></details>
+    <p class="muted small">Todos os iPhones desta tabela capturam RAW (DNG) em apps de terceiros, como o Lightroom, mesmo sem ProRAW. iPhone 16e e iPhone Air ainda não entraram na tabela.</p>
+
+    <h2 id="android">Android por família</h2>
+    <p class="muted">No Android, cada fabricante faz o próprio app de câmera, e os recursos mudam de modelo para modelo dentro da mesma linha. Por isso o guia é por família, com o que é comum a ela e o que você precisa conferir no seu aparelho.</p>
+    <div class="grid3">${ANDROID.map((a) => `<a class="card pad fam" href="#/celulares/${a.id}"><small class="eyebrow">${esc(brandName(a.brand))} · ${esc(a.ui)}</small><h3>${esc(a.name)}</h3><p class="muted">${esc(a.who)}</p>
+      <ul class="fam-st">${['pro', 'raw', 'night', 'tele'].map((k) => `<li>${esc(ANDROID_FEATURES.find((f) => f.k === k).label)} ${stBadge(a.st[k][0])}</li>`).join('')}</ul></a>`).join('')}</div>
+
+    <h2 id="descobrir">Como descobrir o que o seu celular tem</h2>
+    <ol class="steps">
+      <li><b>Abra o app de câmera e procure “Mais” ou “Modos”.</b> É ali que ficam Pro, Noite, Panorama, Macro e os outros modos. No iPhone, deslize a barra de modos e toque na seta no topo para ver os ajustes.</li>
+      <li><b>Abra as configurações da câmera</b> (engrenagem ou ☰). Formatos (HEIF, JPEG, RAW), grade, nível e marca d’água ficam lá.</li>
+      <li><b>Confira a ficha técnica oficial do modelo exato.</b> O nome comercial às vezes esconde versões diferentes por país (chips e até câmeras diferentes).</li>
+      <li><b>Para apps de câmera manual no Android</b>, o celular precisa liberar o acesso completo à câmera (Camera2 API em nível FULL ou LEVEL_3). Apps de diagnóstico, como o Camera2 API Probe, mostram esse nível.</li>
+      <li><b>Teste em vez de confiar no número.</b> Fotografe a mesma cena com cada câmera (0,5×, 1×, tele) e compare. A câmera com o melhor sensor é quase sempre a 1×.</li>
+    </ol>
+
+    <h2 id="abertura">Por que quase nenhum celular muda a abertura</h2>
+    <p>Em câmeras grandes, o diafragma abre e fecha. No celular, a lente quase sempre tem abertura fixa: o f/1.8 da ficha é o único valor possível. O que o modo Pro controla de verdade é o <b>ISO</b>, a <b>velocidade do obturador</b>, o <b>foco</b> e o <b>balanço de branco</b>. Exceções existem (os Galaxy S9 e S10 alternavam entre f/1.5 e f/2.4, e alguns topos de linha recentes, como o Xiaomi 14 Ultra, têm abertura variável), mas são raras. O desfoque do modo Retrato é calculado por software. ${lessonLink('diafragma')}</p>
+    <p class="muted small">Quer ver as especificações completas de um aparelho? Vá para a <a class="link" href="#/biblioteca">Biblioteca de celulares</a>.</p>
+  </div>`;
+  const go = (e) => { if (e.target.value) { localStorage.setItem(MYCEL, e.target.value); location.hash = `#/celulares/${e.target.value}`; } };
+  $('#pk-ios').addEventListener('change', go); $('#pk-and').addEventListener('change', go);
+};
+
+function celularCompat(id) {
+  const x = compatById(id); if (!x) return notFound('Modelo ou família não encontrado na área de celulares.');
+  const isIOS = !!x.f;
+  setMeta(`${x.name}: recursos da câmera`, `O que a câmera do ${x.name} faz e como aproveitar.`);
+  const saved = localStorage.getItem(MYCEL) === id;
+  const libDev = x.lib ? deviceById(x.lib) : null;
+  let body;
+  if (isIOS) {
+    const has = IOS_FEATURES.filter((f) => x.f[f.k] !== 'n' && x.f[f.k] !== 'nc');
+    const lacks = IOS_FEATURES.filter((f) => x.f[f.k] === 'n');
+    const unknown = IOS_FEATURES.filter((f) => x.f[f.k] === 'nc');
+    const i = IPHONES.indexOf(x);
+    body = `<p class="lead">${esc(x.cams)}.</p>
+      <p class="muted">Lançado em ${x.year}. ${x.lastIOS ? `Recebe atualizações até o ${esc(x.lastIOS)}: recursos novos de câmera do sistema não chegam a ele.` : 'Recebe a versão atual do iOS.'} Aplicativo: Câmera (Apple).</p>
+      <h2 class="h3">O que ele tem (${has.length})</h2><div class="feat-list">${has.map((f) => `<div class="card pad feat"><h3>${esc(f.label)} ${x.f[f.k] !== 'y' ? `<span class="badge alt">${esc(x.f[f.k])}</span>` : ''}</h3><p class="muted">${esc(f.what)}</p><p><b>Como aproveitar:</b> ${esc(f.has)}</p><p class="small">${lessonLink(f.lesson[1])}</p></div>`).join('')}</div>
+      ${lacks.length ? `<h2 class="h3">O que ele não tem — e como contornar (${lacks.length})</h2><div class="feat-list">${lacks.map((f) => `<div class="card pad feat no"><h3>${esc(f.label)}</h3><p>${esc(f.lacks)}</p><p class="small">${lessonLink(f.lesson[1])}</p></div>`).join('')}</div>` : ''}
+      ${unknown.length ? `<p class="note warn">Não confirmado para este modelo: ${unknown.map((f) => esc(f.label)).join(', ')}. Confira na ficha oficial da Apple antes de contar com o recurso.</p>` : ''}
+      <p class="muted small">Todos os iPhones desta lista capturam RAW (DNG) em apps de terceiros, como o Lightroom.</p>
+      <nav class="cel-pn">${i > 0 ? `<a class="btn ghost sm" href="#/celulares/${IPHONES[i - 1].id}">← ${esc(IPHONES[i - 1].name)}</a>` : '<span></span>'}${i < IPHONES.length - 1 ? `<a class="btn ghost sm" href="#/celulares/${IPHONES[i + 1].id}">${esc(IPHONES[i + 1].name)} →</a>` : ''}</nav>`;
+  } else {
+    const src = x.source ? SOURCES[x.source] : null;
+    const site = MANUFACTURERS.find((mm) => mm.id === x.brand)?.site;
+    body = `<p class="lead">${esc(x.who)}</p><p class="muted">Sistema: ${esc(x.ui)} · App: ${esc(x.app)}</p>
+      <h2 class="h3">Recursos na família</h2>
+      <table class="spec cfam"><tbody>${ANDROID_FEATURES.map((f) => { const [s, t] = x.st[f.k]; return `<tr><th>${esc(f.label)}</th><td>${stBadge(s)}</td><td>${esc(t)} <span class="small">${lessonLink(f.lesson[1])}</span></td></tr>`; }).join('')}</tbody></table>
+      <p class="note warn">“Depende do modelo” quer dizer que parte dos aparelhos da linha tem o recurso e parte não. Confira o seu pelo app de câmera (passo a passo abaixo) ou pela ficha oficial do modelo exato.</p>
+      <h2 class="h3">Onde encontrar o modo Pro</h2><ol class="steps">${x.path.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <p class="muted small">Os nomes dos menus mudam entre versões do sistema e do app de câmera. Se algo estiver com outro nome, procure nos ajustes da câmera.</p>
+      <div class="two"><div><h3>Bom saber</h3><ul>${x.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div><div><h3>Dicas para esta família</h3><ul>${x.tips.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></div>
+      <p class="muted small">Fonte para conferir o modelo exato: ${src ? `<a class="link" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label)}</a>` : site ? `<a class="link" href="${esc(site)}" target="_blank" rel="noopener">site oficial do fabricante</a>` : 'site oficial do fabricante'}.</p>`;
+  }
+  app().innerHTML = `<div class="wrap page cel"><a class="link" href="#/celulares">← Seu celular</a>
+    <p class="eyebrow">${isIOS ? 'iPhone' : 'Android'} · Área de compatibilidade</p>
+    <div class="dhead"><h1>${esc(x.name)}</h1><div class="actions"><button class="btn ghost" id="mycel" aria-pressed="${saved}">${saved ? 'Meu celular ✓' : 'Este é meu celular'}</button>
+      ${libDev ? `<a class="btn ghost" href="#/celular/${libDev.id}">Ficha técnica${isIOS && libDev.name !== x.name ? ` (${esc(libDev.name)})` : ''}</a>` : ''}
+      <a class="btn ghost" href="#/aula/mobile/${isIOS ? 'iphone' : 'android'}">Aula: câmera do ${isIOS ? 'iPhone' : 'Android'}</a></div></div>
+    ${body}</div>`;
+  $('#mycel').addEventListener('click', () => { if (saved) localStorage.removeItem(MYCEL); else localStorage.setItem(MYCEL, id); toast(saved ? 'Seleção removida.' : 'Celular salvo neste navegador.', 'ok'); route(); });
 }
 
 // -------------------------------------------------------------- tutoriais
@@ -815,6 +913,9 @@ async function start() {
   onChange(() => { renderNav(); applyPrefs(); });
   window.addEventListener('hashchange', route);
   $('#burger').addEventListener('click', () => { const m = $('#menu'); m.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', m.classList.contains('open')); });
+  const lib = document.querySelector('[data-nav="biblioteca"]');
+  if (lib && !document.querySelector('[data-nav="celulares"]')) lib.insertAdjacentHTML('afterend', '<a data-nav="celulares" href="#/celulares">Celulares</a>');
+  document.querySelector('footer a[href="#/tutoriais"]')?.insertAdjacentHTML('beforebegin', '<a href="#/celulares">Recursos do seu celular</a>');
   $('#year').textContent = new Date().getFullYear();
   route();
 }

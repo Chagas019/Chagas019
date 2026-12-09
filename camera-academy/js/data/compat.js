@@ -1,0 +1,235 @@
+// Área "Seu celular": o que a câmera de cada iPhone e de cada família Android faz.
+// Regra editorial: só marcamos "sim" para recurso documentado pelo fabricante.
+// Quando o recurso muda de modelo para modelo dentro de uma família, a marcação é "varia".
+// Quando não conseguimos confirmar, a marcação é "nc" (não confirmado) — nunca um palpite.
+
+// Recursos da tabela do iPhone. `lesson` aponta para a aula que ensina a usar o recurso.
+export const IOS_FEATURES = [
+  { k: 'uw', label: 'Ultra-angular (0,5×)', short: '0,5×', lesson: ['mobile', 'distancia-focal'],
+    what: 'Uma segunda câmera, mais aberta, que cabe mais coisa no quadro sem você precisar dar passos para trás.',
+    has: 'Use em interiores apertados, arquitetura e paisagens com primeiro plano. Mantenha rostos longe das bordas: ali a distorção estica as pessoas.',
+    lacks: 'Sem ultra-angular, a saída é recuar ou fazer uma panorâmica (modo Pano) para cenas largas.' },
+  { k: 'tele', label: 'Teleobjetiva (zoom óptico)', short: 'Tele', lesson: ['mobile', 'zoom'],
+    what: 'Uma câmera com lente mais “fechada”. Aproxima sem perder qualidade, ao contrário do zoom digital.',
+    has: 'Use a tele para retratos: o rosto fica com proporções mais naturais e o fundo parece mais próximo do assunto.',
+    lacks: 'Sem tele, aproxime-se do assunto com os pés. Zoom digital acima de 2× só recorta a imagem e perde detalhe.' },
+  { k: 'mp48', label: 'Principal de 48 MP', short: '48 MP', lesson: ['mobile', 'lentes'],
+    what: 'O sensor principal tem 48 megapixels. Por padrão o iPhone entrega fotos de 24 ou 12 MP, juntando pixels para reduzir ruído.',
+    has: 'Com boa luz, a resolução maior permite recortar a foto depois. É daí que vem o “2×” com qualidade óptica nos modelos sem teleobjetiva dedicada.',
+    lacks: 'Com 12 MP, enquadre certo na hora: recortes grandes na edição deixam a foto mole.' },
+  { k: 'portrait', label: 'Modo Retrato', short: 'Retrato', lesson: ['mobile', 'profundidade'],
+    what: 'Simula o fundo desfocado de uma lente clara, calculando a profundidade da cena.',
+    has: 'Deixe 2 a 3 metros entre a pessoa e o fundo e confira as bordas do cabelo: é onde o recorte do desfoque costuma errar.',
+    lacks: 'Sem o modo, afaste o assunto do fundo e chegue perto dele: o desfoque natural da lente aparece mais quando o assunto está próximo.' },
+  { k: 'night', label: 'Modo Noite', short: 'Noite', lesson: ['mobile', 'noturna'],
+    what: 'Liga sozinho em pouca luz e junta vários quadros numa exposição longa para clarear a cena com menos ruído.',
+    has: 'Segure firme até o contador terminar. Apoiado num tripé, o iPhone oferece tempos maiores (até 30 s).',
+    lacks: 'Sem Modo Noite, apoie o celular, procure a fonte de luz mais forte e evite o zoom digital, que piora o ruído.' },
+  { k: 'deep', label: 'Deep Fusion', short: 'Deep F.', lesson: ['mobile', 'hdr'],
+    what: 'Processamento que junta quadros para preservar textura (tecido, pele, folhas) em luz média. É automático: não tem botão.',
+    has: 'Nada para ligar. Saiba que ele existe ao comparar fotos de luz média com as de modelos antigos.',
+    lacks: 'Em luz média, texturas finas podem sair lisas. Mais luz na cena resolve boa parte disso.' },
+  { k: 'smarthdr', label: 'Smart HDR', short: 'Smart HDR', lesson: ['mobile', 'hdr'],
+    what: 'HDR automático que combina exposições para segurar o céu e abrir as sombras ao mesmo tempo.',
+    has: 'Em cenas muito contrastadas, toque no assunto e baixe o brilho deslizando o dedo: o HDR ajuda, mas não faz milagre com o sol no quadro.',
+    lacks: 'Sem Smart HDR, exponha para o céu (toque nele) e clareie as sombras na edição.' },
+  { k: 'styles', label: 'Estilos Fotográficos', short: 'Estilos', lesson: ['edicao', 'presets'],
+    what: 'Ajustes de tom e cor aplicados na captura, de forma inteligente (sem mexer na pele como um filtro comum faz).',
+    has: 'Escolha um estilo e mantenha: suas fotos ficam com cara de série. Nos modelos de 2024 em diante o estilo pode ser trocado depois, na Fotos.',
+    lacks: 'Sem Estilos, crie a consistência na edição com um preset seu.' },
+  { k: 'macro', label: 'Macro', short: 'Macro', lesson: ['mobile', 'foco'],
+    what: 'Foco muito próximo (cerca de 2 cm), feito pela câmera ultra-angular com foco automático.',
+    has: 'Chegue perto: o iPhone troca para a ultra-angular sozinho. Se a troca incomodar, desligue “Controle de Macro” nos Ajustes da Câmera.',
+    lacks: 'Sem macro, a distância mínima de foco é maior. Fotografe um pouco mais longe e recorte, ou use uma lente macro de encaixe.' },
+  { k: 'proraw', label: 'Apple ProRAW', short: 'ProRAW', lesson: ['mobile', 'raw'],
+    what: 'Arquivo RAW (DNG) que guarda muito mais informação para a edição, ainda com o processamento da Apple.',
+    has: 'Ative em Ajustes > Câmera > Formatos e use em cenas difíceis (contraluz, noite). Os arquivos são grandes: não deixe ligado o tempo todo.',
+    lacks: 'Sem ProRAW no app da Apple, apps como o Lightroom capturam RAW (DNG) em todos os iPhones desta lista.' },
+  { k: 'cine', label: 'Modo Cinema', short: 'Cinema', lesson: ['mobile', 'retratos-mobile'],
+    what: 'Vídeo com fundo desfocado e troca de foco entre pessoas, que pode ser editada depois.',
+    has: 'Funciona melhor com boa luz e pessoas a mais de meio metro. Edite os pontos de foco no app Fotos.',
+    lacks: 'Sem Modo Cinema, o vídeo fica com tudo em foco. Afaste o assunto do fundo para separar os planos.' },
+  { k: 'action', label: 'Modo Ação', short: 'Ação', lesson: ['mobile', 'eventos-mobile'],
+    what: 'Estabilização de vídeo forte, que recorta a imagem para compensar trepidação ao andar ou correr.',
+    has: 'Precisa de bastante luz. Em ambiente escuro o próprio iPhone avisa e a imagem perde qualidade.',
+    lacks: 'Sem Modo Ação, ande com os joelhos flexionados e segure o celular com as duas mãos, perto do corpo.' },
+  { k: 'prores', label: 'Vídeo ProRes', short: 'ProRes', lesson: ['edicao', 'exportacao'],
+    what: 'Formato de vídeo profissional, pouco comprimido, para edição pesada de cor.',
+    has: 'Os arquivos são enormes: em alguns modelos, ProRes em 4K exige mais armazenamento ou um SSD externo (USB-C).',
+    lacks: 'O vídeo HEVC/H.264 padrão atende quase todo uso, inclusive trabalho para clientes.' },
+  { k: 'log', label: 'Vídeo em Log', short: 'Log', lesson: ['edicao', 'color-grading'],
+    what: 'Gravação com cor “lavada” de propósito, que guarda mais faixa de luz para fazer color grading depois.',
+    has: 'Vídeo em Log precisa de tratamento de cor depois. Sem isso, ele fica cinza e sem contraste.',
+    lacks: 'Sem Log, prefira cenas com contraste controlado e ajuste a exposição na hora.' },
+  { k: 'lidar', label: 'Scanner LiDAR', short: 'LiDAR', lesson: ['mobile', 'foco'],
+    what: 'Sensor que mede distância com luz infravermelha. Acelera o foco no escuro e melhora o recorte do Retrato à noite.',
+    has: 'Em pouca luz o foco “trava” mais rápido. O Retrato funciona também no Modo Noite.',
+    lacks: 'Sem LiDAR, toque para focar num ponto com contraste (uma borda, uma letra) quando estiver escuro.' },
+  { k: 'control', label: 'Controle da Câmera', short: 'Botão', lesson: ['mobile', 'iphone'],
+    what: 'Botão físico na lateral: um clique abre a câmera e faz a foto; um leve toque e um deslize ajustam zoom, exposição e outros controles.',
+    has: 'Use o leve toque duplo para escolher o ajuste e deslize para mudar: dá para fotografar sem tampar a tela.',
+    lacks: 'Sem o botão, abra a câmera pela tela bloqueada (deslize para a esquerda) e use o botão de volume para disparar.' },
+];
+
+// y = sim · n = não · texto = sim com observação · nc = não confirmado
+const Y = 'y', N = 'n';
+const base = { uw: N, tele: N, mp48: N, portrait: N, night: N, deep: N, smarthdr: N, styles: N, macro: N, proraw: N, cine: N, action: N, prores: N, log: N, lidar: N, control: N };
+const m = (o) => ({ ...base, ...o });
+const gen11 = { uw: Y, portrait: Y, night: Y, deep: Y, smarthdr: Y };
+const gen12 = { ...gen11 };
+const gen13 = { ...gen11, styles: Y, cine: Y };
+const gen14 = { ...gen13, action: Y };
+
+// Cada linha pode reunir modelos com o mesmo conjunto de câmeras.
+// lastIOS: último iOS que o aparelho recebe (null = recebe a versão atual).
+export const IPHONES = [
+  { id: 'iphone-7', name: 'iPhone 7', year: 2016, lastIOS: 'iOS 15', cams: 'Uma câmera de 12 MP (com estabilização óptica)', f: m({}) },
+  { id: 'iphone-7-plus', name: 'iPhone 7 Plus', year: 2016, lastIOS: 'iOS 15', cams: 'Grande-angular de 12 MP + teleobjetiva 2× de 12 MP', lib: 'iphone-7-plus', f: m({ tele: '2×', portrait: 'Sim (traseira)' }) },
+  { id: 'iphone-8', name: 'iPhone 8', year: 2017, lastIOS: 'iOS 16', cams: 'Uma câmera de 12 MP (com estabilização óptica)', f: m({}) },
+  { id: 'iphone-8-plus', name: 'iPhone 8 Plus', year: 2017, lastIOS: 'iOS 16', cams: 'Grande-angular de 12 MP + teleobjetiva 2× de 12 MP', f: m({ tele: '2×', portrait: 'Sim (traseira)' }) },
+  { id: 'iphone-x', name: 'iPhone X', year: 2017, lastIOS: 'iOS 16', cams: 'Grande-angular + teleobjetiva 2×, ambas de 12 MP e com estabilização óptica', lib: 'iphone-x', f: m({ tele: '2×', portrait: Y }) },
+  { id: 'iphone-xr', name: 'iPhone XR', year: 2018, lastIOS: 'iOS 18', cams: 'Uma câmera de 12 MP', lib: 'iphone-xr', f: m({ portrait: 'Só pessoas', smarthdr: Y }) },
+  { id: 'iphone-xs', name: 'iPhone XS e XS Max', year: 2018, lastIOS: 'iOS 18', cams: 'Grande-angular de 12 MP + teleobjetiva 2× de 12 MP', f: m({ tele: '2×', portrait: Y, smarthdr: Y }) },
+  { id: 'iphone-11', name: 'iPhone 11', year: 2019, cams: 'Grande-angular + ultra-angular, ambas de 12 MP', lib: 'iphone-11', f: m({ ...gen11, night: 'Sim (principal)' }) },
+  { id: 'iphone-11-pro', name: 'iPhone 11 Pro e 11 Pro Max', year: 2019, cams: 'Grande-angular + ultra-angular + teleobjetiva 2×, todas de 12 MP', f: m({ ...gen11, tele: '2×', night: 'Sim (principal)' }) },
+  { id: 'iphone-se-2', name: 'iPhone SE (2ª geração)', year: 2020, cams: 'Uma câmera de 12 MP', f: m({ portrait: 'Só pessoas', smarthdr: Y, deep: 'nc' }) },
+  { id: 'iphone-12', name: 'iPhone 12 e 12 mini', year: 2020, cams: 'Grande-angular + ultra-angular, ambas de 12 MP', f: m({ ...gen12 }) },
+  { id: 'iphone-12-pro', name: 'iPhone 12 Pro', year: 2020, cams: 'Grande-angular + ultra-angular + teleobjetiva 2×, LiDAR', lib: 'iphone-12-pro', f: m({ ...gen12, tele: '2×', proraw: Y, lidar: Y }) },
+  { id: 'iphone-12-pro-max', name: 'iPhone 12 Pro Max', year: 2020, cams: 'Grande-angular com sensor maior e estabilização por deslocamento do sensor + ultra-angular + teleobjetiva 2,5×, LiDAR', f: m({ ...gen12, tele: '2,5×', proraw: Y, lidar: Y }) },
+  { id: 'iphone-13', name: 'iPhone 13 e 13 mini', year: 2021, cams: 'Grande-angular (estabilização por deslocamento do sensor) + ultra-angular, ambas de 12 MP', f: m({ ...gen13 }) },
+  { id: 'iphone-13-pro', name: 'iPhone 13 Pro e 13 Pro Max', year: 2021, cams: 'Grande-angular + ultra-angular com foco automático + teleobjetiva 3×, LiDAR', lib: 'iphone-13-pro', f: m({ ...gen13, tele: '3×', macro: Y, proraw: Y, prores: Y, lidar: Y }) },
+  { id: 'iphone-se-3', name: 'iPhone SE (3ª geração)', year: 2022, cams: 'Uma câmera de 12 MP', f: m({ portrait: 'Só pessoas', smarthdr: Y, deep: Y, styles: Y }) },
+  { id: 'iphone-14', name: 'iPhone 14 e 14 Plus', year: 2022, cams: 'Grande-angular de 12 MP (f/1.5) + ultra-angular de 12 MP', f: m({ ...gen14 }) },
+  { id: 'iphone-14-pro', name: 'iPhone 14 Pro e 14 Pro Max', year: 2022, cams: 'Principal de 48 MP + ultra-angular + teleobjetiva 3×, LiDAR', lib: 'iphone-14-pro', f: m({ ...gen14, mp48: Y, tele: '3×', macro: Y, proraw: Y, prores: Y, lidar: Y }) },
+  { id: 'iphone-15', name: 'iPhone 15 e 15 Plus', year: 2023, cams: 'Principal de 48 MP + ultra-angular de 12 MP', f: m({ ...gen14, mp48: Y, tele: '2× (recorte do sensor de 48 MP)' }) },
+  { id: 'iphone-15-pro', name: 'iPhone 15 Pro', year: 2023, cams: 'Principal de 48 MP + ultra-angular + teleobjetiva 3×, LiDAR', f: m({ ...gen14, mp48: Y, tele: '3×', macro: Y, proraw: Y, prores: Y, log: Y, lidar: Y }) },
+  { id: 'iphone-15-pro-max', name: 'iPhone 15 Pro Max', year: 2023, cams: 'Principal de 48 MP + ultra-angular + teleobjetiva 5× (tetraprisma), LiDAR', lib: 'iphone-15-pro-max', f: m({ ...gen14, mp48: Y, tele: '5×', macro: Y, proraw: Y, prores: Y, log: Y, lidar: Y }) },
+  { id: 'iphone-16', name: 'iPhone 16 e 16 Plus', year: 2024, cams: 'Principal Fusion de 48 MP + ultra-angular de 12 MP com foco automático', f: m({ ...gen14, mp48: Y, tele: '2× (recorte do sensor de 48 MP)', macro: Y, control: Y }) },
+  { id: 'iphone-16-pro', name: 'iPhone 16 Pro e 16 Pro Max', year: 2024, cams: 'Principal Fusion de 48 MP + ultra-angular de 48 MP + teleobjetiva 5×, LiDAR', lib: 'iphone-16-pro', f: m({ ...gen14, mp48: Y, tele: '5×', macro: Y, proraw: Y, prores: Y, log: Y, lidar: Y, control: Y }) },
+  { id: 'iphone-17', name: 'iPhone 17', year: 2025, cams: 'Principal Fusion de 48 MP + ultra-angular Fusion de 48 MP', f: m({ ...gen14, mp48: Y, tele: '2× (recorte do sensor de 48 MP)', macro: Y, control: Y, proraw: 'nc' }) },
+  { id: 'iphone-17-pro', name: 'iPhone 17 Pro e 17 Pro Max', year: 2025, cams: 'Três câmeras traseiras de 48 MP: principal, ultra-angular e teleobjetiva 4×, LiDAR', lib: 'iphone-17-pro', f: m({ ...gen14, mp48: Y, tele: '4×', macro: Y, proraw: Y, prores: Y, log: Y, lidar: Y, control: Y }) },
+];
+
+// Recursos avaliados nas famílias Android.
+export const ANDROID_FEATURES = [
+  { k: 'pro', label: 'Modo Pro (manual)', lesson: ['mobile', 'configuracoes'] },
+  { k: 'raw', label: 'RAW (DNG)', lesson: ['mobile', 'raw'] },
+  { k: 'night', label: 'Modo Noite', lesson: ['mobile', 'noturna'] },
+  { k: 'portrait', label: 'Retrato', lesson: ['mobile', 'profundidade'] },
+  { k: 'uw', label: 'Ultra-angular', lesson: ['mobile', 'distancia-focal'] },
+  { k: 'tele', label: 'Teleobjetiva', lesson: ['mobile', 'zoom'] },
+  { k: 'ois', label: 'Estabilização óptica (OIS)', lesson: ['fundamentos', 'obturador'] },
+];
+
+// s = presente na família · v = depende do modelo · r = raro (poucos modelos) · n = ausente · nc = não confirmado
+export const ANDROID = [
+  {
+    id: 'galaxy-s', brand: 'samsung', name: 'Samsung Galaxy S', ui: 'One UI', app: 'Câmera (Samsung)',
+    who: 'Topo de linha da Samsung. Uma geração por ano, geralmente em três tamanhos (base, Plus e Ultra), com uma versão FE mais em conta.',
+    st: { pro: ['s', 'Em “Mais”, toque em “Pro”.'], raw: ['s', 'No Modo Pro, ative o salvamento em RAW nas configurações de formato da câmera. Modelos recentes também aceitam o app Expert RAW (Galaxy Store).'], night: ['s', 'Liga sozinho em pouca luz e também aparece em “Mais” > “Noite”.'], portrait: ['s', 'Modo “Retrato”, com ajuste do desfoque depois da foto na Galeria.'], uw: ['s', 'Presente desde o Galaxy S10.'], tele: ['v', 'O Ultra tem duas teleobjetivas nas gerações recentes; base e Plus costumam ter uma (3×). Confira na ficha do seu modelo.'], ois: ['s', 'Na câmera principal dos modelos recentes.'] },
+    path: ['Abra o app Câmera.', 'Deslize a barra de modos até “Mais”.', 'Toque em “Pro” (fotos) ou “Vídeo Pro”.', 'Os controles de ISO, velocidade, balanço de branco, foco e exposição aparecem acima do botão de disparo.'],
+    notes: ['O Galaxy S9 e o S10 tinham abertura física variável (f/1.5 e f/2.4), um caso raro em celular. Nos demais, a abertura é fixa.', 'Alguns Galaxy S foram vendidos com chips diferentes conforme o país (Exynos ou Snapdragon). O processamento de imagem pode variar entre essas versões.'],
+    tips: ['No Ultra, prefira a teleobjetiva de 3× para retratos e a de maior alcance para detalhes distantes. Acima do zoom óptico máximo, o zoom é digital.', 'Use o Expert RAW em cenas de alto contraste: ele junta vários quadros num DNG, com mais margem de edição.'],
+    lib: 'galaxy-s24-ultra', source: 'samsung',
+  },
+  {
+    id: 'galaxy-a', brand: 'samsung', name: 'Samsung Galaxy A', ui: 'One UI', app: 'Câmera (Samsung)',
+    who: 'Linha de entrada e intermediária da Samsung. Vai do básico (A0x, A1x) ao intermediário (A3x, A5x).',
+    st: { pro: ['v', 'Comum nos intermediários (A3x, A5x). Em modelos de entrada pode não existir.'], raw: ['nc', 'O RAW não é um recurso padrão da linha. Se o seu modelo não tiver a opção no Modo Pro, use apps de terceiros.'], night: ['v', 'Presente na maioria dos modelos recentes.'], portrait: ['s', 'Modo “Retrato” (nos mais antigos, “Foco dinâmico”).'], uw: ['v', 'Comum nos intermediários; ausente em alguns de entrada.'], tele: ['r', 'Rara na linha A.'], ois: ['v', 'Presente nos intermediários mais recentes, como o Galaxy A54.'] },
+    path: ['Abra o app Câmera.', 'Deslize até “Mais”.', 'Se houver “Pro”, toque nele. Se não houver, use o toque para focar e a barra de brilho (o ícone de sol) para controlar a exposição.'],
+    notes: ['Muitos Galaxy A têm uma câmera macro dedicada de 2 a 5 MP. Ela foca perto, mas tem pouca resolução: com boa luz, fotografar com a principal e recortar costuma render mais.', 'A câmera “de profundidade” presente em alguns modelos não fotografa sozinha. Ela só ajuda o modo Retrato.'],
+    tips: ['Sem OIS, apoie o celular em pouca luz e espere o Modo Noite terminar a captura.', 'Fique no 1× sempre que puder: é a câmera com o melhor sensor do aparelho.'],
+    lib: 'galaxy-a54', source: 'samsung',
+  },
+  {
+    id: 'galaxy-z', brand: 'samsung', name: 'Samsung Galaxy Z (Fold e Flip)', ui: 'One UI', app: 'Câmera (Samsung)',
+    who: 'Os dobráveis da Samsung. O Fold abre como um livro; o Flip dobra ao meio, como os antigos celulares de concha.',
+    st: { pro: ['s', 'Em “Mais” > “Pro”.'], raw: ['v', 'Depende do modelo e da versão do sistema. Confira se o Modo Pro oferece salvar em RAW.'], night: ['s', 'Liga sozinho em pouca luz.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['s', 'Presente nas gerações recentes de Fold e Flip.'], tele: ['v', 'O Fold costuma ter teleobjetiva; o Flip não tem.'], ois: ['s', 'Na câmera principal.'] },
+    path: ['Abra o app Câmera.', 'Deslize até “Mais” > “Pro”.', 'Meio dobrado, o aparelho entra no Modo Flex: a imagem fica numa metade da tela e os controles na outra.'],
+    notes: ['Modo Flex: com o aparelho meio dobrado e apoiado numa mesa, ele funciona como tripé. Use para foto noturna, autorretrato e timelapse.', 'Dá para fazer selfie com a câmera traseira (a melhor do aparelho), usando a tela externa como visor.'],
+    tips: ['Para foto em grupo, apoie o aparelho meio dobrado e use o temporizador: sem tripé e sem ninguém de fora.', 'No Flip, a selfie com a câmera traseira tem muito mais qualidade que a frontal interna.'],
+    source: 'samsung',
+  },
+  {
+    id: 'moto-g', brand: 'motorola', name: 'Motorola Moto G', ui: 'Android quase puro (Hello UI nos recentes)', app: 'Moto Câmera',
+    who: 'Linha de entrada e intermediária da Motorola, com muitos modelos por ano (G0x, G2x, G5x, G8x e variantes Power, Stylus e Play).',
+    st: { pro: ['v', 'Presente em muitos modelos, dentro de “Mais” ou da lista de modos. Em alguns de entrada não existe.'], raw: ['v', 'Alguns modelos oferecem RAW no modo Pro; outros não.'], night: ['v', 'Chamado de “Visão Noturna”. Presente em boa parte dos modelos recentes.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['v', 'Comum nos intermediários; em vários modelos a ultra-angular também faz o papel de macro.'], tele: ['r', 'Rara na linha G.'], ois: ['v', 'Só em alguns modelos.'] },
+    path: ['Abra o Moto Câmera.', 'Toque em “Mais” (ou deslize a lista de modos).', 'Procure “Pro”. Os controles de foco, balanço de branco, velocidade, ISO e exposição aparecem como um seletor sobre a imagem.'],
+    notes: ['A “câmera macro” de alguns Moto G é uma lente de baixa resolução. Em outros modelos, o macro usa a ultra-angular com foco automático, o que dá resultado melhor.', 'A ordem dos modos e os nomes mudam entre versões do Moto Câmera. Se não achar um modo, procure nos ajustes da câmera (ícone de engrenagem).'],
+    tips: ['Em pouca luz, apoie o celular na Visão Noturna: sem OIS, qualquer tremida estraga a foto.', 'Desligue o “aprimoramento automático” do sorriso e da cena quando quiser cores mais fiéis.'],
+    lib: 'moto-g-2013', source: 'motorola',
+  },
+  {
+    id: 'moto-edge', brand: 'motorola', name: 'Motorola Edge', ui: 'Hello UI', app: 'Moto Câmera',
+    who: 'Linha intermediária premium e topo de linha da Motorola.',
+    st: { pro: ['s', 'Em “Mais” > “Pro”.'], raw: ['v', 'Disponível em parte dos modelos, no modo Pro.'], night: ['s', 'Visão Noturna.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['s', 'Presente nos modelos recentes, geralmente com foco automático (também faz macro).'], tele: ['v', 'Só em parte dos modelos Edge recentes, geralmente os de nome “Pro” ou “Ultra”.'], ois: ['s', 'Na câmera principal dos modelos recentes.'] },
+    path: ['Abra o Moto Câmera.', 'Toque em “Mais” > “Pro”.', 'Arraste cada controle (foco, BB, velocidade, ISO, exposição) para mudar o valor; toque em “A” para voltar ao automático.'],
+    notes: ['Alguns Edge recentes trazem a marca Pantone na tela e na calibração de cores da câmera. Isso afeta o tom da foto, não o sensor.'],
+    tips: ['Use a ultra-angular com foco automático para macro: chegue perto e deixe o aparelho trocar de câmera.'],
+    source: 'motorola',
+  },
+  {
+    id: 'xiaomi', brand: 'xiaomi', name: 'Xiaomi, Redmi e POCO', ui: 'HyperOS (MIUI nos anteriores)', app: 'Câmera (Xiaomi)',
+    who: 'Três marcas do mesmo grupo: Xiaomi (topo de linha numerado e Ultra), Redmi e Redmi Note (custo-benefício) e POCO (desempenho por preço).',
+    st: { pro: ['s', 'Em “Mais” > “Pro” na grande maioria dos modelos.'], raw: ['v', 'Muitos modelos oferecem RAW no modo Pro (ícone ou opção “RAW”). Confira no seu.'], night: ['v', 'Modo “Noite” presente na maioria dos modelos recentes.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['v', 'Comum, mas ausente em alguns modelos de entrada.'], tele: ['v', 'Comum na linha Xiaomi topo de linha; rara em Redmi Note e POCO.'], ois: ['v', 'Presente nos topos de linha e em parte dos Redmi Note Pro recentes.'] },
+    path: ['Abra o app Câmera.', 'Deslize a barra de modos até “Mais” e toque em “Pro”.', 'Os controles de balanço de branco (BB), foco (F), velocidade (S), ISO e lente aparecem acima do disparador.', 'Nos ajustes da câmera (☰ ou engrenagem), procure as opções de grade, nível e marca d’água: desligue a marca d’água se não quiser o nome do celular na foto.'],
+    notes: ['Desde 2022, os topos de linha Xiaomi são feitos em parceria com a Leica e oferecem dois perfis de cor: Leica Autêntico (mais contraste e cor natural) e Leica Vibrante.', 'Muitos Redmi têm câmera macro e de profundidade de 2 MP. Elas ajudam pouco: a câmera principal é a que importa.'],
+    tips: ['Desligue a marca d’água “Shot on…” nos ajustes da câmera antes de entregar fotos a clientes.', 'No modo Pro, a opção “lente” deixa escolher qual câmera usar, o que é útil para não depender da troca automática.'],
+    lib: 'redmi-note-8', source: 'xiaomi',
+  },
+  {
+    id: 'pixel', brand: 'google', name: 'Google Pixel', ui: 'Android puro', app: 'Pixel Câmera',
+    who: 'Os celulares do Google, conhecidos pelo processamento de imagem (HDR+, Visão Noturna). Há modelos base, Pro e a linha “a”, mais barata.',
+    st: { pro: ['v', 'Controles profissionais (ISO, velocidade, foco manual) existem nos modelos Pro a partir do Pixel 8 Pro. Nos outros, os controles são brilho, sombras e balanço de branco.'], raw: ['s', 'Nos modelos recentes, ative RAW + JPEG nas configurações avançadas da Pixel Câmera.'], night: ['s', 'Visão Noturna, com modo Astrofotografia nos modelos recentes (precisa de tripé ou apoio).'], portrait: ['s', 'Modo “Retrato”.'], uw: ['v', 'Presente nos modelos recentes; ausente nos mais antigos.'], tele: ['v', 'Só nos modelos Pro (e no Pixel 4 e 4 XL). Os demais usam o Super Res Zoom, que é digital melhorado.'], ois: ['s', 'Na câmera principal.'] },
+    path: ['Abra a Pixel Câmera.', 'Toque no ícone de configurações (engrenagem no canto) para ver os controles rápidos.', 'Para RAW: Configurações > Avançado > RAW + JPEG (o nome pode variar com a versão do app).', 'Nos modelos com controles profissionais, abra o painel de ajustes e escolha a aba “Pro”.'],
+    notes: ['Os controles de brilho e de sombras da Pixel Câmera são separados: um clareia a foto inteira, o outro só as áreas escuras. Ajustá-los antes de disparar dá muito controle mesmo sem modo manual.', 'O Borracha Mágica e outras edições por IA criam conteúdo que não existia na cena. Em fotografia documental ou jornalística, avise ou não use.'],
+    tips: ['Em contraluz, baixe as sombras e o brilho antes de disparar para ter silhuetas limpas.', 'Para astrofotografia, apoie o celular parado e longe de luzes da cidade. A captura leva alguns minutos.'],
+    lib: 'pixel-8-pro', source: 'google',
+  },
+  {
+    id: 'oppo', brand: 'oppo', name: 'OPPO (Find, Reno e A)', ui: 'ColorOS', app: 'Câmera (OPPO)',
+    who: 'Find é o topo de linha; Reno, o intermediário com foco em retrato; A, a linha de entrada.',
+    st: { pro: ['s', 'Em “Mais” > “Pro” (ou “Especialista”, conforme a versão).'], raw: ['v', 'Comum nos topos de linha Find, no modo Pro.'], night: ['s', 'Modo “Noite”.'], portrait: ['s', 'Modo “Retrato”, um dos focos da linha Reno.'], uw: ['v', 'Comum, mas ausente em parte da linha A.'], tele: ['v', 'Presente nos Find X e em parte dos Reno Pro.'], ois: ['v', 'Presente nos Find e em parte dos Reno.'] },
+    path: ['Abra o app Câmera.', 'Toque em “Mais” e escolha “Pro”.', 'Ajuste ISO, velocidade (S), balanço de branco, foco e exposição pela régua sobre a imagem.'],
+    notes: ['Desde o Find X5, a linha Find tem cores calibradas com a Hasselblad.'],
+    tips: ['Nos Reno, o desfoque de retrato pode ser ajustado depois, na galeria: fotografe com pouco desfoque e aumente só se precisar.'],
+    source: null,
+  },
+  {
+    id: 'realme', brand: 'realme', name: 'Realme', ui: 'realme UI', app: 'Câmera (Realme)',
+    who: 'Marca de custo-benefício, com linhas numeradas, GT (desempenho) e C (entrada).',
+    st: { pro: ['v', 'Presente em boa parte dos modelos (“Pro” ou “Especialista”).'], raw: ['v', 'Só em alguns modelos.'], night: ['s', 'Modo “Noite”.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['v', 'Comum nos intermediários; ausente na maior parte da linha C.'], tele: ['r', 'Só em poucos modelos, como as versões “Pro+” recentes.'], ois: ['v', 'Só em parte dos intermediários e GT.'] },
+    path: ['Abra o app Câmera.', 'Toque em “Mais” e procure “Pro” ou “Especialista”.'],
+    notes: ['A realme UI é baseada na ColorOS (OPPO), então os menus da câmera são parecidos com os da OPPO.'],
+    tips: ['Nos modelos de 108 ou 200 MP, o modo de resolução máxima só vale a pena com muita luz e o celular apoiado.'],
+    source: null,
+  },
+  {
+    id: 'oneplus', brand: 'oneplus', name: 'OnePlus (numerados e Nord)', ui: 'OxygenOS', app: 'Câmera (OnePlus)',
+    who: 'Linha numerada (topo de linha) e Nord (intermediária).',
+    st: { pro: ['s', 'Em “Mais” > “Pro”.'], raw: ['v', 'Presente nos numerados, no modo Pro. Na linha Nord, depende do modelo.'], night: ['s', 'Chamado de “Nightscape” ou “Noite”, conforme a versão.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['v', 'Comum; ausente em alguns Nord.'], tele: ['v', 'Presente em parte dos numerados recentes.'], ois: ['v', 'Presente nos numerados.'] },
+    path: ['Abra o app Câmera.', 'Toque em “Mais” > “Pro”.', 'No modo Pro, ative o histograma para conferir a exposição.'],
+    notes: ['Os numerados recentes, desde o OnePlus 9, têm cores calibradas com a Hasselblad.'],
+    tips: ['Ligue o histograma do modo Pro: é a forma mais confiável de saber se o céu “estourou”.'],
+    source: null,
+  },
+  {
+    id: 'asus', brand: 'asus', name: 'ASUS (Zenfone e ROG Phone)', ui: 'Android com ajustes da ASUS', app: 'Câmera (ASUS)',
+    who: 'Zenfone (compacto e intermediário premium) e ROG Phone (voltado a jogos).',
+    st: { pro: ['s', 'Modo “Pro”.'], raw: ['v', 'Presente em parte dos modelos, no modo Pro.'], night: ['s', 'Modo “Noite”.'], portrait: ['s', 'Modo “Retrato”.'], uw: ['s', 'Presente nos modelos recentes.'], tele: ['r', 'Rara.'], ois: ['v', 'Destaque do Zenfone 9 e do Zenfone 10, com estabilização híbrida de 6 eixos. Em outros modelos, depende.'] },
+    path: ['Abra o app Câmera.', 'Deslize a lista de modos até “Pro”.'],
+    notes: ['Os ROG Phone priorizam tela e desempenho para jogos. A câmera é boa, mas não é o foco da linha.'],
+    tips: ['Nos Zenfone com estabilização de 6 eixos, dá para fazer fotos à mão com velocidades mais lentas sem tremer.'],
+    source: null,
+  },
+];
+
+export const STATUS = {
+  s: { label: 'Sim', cls: 'ok' },
+  v: { label: 'Depende do modelo', cls: 'var' },
+  r: { label: 'Raro', cls: 'var' },
+  n: { label: 'Não', cls: 'no' },
+  nc: { label: 'Não confirmado', cls: 'nc' },
+};
+
+export const compatById = (id) => IPHONES.find((x) => x.id === id) || ANDROID.find((x) => x.id === id) || null;
