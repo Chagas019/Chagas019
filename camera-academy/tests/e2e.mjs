@@ -111,7 +111,8 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   await go('#/escola/fundamentos');
   ok((await page.locator('main').textContent()).includes('1/11'), 'progresso salvo');
   await go('#/escola');
-  ok((await page.locator('.resume').textContent()).includes('ISO'), 'continuar de onde parou');
+  ok((await page.locator('.resume:not(.treino-link)').textContent()).includes('ISO'), 'continuar de onde parou');
+  ok(await page.locator('.treino-link').count() === 1, 'link da galeria de treino');
   await go('#/perfil');
   ok((await page.locator('main').textContent()).includes('Desempenho nos quizzes'), 'histórico de desempenho no perfil');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);

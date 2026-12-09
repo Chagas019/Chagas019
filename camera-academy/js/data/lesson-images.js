@@ -628,5 +628,327 @@ export const LESSON_IMAGES = {
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Intentional_camera_movement_photography_of_pines_in_Tuntorp.jpg"
   }
+ ],
+ "triangulo": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Zug_Langzeitbelichtung.jpg/1280px-Zug_Langzeitbelichtung.jpg",
+   "w": 1280,
+   "h": 853,
+   "title": "Zug Langzeitbelichtung.jpg",
+   "author": "Thomas Wolf (Der Wolf im Wald)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Zug_Langzeitbelichtung.jpg",
+   "alt": "Trem passando à noite registrado como faixas de luz, com os trilhos e o céu nítidos",
+   "caption": "Exposição longa (380 s): a velocidade lenta transforma o trem em faixas de luz. No celular, o efeito Exposição Longa ou o modo Pro com o aparelho apoiado fazem algo parecido."
+  }
+ ],
+ "historia-mobile": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_02.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_02.jpg",
+   "w": 1280,
+   "h": 960,
+   "title": "SZ 深圳 Shenzhen 龍華 Longhua 深圳美術館 Shenzhen Art Museum lady taking photo with smartphone May 2024 R12S 02.jpg",
+   "author": "TANNMY NAISZE Wanguo",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_02.jpg",
+   "alt": "Visitantes de um museu fotografando obras com o celular",
+   "caption": "Num museu de Shenzhen (2024), quase todos fotografam com o celular: ele virou a câmera mais usada do mundo."
+  }
+ ],
+ "zoom": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Green-crowned_Brilliant_%28Heliodoxa_jacula%29_%287238977646%29.jpg/1280px-Green-crowned_Brilliant_%28Heliodoxa_jacula%29_%287238977646%29.jpg",
+   "w": 1280,
+   "h": 853,
+   "title": "Green-crowned Brilliant (Heliodoxa jacula) (7238977646).jpg",
+   "author": "Mike Baird from Morro Bay, USA",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Green-crowned_Brilliant_(Heliodoxa_jacula)_(7238977646).jpg",
+   "alt": "Beija-flor verde pousado numa flor vermelha, com fundo desfocado",
+   "caption": "Aves pequenas pedem teleobjetiva longa. No celular, use a maior lente óptica e aproxime-se com calma: o zoom digital além dela só amplia pixels."
+  }
+ ],
+ "aurea": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/6801_LVA_Riga_art_nouveau_staircase.jpg/1280px-6801_LVA_Riga_art_nouveau_staircase.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "6801 LVA Riga art nouveau staircase.jpg",
+   "author": "Virtual-Pano",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:6801_LVA_Riga_art_nouveau_staircase.jpg",
+   "alt": "Escada em espiral vista de cima, formando uma curva que leva ao centro",
+   "caption": "Escada art nouveau em Riga: a espiral conduz o olhar até o centro, como a espiral áurea."
+  }
+ ],
+ "equilibrio": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Ingersheim_%28Neckar%29_-_Kleiningersheim_-_Krumme_%C3%84cker_-_Felder_im_Februar_mit_Gegenlicht_%281%29.jpg/1280px-Ingersheim_%28Neckar%29_-_Kleiningersheim_-_Krumme_%C3%84cker_-_Felder_im_Februar_mit_Gegenlicht_%281%29.jpg",
+   "w": 1280,
+   "h": 811,
+   "title": "Ingersheim (Neckar) - Kleiningersheim - Krumme Äcker - Felder im Februar mit Gegenlicht (1).jpg",
+   "author": "Roman Eisele",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ingersheim_(Neckar)_-_Kleiningersheim_-_Krumme_%C3%84cker_-_Felder_im_Februar_mit_Gegenlicht_(1).jpg",
+   "alt": "Campo verde inclinado com uma única árvore e uma estrada de terra em diagonal",
+   "caption": "Uma árvore pequena equilibra uma grande área de campo verde: equilíbrio assimétrico com muito espaço vazio."
+  }
+ ],
+ "camadas": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Wayuu_woman_walking_through_the_flea_market.jpg/1280px-Wayuu_woman_walking_through_the_flea_market.jpg",
+   "w": 1280,
+   "h": 1098,
+   "title": "Wayuu woman walking through the flea market.jpg",
+   "author": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Wayuu_woman_walking_through_the_flea_market.jpg",
+   "alt": "Mulher wayuu com blusa florida caminhando no meio da multidão de uma feira",
+   "caption": "Camadas: a mulher em primeiro plano, a multidão no meio e as barracas ao fundo, cada uma com sua ação."
+  }
+ ],
+ "narrativa": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Child_working_selling_vegetables_in_downtown_Maracaibo.jpg/1280px-Child_working_selling_vegetables_in_downtown_Maracaibo.jpg",
+   "w": 1280,
+   "h": 957,
+   "title": "Child working selling vegetables in downtown Maracaibo.jpg",
+   "author": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Child_working_selling_vegetables_in_downtown_Maracaibo.jpg",
+   "alt": "Menino empurrando um carrinho de verduras numa rua de comércio",
+   "caption": "Uma única foto que conta uma história: trabalho, lugar e contexto no mesmo quadro (Maracaibo, 2013)."
+  }
+ ],
+ "cinematografica": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Geneva_street_in_the_rain.jpg/1280px-Geneva_street_in_the_rain.jpg",
+   "w": 1280,
+   "h": 853,
+   "title": "Geneva street in the rain.jpg",
+   "author": "Matt Biddulph",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Geneva_street_in_the_rain.jpg",
+   "alt": "Rua de Genebra à noite, molhada de chuva, com reflexos das luzes",
+   "caption": "Chuva, neon e reflexos no chão: luz motivada e clima de cinema. No celular, baixe a exposição para manter a noite escura."
+  }
+ ],
+ "dura-suave": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/The_Resting_Sewing_Worker_%28140531081%29.jpeg/1280px-The_Resting_Sewing_Worker_%28140531081%29.jpeg",
+   "w": 1280,
+   "h": 853,
+   "title": "The Resting Sewing Worker (140531081).jpeg",
+   "author": "Jiang Henry",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Resting_Sewing_Worker_(140531081).jpeg",
+   "alt": "Trabalhador sentado num beco iluminado por uma única lâmpada",
+   "caption": "Uma lâmpada pequena e próxima cria luz dura e sombras marcadas, com o resto da cena no escuro."
+  }
+ ],
+ "luz-produtos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/W%C3%BCrfelzucker_--_2018_--_3564.jpg/1280px-W%C3%BCrfelzucker_--_2018_--_3564.jpg",
+   "w": 1280,
+   "h": 800,
+   "title": "Würfelzucker -- 2018 -- 3564.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3564.jpg",
+   "alt": "Cubos de açúcar sobre fundo preto com luz lateral",
+   "caption": "Luz lateral em fundo escuro desenha as bordas e a textura de cada cubo de açúcar — dá para fazer em casa com uma janela e um pano preto."
+  }
+ ],
+ "luz-eventos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Beach-Please-2022-crowd-stage-lights-night-performance.jpg/1280px-Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
+   "author": "PinkBeachPlanet",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
+   "alt": "Palco de festival com feixes de luz roxa e amarela sobre a plateia",
+   "caption": "Palco com LED colorido: fácil estourar roxos e azuis. Meça no artista e baixe o brilho."
+  }
+ ],
+ "fluxo": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/1_lake_louise_pano_2019.jpg/1280px-1_lake_louise_pano_2019.jpg",
+   "w": 1280,
+   "h": 718,
+   "title": "1 lake louise pano 2019.jpg",
+   "author": "Chensiyuan",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg",
+   "alt": "Panorama do lago Louise, de cor turquesa, cercado por montanhas e floresta",
+   "caption": "Foto para praticar o fluxo: baixe o original, faça backup, edite uma cópia e exporte para feed e stories."
+  }
+ ],
+ "lightroom": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Plaza_Pustkowo_1.jpg/1280px-Plaza_Pustkowo_1.jpg",
+   "w": 1280,
+   "h": 890,
+   "title": "Plaza Pustkowo 1.jpg",
+   "author": "Jar.ciurus",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaza_Pustkowo_1.jpg",
+   "alt": "Praia ao pôr do sol com ondas quebrando e céu colorido",
+   "caption": "Foto para praticar no Lightroom Mobile: ajuste Luz, Cor e Efeitos e compare antes e depois tocando e segurando na foto."
+  }
+ ],
+ "ed-exposicao": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Lake_Sylvester_during_the_sunrise%2C_Kahurangi%2C_New_Zealand.jpg/1280px-Lake_Sylvester_during_the_sunrise%2C_Kahurangi%2C_New_Zealand.jpg",
+   "w": 1280,
+   "h": 593,
+   "title": "Lake Sylvester during the sunrise, Kahurangi, New Zealand.jpg",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Sylvester_during_the_sunrise,_Kahurangi,_New_Zealand.jpg",
+   "alt": "Lago entre montanhas ao nascer do sol com céu rosado",
+   "caption": "Foto para praticar exposição: baixe o original e equilibre céu (Realces) e primeiro plano (Sombras) sem estourar o céu."
+  }
+ ],
+ "curvas": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Ermita_de_Nuestra_Se%C3%B1ora_de_Jerusal%C3%A9n%2C_Artajona%2C_Navarra%2C_Espa%C3%B1a%2C_2015-01-06%2C_DD_09.JPG/1280px-Ermita_de_Nuestra_Se%C3%B1ora_de_Jerusal%C3%A9n%2C_Artajona%2C_Navarra%2C_Espa%C3%B1a%2C_2015-01-06%2C_DD_09.JPG",
+   "w": 1280,
+   "h": 511,
+   "title": "Ermita de Nuestra Señora de Jerusalén, Artajona, Navarra, España, 2015-01-06, DD 09.JPG",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ermita_de_Nuestra_Se%C3%B1ora_de_Jerusal%C3%A9n,_Artajona,_Navarra,_Espa%C3%B1a,_2015-01-06,_DD_09.JPG",
+   "alt": "Colinas e basílica numa manhã de neblina, com pouco contraste",
+   "caption": "Cena de neblina com pouco contraste: ótima para treinar uma curva em S suave sem perder a atmosfera."
+  }
+ ],
+ "mascaras": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Plage_des_3_digues.jpg/1280px-Plage_des_3_digues.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "Plage des 3 digues.jpg",
+   "author": "Christian Ferrer",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_des_3_digues.jpg",
+   "alt": "Céu dramático com nuvens escuras sobre o mar",
+   "caption": "Céu dramático: pratique uma máscara de céu para escurecê-lo sem mexer no mar."
+  }
+ ],
+ "pele": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Woman_redhead_natural_portrait_1.jpg/1280px-Woman_redhead_natural_portrait_1.jpg",
+   "w": 1280,
+   "h": 1055,
+   "title": "Woman redhead natural portrait 1.jpg",
+   "author": "dusdin on flickr, cropped by Gridge",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_redhead_natural_portrait_1.jpg",
+   "alt": "Retrato de mulher ruiva com sardas sob luz natural",
+   "caption": "Pele com textura natural e sardas: o retoque deve tirar só manchas passageiras e manter a textura."
+  }
+ ],
+ "ruido": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg/1280px-In_the_photo_there_is_one_Perseid%2C_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "In the photo there is one Perseid, Milky Way and Andromega galaxy and light pollution on the horizon - Luhasoo bog in Estonia.jpg",
+   "author": "Martin Mark",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:In_the_photo_there_is_one_Perseid,_Milky_Way_and_Andromega_galaxy_and_light_pollution_on_the_horizon_-_Luhasoo_bog_in_Estonia.jpg",
+   "alt": "Céu noturno com a Via Láctea sobre árvores e um brejo",
+   "caption": "Fotos noturnas de céu sempre têm ruído: pratique reduzir o ruído de cor com força e o de luminância com moderação."
+  }
+ ],
+ "presets": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/D%C3%BClmen%2C_B%C3%B6rnste%2C_Waldweg_--_2015_--_4649.jpg/1280px-D%C3%BClmen%2C_B%C3%B6rnste%2C_Waldweg_--_2015_--_4649.jpg",
+   "w": 1280,
+   "h": 793,
+   "title": "Dülmen, Börnste, Waldweg -- 2015 -- 4649.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldweg_--_2015_--_4649.jpg",
+   "alt": "Estrada de terra num bosque de outono com folhas amarelas",
+   "caption": "Paisagem de outono para criar um preset quente e aplicar depois em outras fotos da série."
+  }
+ ],
+ "quinze-anos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Quincea%C3%B1era._Santa_Fe_%2814369403262%29.jpg/1280px-Quincea%C3%B1era._Santa_Fe_%2814369403262%29.jpg",
+   "w": 1280,
+   "h": 855,
+   "title": "Quinceañera. Santa Fe (14369403262).jpg",
+   "author": "Christopher Michel",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quincea%C3%B1era._Santa_Fe_(14369403262).jpg",
+   "alt": "Aniversariante de vestido rosa com amigas em vestidos dourados num jardim",
+   "caption": "Ensaio de 15 anos ao ar livre: grupo organizado, sombra de árvore e cores coordenadas."
+  }
+ ],
+ "casamentos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Couple_from_a_Belarus_wedding.jpg/1280px-Couple_from_a_Belarus_wedding.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "Couple from a Belarus wedding.jpg",
+   "author": "Mikhail Kapychka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Couple_from_a_Belarus_wedding.jpg",
+   "alt": "Noivos sorrindo à noite cercados de convidados com velas faiscantes",
+   "caption": "Saída dos noivos com velas faiscantes: momento de rajada, com a luz quente das faíscas no rosto."
+  }
+ ],
+ "religiosa": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Cathedral_Basilica_of_St._Augustine_%28St._Augustine%2C_Florida%29_-_nave_after_Mass.jpg/1280px-Cathedral_Basilica_of_St._Augustine_%28St._Augustine%2C_Florida%29_-_nave_after_Mass.jpg",
+   "w": 1280,
+   "h": 913,
+   "title": "Cathedral Basilica of St. Augustine (St. Augustine, Florida) - nave after Mass.jpg",
+   "author": "Nheyob",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_St._Augustine_(St._Augustine,_Florida)_-_nave_after_Mass.jpg",
+   "alt": "Nave de uma catedral vista do fundo, com bancos e o altar iluminado",
+   "caption": "Nave de catedral depois da missa: proteja o altar e os vitrais da superexposição."
+  }
+ ],
+ "direcao": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Couple_Destination_Wedding_-_Dubai.jpg/1280px-Couple_Destination_Wedding_-_Dubai.jpg",
+   "w": 1280,
+   "h": 854,
+   "title": "Couple Destination Wedding - Dubai.jpg",
+   "author": "Jibukrajan",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Couple_Destination_Wedding_-_Dubai.jpg",
+   "alt": "Casal de noivos caminhando de mãos dadas numa praia clara",
+   "caption": "Direção com ação: caminhar de mãos dadas gera uma pose natural."
+  }
  ]
 };
