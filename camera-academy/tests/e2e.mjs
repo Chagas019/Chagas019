@@ -113,6 +113,12 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   await go('#/escola');
   ok((await page.locator('.resume:not(.treino-link)').textContent()).includes('ISO'), 'continuar de onde parou');
   ok(await page.locator('.treino-link').count() === 1, 'link da galeria de treino');
+  await go('#/treino'); await page.waitForTimeout(1500);
+  ok(await page.locator('.zcard').count() === 12, 'galeria de treino: 12 fotos na lista');
+  await go('#/treino/passarela'); await page.waitForTimeout(500);
+  ok(await page.locator('.zacc').count() === 6, 'treino: missões em acordeão');
+  await go('#/escola'); await page.waitForTimeout(300);
+  ok(!(await page.evaluate(() => document.body.classList.contains('zest'))), 'sai do estilo da galeria');
   await go('#/perfil');
   ok((await page.locator('main').textContent()).includes('Desempenho nos quizzes'), 'histórico de desempenho no perfil');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);

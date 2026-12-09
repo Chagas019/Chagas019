@@ -7,7 +7,8 @@ import { TUTORIALS, TUTORIAL_PLATFORMS, CHALLENGES, ACHIEVEMENTS, GLOSSARY } fro
 import { TOOLS, mountTool, LAB_PHOTO } from './lab.js';
 import { LESSON_IMAGES } from './data/lesson-images.js';
 import { PRACTICE } from './data/practice.js';
-import { practiceCard, mountPractice } from './treino.js';
+import { mountPractice, setFlyer } from './treino.js';
+import { galleryShell, mountGallery, zestNav } from './galeria3d.js';
 
 // Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
 const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
@@ -479,24 +480,40 @@ pages.lab = async ([tid]) => {
 
 
 // -------------------------------------------------------------- galeria de treino
-pages.treino = async ([id]) => {
+let teardown = null; // limpeza da página atual (ex.: cena 3D da galeria)
+pages.treino = async ([id], qs) => {
   const st = await store.getState();
   const doneKey = (pid) => `treino:${pid}`;
+  const doneSet = new Set(PRACTICE.filter((p) => st.challenges.includes(doneKey(p.id))).map((p) => p.id));
+  document.body.classList.add('zest');
+  const cardFly = (e) => { // cartões abrem o treino com a foto voando
+    const a = e.target.closest('.zcard'); if (!a) return;
+    const im = a.querySelector('.zcard-img'); setFlyer({ id: a.dataset.id, rect: im.getBoundingClientRect() });
+  };
   if (!id) {
-    setMeta('Galeria de treino', 'Fotos reais de paisagens para treinar composição, luz, recorte e edição no celular.');
-    const n = PRACTICE.filter((p) => st.challenges.includes(doneKey(p.id))).length;
-    app().innerHTML = `<div class="wrap page"><a class="link" href="#/escola">← Escola</a><p class="eyebrow">Galeria de treino</p><h1>Treine o olhar com paisagens reais</h1>
-      <p class="muted">Fotos reais do Wikimedia Commons, com licença livre. Em cada uma: sobreponha grades de composição, faça recortes nas proporções do celular e das redes sociais, responda às missões e baixe o original para treinar edição no celular. ${n}/${PRACTICE.length} treinos feitos.</p>
-      <div class="treino-grid-list">${PRACTICE.map((p) => practiceCard(p, st.challenges.includes(doneKey(p.id)))).join('')}</div></div>`;
+    setMeta('Galeria de treino', 'Caminhe por uma galeria 3D com fotos reais de paisagens e treine composição, luz, recorte e edição no celular.');
+    document.body.classList.add('zg');
+    app().innerHTML = `<div class="zroot">${galleryShell(PRACTICE, doneSet)}</div>`;
+    const root = $('.zroot');
+    root.addEventListener('click', cardFly);
+    let g = null, alive = true;
+    teardown = () => { alive = false; g?.destroy(); document.body.classList.remove('zg'); };
+    g = await mountGallery(root, PRACTICE, {
+      focusId: qs.get('foco'), startList: qs.get('lista') === '1', doneSet,
+      onOpen: (p, rect) => { setFlyer({ id: p.id, rect }); location.hash = `#/treino/${p.id}`; },
+    });
+    if (!alive) g.destroy();
     return;
   }
-  const i = PRACTICE.findIndex((x) => x.id === id); if (i < 0) return notFound();
-  const p = PRACTICE[i], prev = PRACTICE[i - 1], next = PRACTICE[i + 1];
+  const i = PRACTICE.findIndex((x) => x.id === id); if (i < 0) { document.body.classList.remove('zest'); return notFound(); }
+  const p = PRACTICE[i];
   setMeta(p.title, p.alt);
-  app().innerHTML = `<div class="wrap page treino"><a class="link" href="#/treino">← Galeria de treino</a><p class="eyebrow">${esc(p.place)} · treino ${i + 1} de ${PRACTICE.length}</p><h1>${esc(p.title)}</h1><p class="muted">${esc(p.intro)}</p><div id="practice"></div>
-    <nav class="lesson-nav">${prev ? `<a class="card pad" href="#/treino/${prev.id}"><small>← Anterior</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="card pad" href="#/treino/${next.id}"><small>Próximo →</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
-  mountPractice($('#practice'), p, { done: st.challenges.includes(doneKey(p.id)), onDone: async (v) => {
+  app().innerHTML = `<div class="zroot zpaper-page">${zestNav(doneSet.size, PRACTICE.length).replace('href="#/treino" data-g="galeria"', `href="#/treino?foco=${p.id}" data-g="galeria"`)}<section class="zpage" id="practice"></section></div>`;
+  $('.zroot').addEventListener('click', cardFly);
+  mountPractice($('#practice'), p, { items: PRACTICE, index: i, done: doneSet.has(p.id), onDone: async (v) => {
     await store.mutate((s) => { const k = doneKey(p.id); s.challenges = v ? [...new Set([...s.challenges, k])] : s.challenges.filter((x) => x !== k); });
+    v ? doneSet.add(p.id) : doneSet.delete(p.id);
+    const c = $('.zcount'); if (c) c.textContent = `${doneSet.size}/${PRACTICE.length} FEITOS`;
     if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
   } });
 };
@@ -574,7 +591,7 @@ pages.planos = async () => {
     <p class="muted">O plano Free tem valor real e não expira. O Premium amplia a escola e as ferramentas.</p>
     <div class="plans">
       <div class="card pad plan"><h2>Free</h2><p class="price">R$ 0</p><ul>${['Cadastro gratuito', 'Biblioteca de smartphones completa', 'Informações básicas e compatibilidade de aparelhos', 'Tutoriais introdutórios', 'Cursos selecionados', 'Glossário', 'Ferramentas essenciais', 'Desafios básicos', 'Progresso de aprendizagem'].map((x) => `<li>${ico('check')} ${x}</li>`).join('')}</ul>${u ? '<span class="badge">Seu plano atual</span>' : '<a class="btn ghost" href="#/cadastro">Criar conta grátis</a>'}</div>
-      <div class="card pad plan pro"><h2>Premium</h2><p class="price">${brl(CONFIG.PREMIUM_PRICE_CENTS)}</p><p class="muted small">Pagamento único via PIX · ${CONFIG.PREMIUM_PERIOD_DAYS ? `acesso por ${CONFIG.PREMIUM_PERIOD_DAYS} dias` : 'acesso vitalício'}</p>
+      <div class="card pad plan pro"><h2>Premium</h2><p class="price">${brl(CONFIG.PREMIUM_PRICE_CENTS)}${CONFIG.PREMIUM_PERIOD_DAYS === 30 ? '<small>/mês</small>' : ''}</p><p class="muted small">Pagamento via PIX · ${CONFIG.PREMIUM_PERIOD_DAYS ? `cada pagamento libera ${CONFIG.PREMIUM_PERIOD_DAYS} dias de acesso; para continuar, pague de novo antes do fim do prazo` : 'acesso vitalício'}</p>
         <ul>${['Tudo do plano Free', 'Todos os cursos e aulas', 'Conteúdos avançados', 'Tutoriais avançados (RAW, modo Pro, noite, vídeo)', 'Ferramentas profissionais (calculadora de profundidade de campo)', 'Comparação avançada de 3 aparelhos', 'Cursos completos de edição', 'Trilhas especiais', 'Certificados de conclusão', 'Conteúdos exclusivos'].map((x) => `<li>${ico('check')} ${x}</li>`).join('')}</ul>
         ${prem ? `<span class="badge got">Premium ativo${u.premiumUntil ? ` até ${new Date(u.premiumUntil).toLocaleDateString('pt-BR')}` : ' · vitalício'}</span>` : '<button class="btn lg" id="subscribe">Assinar Premium</button>'}</div>
     </div>
@@ -779,6 +796,9 @@ async function route() {
   const [path, query = ''] = raw.split('?');
   const [name = 'home', ...params] = path.split('/').filter(Boolean);
   const page = pages[name] || (name === '' ? pages.home : null);
+  if (teardown) { const t = teardown; teardown = null; t(); }
+  if (name !== 'treino') document.body.classList.remove('zest', 'zg');
+  else document.body.classList.remove('zg');
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
   $('#menu')?.classList.remove('open');
   renderNav();

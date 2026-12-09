@@ -80,10 +80,9 @@ Dois caminhos, ambos na página de planos:
    status `approved`, valor e `external_reference`, e ativa o Premium uma única vez.
    Sem `MP_ACCESS_TOKEN`, a função responde “não configurado” e a página não mostra QR Code.
 
-Duração: o Premium é **vitalício** — pagamento único de R$ 35,00, sem data de término
-(`period_days` = `null` no banco e `PREMIUM_PERIOD_DAYS: null` no front). Se um dia virar mensal, rode
-`update ca_app_settings set value = jsonb_set(value,'{period_days}','30') where key='premium';`
-e ajuste `PREMIUM_PERIOD_DAYS` em `js/config.js`.
+Duração: o Premium é **mensal** — R$ 35,00 por mês via PIX (chave configurada em `js/config.js`).
+Cada pagamento confirmado soma 30 dias ao prazo (`period_days` = 30 no banco e `PREMIUM_PERIOD_DAYS: 30`
+no front). Quem já tinha Premium vitalício (sem data de término) continua vitalício.
 
 ## Publicação
 

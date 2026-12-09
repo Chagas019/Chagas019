@@ -8,9 +8,9 @@ export const CONFIG = {
 
   // Plano Premium — valor autorizado pelo responsável do produto.
   PREMIUM_PRICE_CENTS: 3500,
-  // Duração do acesso após a confirmação. null = VITALÍCIO (pagamento único,
-  // sem data de término) — decisão do responsável pelo produto.
-  PREMIUM_PERIOD_DAYS: null,
+  // Duração do acesso após cada pagamento confirmado: MENSAL (30 dias), R$ 35,00 por mês —
+  // decisão do responsável pelo produto. Pagar de novo soma mais 30 dias ao prazo atual.
+  PREMIUM_PERIOD_DAYS: 30,
 
   // Chave PIX exibida na página de planos (pagamento manual).
   PIX_KEY: '04439153186',
