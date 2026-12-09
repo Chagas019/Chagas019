@@ -240,7 +240,7 @@
       $('f-barbeiro').hidden = souBarbeiro();
       if (souBarbeiro()) {
         filtro.barbeiro = 'todos';
-        $('precos-ajuda').textContent = 'Aqui você muda só os seus preços. Nome, descrição e tempo dos serviços quem muda é o dono. Depois de salvar, o site dos clientes mostra os novos valores em até meio minuto.';
+        $('precos-ajuda').textContent = 'Aqui você muda os seus preços e o nome e a descrição dos serviços. O tempo quem muda é o dono. Depois de salvar, o site dos clientes mostra os novos valores em até meio minuto.';
       }
       var h = $('phead'); h.textContent = '';
       ['Serviço', 'Descrição', 'Tempo (min)'].concat(colunas().map(function(b){ return souBarbeiro() ? 'Seu preço' : b.nome; })).forEach(function(t){ h.appendChild(el('th', null, t)); });
@@ -381,10 +381,10 @@
         var tr = el('tr'); tr.dataset.i = i;
         var c1 = el('td'); c1.dataset.l = 'Serviço';
         var ro = souBarbeiro() ? {readonly:'', tabindex:'-1'} : {};
-        c1.appendChild(input('text', s.nome, Object.assign({maxlength:'40', 'aria-label':'Nome do serviço', 'data-k':'nome'}, ro)));
+        c1.appendChild(input('text', s.nome, {maxlength:'40', 'aria-label':'Nome do serviço', 'data-k':'nome'}));
         c1.appendChild(el('span', 'tag', BASE_IDS.indexOf(s.id) >= 0 ? 'Serviço principal' : 'Adicional'));
         var c2 = el('td'); c2.dataset.l = 'Descrição';
-        c2.appendChild(input('text', s.desc, Object.assign({maxlength:'90', 'aria-label':'Descrição', 'data-k':'desc'}, ro)));
+        c2.appendChild(input('text', s.desc, {maxlength:'90', 'aria-label':'Descrição', 'data-k':'desc'}));
         var c3 = el('td'); c3.dataset.l = 'Tempo (min)';
         var m = input('number', s.min, Object.assign({min:'5', max:'480', step:'5', inputmode:'numeric', 'aria-label':'Tempo em minutos', 'data-k':'min'}, ro)); m.className = 'num'; c3.appendChild(m);
         var cells = [c1, c2, c3];
