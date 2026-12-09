@@ -652,3 +652,22 @@ body.zest .toast { color: #fff; font-family: var(--sans); }
 .evo p:first-child { border-color: var(--gray); }
 .evo p:last-child { border-color: var(--blue); }
 .next-lesson h3 { margin: 4px 0 6px; }
+
+/* Progressão: nível do aluno, trilhas por nível e laboratório fotográfico */
+.lvl h3 { margin: 4px 0 10px; }
+.lvl-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.lvl-steps span { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--gray); }
+.lvl-steps span.on { background: rgba(22,119,255,.16); border-color: rgba(22,119,255,.6); color: #fff; font-weight: 600; }
+.lvl-row { margin: 16px 0; }
+.lvl-row .h4 { font-size: .95rem; margin: 10px 0 4px; }
+.lvl-filter { margin: 12px 0 20px; }
+.lvl-filter .chip small { opacity: .7; margin-left: 4px; }
+.lvl-filter .chip.on { border-color: rgba(22,119,255,.7); color: #fff; }
+.labc.done { border-color: rgba(47,191,113,.45); }
+.lab-crit { display: grid; gap: 10px; }
+.lab-crit label { align-items: flex-start; gap: 10px; }
+.lab-crit input { margin-top: 4px; flex: none; }
+.labd .spec th { width: 34%; }
+.menu a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1280px) { .bar-in { gap: 14px; } .menu { gap: 0; } .menu a { padding: 8px 7px; font-size: .86rem; } .right .btn { padding-left: 12px; padding-right: 12px; } }
+.btn.wrapbtn { white-space: normal; max-width: 100%; height: auto; text-align: left; }

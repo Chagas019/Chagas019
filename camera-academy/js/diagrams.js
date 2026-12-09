@@ -165,6 +165,46 @@ const D = {
     t(100, 120, 'corredor lateral', { s: 12, c: C.ok }) + t(100, 138, 'entrada, oferendas', { s: 11, c: C.mut }) + l(130, 145, 176, 150, { c: C.ok, m: 1 }) +
     t(545, 120, 'tele a partir', { s: 12, c: C.ok }) + t(545, 138, 'da nave', { s: 12, c: C.ok }) + l(510, 145, 464, 150, { c: C.ok, m: 1 }) +
     t(545, 230, 'fundo da nave', { s: 12, c: C.ok }) + t(545, 248, 'plano geral', { s: 11, c: C.mut }) + l(500, 245, 334, 250, { c: C.ok, m: 1 })],
+  'cobertura-evento': ['Roteiro de cobertura', 'Cada bloco do programa vira fotos em três escalas. Estrelas marcam as fotos obrigatórias combinadas com o cliente.', () =>
+    [['Chegada', '★ espaço vazio'], ['Cerimônia', '★ momento-chave'], ['Discursos', 'público e palco'], ['Festa', '★ família e grupo'], ['Saída', 'despedidas']].map(([h, s], i) => {
+      const x = 20 + i * 122;
+      return r(x, 34, 110, 40, { s: C.blue }) + t(x + 55, 59, h, { s: 12.5, w: 600 }) + (i < 4 ? l(x + 112, 54, x + 120, 54, { m: 1 }) : '') +
+        ['geral', 'média', 'detalhe'].map((k, j) => r(x + 8, 88 + j * 40, 94, 30, { f: '#0f1626', s: [C.cold, C.ok, C.warm][j] }) + t(x + 55, 108 + j * 40, k, { s: 11.5 })).join('') + t(x + 55, 228, s, { s: 11, c: s.startsWith('★') ? C.warm : C.mut });
+    }).join('') + t(W / 2, 270, 'chegue antes de cada momento-chave · varie as três escalas em todos os blocos', { s: 12, c: C.mut })],
+  'hora-luz': ['A luz ao longo do dia', 'Hora azul e hora dourada ficam nas pontas do dia; ao meio-dia, a luz vem de cima e é mais dura.', () =>
+    r(20, 40, 600, 150, { f: '#0b111c' }) + [['#203a7a', 'azul'], ['#e0913a', 'dourada'], ['#9ec2f0', 'dia'], ['#cfe3ff', 'meio-dia'], ['#9ec2f0', 'dia'], ['#e0913a', 'dourada'], ['#203a7a', 'azul']].map(([col, n], i) => r(20 + i * (600 / 7), 200, 600 / 7 - 4, 34, { f: col, s: 'none', rx: 4 }) + t(20 + i * (600 / 7) + 41, 222, n, { s: 11.5, w: 600, c: n === 'azul' ? C.fg : '#0b1220' })).join('') +
+    p('M40 180 Q320 -40 600 180', { s: C.warm, d: '5 5' }) + sun(110, 120) + sun(320, 72) + sun(530, 120) + t(110, 162, 'sombras longas', { s: 11, c: C.mut }) + t(320, 120, 'sombras curtas', { s: 11, c: C.mut }) + t(530, 162, 'luz lateral', { s: 11, c: C.mut }) +
+    t(40, 262, 'nascer do sol', { a: 'start', s: 12 }) + t(600, 262, 'pôr do sol', { a: 'end', s: 12 }) + t(W / 2, 285, 'hora azul: ~20 a 40 min antes do nascer e depois do pôr do sol (varia com latitude e estação)', { s: 11, c: C.mut })],
+  'panorama': ['Panorama em várias fotos', 'Celular na vertical, girando em torno do próprio aparelho, com cerca de 30% de sobreposição entre fotos vizinhas.', () =>
+    p('M20 210 L90 120 L150 170 L230 90 L310 160 L380 110 L450 170 L520 100 L620 200 Z', { f: '#1c2740', s: C.mut }) +
+    [0, 1, 2, 3, 4].map((i) => r(30 + i * 115, 50, 150, 180, { f: 'rgba(22,119,255,.08)', s: [C.blue, C.ok, C.warm, C.cold, C.blue2][i], rx: 4 })).join('') +
+    [0, 1, 2, 3].map((i) => t(30 + (i + 1) * 115 + 17, 245, '30%', { s: 11, c: C.mut })).join('') + t(W / 2, 278, 'exposição e foco travados · gire devagar · comece e termine em áreas paradas', { s: 12, c: C.mut })],
+  'kit-celular': ['Kit essencial para celular', 'Do mais útil para o mais específico. O tripé resolve mais situações do que qualquer outro acessório.', () =>
+    [['Tripé + suporte', 'noite, produto, grupo', C.ok], ['Disparador', 'sem tremer', C.ok], ['Luz LED (IRC 90+)', 'retrato e vídeo', C.blue2], ['Microfone', 'entrevistas', C.blue2], ['Polarizador', 'reflexos e céu', C.warm], ['Gimbal', 'vídeo em movimento', C.warm]].map(([h, s, col], i) => {
+      const x = 20 + (i % 3) * 205, y = 40 + Math.floor(i / 3) * 110;
+      return r(x, y, 190, 90, { s: col, f: '#0f1626' }) + t(x + 95, y + 40, h, { s: 13.5, w: 700 }) + t(x + 95, y + 64, s, { s: 11.5, c: C.mut });
+    }).join('') + t(W / 2, 280, 'verde: comece por aqui · azul: conforme o tipo de trabalho · laranja: usos específicos', { s: 11.5, c: C.mut })],
+  'estabilizacao': ['Três níveis de estabilização', 'OIS compensa tremores pequenos; EIS recorta e compensa movimentos maiores; o gimbal mantém o celular nivelado nos três eixos.', () =>
+    [['OIS', 'lente ou sensor se movem', 'tremores da mão'], ['EIS', 'recorte + software', 'caminhada leve, boa luz'], ['Gimbal 3 eixos', 'motores', 'movimentos longos e suaves']].map(([h, a, b], i) => {
+      const x = 30 + i * 200;
+      return r(x, 50, 180, 150, { s: [C.cold, C.blue2, C.ok][i], f: '#0f1626' }) + t(x + 90, 82, h, { s: 15, w: 700 }) + t(x + 90, 120, a, { s: 12 }) + t(x + 90, 150, b, { s: 11.5, c: C.mut }) + (i === 1 ? r(x + 50, 160, 80, 30, { d: '4 3', s: C.warm, f: 'none' }) + t(x + 90, 180, 'recorte', { s: 10.5, c: C.warm }) : '');
+    }).join('') + l(60, 240, 580, 240, { m: 1 }) + t(W / 2, 265, 'mais estabilidade e mais controle do movimento', { s: 12, c: C.mut })],
+  'preco': ['De onde vem o preço', 'O preço mínimo cobre custos, todas as horas do trabalho e impostos. O valor percebido fica acima desse piso.', () => {
+    const parts = [['Custos fixos (rateio)', 60, '#3b4b6b'], ['Horas: sessão', 50, C.blue], ['Horas: deslocamento', 30, C.blue2], ['Horas: seleção e edição', 70, C.cold], ['Custos variáveis', 25, C.warm], ['Impostos', 30, C.bad]];
+    let y = 250; const out = parts.map(([n, h, col]) => { y -= h; return r(80, y, 140, h, { f: col, s: '#0b1220', rx: 0 }) + l(222, y + h / 2, 250, y + h / 2, { c: C.line }) + t(258, y + h / 2 + 4, n, { a: 'start', s: 12 }); }).join('');
+    return out + r(80, y - 25, 140, 25, { f: 'none', s: C.ok, d: '4 3', rx: 0 }) + t(258, y - 9, 'valor percebido (experiência, uso, urgência)', { a: 'start', s: 12, c: C.ok }) + l(60, 250, 60, y, { c: C.mut }) + t(150, 272, 'preço de um trabalho', { s: 12, c: C.mut }) + t(470, 272, 'custo da hora = (fixos + ganho) ÷ horas faturáveis', { s: 11.5, c: C.mut });
+  }],
+  'contrato': ['O que um contrato de foto precisa ter', 'Itens mínimos de um contrato de prestação de serviço fotográfico. Não substitui orientação jurídica.', () =>
+    [['Partes', 'nomes e documentos'], ['Quando e onde', 'data, horário, local'], ['Entrega', 'quantidade, formato, prazo'], ['Pagamento', 'valor, sinal, forma'], ['Cancelamento', 'remarcação e multa'], ['Uso das imagens', 'cliente e portfólio']].map(([h, s], i) => {
+      const x = 20 + (i % 3) * 205, y = 40 + Math.floor(i / 3) * 110;
+      return r(x, y, 190, 90, { s: C.blue, f: '#0f1626' }) + t(x + 95, y + 40, h, { s: 14, w: 700 }) + t(x + 95, y + 64, s, { s: 11.5, c: C.mut });
+    }).join('') + t(W / 2, 280, 'direito autoral: Lei 9.610/1998 · imagem: CF art. 5º X e CC art. 20 · dados: LGPD', { s: 11.5, c: C.mut })],
+  'atendimento': ['Etapas do atendimento', 'Cada etapa tem um entregável escrito. O pós-venda gera avaliação e indicação.', () => flow(['Contato', 'Briefing', 'Proposta', 'Sessão', 'Entrega', 'Pós-venda'], 110, ['no mesmo dia', 'objetivo e estilo', 'por escrito', 'chegue antes', 'no prazo', 'avaliação'])],
+  'jornada-cliente': ['Como o cliente chega até você', 'Quatro canais alimentam o contato; um bom trabalho e um bom atendimento devolvem indicações para o começo.', () =>
+    [['Portfólio', 70], ['Redes', 140], ['Busca local', 210]].map(([n, y]) => r(30, y - 22, 150, 44, { s: C.blue2, f: '#0f1626' }) + t(105, y + 5, n, { s: 13, w: 600 }) + l(182, y, 268, 140, { m: 1 })).join('') +
+    r(30, 238, 150, 44, { s: C.ok, f: '#0f1626' }) + t(105, 265, 'Indicações', { s: 13, w: 600, c: C.ok }) + l(182, 255, 268, 150, { m: 1 }) +
+    r(280, 115, 110, 50, { s: C.blue }) + t(335, 145, 'Contato', { s: 13, w: 700 }) + l(392, 140, 440, 140, { m: 1 }) + r(450, 115, 160, 50, { s: C.blue }) + t(530, 145, 'Trabalho entregue', { s: 13, w: 700 }) +
+    p('M530 167 Q530 260 182 262', { s: C.ok, d: '5 4', m: 1 }) + t(420, 248, 'cliente satisfeito indica', { s: 11.5, c: C.ok })],
   'poses': ['Checklist de pose', 'Pequenos ajustes que deixam a pessoa mais natural diante da câmera.', () =>
     c(200, 70, 24, { f: '#1c2740' }) + l(200, 94, 200, 190, { c: C.fg, w: 5 }) + l(200, 120, 160, 170, { c: C.fg, w: 4 }) + l(200, 120, 240, 160, { c: C.fg, w: 4 }) + l(240, 160, 225, 185, { c: C.fg, w: 4 }) + l(200, 190, 175, 270, { c: C.fg, w: 5 }) + l(200, 190, 230, 270, { c: C.fg, w: 5 }) +
     ['queixo levemente à frente e para baixo', 'ombros virados, não de frente', 'mãos com função (bolso, objeto)', 'espaço entre braço e corpo', 'peso numa perna', 'ação em vez de pose estática'].map((s, i) => t(300, 70 + i * 34, '✓ ' + s, { a: 'start', s: 13 })).join('')],

@@ -15,9 +15,10 @@ e back-end preparado no Supabase (autenticação, banco com RLS e Edge Functions
 | Página do aparelho (specs, câmeras, hardware × software, pontos fortes, limitações, dicas, fonte, variantes regionais) | `#/celular/:id` | pronta |
 | Tutoriais por app de câmera (Apple, Samsung One UI, Pixel) | `#/tutoriais`, `#/tutorial/:aparelho/:id` | 11 tutoriais × 3 plataformas |
 | Seu celular: recursos do iPhone 7 ao 17 Pro Max e 11 famílias Android | `#/celulares`, `#/celulares/:id` | pronta |
-| Escola: 7 módulos, 81 aulas com texto, pontos-chave e exercício | `#/escola`, `#/aula/:m/:a` | pronta |
+| Escola: 16 módulos, 130 aulas com texto, diagrama, quiz comentado e exercício; trilhas por nível (Iniciante, Intermediário, Avançado, Profissional), aulas favoritas e histórico | `#/escola`, `#/escola?nivel=`, `#/aula/:m/:a` | pronta |
+| Laboratório Fotográfico: 10 desafios práticos com objetivo, instruções, configurações, dificuldade, critérios de avaliação e resultado esperado | `#/laboratorio`, `#/laboratorio/:id` | pronto |
 | Certificados (Premium) | `#/certificado/:m` | pronto (imprimir/PDF) |
-| Camera Lab: 4 simuladores, 2 calculadoras reais (EV e profundidade de campo), paletas, composição, glossário, gerador de desafios | `#/lab` | pronto |
+| Camera Lab: 7 simuladores (triângulo, ISO, velocidade, abertura, balanço de branco, distância focal, iluminação de retrato), 2 calculadoras reais (EV e profundidade de campo), paletas, composição, glossário, gerador de desafios | `#/lab` | pronto |
 | Comparador (2 aparelhos no Free, 3 no Premium), sem notas inventadas | `#/comparar` | pronto |
 | Desafios + conquistas + progresso | `#/desafios` | pronto |
 | Planos + checkout PIX | `#/planos` | pronto (veja Pagamentos) |
@@ -97,8 +98,11 @@ diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.js
 
 ## Aulas e fotos
 
-A Escola de fotografia com celular tem **81 aulas em 7 módulos**, todas escritas para quem fotografa com iPhone ou Android (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
-Edição 14, Profissional 12, Católica e litúrgica 8), em `js/data/school/m1-…m7-….js`. Cada aula segue o mesmo esquema
+A Escola de fotografia com celular tem **130 aulas em 16 módulos**, todas escritas para quem fotografa com iPhone ou Android (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
+Edição 14, Profissional 12, Católica e litúrgica 8, Escola iPhone 7, Escola Android 7, Retratos 5, Eventos 5, Comercial 5,
+Noturna 5, Paisagem e arquitetura 5, Equipamentos 5, Mercado da fotografia 5), em `js/data/school/m1-…m16-….js`.
+Cada aula tem um nível (Iniciante, Intermediário, Avançado ou Profissional); o nível do aluno sobe com a proporção de aulas concluídas.
+Os desafios do Laboratório Fotográfico ficam em `js/data/laboratorio.js`. Cada aula segue o mesmo esquema
 (documentado em `js/data/school/index.js`): objetivo, introdução, explicação técnica, conceitos,
 aplicações, fotos reais, diagrama, comparação, configuração no celular, técnicas profissionais,
 erros e correções, exercício passo a passo, desafio, quiz (≥5 questões com resposta comentada),

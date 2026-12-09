@@ -130,6 +130,9 @@ export const TOOLS = [
   { id: 'iso', title: 'Simulador de ISO', kind: 'sim', free: true, desc: 'Veja como o ruído cresce com o ISO.' },
   { id: 'velocidade', title: 'Simulador de velocidade', kind: 'sim', free: true, desc: 'Congele ou borre o movimento.' },
   { id: 'abertura', title: 'Simulador de abertura', kind: 'sim', free: true, desc: 'Abertura, luz e desfoque de fundo.' },
+  { id: 'balanco', title: 'Simulador de balanço de branco', kind: 'sim', free: true, desc: 'Escolha a luz da cena e o ajuste em Kelvin da câmera e veja a foto ficar azulada, alaranjada ou neutra.' },
+  { id: 'focal', title: 'Simulador de distância focal', kind: 'sim', free: true, desc: 'Compare 0,5x, 1x, 2x, 3x e 5x na mesma cena, com o ângulo de visão calculado.' },
+  { id: 'luz', title: 'Simulador de iluminação de retrato', kind: 'sim', free: true, desc: 'Mova a luz ao redor de um rosto, mude a altura e o tamanho da fonte e veja os esquemas clássicos de retrato.' },
   { id: 'dof', title: 'Calculadora de profundidade de campo', kind: 'calc', free: false, desc: 'Fórmulas ópticas reais com distância hiperfocal.' },
   { id: 'exposicao', title: 'Calculadora de exposição (EV)', kind: 'calc', free: true, desc: 'Calcula o EV e combinações equivalentes.' },
   { id: 'paletas', title: 'Gerador de paletas fotográficas', kind: 'tool', free: true, desc: 'Paletas por harmonia de cor para planejar ensaios.' },
@@ -179,6 +182,120 @@ export function mountTool(id, el, { glossary }) {
       const l = el.querySelector('#s-load');
       if (img) { photo = img; if (l) l.remove(); render(); } else if (l) l.textContent = 'Foto indisponível no momento; exibindo uma cena ilustrativa.';
     });
+    return;
+  }
+  if (id === 'balanco') {
+    // Balanço de branco: a câmera neutraliza a cor da luz que ela "acha" que está na cena.
+    // Se o ajuste for menor que a temperatura real da luz, a foto puxa para o azul; se for maior, para o laranja.
+    const LIGHTS = [['Vela', 1900], ['Lâmpada incandescente', 2700], ['LED branco quente', 3000], ['Fluorescente / LED neutro', 4000], ['Sol ao meio-dia', 5500], ['Dia nublado', 6500], ['Sombra com céu azul', 7500]];
+    el.innerHTML = `${tag('sim')}<div class="sim"><canvas role="img" aria-label="Paisagem real com a cor alterada pelo balanço de branco escolhido"></canvas><p class="loading small muted" id="s-load">Carregando a foto…</p><div class="ctls">
+      <label class="ctl"><span>Luz da cena</span><select class="input" id="wb-l">${LIGHTS.map(([n, k], i) => `<option value="${k}" ${i === 1 ? 'selected' : ''}>${n} (~${k} K)</option>`).join('')}</select></label>
+      <label class="ctl"><span>Balanço de branco da câmera <b id="wb-k-v"></b></span><input type="range" id="wb-k" min="2000" max="10000" step="100" value="5500"></label>
+      <button class="btn ghost" id="wb-auto" type="button">Acertar pela luz da cena</button>
+      <p class="readout" id="wb-out"></p></div></div>${photoCredit()}
+      <p class="muted small">A temperatura de cada fonte é aproximada: lâmpadas e LEDs variam de modelo para modelo. A simulação desloca as cores em mireds (1.000.000 ÷ K), a escala usada para comparar diferenças de temperatura de cor.</p>`;
+    const c = canvas(el, LAB_PHOTO.ratio); const ctx = c.getContext('2d', { willReadFrequently: true });
+    let photo = null;
+    const render = () => {
+      const scene = +el.querySelector('#wb-l').value, cam = +el.querySelector('#wb-k').value;
+      const d = 1e6 / cam - 1e6 / scene; // > 0: câmera "acha" a luz mais quente que ela é → foto fria (azul)
+      if (photo) renderPhoto(ctx, c.width, c.height, photo, {}); else drawScene(ctx, c.width, c.height, {});
+      const k = Math.max(-0.55, Math.min(0.55, d * 0.0016));
+      const im = ctx.getImageData(0, 0, c.width, c.height); const px = im.data;
+      for (let i = 0; i < px.length; i += 4) { px[i] *= 1 - k; px[i + 1] *= 1 - Math.abs(k) * 0.12; px[i + 2] *= 1 + k; }
+      ctx.putImageData(im, 0, 0);
+      el.querySelector('#wb-k-v').textContent = `${cam} K`;
+      el.querySelector('#wb-out').textContent = Math.abs(d) < 15 ? 'Cores neutras: o ajuste da câmera corresponde à luz da cena.' : d > 0 ? `Foto azulada: a câmera está ajustada para uma luz mais quente (${cam} K) do que a da cena (~${scene} K). Aumente o valor em K para corrigir.` : `Foto alaranjada: a câmera está ajustada para uma luz mais fria (${cam} K) do que a da cena (~${scene} K). Diminua o valor em K para corrigir.`;
+    };
+    el.querySelector('#wb-auto').addEventListener('click', () => { el.querySelector('#wb-k').value = el.querySelector('#wb-l').value; render(); });
+    el.querySelectorAll('input,select').forEach((i) => i.addEventListener('input', render)); render();
+    loadPhoto().then((img) => { const l = el.querySelector('#s-load'); if (img) { photo = img; l?.remove(); render(); } else if (l) l.textContent = 'Foto indisponível no momento; exibindo uma cena ilustrativa.'; });
+    return;
+  }
+  if (id === 'focal') {
+    // Ângulo de visão real (equivalente 35 mm, lado maior de 36 mm). A foto inteira representa a ultra-angular de 13 mm.
+    const FOCALS = [[13, '0,5x (ultra-angular)'], [24, '1x (principal)'], [48, '2x'], [77, '3x'], [120, '5x']];
+    el.innerHTML = `${tag('sim')}<div class="sim"><canvas role="img" aria-label="Paisagem real recortada de acordo com a distância focal escolhida"></canvas><p class="loading small muted" id="s-load">Carregando a foto…</p><div class="ctls">
+      <label class="ctl"><span>Distância focal equivalente <b id="f-v"></b></span><input type="range" id="f-s" min="0" max="${FOCALS.length - 1}" step="1" value="1"></label>
+      <label class="row"><input type="checkbox" id="f-frame"> Mostrar o recorte sobre a foto inteira</label>
+      <p class="readout" id="f-out"></p></div></div>${photoCredit()}
+      <p class="muted small">Os ângulos são calculados para a medida equivalente em 35 mm (2 × arctan(36 ÷ 2f), na horizontal). Os fatores de cada celular variam; confira os do seu aparelho na Biblioteca. A perspectiva não muda com a lente: muda com a distância até o assunto.</p>`;
+    const c = canvas(el, LAB_PHOTO.ratio); const ctx = c.getContext('2d', { willReadFrequently: true });
+    let photo = null;
+    const fov = (f) => 2 * Math.atan(36 / (2 * f));
+    const render = () => {
+      const [f, name] = FOCALS[+el.querySelector('#f-s').value]; const frame = el.querySelector('#f-frame').checked;
+      const w = c.width, h = c.height; const k = Math.tan(fov(f) / 2) / Math.tan(fov(13) / 2);
+      const cw = w * k, ch = h * k, cx = (w - cw) / 2, cy = (h - ch) / 2;
+      const draw = (sx, sy, sw, sh) => { if (photo) ctx.drawImage(photo, (sx / w) * photo.naturalWidth, (sy / h) * photo.naturalHeight, (sw / w) * photo.naturalWidth, (sh / h) * photo.naturalHeight, 0, 0, w, h); };
+      if (!photo) drawScene(ctx, w, h, {});
+      else if (frame) { draw(0, 0, w, h); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, w, cy); ctx.fillRect(0, cy + ch, w, h - cy - ch); ctx.fillRect(0, cy, cx, ch); ctx.fillRect(cx + cw, cy, w - cx - cw, ch); ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.strokeRect(cx, cy, cw, ch); }
+      else draw(cx, cy, cw, ch);
+      const deg = (fov(f) * 180) / Math.PI;
+      el.querySelector('#f-v').textContent = `${f} mm · ${name}`;
+      el.querySelector('#f-out').innerHTML = `Ângulo de visão horizontal: <b>${deg.toFixed(0)}°</b>. A área mostrada é <b>${(k * k * 100).toFixed(k < 0.2 ? 1 : 0)}%</b> da cena da ultra-angular. ${f >= 48 ? 'Lentes mais longas “aproximam” sem você andar e são indicadas para retratos de 1,5 a 3 m.' : f <= 13 ? 'A ultra-angular mostra muito do ambiente; mantenha pessoas longe das bordas.' : 'A principal costuma ter o maior sensor e a melhor qualidade em pouca luz.'}`;
+    };
+    el.querySelectorAll('input').forEach((i) => i.addEventListener('input', render)); render();
+    loadPhoto().then((img) => { const l = el.querySelector('#s-load'); if (img) { photo = img; l?.remove(); render(); } else if (l) l.textContent = 'Foto indisponível no momento; exibindo uma cena ilustrativa.'; });
+    return;
+  }
+  if (id === 'luz') {
+    // Iluminação de retrato: sombreamento (Lambert) calculado em um busto desenhado em código.
+    el.innerHTML = `<p class="tag sim">Simulação didática sobre uma ilustração gerada em código — representa a direção e a qualidade da luz, não um rosto real.</p><div class="sim"><canvas role="img" aria-label="Busto ilustrativo iluminado pela posição de luz escolhida"></canvas><div class="ctls">
+      <label class="ctl"><span>Direção da luz (vista de cima) <b id="l-a-v"></b></span><input type="range" id="l-a" min="0" max="180" step="5" value="45"></label>
+      <label class="ctl"><span>Altura da luz <b id="l-e-v"></b></span><input type="range" id="l-e" min="-20" max="70" step="5" value="30"></label>
+      <label class="ctl"><span>Tamanho da fonte <b id="l-s-v"></b></span><input type="range" id="l-s" min="0" max="100" step="5" value="30"></label>
+      <label class="row"><input type="checkbox" id="l-r"> Rebatedor do lado oposto</label>
+      <p class="readout" id="l-out"></p></div></div>
+      <p class="muted small">Ilustração gerada em código (não é uma fotografia). 0° = luz junto da câmera; 90° = luz ao lado da pessoa; 180° = luz atrás dela.</p>`;
+    const c = canvas(el, 0.75); const ctx = c.getContext('2d');
+    const render = () => {
+      const a = +el.querySelector('#l-a').value, e = +el.querySelector('#l-e').value, s = +el.querySelector('#l-s').value / 100, refl = el.querySelector('#l-r').checked;
+      const w = c.width, h = c.height; const ar = (a * Math.PI) / 180, er = (e * Math.PI) / 180;
+      // Luz: x para a direita (lado da luz), y para cima, z na direção da câmera.
+      const L = [Math.sin(ar) * Math.cos(er), Math.sin(er), Math.cos(ar) * Math.cos(er)];
+      const wrap = 0.05 + s * 0.6; const fill = refl ? 0.28 : 0.06;
+      const img = ctx.createImageData(w, h); const d = img.data;
+      const cx = w / 2, cy = h * 0.42, rx = h * 0.2, ry = h * 0.26;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4; let nx, ny, nz, skin = true;
+        const u = (x - cx) / rx, v = (y - cy) / ry;
+        if (u * u + v * v <= 1) { nx = u; ny = -v; nz = Math.sqrt(1 - u * u - v * v); }
+        else {
+          const su = (x - cx) / (w * 0.36), sv = (y - h * 1.05) / (h * 0.42);
+          const nu = (x - cx) / (rx * 0.45);
+          if (y > cy + ry * 0.7 && Math.abs(nu) <= 1 && y < h * 0.8) { nx = nu; ny = 0; nz = Math.sqrt(1 - nu * nu); }
+          else if (su * su + sv * sv <= 1) { nx = su * 0.8; ny = -sv * 0.6; nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)); skin = false; }
+          else { const g = 26 + (y / h) * 14; d[i] = g; d[i + 1] = g + 4; d[i + 2] = g + 12; d[i + 3] = 255; continue; }
+        }
+        let lam = (nx * L[0] + ny * L[1] + nz * L[2] + wrap) / (1 + wrap);
+        lam = Math.max(0, lam);
+        const fillL = fill * Math.max(0, -nx * Math.sign(L[0] || 1) * 0.6 + nz * 0.5);
+        const lum = Math.min(1.15, lam * 0.95 + fillL + 0.03);
+        const base = skin ? [222, 172, 140] : [40, 70, 130];
+        d[i] = Math.min(255, base[0] * lum); d[i + 1] = Math.min(255, base[1] * lum); d[i + 2] = Math.min(255, base[2] * lum); d[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      // Traços do rosto (olhos, sobrancelhas, nariz e boca) por cima do sombreamento.
+      const lit = (sx) => Math.max(0.25, Math.min(1, (sx * L[0] + 0.6 * L[2] + wrap) / (1 + wrap) + (refl ? 0.2 : 0)));
+      ctx.lineCap = 'round';
+      [-1, 1].forEach((sd) => {
+        const ex = cx + sd * rx * 0.36, ey = cy - ry * 0.12; const k = lit(sd * 0.4);
+        ctx.fillStyle = `rgba(245,240,235,${0.55 * k + 0.2})`; ctx.beginPath(); ctx.ellipse(ex, ey, rx * 0.13, ry * 0.05, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#2a1d16'; ctx.beginPath(); ctx.arc(ex, ey, ry * 0.035, 0, 7); ctx.fill();
+        if (k > 0.45 && a < 150) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(ex + Math.sign(L[0] || 0.01) * ry * 0.012, ey - ry * 0.012, ry * 0.01, 0, 7); ctx.fill(); }
+        ctx.strokeStyle = `rgba(60,38,28,${0.55 + 0.3 * (1 - k)})`; ctx.lineWidth = ry * 0.025; ctx.beginPath(); ctx.moveTo(ex - rx * 0.14, ey - ry * 0.13); ctx.quadraticCurveTo(ex, ey - ry * 0.17, ex + rx * 0.14, ey - ry * 0.12); ctx.stroke();
+      });
+      const nside = -Math.sign(L[0] || 0.01); const nlen = ry * 0.26;
+      ctx.strokeStyle = `rgba(90,55,40,${0.35 + 0.4 * (1 - lit(0))})`; ctx.lineWidth = ry * 0.02; ctx.beginPath(); ctx.moveTo(cx, cy - ry * 0.05); ctx.quadraticCurveTo(cx + nside * rx * 0.08, cy + nlen * 0.7, cx + nside * rx * 0.02, cy + nlen); ctx.stroke();
+      if (a < 150 && L[1] > -0.2) { ctx.fillStyle = `rgba(40,22,15,${0.18 + 0.3 * (1 - s)})`; ctx.beginPath(); ctx.ellipse(cx + nside * rx * Math.min(0.2, Math.abs(L[0]) * 0.25), cy + nlen + ry * 0.03 * (1 + L[1]), rx * (0.06 + Math.abs(L[0]) * 0.08), ry * (0.025 + Math.max(0, L[1]) * 0.04), 0, 0, 7); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(120,55,50,.75)'; ctx.lineWidth = ry * 0.025; ctx.beginPath(); ctx.moveTo(cx - rx * 0.22, cy + ry * 0.42); ctx.quadraticCurveTo(cx, cy + ry * 0.48, cx + rx * 0.22, cy + ry * 0.42); ctx.stroke();
+      const name = a >= 150 ? 'Contraluz: o rosto fica escuro e o contorno ganha brilho. Exponha pelo rosto ou use um rebatedor na frente.' : a >= 75 ? 'Luz lateral (split): metade do rosto iluminada e metade na sombra. Dramática; destaca textura.' : a >= 35 ? (e >= 20 ? 'Rembrandt / loop: luz a 45° e acima dos olhos. Volume no rosto e um pequeno triângulo de luz na face em sombra (Rembrandt), ou sombra do nariz em laço (loop).' : 'Luz a 45° na altura dos olhos: volume suave, sombra do nariz curta e lateral.') : e >= 30 ? 'Borboleta (Paramount): luz de frente e alta. Sombra pequena sob o nariz; afina o rosto.' : e < 0 ? 'Luz de baixo: sombras subindo pelo rosto. Efeito de suspense, raramente favorável.' : 'Luz frontal: poucas sombras, rosto mais plano. Comum em ring lights.';
+      el.querySelector('#l-a-v').textContent = `${a}°`; el.querySelector('#l-e-v').textContent = `${e}°`; el.querySelector('#l-s-v').textContent = s < 0.3 ? 'pequena (luz dura)' : s < 0.7 ? 'média' : 'grande (luz suave)';
+      el.querySelector('#l-out').textContent = name + (refl ? ' O rebatedor clareia as sombras do lado oposto.' : '');
+    };
+    let raf = 0; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+    el.querySelectorAll('input').forEach((i) => i.addEventListener('input', schedule)); render();
     return;
   }
   if (id === 'dof') {

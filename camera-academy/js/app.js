@@ -10,6 +10,22 @@ import { PRACTICE } from './data/practice.js';
 import { mountPractice, setFlyer } from './treino.js';
 import { galleryShell, mountGallery, zestNav } from './galeria3d.js';
 import { IPHONES, IOS_FEATURES, ANDROID, ANDROID_FEATURES, STATUS, compatById } from './data/compat.js';
+import { LAB_CHALLENGES, LAB_LEVELS } from './data/laboratorio.js';
+
+// Progresso: aulas favoritas e histórico de aulas usam o mesmo armazenamento dos aparelhos, com o prefixo "aula:".
+const AULA = 'aula:';
+const lessonRefs = (arr) => arr.filter((x) => typeof x === 'string' && x.startsWith(AULA)).map((x) => x.slice(AULA.length)).filter((k) => findLesson(...k.split('/')));
+const deviceRefs = (arr) => arr.filter((x) => !(typeof x === 'string' && x.startsWith(AULA)));
+// Nível do aluno pela parte da escola concluída.
+const STUDENT_LEVELS = [['Iniciante', 0], ['Intermediário', 0.15], ['Avançado', 0.45], ['Profissional', 0.75]];
+function studentLevel(st) {
+  const total = lessonCount(); const done = st.lessons.filter((k) => findLesson(...k.split('/'))).length; const r = done / total;
+  let i = 0; STUDENT_LEVELS.forEach(([, min], j) => { if (r >= min) i = j; });
+  const next = STUDENT_LEVELS[i + 1];
+  return { name: STUDENT_LEVELS[i][0], done, total, next: next ? { name: next[0], need: Math.max(0, Math.ceil(next[1] * total) - done) } : null };
+}
+const levelCard = (st) => { const lv = studentLevel(st); return `<div class="card pad lvl"><small class="eyebrow">Seu nível</small><h3>${lv.name}</h3><div class="lvl-steps">${STUDENT_LEVELS.map(([n]) => `<span class="${n === lv.name ? 'on' : ''}">${n}</span>`).join('')}</div><div class="bar"><i style="width:${(lv.done / lv.total) * 100}%"></i></div><small>${lv.done}/${lv.total} aulas concluídas${lv.next ? ` · faltam ${lv.next.need} para ${lv.next.name}` : ' · nível máximo'}</small></div>`; };
+const progressStats = (st) => ({ lessons: st.lessons.filter((k) => findLesson(...k.split('/'))).length, challenges: st.challenges.filter((x) => CHALLENGES.some((c) => c.id === x)).length, favorites: deviceRefs(st.favorites).length, lab: LAB_CHALLENGES.filter((c) => st.challenges.includes(`lab:${c.id}`)).length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) });
 
 // Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
 const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
@@ -432,8 +448,18 @@ pages.tutorial = async ([id, tid]) => {
 };
 
 // ------------------------------------------------------------------ escola
-pages.escola = async ([mid]) => {
+pages.escola = async ([mid], qs) => {
   const st = await store.getState();
+  const nivel = qs?.get('nivel');
+  if (!mid && nivel && LAB_LEVELS.includes(nivel)) {
+    setMeta(`Aulas de nível ${nivel}`);
+    const list = allLessons().filter(({ l }) => l.level === nivel);
+    app().innerHTML = `<div class="wrap page"><a class="link" href="#/escola">← Escola</a><p class="eyebrow">Trilha por nível</p><h1>Aulas de nível ${nivel}</h1>
+      <p class="muted">${list.length} aulas de vários módulos, na ordem da escola.</p>
+      <nav class="chips lvl-filter">${LAB_LEVELS.map((n) => `<a class="chip ${n === nivel ? 'on' : ''}" href="#/escola?nivel=${encodeURIComponent(n)}">${n}</a>`).join('')}</nav>
+      <ol class="lessons">${list.map(({ m, l }) => { const k = `${m.id}/${l.id}`; return `<li><a href="#/aula/${k}"><span>${st.lessons.includes(k) ? ico('check', 'ok') : ''}${esc(l.title)}</span><small>Módulo ${m.n} · ${l.minutes} min ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</small></a></li>`; }).join('')}</ol></div>`;
+    return;
+  }
   if (!mid) {
     setMeta('Escola de fotografia com celular');
     const resume = st.resume && findLesson(...st.resume.split('/'));
@@ -442,6 +468,8 @@ pages.escola = async ([mid]) => {
     const total = lessonCount(); const doneAll = st.lessons.filter((k) => findLesson(...k.split('/'))).length;
     app().innerHTML = `<div class="wrap page"><p class="eyebrow">Mobile Photography School</p><h1>Escola de fotografia com celular</h1><p class="muted">${total} aulas em ${MODULES.length} módulos, do iniciante ao profissional — tudo pensado para quem fotografa com iPhone ou Android, sem câmera profissional. Cada aula tem explicação técnica, fotos reais, diagramas, passo a passo no celular, exercício, desafio e quiz com correção comentada. Aulas marcadas como grátis estão disponíveis no plano Free.</p>
       <div class="card pad resume"><div><small class="eyebrow">${resume ? 'Continue de onde parou' : 'Comece por aqui'}</small><h3>${cont ? esc(cont.l.title) : 'Você concluiu todas as aulas!'}</h3>${cont ? `<p class="muted small">Módulo ${cont.m.n} — ${esc(cont.m.title)} · ${cont.l.minutes} min · ${cont.l.level}</p>` : ''}<div class="bar"><i style="width:${(doneAll / total) * 100}%"></i></div><small>${doneAll}/${total} aulas concluídas</small></div>${cont ? `<a class="btn" href="#/aula/${cont.m.id}/${cont.l.id}">${resume ? 'Continuar' : 'Começar'} ${ico('arrow')}</a>` : ''}</div>
+      <div class="grid2 lvl-row">${levelCard(st)}${(() => { const favs = lessonRefs(st.favorites); const hist = lessonRefs(st.history).slice(0, 4); const li = (k) => { const f = findLesson(...k.split('/')); return `<li><a class="link" href="#/aula/${k}">${esc(f.l.title)}</a> <small class="muted">· Módulo ${f.m.n}</small></li>`; }; return `<div class="card pad"><small class="eyebrow">Suas aulas</small>${favs.length ? `<h3 class="h4">Favoritas</h3><ul class="small">${favs.slice(0, 4).map(li).join('')}</ul>` : '<p class="small muted">Toque em “☆ Favoritar aula” em qualquer aula para guardá-la aqui.</p>'}${hist.length ? `<h3 class="h4">Vistas recentemente</h3><ul class="small">${hist.map(li).join('')}</ul>` : ''}${favs.length > 4 || lessonRefs(st.history).length > 4 ? '<p class="small"><a class="link" href="#/perfil">Ver tudo no perfil</a></p>' : ''}</div>`; })()}</div>
+      <nav class="chips lvl-filter" aria-label="Aulas por nível">${LAB_LEVELS.map((n) => `<a class="chip" href="#/escola?nivel=${encodeURIComponent(n)}">${n} <small>${allLessons().filter(({ l }) => l.level === n).length}</small></a>`).join('')}<a class="chip" href="#/laboratorio">Laboratório Fotográfico</a></nav>
       ${PRACTICE.length ? `<a class="card pad resume treino-link" href="#/treino"><div><small class="eyebrow">Galeria de treino</small><h3>Pratique com ${PRACTICE.length} paisagens reais</h3><p class="muted small">Grades de composição, recorte para feed e stories, missões com resposta comentada e treino de edição.</p></div><span class="btn ghost">Treinar</span></a>` : ''}
       <div class="grid3">${MODULES.map((m) => { const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length; const levels = [...new Set(m.lessons.map((l) => l.level))].join(' · '); return `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><p class="small muted">${m.lessons.length} aulas · ${levels}</p><div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><small>${done}/${m.lessons.length} concluídas</small></a>`; }).join('')}</div></div>`;
     return;
@@ -468,14 +496,25 @@ pages.aula = async ([mid, lid]) => {
   const nav = `<nav class="lesson-nav">${prev ? `<a class="btn ghost" href="#/aula/${m.id}/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/aula/${m.id}/${next.id}">${esc(next.title)} ${ico('arrow')}</a>` : `<a class="btn ghost" href="#/escola/${m.id}">Voltar ao módulo</a>`}</nav>`;
   const head = `<a class="link" href="#/escola/${m.id}">← Módulo ${m.n} · ${esc(m.title)}</a><p class="eyebrow">Aula ${idx + 1} de ${m.lessons.length} · ${l.minutes} min · ${l.level} ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</p><h1>${esc(l.title)}</h1>
     <p class="goal"><b>Objetivo de aprendizagem:</b> ${esc(l.goal)}</p>
+    <p><button type="button" class="btn ghost sm" id="lfav" aria-pressed="${st.favorites.includes(AULA + key)}">${st.favorites.includes(AULA + key) ? '★ Aula favorita' : '☆ Favoritar aula'}</button></p>
     ${done ? `<p class="small ok-line">${ico('check', 'ok')}Aula concluída${qs.tries.length ? ` · melhor nota no quiz: ${pct(qs.best)}` : ''}</p>` : ''}
     ${imgs[0] ? photo(imgs[0], { eager: true }) : ''}`;
+  const bindLesson = () => {
+    $('#lfav')?.addEventListener('click', async () => {
+      const ref = AULA + key; const s2 = await store.mutate((s) => { s.favorites = s.favorites.includes(ref) ? s.favorites.filter((x) => x !== ref) : [...s.favorites, ref]; });
+      const on = s2.favorites.includes(ref); const b = $('#lfav'); b.textContent = on ? '★ Aula favorita' : '☆ Favoritar aula'; b.setAttribute('aria-pressed', on);
+      toast(on ? 'Aula adicionada aos favoritos.' : 'Aula removida dos favoritos.', 'ok');
+    });
+    // retomar de onde parou e histórico de aulas
+    if (st.resume !== key || st.history[0] !== AULA + key) store.mutate((s) => { s.resume = key; s.history = [AULA + key, ...s.history.filter((x) => x !== AULA + key)].slice(0, 60); }).catch(() => {});
+  };
   if (locked) {
     app().innerHTML = `<article class="wrap page narrow lesson">${head}
       <h2 class="h3">Introdução</h2>${l.intro.map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="card pad preview"><h3>O que você vai aprender nesta aula</h3><ul>${l.concepts.map(([t, d]) => `<li><b>${esc(t)}</b> — ${esc(d)}</li>`).join('')}</ul>
         <p class="small muted">A aula completa inclui: ${SECTIONS.slice(1).map(([, n]) => n.toLowerCase()).join(', ')} — com ${l.quiz.length} perguntas comentadas, exercício em ${l.exercise.steps.length} passos e um desafio fotográfico.</p></div>
       ${lockedBox('A aula completa')}${nav}</article>`;
+    bindLesson();
     return;
   }
   const sec = (id, title, body) => `<section id="s-${id}" class="ls"><h2 class="h3">${title}</h2>${body}</section>`;
@@ -507,8 +546,7 @@ pages.aula = async ([mid, lid]) => {
     ${sec('criterios', 'Critérios de conclusão', `<ul class="criteria">${crit.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? ico('check', 'ok') : '○ '}${esc(t)}</li>`).join('')}</ul><p class="small muted">${done ? 'Aula concluída.' : 'A aula é marcada como concluída automaticamente quando você atinge a nota mínima no quiz.'}</p>`)}
     ${nav}</article>`;
 
-  // retomar de onde parou
-  if (st.resume !== key) store.mutate((s) => { s.resume = key; }).catch(() => {});
+  bindLesson();
   // barra de progresso de leitura
   const bar = $('.readbar i'); const art = $('.lesson');
   const onScroll = () => { if (!bar.isConnected) return removeEventListener('scroll', onScroll); const r = art.getBoundingClientRect(); const pr = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.width = `${pr * 100}%`; };
@@ -568,7 +606,7 @@ pages.lab = async ([tid]) => {
   if (!tid) {
     setMeta('Camera Lab');
     app().innerHTML = `<div class="wrap page"><p class="eyebrow">Camera Lab</p><h1>Ferramentas interativas</h1>
-      <p class="muted">Cada ferramenta indica se é <b>simulação didática</b> ou <b>cálculo técnico real</b>.</p>
+      <p class="muted">Cada ferramenta indica se é <b>simulação didática</b> ou <b>cálculo técnico real</b>. Para praticar com o celular na mão, use o <a class="link" href="#/laboratorio">Laboratório Fotográfico</a>: ${LAB_CHALLENGES.length} desafios guiados com critérios de avaliação.</p>
       <div class="grid3">${TOOLS.map((t) => `<a class="card pad" href="#/lab/${t.id}"><small class="eyebrow">${t.kind === 'sim' ? 'Simulação didática' : t.kind === 'calc' ? 'Cálculo técnico' : 'Ferramenta'}</small><h3>${esc(t.title)}</h3><p class="muted">${esc(t.desc)}</p>${t.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</a>`).join('')}</div></div>`;
     return;
   }
@@ -579,6 +617,53 @@ pages.lab = async ([tid]) => {
   mountTool(t.id, $('#tool'), { glossary: GLOSSARY });
 };
 
+
+// ------------------------------------------------------ laboratório fotográfico
+pages.laboratorio = async ([id]) => {
+  const st = await store.getState();
+  const doneKey = (cid) => `lab:${cid}`;
+  const done = (cid) => st.challenges.includes(doneKey(cid));
+  const total = LAB_CHALLENGES.length; const nDone = LAB_CHALLENGES.filter((c) => done(c.id)).length;
+  if (!id) {
+    setMeta('Laboratório Fotográfico', 'Dez desafios práticos guiados, com objetivo, instruções, configurações, critérios de avaliação e resultado esperado.');
+    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Laboratório Fotográfico</p><h1>Desafios práticos guiados</h1>
+      <p class="muted">${total} desafios, do iniciante ao profissional. Cada um tem objetivo, instruções, configurações sugeridas, critérios para você avaliar a própria foto e o resultado esperado. ${user() ? '' : 'Sem conta, o progresso fica salvo apenas neste navegador.'}</p>
+      <div class="card pad resume"><div><small class="eyebrow">Seu progresso</small><h3>${nDone}/${total} desafios concluídos</h3><div class="bar"><i style="width:${(nDone / total) * 100}%"></i></div></div><a class="btn ghost" href="#/lab">Simuladores do Camera Lab</a></div>
+      ${LAB_LEVELS.map((lv) => { const list = LAB_CHALLENGES.filter((c) => c.level === lv); return list.length ? `<h2 class="h3">${lv}</h2><div class="grid2">${list.map((c) => `<a class="card pad labc ${done(c.id) ? 'done' : ''}" href="#/laboratorio/${c.id}"><small class="eyebrow">${c.level} · ~${c.minutes} min ${c.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</small><h3>${done(c.id) ? ico('check', 'ok') : ''}${esc(c.title)}</h3><p class="muted">${esc(c.objective)}</p></a>`).join('')}</div>` : ''; }).join('')}
+    </div>`;
+    return;
+  }
+  const i = LAB_CHALLENGES.findIndex((c) => c.id === id); if (i < 0) return notFound('Desafio não encontrado no laboratório.');
+  const c = LAB_CHALLENGES[i]; const prev = LAB_CHALLENGES[i - 1]; const next = LAB_CHALLENGES[i + 1];
+  setMeta(`${c.title} — Laboratório Fotográfico`, c.objective);
+  const locked = !c.free && !isPremium();
+  const ckKey = `ca.lab.${c.id}`; const checked = new Set(JSON.parse(localStorage.getItem(ckKey) || '[]'));
+  const nav = `<nav class="lesson-nav">${prev ? `<a class="btn ghost" href="#/laboratorio/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/laboratorio/${next.id}">${esc(next.title)} ${ico('arrow')}</a>` : '<a class="btn ghost" href="#/laboratorio">Todos os desafios</a>'}</nav>`;
+  const headHtml = `<a class="link" href="#/laboratorio">← Laboratório Fotográfico</a><p class="eyebrow">Desafio ${i + 1} de ${total} · Dificuldade: ${c.level} · ~${c.minutes} min ${c.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</p><h1>${esc(c.title)}</h1>
+    <section class="ls"><h2 class="h3">Objetivo</h2><p>${esc(c.objective)}</p></section>`;
+  if (locked) { app().innerHTML = `<article class="wrap page narrow lesson">${headHtml}${lockedBox('Este desafio')}${nav}</article>`; return; }
+  app().innerHTML = `<article class="wrap page narrow lesson labd">${headHtml}
+    <section class="ls"><h2 class="h3">Instruções</h2><ol class="steps">${c.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
+    <section class="ls"><h2 class="h3">Configurações sugeridas</h2><table class="spec"><tbody>${c.settings.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="small muted">Pontos de partida: ajuste conforme o seu aparelho e a luz do momento. Veja os recursos do seu modelo em <a class="link" href="#/celulares">Seu celular</a>.</p></section>
+    <section class="ls"><h2 class="h3">Dificuldade</h2><div class="lvl-steps">${LAB_LEVELS.map((n) => `<span class="${n === c.level ? 'on' : ''}">${n}</span>`).join('')}</div></section>
+    <section class="ls"><h2 class="h3">Critérios de avaliação</h2><p class="small muted">Confira a sua foto e marque cada critério atendido.</p><div class="card pad lab-crit">${c.criteria.map((x, k) => `<label class="row"><input type="checkbox" data-k="${k}" ${checked.has(k) ? 'checked' : ''}> ${esc(x)}</label>`).join('')}</div></section>
+    <section class="ls"><h2 class="h3">Resultado esperado</h2><div class="card pad"><p>${esc(c.result)}</p></div></section>
+    <section class="ls"><h2 class="h3">Para se preparar</h2><ul class="res"><li><a class="link" href="${esc(c.lesson[1])}">Aula: ${esc(c.lesson[0])}</a></li><li><a class="link" href="${esc(c.tool[1])}">${esc(c.tool[0])}</a></li></ul></section>
+    <div class="card pad"><button class="btn ${done(c.id) ? 'ghost' : ''}" id="lab-done">${done(c.id) ? `${ico('check')} Concluído — desmarcar` : 'Marcar desafio como concluído'}</button> <span class="small muted" id="lab-hint"></span></div>
+    ${nav}</article>`;
+  const boxes = [...app().querySelectorAll('.lab-crit input')];
+  const hint = () => { const n = boxes.filter((b) => b.checked).length; $('#lab-hint').textContent = done(c.id) ? '' : n < boxes.length ? `${n}/${boxes.length} critérios marcados. Marque todos para concluir.` : 'Todos os critérios atendidos.'; };
+  boxes.forEach((b) => b.addEventListener('change', () => { b.checked ? checked.add(+b.dataset.k) : checked.delete(+b.dataset.k); localStorage.setItem(ckKey, JSON.stringify([...checked])); hint(); }));
+  hint();
+  $('#lab-done').addEventListener('click', async () => {
+    const isDone = done(c.id);
+    if (!isDone && boxes.some((b) => !b.checked)) { toast('Marque todos os critérios de avaliação antes de concluir.', 'err'); return; }
+    await store.mutate((s) => { const k = doneKey(c.id); s.challenges = isDone ? s.challenges.filter((x) => x !== k) : [...new Set([...s.challenges, k])]; });
+    if (!isDone) toast(next ? 'Desafio concluído! Siga para o próximo.' : 'Você concluiu o laboratório!', 'ok');
+    if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
+    route();
+  });
+};
 
 // -------------------------------------------------------------- galeria de treino
 let teardown = null; // limpeza da página atual (ex.: cena 3D da galeria)
@@ -651,7 +736,7 @@ pages.comparar = async (_p, qs) => {
 pages.desafios = async () => {
   setMeta('Desafios fotográficos');
   const st = await store.getState();
-  const stats = { lessons: st.lessons.filter((k) => findLesson(...k.split('/'))).length, challenges: st.challenges.filter((x) => CHALLENGES.some((c) => c.id === x)).length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  const stats = progressStats(st);
   app().innerHTML = `<div class="wrap page"><p class="eyebrow">Creative Challenges</p><h1>Desafios fotográficos</h1>
     <p class="muted">${stats.challenges}/${CHALLENGES.length} concluídos. ${user() ? '' : 'Sem conta, o progresso fica salvo apenas neste navegador.'}</p>
     <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${a.test(stats) ? ico('check') : ico('lock')} ${esc(a.title)}</span>`).join('')}</div>
@@ -781,24 +866,28 @@ pages.perfil = async () => {
   setMeta('Meu perfil');
   const st = await store.getState();
   const recovering = /type=recovery/.test(location.href);
-  const stats = { lessons: st.lessons.filter((k) => findLesson(...k.split('/'))).length, challenges: st.challenges.filter((x) => CHALLENGES.some((c) => c.id === x)).length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  const stats = progressStats(st);
   app().innerHTML = `<div class="wrap page"><p class="eyebrow">Perfil</p><h1>Olá, ${esc(u.name)}</h1>
     <p class="muted">${esc(u.email)} · Plano <b>${u.plan === 'premium' ? 'Premium' : 'Free'}</b> ${store.mode === 'local' ? '· conta local neste navegador' : ''} ${u.isAdmin ? '· <a class="link" href="#/admin">Painel administrativo</a>' : ''}</p>
     <div class="grid2">
       <form class="card pad" id="prof"><h3>Dados e preferências</h3>
         <label>Nome<input class="input" name="name" value="${esc(u.name)}"></label>
         <label>Smartphone principal<select class="input" name="mainDevice"><option value="">— nenhum —</option>${DEVICES.map((d) => `<option value="${d.id}" ${u.mainDevice === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>
-        <label>Nível de experiência<select class="input" name="level">${['Iniciante', 'Intermediário', 'Avançado'].map((l) => `<option ${u.prefs?.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Nível de experiência<select class="input" name="level">${LAB_LEVELS.map((l) => `<option ${u.prefs?.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="row"><input type="checkbox" name="reduceMotion" ${u.prefs?.reduceMotion ? 'checked' : ''}> Reduzir animações</label>
         <button class="btn">Salvar</button></form>
       <div class="card pad"><h3>Progresso</h3><p>${stats.lessons}/${lessonCount()} aulas · ${stats.challenges}/${CHALLENGES.length} desafios</p><div class="bar"><i style="width:${(stats.lessons / lessonCount()) * 100}%"></i></div>
         <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${esc(a.title)}</span>`).join('')}</div>
         <h3>Desempenho nos quizzes</h3>${(() => { const q = st.quiz || []; if (!q.length) return '<p class="muted small">Faça o quiz no fim de cada aula para acompanhar sua evolução.</p>'; const avg = q.reduce((a, t) => a + t.score / t.total, 0) / q.length; return `<p class="small">${q.length} tentativas · média ${pct(avg)} · ${new Set(q.filter((t) => t.score / t.total >= PASS_RATIO).map((t) => t.ref)).size} aulas aprovadas</p><ul class="small">${q.slice(-6).reverse().map((t) => { const f = findLesson(...t.ref.split('/')); return f ? `<li><a class="link" href="#/aula/${t.ref}">${esc(f.l.title)}</a> — ${t.score}/${t.total} · ${new Date(t.at).toLocaleDateString('pt-BR')}</li>` : ''; }).join('')}</ul>`; })()}
-        ${st.resume && findLesson(...st.resume.split('/')) ? `<p><a class="btn ghost" href="#/aula/${st.resume}">Continuar: ${esc(findLesson(...st.resume.split('/')).l.title)}</a></p>` : ''}
+        ${st.resume && findLesson(...st.resume.split('/')) ? `<p><a class="btn ghost wrapbtn" href="#/aula/${st.resume}">Continuar: ${esc(findLesson(...st.resume.split('/')).l.title)}</a></p>` : ''}
         <h3>Certificados</h3>${stats.modulesDone.length ? stats.modulesDone.map((id) => `<a class="link" href="#/certificado/${id}">${esc(MODULES.find((m) => m.id === id).title)}</a>`).join('<br>') : '<p class="muted small">Conclua um módulo inteiro para emitir certificado (Premium).</p>'}</div>
       ${recovering && store.updatePassword ? '<form class="card pad" id="newpass"><h3>Definir nova senha</h3><input class="input" type="password" name="p" minlength="8" autocomplete="new-password"><button class="btn">Salvar senha</button></form>' : ''}
-      <div class="card pad"><h3>Favoritos</h3>${st.favorites.length ? `<ul>${st.favorites.map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Nenhum favorito ainda.</p>'}</div>
-      <div class="card pad"><h3>Histórico</h3>${st.history.length ? `<ul>${st.history.slice(0, 10).map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Os aparelhos que você visitar aparecem aqui.</p>'}</div>
+      ${levelCard(st)}
+      <div class="card pad"><h3>Aulas favoritas</h3>${lessonRefs(st.favorites).length ? `<ul>${lessonRefs(st.favorites).map((k) => { const f = findLesson(...k.split('/')); return `<li><a class="link" href="#/aula/${k}">${esc(f.l.title)}</a> <small class="muted">· Módulo ${f.m.n}</small></li>`; }).join('')}</ul>` : '<p class="muted small">Favorite aulas pelo botão “☆ Favoritar aula”.</p>'}</div>
+      <div class="card pad"><h3>Histórico de aulas</h3>${lessonRefs(st.history).length ? `<ul>${lessonRefs(st.history).slice(0, 12).map((k) => { const f = findLesson(...k.split('/')); return `<li><a class="link" href="#/aula/${k}">${esc(f.l.title)}</a>${st.lessons.includes(k) ? ` ${ico('check', 'ok')}` : ''}</li>`; }).join('')}</ul>` : '<p class="muted small">As aulas que você abrir aparecem aqui.</p>'}</div>
+      <div class="card pad"><h3>Laboratório Fotográfico</h3><p>${stats.lab}/${LAB_CHALLENGES.length} desafios concluídos</p><div class="bar"><i style="width:${(stats.lab / LAB_CHALLENGES.length) * 100}%"></i></div><p><a class="link" href="#/laboratorio">Abrir o laboratório</a></p></div>
+      <div class="card pad"><h3>Celulares favoritos</h3>${deviceRefs(st.favorites).length ? `<ul>${deviceRefs(st.favorites).map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Nenhum favorito ainda.</p>'}</div>
+      <div class="card pad"><h3>Celulares vistos</h3>${deviceRefs(st.history).filter((id) => deviceById(id)).length ? `<ul>${deviceRefs(st.history).map((id) => deviceById(id)).filter(Boolean).slice(0, 10).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Os aparelhos que você visitar aparecem aqui.</p>'}</div>
     </div><button class="btn ghost" id="logout">Sair</button></div>`;
   $('#prof').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = new FormData(e.target);
@@ -918,7 +1007,9 @@ async function start() {
   $('#burger').addEventListener('click', () => { const m = $('#menu'); m.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', m.classList.contains('open')); });
   const lib = document.querySelector('[data-nav="biblioteca"]');
   if (lib && !document.querySelector('[data-nav="celulares"]')) lib.insertAdjacentHTML('afterend', '<a data-nav="celulares" href="#/celulares">Celulares</a>');
-  document.querySelector('footer a[href="#/tutoriais"]')?.insertAdjacentHTML('beforebegin', '<a href="#/celulares">Recursos do seu celular</a>');
+  document.querySelector('footer a[href="#/tutoriais"]')?.insertAdjacentHTML('beforebegin', '<a href="#/celulares">Recursos do seu celular</a><a href="#/laboratorio">Laboratório Fotográfico</a>');
+  const des = document.querySelector('[data-nav="desafios"]');
+  if (des && !document.querySelector('[data-nav="laboratorio"]')) des.insertAdjacentHTML('afterend', '<a data-nav="laboratorio" href="#/laboratorio">Laboratório</a>');
   $('#year').textContent = new Date().getFullYear();
   route();
 }

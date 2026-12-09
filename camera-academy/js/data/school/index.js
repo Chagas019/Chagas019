@@ -1,6 +1,6 @@
 // Escola de fotografia — índice dos módulos.
 //
-// Cada aula segue o mesmo roteiro pedagógico (19 seções):
+// Cada aula segue o mesmo roteiro pedagógico (até 21 seções):
 //   título + goal (objetivo) · intro (introdução) · technical (explicação técnica)
 //   concepts [[termo, definição]] · applications [exemplos] · fotos reais (data/lesson-images.js)
 //   diagram (chave em js/diagrams.js) · compare (legenda da comparação visual)
@@ -8,6 +8,7 @@
 //   mistakes [[erro, como corrigir]] · exercise {title, deliver, steps[]} · challenge
 //   quiz [q(...)] (mínimo 5) · summary [resumo técnico] · resources [[nome, link]]
 //   evolution [antes e agora] (opcional) · próxima aula (gerada a partir da ordem do módulo)
+//   level: Iniciante · Intermediário · Avançado · Profissional
 //   critérios de conclusão: gerados a partir do quiz (PASS_RATIO) e do exercício.
 //
 // Para adicionar uma aula: acrescente um objeto no arquivo do módulo com um id novo.
@@ -19,6 +20,15 @@ import iluminacao from './m4-iluminacao.js';
 import edicao from './m5-edicao.js';
 import avancada from './m6-profissional.js';
 import liturgica from './m7-liturgica.js';
+import escolaIphone from './m8-iphone.js';
+import escolaAndroid from './m9-android.js';
+import retratos from './m10-retratos.js';
+import eventos from './m11-eventos.js';
+import comercial from './m12-comercial.js';
+import noturna from './m13-noturna.js';
+import paisagem from './m14-paisagem.js';
+import equipamentos from './m15-equipamentos.js';
+import mercado from './m16-mercado.js';
 
 export const PASS_RATIO = 0.8; // acertar 4 de 5 (80%) para concluir a aula
 
@@ -32,7 +42,7 @@ function shuffleQuestion(qq) {
   return { ...qq, options: order.map((i) => qq.options[i]), answer: order.indexOf(qq.answer) };
 }
 
-export const MODULES = [fundamentos, mobile, composicao, iluminacao, edicao, avancada, liturgica].map((m) => ({
+export const MODULES = [fundamentos, mobile, composicao, iluminacao, edicao, avancada, liturgica, escolaIphone, escolaAndroid, retratos, eventos, comercial, noturna, paisagem, equipamentos, mercado].map((m) => ({
   ...m,
   lessons: m.lessons.map((l) => ({
     ...l,

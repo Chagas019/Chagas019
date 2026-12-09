@@ -120,6 +120,9 @@ export const ACHIEVEMENTS = [
   { id: 'primeiro-desafio', title: 'Primeiro desafio', test: (s) => s.challenges >= 1 },
   { id: 'quatro-desafios', title: '4 desafios', test: (s) => s.challenges >= 4 },
   { id: 'colecionador', title: '3 celulares favoritos', test: (s) => s.favorites >= 3 },
+  { id: 'laboratorio', title: 'Primeiro desafio do laboratório', test: (s) => (s.lab || 0) >= 1 },
+  { id: 'laboratorio-completo', title: 'Laboratório completo', test: (s) => (s.lab || 0) >= 10 },
+  { id: 'cinco-modulos', title: '5 módulos concluídos', test: (s) => s.modulesDone.length >= 5 },
 ];
 
 export const GLOSSARY = [

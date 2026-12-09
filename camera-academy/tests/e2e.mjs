@@ -21,7 +21,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
 
   const routes = ['#/', '#/biblioteca', '#/fabricante/apple', '#/fabricante/oppo', '#/celular/iphone-11', '#/celular/galaxy-s7', '#/tutoriais', '#/tutoriais/iphone-13-pro',
     '#/tutorial/iphone-13-pro/grade', '#/tutorial/galaxy-a54/raw', '#/tutoriais/moto-g-2013', '#/escola', '#/escola/fundamentos', '#/aula/fundamentos/iso', '#/aula/edicao/curvas',
-    '#/lab', ...['triangulo', 'iso', 'velocidade', 'abertura', 'dof', 'exposicao', 'paletas', 'composicao', 'glossario', 'desafios'].map((t) => '#/lab/' + t),
+    '#/lab', ...['triangulo', 'iso', 'velocidade', 'abertura', 'balanco', 'focal', 'luz', 'dof', 'exposicao', 'paletas', 'composicao', 'glossario', 'desafios'].map((t) => '#/lab/' + t),
     '#/comparar?ids=iphone-11,pixel-3', '#/desafios', '#/planos', '#/entrar', '#/cadastro', '#/recuperar', '#/admin', '#/fontes', '#/certificado/fundamentos', '#/nao-existe'];
   for (const r of routes) {
     await go(r);
@@ -133,6 +133,53 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   await go('#/celulares'); ok((await page.locator('.cel-pick').textContent()).includes('iPhone 13 Pro'), 'celulares: escolha salva');
   await go('#/celulares/pixel'); ok(await page.locator('.cfam tr').count() === 7, 'celulares: família Android com 7 recursos');
   await go('#/celulares/nao-existe'); ok((await page.locator('main').textContent()).includes('não encontrado'), 'celulares: id inválido');
+
+  // módulos novos: cada um abre, tem aulas e a primeira aula (grátis) tem diagrama, quiz e próxima aula
+  const NEW = [['escola-iphone', 7], ['escola-android', 7], ['retratos', 5], ['eventos', 5], ['comercial', 5], ['noturna', 5], ['paisagem', 5], ['equipamentos', 5], ['mercado', 5]];
+  for (const [mid, n] of NEW) {
+    await go(`#/escola/${mid}`);
+    ok(await page.locator('ol.lessons li').count() === n, `módulo ${mid}: ${n} aulas`);
+    await page.locator('ol.lessons li a').first().click(); await page.waitForTimeout(300);
+    ok(await page.locator('#s-diagrama svg').count() === 1, `módulo ${mid}: diagrama na 1ª aula`);
+    ok(await page.locator('#quiz .qitem').count() >= 5, `módulo ${mid}: quiz com 5+ questões`);
+    ok(await page.locator('#s-evolucao').count() === 1 && await page.locator('#s-proxima .next-lesson').count() === 1, `módulo ${mid}: antes e agora e próxima aula`);
+  }
+  await go('#/escola'); ok(await page.locator('.mod').count() === 16, 'escola com 16 módulos');
+  ok(await page.locator('.lvl h3').count() >= 1, 'escola: nível do aluno');
+  await go('#/escola?nivel=Profissional'); ok((await page.locator('h1').textContent()).includes('Profissional') && await page.locator('ol.lessons li').count() >= 1, 'trilha por nível');
+
+  // favoritos e histórico de aulas
+  await go('#/aula/escola-android/and-app'); await page.click('#lfav'); await page.waitForTimeout(300);
+  ok((await page.locator('#lfav').textContent()).includes('favorita'), 'aula favoritada');
+  await go('#/perfil'); const pf = await page.locator('main').textContent();
+  ok(pf.includes('Aulas favoritas') && pf.includes('O app de câmera do seu Android'), 'perfil: aula favorita');
+  ok(pf.includes('Histórico de aulas') && pf.includes('Seu nível'), 'perfil: histórico de aulas e nível');
+
+  // laboratório fotográfico
+  await go('#/laboratorio'); ok(await page.locator('.labc').count() === 10, 'laboratório com 10 desafios');
+  await go('#/laboratorio/horizonte');
+  for (const t of ['Objetivo', 'Instruções', 'Configurações sugeridas', 'Dificuldade', 'Critérios de avaliação', 'Resultado esperado']) ok((await page.locator('main').textContent()).includes(t), `laboratório: seção ${t}`);
+  await page.click('#lab-done'); await page.waitForTimeout(200);
+  ok(!(await page.locator('#lab-done').textContent()).includes('Concluído'), 'laboratório: não conclui sem critérios');
+  for (const b of await page.locator('.lab-crit input').all()) await b.check();
+  await page.click('#lab-done'); await page.waitForTimeout(400);
+  ok((await page.locator('#lab-done').textContent()).includes('Concluído'), 'laboratório: desafio concluído');
+  await go('#/laboratorio'); ok((await page.locator('main').textContent()).includes('1/10'), 'laboratório: progresso');
+  await go('#/laboratorio/nao-existe'); ok((await page.locator('main').textContent()).includes('não encontrado'), 'laboratório: id inválido');
+
+  // simuladores novos
+  await go('#/lab/balanco'); await page.click('#wb-auto'); await page.waitForTimeout(150);
+  ok((await page.locator('#wb-out').textContent()).includes('neutras'), 'simulador de balanço de branco');
+  await go('#/lab/focal'); await page.locator('#f-s').fill('4'); await page.waitForTimeout(150);
+  ok((await page.locator('#f-out').textContent()).includes('°'), 'simulador de distância focal');
+  await go('#/lab/luz'); await page.locator('#l-a').fill('90'); await page.waitForTimeout(200);
+  ok((await page.locator('#l-out').textContent()).includes('lateral'), 'simulador de iluminação');
+
+  // sem rolagem horizontal nas páginas novas
+  for (const r of ['#/laboratorio', '#/laboratorio/trabalho', '#/lab/luz', '#/escola', '#/aula/mercado/mer-preco', '#/aula/eventos/ev-roteiro', '#/perfil']) {
+    await go(r); const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok(ov <= 1, `${vp.name} ${r} sem rolagem horizontal (${ov}px)`);
+  }
   await go('#/perfil');
   ok((await page.locator('main').textContent()).includes('Desempenho nos quizzes'), 'histórico de desempenho no perfil');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);
