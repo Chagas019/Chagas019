@@ -141,7 +141,7 @@ export function validarPrecos(entrada) {
   return { servicos: out };
 }
 
-// O barbeiro só muda a coluna dele; nome, descrição, tempo e os preços dos outros ficam como estão
+// O barbeiro muda a coluna de preço dele, o nome e a descrição; tempo e os preços dos outros ficam como estão
 export function validarPrecosBarbeiro(entrada, atuais, barbeiro) {
   if (!Array.isArray(entrada)) return { erro: 'Envie a lista de serviços.' };
   const out = [];
@@ -151,7 +151,11 @@ export function validarPrecosBarbeiro(entrada, atuais, barbeiro) {
     const v = Math.round(Number(bruto) * 100) / 100;
     if (bruto === '' || bruto == null || !Number.isFinite(v) || v < 0 || v > 5000) return { erro: `Preço inválido em ${s.nome}.` };
     const precos = { ...s.precos, [barbeiro]: v };
-    out.push({ id: s.id, nome: s.nome, desc: s.desc, min: s.min, precos, preco: Math.min(...Object.values(precos)) });
+    // O barbeiro também pode mudar o nome e a descrição do serviço
+    const nome = x && x.nome != null ? String(x.nome).trim().slice(0, 40) : s.nome;
+    const desc = x && x.desc != null ? String(x.desc).trim().slice(0, 90) : s.desc;
+    if (nome.length < 2) return { erro: `Dê um nome para ${s.nome}.` };
+    out.push({ id: s.id, nome, desc, min: s.min, precos, preco: Math.min(...Object.values(precos)) });
   }
   return { servicos: out };
 }
