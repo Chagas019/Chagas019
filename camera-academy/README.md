@@ -46,9 +46,9 @@ Por dividir o projeto, a **base de usuários (auth.users) é compartilhada** com
 tem conta lá entra na Camera Academy com o mesmo e-mail e senha, e os e-mails de confirmação e
 recuperação usam os modelos e o remetente configurados nesse projeto.
 
-Falta fazer no painel do Supabase (Authentication → URL Configuration), quando o site tiver endereço
-público: adicionar a URL da Camera Academy em **Redirect URLs**, para que os links de confirmação e
-de recuperação de senha voltem para ela.
+Falta fazer no painel do Supabase (Authentication → URL Configuration): adicionar
+`https://camera-academy.vercel.app/**` em **Redirect URLs** (sem mudar a Site URL, que é do preset-lab),
+para que os links de confirmação e de recuperação de senha voltem para a Camera Academy.
 
 Tornar-se administrador (SQL Editor):
 `update public.ca_profiles set is_admin = true where email = 'voce@exemplo.com';`
@@ -84,6 +84,16 @@ Pendência de produto: a **duração** do acesso Premium não foi definida. Hoje
 (acesso sem data de término). Para mensal, rode
 `update ca_app_settings set value = jsonb_set(value,'{period_days}','30') where key='premium';`
 e ajuste `PREMIUM_PERIOD_DAYS` em `js/config.js`.
+
+## Publicação
+
+No ar em **https://camera-academy.vercel.app** (projeto Vercel `camera-academy`, time chagas).
+A conta Vercel ainda não tem a integração com o GitHub, então o deploy foi feito por API: só
+`index.html` e um `vercel.json` vão para a Vercel, e `/css/*` e `/js/*` são reescritos para o
+jsDelivr apontando para um commit fixo deste repositório (tipos MIME corretos, cache imutável).
+Para publicar uma versão nova: troque o hash do commit nas duas regras de `rewrites` e faça novo
+deploy — ou instale a integração GitHub da Vercel e ligue o projeto a este repositório com
+diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.json` desta pasta).
 
 ## Dados e confiabilidade
 
