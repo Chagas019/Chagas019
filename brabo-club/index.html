@@ -516,6 +516,8 @@
   .chips button:hover:not(:disabled){border-color:rgba(255,255,255,.35)}
   .chips button[aria-pressed="true"]{background:var(--amber); border-color:var(--amber); color:#1a1208; font-weight:600}
   .chips button:disabled{opacity:.3; text-decoration:line-through; cursor:not-allowed}
+  .chips button.indisp:disabled{opacity:1; text-decoration:none; border-color:rgba(255,107,26,.4); background:rgba(255,107,26,.10); color:var(--orange2)}
+  .chips button.indisp small{display:block; font:600 8.5px var(--sans); letter-spacing:.12em; text-transform:uppercase; opacity:.85}
   .chips .date b{display:block; font-size:11px; font-weight:500; opacity:.7; text-transform:capitalize}
   .chips.barber-pick button{display:flex; align-items:center; gap:8px; padding:6px 12px 6px 6px}
   .chips.barber-pick .avatar{width:26px; height:26px; font-size:12px}
@@ -1328,10 +1330,12 @@
       if (!b || !st.data) { ph.appendChild(el('p', 'empty', 'Escolha o dia para ver os horários.')); renderSummary(); renderAgenda(); return; }
       var livres = 0;
       b.horas.forEach(function(h){
-        var off = !!taken[slotId(b.id, st.data, h)] || horaPassou(st.data, h);
+        var oc = !!taken[slotId(b.id, st.data, h)], off = oc || horaPassou(st.data, h);
         if (!off) livres++;
         if (off && st.hora === h) st.hora = null;
-        ph.appendChild(chip(h, st.hora === h, function(){ st.hora = h; msg('', ''); renderHours(); }, off));
+        var c = chip(h, st.hora === h, function(){ st.hora = h; msg('', ''); renderHours(); }, off);
+        if (oc) { c.classList.add('indisp'); c.appendChild(el('small', null, 'Indisponível')); c.title = 'Horário já agendado por outro cliente'; }
+        ph.appendChild(c);
       });
       if (!livres) ph.appendChild(el('p', 'empty', 'Sem horários livres nesse dia. Tente outro.'));
       renderSummary(); renderAgenda();
@@ -1407,7 +1411,7 @@
     function setMode(){
       $('confirm').textContent = online ? 'Confirmar agendamento' : 'Enviar pelo WhatsApp';
       $('mode-note').textContent = online
-        ? 'O horário fica reservado na hora e some da lista para os outros clientes.'
+        ? 'O horário fica reservado na hora e aparece como indisponível para os outros clientes.'
         : 'O pedido abre no WhatsApp com todos os dados preenchidos. É só enviar para a barbearia confirmar.';
       document.querySelector('[data-tab="meus"]').hidden = !online;
       document.querySelector('[data-tab="agenda"]').hidden = !(db && isAdmin);
@@ -1698,7 +1702,8 @@
         if (!j || !Array.isArray(j.servicos)) return false;
         apiMode = true; online = true;
         aplicarPrecos(j.servicos); setMode(); carregarOcupados();
-        setInterval(function(){ if (!document.hidden) carregarOcupados(); }, 60000);
+        setInterval(function(){ if (!document.hidden) carregarOcupados(); }, 15000);
+        document.addEventListener('visibilitychange', function(){ if (!document.hidden) carregarOcupados(); });
         return true;
       } catch (e) { return false; }
     })();
