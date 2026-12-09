@@ -4,6 +4,24 @@ import { DEVICES as BASE_DEVICES, MANUFACTURERS, SOURCES, brandById, searchText,
 import { MODULES, findLesson, lessonCount } from './data/school.js';
 import { TUTORIALS, TUTORIAL_PLATFORMS, CHALLENGES, ACHIEVEMENTS, GLOSSARY } from './data/content.js';
 import { TOOLS, mountTool } from './lab.js';
+import { EXTRA_1 } from './data/lessons-extra-1.js';
+import { EXTRA_2 } from './data/lessons-extra-2.js';
+import { LESSON_IMAGES } from './data/lesson-images.js';
+
+const LESSON_EXTRA = { ...EXTRA_1, ...EXTRA_2 };
+// Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
+const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
+function photo(img, { eager = false } = {}) {
+  const licence = img.licenseUrl ? `<a href="${esc(img.licenseUrl)}" target="_blank" rel="noopener">${esc(img.license)}</a>` : esc(img.license);
+  return `<figure class="photo"><a href="${esc(img.page)}" target="_blank" rel="noopener" aria-label="Ver a foto original no Wikimedia Commons"><img src="${esc(wmSize(img.src, 960))}" srcset="${esc(wmSize(img.src, 500))} 500w, ${esc(wmSize(img.src, 960))} 960w, ${esc(img.src)} 1280w" sizes="(max-width: 760px) 100vw, 720px" width="${img.w}" height="${img.h}" alt="${esc(img.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"></a>
+    <figcaption><span>${esc(img.caption)}</span><small>Foto: ${esc(img.author)} · ${licence} · <a href="${esc(img.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`;
+}
+function quizBlock(q) {
+  if (!q) return '';
+  return `<div class="card pad quiz" data-answer="${q.answer}"><h3>Teste rápido</h3><p class="q">${esc(q.q)}</p>
+    <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <p class="why" hidden></p></div>`;
+}
 
 // ------------------------------------------------------------ utilidades
 const $ = (s, r = document) => r.querySelector(s);
@@ -336,13 +354,28 @@ pages.aula = async ([mid, lid]) => {
   setMeta(l.title, l.body[0]);
   const idx = m.lessons.indexOf(l); const next = m.lessons[idx + 1];
   const locked = !l.free && !isPremium();
+  const x = LESSON_EXTRA[l.id]; const imgs = LESSON_IMAGES[l.id] || [];
   app().innerHTML = `<article class="wrap page narrow lesson"><a class="link" href="#/escola/${m.id}">← ${esc(m.title)}</a><p class="eyebrow">Módulo ${m.n} · Aula ${idx + 1} · ${l.minutes} min · ${l.level}</p><h1>${esc(l.title)}</h1>
+    ${x?.goal ? `<p class="goal"><b>Objetivo da aula:</b> ${esc(x.goal)}</p>` : ''}
+    ${imgs[0] ? photo(imgs[0], { eager: true }) : ''}
     ${locked ? `<p class="lead">${esc(l.body[0])}</p>${lockedBox('A aula completa')}` : `
     ${l.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    ${imgs.length > 1 ? `<div class="photos ${imgs.length === 2 ? 'pair' : ''}">${imgs.slice(1).map((i) => photo(i)).join('')}</div>` : ''}
+    ${x?.deep ? `<h2 class="h3">Aprofundando</h2>${x.deep.map((p) => `<p>${esc(p)}</p>`).join('')}` : ''}
+    ${x?.steps ? `<div class="card pad"><h3>Passo a passo no celular</h3><ol class="steps">${x.steps.map((p) => `<li>${esc(p)}</li>`).join('')}</ol></div>` : ''}
+    ${x?.mistakes ? `<div class="card pad warn"><h3>Erros comuns</h3><ul>${x.mistakes.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
     <div class="card pad"><h3>Pontos-chave</h3><ul>${l.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
     <div class="card pad exercise"><h3>Exercício prático</h3><p>${esc(l.exercise)}</p></div>
+    ${quizBlock(x?.quiz)}
     <div class="actions"><button class="btn" id="done">${st.lessons.includes(key) ? `${ico('check')} Concluída` : 'Marcar como concluída'}</button>${next ? `<a class="btn ghost" href="#/aula/${m.id}/${next.id}">Próxima: ${esc(next.title)} ${ico('arrow')}</a>` : ''}</div>`}
   </article>`;
+  document.querySelectorAll('.quiz .opt').forEach((b) => b.addEventListener('click', () => {
+    const box = b.closest('.quiz'); const right = Number(box.dataset.answer); const i = Number(b.dataset.i);
+    box.querySelectorAll('.opt').forEach((o) => { o.disabled = true; o.classList.toggle('right', Number(o.dataset.i) === right); });
+    if (i !== right) b.classList.add('wrong');
+    const why = box.querySelector('.why'); why.hidden = false;
+    why.textContent = (i === right ? 'Correto! ' : 'Ainda não. ') + (x?.quiz?.why || '');
+  }));
   $('#done')?.addEventListener('click', async () => {
     await store.mutate((s) => { s.lessons = s.lessons.includes(key) ? s.lessons.filter((x) => x !== key) : [...s.lessons, key]; });
     if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
@@ -628,6 +661,8 @@ pages.fontes = async () => {
     <p>A Camera Academy separa quatro tipos de conteúdo, sempre identificados na interface:</p>
     <ul><li><span class="badge">Especificação oficial</span> dados técnicos da documentação do fabricante.</li><li><span class="badge alt">Conteúdo editorial</span> tutoriais, análises e aulas escritas pela equipe.</li><li><span class="badge alt">Dica profissional</span> recomendações práticas.</li><li><span class="badge alt">Simulação didática</span> representações visuais que ilustram um conceito, sem reproduzir um sensor real.</li></ul>
     <h2 class="h3">Regras</h2><ul><li>Nenhum aparelho ou especificação é inventado. Campos não verificados aparecem como “Não confirmado”.</li><li>Variantes regionais são indicadas quando mudam chip ou processamento.</li><li>Imagens só com fonte, licença, texto alternativo e data de verificação; sem imagem, mostramos “Imagem indisponível”.</li><li>Tutoriais são escritos por app de câmera e versão do sistema, nunca para “Android em geral”.</li></ul>
+    <h2 class="h3">Fotos das aulas</h2><p class="muted small">Fotos reais do Wikimedia Commons, todas com licença livre (licenças verificadas em 09/12/2026). As legendas didáticas são da Camera Academy.</p>
+    <ul class="credits">${Object.entries(LESSON_IMAGES).flatMap(([lid, arr]) => arr.map((i) => `<li><a class="link" href="${esc(i.page)}" target="_blank" rel="noopener">${esc(i.title.replace(/\.[a-z]+$/i, ''))}</a> — ${esc(i.author)} · ${esc(i.license)} <span class="muted">(aula: ${esc(MODULES.flatMap((m) => m.lessons).find((l) => l.id === lid)?.title || lid)})</span></li>`)).join('')}</ul>
     <h2 class="h3">Fontes oficiais usadas</h2><ul>${Object.values(SOURCES).map((s) => `<li><a class="link" href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>`;
 };
 

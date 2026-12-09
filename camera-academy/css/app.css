@@ -265,3 +265,24 @@ details p { color: var(--gray); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 .reduce *, .reduce *::before, .reduce *::after { animation: none !important; transition: none !important; }
 @media print { .top, .foot, .tabbar, .btn, .link { display: none !important; } body { background: #fff; color: #000; } .cert { border-color: #000; background: #fff; } }
+
+/* Aulas: fotos reais, objetivo, passo a passo, erros comuns e quiz */
+.lesson .goal { background: rgba(22,119,255,.1); border: 1px solid rgba(22,119,255,.35); border-radius: 12px; padding: 12px 16px; font-size: 1rem; }
+.photo { margin: 22px 0; }
+.photo img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; background: #0c111b; border-radius: 14px; border: 1px solid var(--line); display: block; }
+.photo figcaption { display: grid; gap: 4px; padding: 8px 2px 0; font-size: .92rem; color: #c9d1dc; }
+.photo figcaption small { font-size: .74rem; color: var(--gray); }
+.photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.photos.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.photos.pair .photo { margin: 8px 0; }
+@media (max-width: 640px) { .photos.pair { grid-template-columns: 1fr; } }
+.lesson .steps { padding-left: 0; }
+.lesson .warn { border-color: rgba(255,170,60,.4); }
+.quiz .q { font-weight: 600; }
+.quiz .opts { display: grid; gap: 8px; margin: 10px 0; }
+.quiz .opt { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: inherit; font: inherit; cursor: pointer; }
+.quiz .opt:hover:not(:disabled) { border-color: var(--blue); }
+.quiz .opt.right { border-color: #2fbf71; background: rgba(47,191,113,.12); }
+.quiz .opt.wrong { border-color: #e5484d; background: rgba(229,72,77,.12); }
+.quiz .opt:disabled { cursor: default; }
+.credits { font-size: .86rem; display: grid; gap: 4px; }

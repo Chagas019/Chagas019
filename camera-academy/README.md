@@ -95,6 +95,14 @@ Para publicar uma versão nova: troque o hash do commit nas duas regras de `rewr
 deploy — ou instale a integração GitHub da Vercel e ligue o projeto a este repositório com
 diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.json` desta pasta).
 
+## Aulas e fotos
+
+Cada uma das 48 aulas tem objetivo, aprofundamento, passo a passo no celular, erros comuns, pontos-chave,
+exercício e um teste rápido (`js/data/lessons-extra-1.js` e `-2.js`). 43 aulas têm fotos reais do
+**Wikimedia Commons** (`js/data/lesson-images.js`), todas com licença livre (CC0, CC BY, CC BY-SA ou
+domínio público), com autor, licença e link exibidos na legenda e listados em *Fontes e metodologia*.
+Imagens geradas por IA foram excluídas. Para buscar novas candidatas: `node tools/commons-candidates.mjs`.
+
 ## Dados e confiabilidade
 
 - `js/data/devices.js` — fabricantes e aparelhos. Campo desconhecido = `null` → “Não confirmado”.

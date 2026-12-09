@@ -13,6 +13,8 @@ const browser = await chromium.launch();
 for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, height: 740, name: 'mobile' }]) {
   const page = await browser.newPage({ viewport: vp });
   const errors = [];
+  // Fotos do Wikimedia não são baixadas nos testes (evita tráfego externo); devolvemos 1 pixel.
+  await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(m.text()); });
   const go = async (h) => { await page.goto(BASE + h.replace(/^\//, '')); await page.waitForTimeout(250); };
@@ -58,6 +60,9 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   // premium bloqueado no free
   await go('#/aula/edicao/curvas');
   ok(await page.locator('.locked').count() === 1, 'aula premium bloqueada');
+  ok(await page.locator('.quiz, .steps').count() === 0, 'conteúdo premium não aparece bloqueado');
+  await go('#/fontes');
+  ok(await page.locator('.credits li').count() >= 40, 'créditos das fotos');
   await go('#/lab/dof');
   ok(await page.locator('.locked').count() === 1, 'ferramenta premium bloqueada');
 
@@ -78,7 +83,15 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   await page.fill('input[name=password]', 'senha-forte-123'); await page.click('#auth button'); await page.waitForTimeout(800);
   ok(page.url().includes('#/perfil'), 'cadastro leva ao perfil');
   ok((await page.locator('main').textContent()).includes('iPhone (1ª geração)'), 'favorito de visitante migrou para a conta');
-  await go('#/aula/fundamentos/iso'); await page.click('#done'); await page.waitForTimeout(200);
+  await go('#/aula/fundamentos/iso');
+  ok(await page.locator('.lesson .goal').count() === 1, 'aula tem objetivo');
+  ok(await page.locator('.lesson figure.photo').count() === 2, 'aula ISO tem 2 fotos reais');
+  ok(/Wikimedia Commons/.test(await page.locator('.photo figcaption').first().textContent()) && /CC BY/.test(await page.locator('.photo figcaption').first().textContent()), 'foto com autor e licença');
+  ok((await page.locator('.photo img').first().getAttribute('alt')).length > 10, 'foto com texto alternativo');
+  ok(await page.locator('.steps li').count() >= 3, 'passo a passo');
+  await page.locator('.quiz .opt').first().click();
+  ok(!(await page.locator('.quiz .why').isHidden()) && (await page.locator('.quiz .opt.right').count()) === 1, 'quiz mostra resposta');
+  await page.click('#done'); await page.waitForTimeout(200);
   await go('#/escola/fundamentos');
   ok((await page.locator('main').textContent()).includes('1/10'), 'progresso salvo');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);
