@@ -1048,5 +1048,139 @@ export const LESSON_IMAGES = {
    "alt": "Mosaico de fotos sobre a natureza tomando conta de um antigo depósito: plantas, tampa de bueiro com musgo e luminária",
    "caption": "Um projeto apresentado como série: várias fotos do mesmo lugar contam uma história melhor do que imagens soltas."
   }
+ ],
+ "lit-papel": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Par%C3%B3quia_Nossa_Senhora_do_Ros%C3%A1rio%2C_Serra_Negra_por_Rodrigo_Tetsuo_Argenton.jpg/1280px-Par%C3%B3quia_Nossa_Senhora_do_Ros%C3%A1rio%2C_Serra_Negra_por_Rodrigo_Tetsuo_Argenton.jpg",
+   "w": 1280,
+   "h": 1920,
+   "title": "Paróquia Nossa Senhora do Rosário, Serra Negra por Rodrigo Tetsuo Argenton.jpg",
+   "author": "Rodrigo Tetsuo Argenton",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Par%C3%B3quia_Nossa_Senhora_do_Ros%C3%A1rio,_Serra_Negra_por_Rodrigo_Tetsuo_Argenton.jpg",
+   "alt": "Interior da Paróquia Nossa Senhora do Rosário, em Serra Negra (SP), visto do corredor central, com os bancos, o altar e a pintura do teto",
+   "caption": "Interior de uma paróquia brasileira visto do fundo da nave: a posição mais discreta para quem fotografa, com o altar e o ambiente no quadro."
+  }
+ ],
+ "lit-missa": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/RaulTroncoso.jpg/1280px-RaulTroncoso.jpg",
+   "w": 1280,
+   "h": 855,
+   "title": "RaulTroncoso.jpg",
+   "author": "Ezarate",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:RaulTroncoso.jpg",
+   "alt": "Sacerdote idoso distribuindo a comunhão durante a missa, com fiéis de costas em primeiro plano",
+   "caption": "Rito da comunhão numa paróquia da Argentina. Quem comunga aparece de costas: o momento é contado pelo rosto do ministro, sem expor os fiéis."
+  }
+ ],
+ "lit-luz": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/2025-08-19_D500-0358_Achim-Lammerts_Germersheim-St-Jakobus-Interior.jpg/1280px-2025-08-19_D500-0358_Achim-Lammerts_Germersheim-St-Jakobus-Interior.jpg",
+   "w": 1280,
+   "h": 1920,
+   "title": "2025-08-19 D500-0358 Achim-Lammerts Germersheim-St-Jakobus-Interior.jpg",
+   "author": "Achim Lammerts (Syntaxys)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2025-08-19_D500-0358_Achim-Lammerts_Germersheim-St-Jakobus-Interior.jpg",
+   "alt": "Nave gótica de uma igreja vista em direção ao altar, com arcos altos, vitrais e pinturas na abside",
+   "caption": "Nave gótica com vitrais e abside pintada: luz forte no fundo e sombras nas laterais, exatamente o contraste que o HDR do celular precisa resolver."
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/D%C3%BClmen%2C_Kirchspiel%2C_Marienkapelle_Visbeck%2C_Lichteinfall_des_Fensters_--_2022_--_4149.jpg/1280px-D%C3%BClmen%2C_Kirchspiel%2C_Marienkapelle_Visbeck%2C_Lichteinfall_des_Fensters_--_2022_--_4149.jpg",
+   "w": 1280,
+   "h": 853,
+   "title": "Dülmen, Kirchspiel, Marienkapelle Visbeck, Lichteinfall des Fensters -- 2022 -- 4149.jpg",
+   "author": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Marienkapelle_Visbeck,_Lichteinfall_des_Fensters_--_2022_--_4149.jpg",
+   "alt": "Luz do sol atravessando uma janela de capela e desenhando um padrão de losangos no chão escuro",
+   "caption": "A luz de uma janela de capela desenhada no chão: um detalhe simples que conta o clima do lugar sem mostrar ninguém."
+  }
+ ],
+ "lit-cores": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Italy%2C_18th_century_-_Chasuble_-_1916.1441_-_Cleveland_Museum_of_Art.jpg/1280px-Italy%2C_18th_century_-_Chasuble_-_1916.1441_-_Cleveland_Museum_of_Art.jpg",
+   "w": 1280,
+   "h": 1970,
+   "title": "Italy, 18th century - Chasuble - 1916.1441 - Cleveland Museum of Art.jpg",
+   "author": "Cleveland Museum of Art",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Italy,_18th_century_-_Chasuble_-_1916.1441_-_Cleveland_Museum_of_Art.jpg",
+   "alt": "Casula italiana do século XVIII em seda clara, bordada com flores rosas, verdes e azuis",
+   "caption": "Casula do século XVIII fotografada sob luz neutra de museu: o tom creme do tecido e as cores do bordado aparecem como são. É esse o objetivo do balanço de branco."
+  }
+ ],
+ "lit-sacramentos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Roman_Catholic_Infant_Baptism_in_Pandi_Church_19.jpg/1280px-Roman_Catholic_Infant_Baptism_in_Pandi_Church_19.jpg",
+   "w": 1280,
+   "h": 960,
+   "title": "Roman Catholic Infant Baptism in Pandi Church 19.jpg",
+   "author": "FBenjr123",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Roman_Catholic_Infant_Baptism_in_Pandi_Church_19.jpg",
+   "alt": "Batizado: o padre derrama a água sobre a cabeça da criança, segurada pelos pais junto à pia batismal",
+   "caption": "O gesto central do Batismo: a água sobre a cabeça da criança, com os pais ao lado da pia. Dura poucos segundos; a posição precisa ser escolhida antes."
+  }
+ ],
+ "lit-procissoes": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Tapete_de_Corpus_Christi_2015_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o%2C_Coronel_Fabriciano_MG.JPG/1280px-Tapete_de_Corpus_Christi_2015_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o%2C_Coronel_Fabriciano_MG.JPG",
+   "w": 1280,
+   "h": 960,
+   "title": "Tapete de Corpus Christi 2015 da Paróquia São Sebastião preparado para a procissão, Coronel Fabriciano MG.JPG",
+   "author": "HVL",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tapete_de_Corpus_Christi_2015_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o,_Coronel_Fabriciano_MG.JPG",
+   "alt": "Tapete de Corpus Christi feito na rua, com desenhos coloridos e uma cruz, antes da passagem da procissão em Coronel Fabriciano (MG)",
+   "caption": "Tapete de Corpus Christi em Coronel Fabriciano (MG), fotografado antes da procissão: depois que o Santíssimo passa, ele é desfeito."
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tapete_de_Corpus_Christi_2016_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o%2C_Coronel_Fabriciano_MG.JPG/1280px-Tapete_de_Corpus_Christi_2016_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o%2C_Coronel_Fabriciano_MG.JPG",
+   "w": 1280,
+   "h": 960,
+   "title": "Tapete de Corpus Christi 2016 da Paróquia São Sebastião preparado para a procissão, Coronel Fabriciano MG.JPG",
+   "author": "HVL",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tapete_de_Corpus_Christi_2016_da_Par%C3%B3quia_S%C3%A3o_Sebasti%C3%A3o_preparado_para_a_prociss%C3%A3o,_Coronel_Fabriciano_MG.JPG",
+   "alt": "Outro trecho de tapete de Corpus Christi, com figuras brancas e faixas coloridas feitas de serragem na rua",
+   "caption": "Detalhe de outro tapete, de perto e na diagonal: a perspectiva da rua leva o olhar ao longo do trabalho da comunidade."
+  }
+ ],
+ "lit-arte": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Iglesia_de_San_Juan_Bautista%2C_%C3%81greda%2C_Soria%2C_Espa%C3%B1a%2C_2018-03-29%2C_DD_40-42_HDR.jpg/1280px-Iglesia_de_San_Juan_Bautista%2C_%C3%81greda%2C_Soria%2C_Espa%C3%B1a%2C_2018-03-29%2C_DD_40-42_HDR.jpg",
+   "w": 1280,
+   "h": 1920,
+   "title": "Iglesia de San Juan Bautista, Ágreda, Soria, España, 2018-03-29, DD 40-42 HDR.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Juan_Bautista,_%C3%81greda,_Soria,_Espa%C3%B1a,_2018-03-29,_DD_40-42_HDR.jpg",
+   "alt": "Imagem barroca da Virgem dentro de uma capela com retábulo dourado e cúpula pintada de azul",
+   "caption": "Imagem da Virgem dos Remédios numa capela barroca em Ágreda (Espanha): fotografada de frente e centralizada, com o retábulo inteiro e as linhas verticais retas."
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Side_altar_-_Iglesia_de_Santa_Ana_-_Seville.JPG/1280px-Side_altar_-_Iglesia_de_Santa_Ana_-_Seville.JPG",
+   "w": 1280,
+   "h": 1928,
+   "title": "Side altar - Iglesia de Santa Ana - Seville.JPG",
+   "author": "José Luiz",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Side_altar_-_Iglesia_de_Santa_Ana_-_Seville.JPG",
+   "alt": "Altar lateral barroco com imagens de santas vestidas de vermelho, castiçais e muito trabalho em prata e dourado",
+   "caption": "Altar lateral da Igreja de Santa Ana, em Sevilha: prata, dourado e velas acesas. Numa cena assim, mude o ângulo até os reflexos saírem dos rostos das imagens e baixe a exposição para o metal não estourar."
+  }
  ]
 };

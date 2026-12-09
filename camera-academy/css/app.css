@@ -648,3 +648,7 @@ body.zest .toast { color: #fff; font-family: var(--sans); }
 .feat.no { border-style: dashed; }
 .cel-pn { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
 @media (max-width: 640px) { .cfam th { width: auto; } .cfam tr { display: grid; grid-template-columns: 1fr auto; } .cfam td:last-child { grid-column: 1 / -1; padding-top: 0; } .cfam th, .cfam td { border-bottom: 0; } .cfam tr { border-bottom: 1px solid var(--line); } }
+.evo p { padding: 12px 16px; border-left: 3px solid var(--line); margin: 0 0 10px; }
+.evo p:first-child { border-color: var(--gray); }
+.evo p:last-child { border-color: var(--blue); }
+.next-lesson h3 { margin: 4px 0 6px; }

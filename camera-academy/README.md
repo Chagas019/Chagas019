@@ -14,7 +14,8 @@ e back-end preparado no Supabase (autenticação, banco com RLS e Edge Functions
 | Página de fabricante (linhas sem modelos mostram estado vazio) | `#/fabricante/:id` | pronta |
 | Página do aparelho (specs, câmeras, hardware × software, pontos fortes, limitações, dicas, fonte, variantes regionais) | `#/celular/:id` | pronta |
 | Tutoriais por app de câmera (Apple, Samsung One UI, Pixel) | `#/tutoriais`, `#/tutorial/:aparelho/:id` | 11 tutoriais × 3 plataformas |
-| Escola: 6 módulos, 48 aulas com texto, pontos-chave e exercício | `#/escola`, `#/aula/:m/:a` | pronta |
+| Seu celular: recursos do iPhone 7 ao 17 Pro Max e 11 famílias Android | `#/celulares`, `#/celulares/:id` | pronta |
+| Escola: 7 módulos, 81 aulas com texto, pontos-chave e exercício | `#/escola`, `#/aula/:m/:a` | pronta |
 | Certificados (Premium) | `#/certificado/:m` | pronto (imprimir/PDF) |
 | Camera Lab: 4 simuladores, 2 calculadoras reais (EV e profundidade de campo), paletas, composição, glossário, gerador de desafios | `#/lab` | pronto |
 | Comparador (2 aparelhos no Free, 3 no Premium), sem notas inventadas | `#/comparar` | pronto |
@@ -96,8 +97,8 @@ diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.js
 
 ## Aulas e fotos
 
-A Escola de fotografia com celular tem **73 aulas em 6 módulos**, todas escritas para quem fotografa com iPhone ou Android (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
-Edição 14, Profissional 12), em `js/data/school/m1-…m6-….js`. Cada aula segue o mesmo esquema
+A Escola de fotografia com celular tem **81 aulas em 7 módulos**, todas escritas para quem fotografa com iPhone ou Android (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
+Edição 14, Profissional 12, Católica e litúrgica 8), em `js/data/school/m1-…m7-….js`. Cada aula segue o mesmo esquema
 (documentado em `js/data/school/index.js`): objetivo, introdução, explicação técnica, conceitos,
 aplicações, fotos reais, diagrama, comparação, configuração no celular, técnicas profissionais,
 erros e correções, exercício passo a passo, desafio, quiz (≥5 questões com resposta comentada),

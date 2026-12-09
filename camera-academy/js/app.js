@@ -484,9 +484,10 @@ pages.aula = async ([mid, lid]) => {
   const quizHtml = `<form id="quiz" class="quiz-full">${l.quiz.map((qq, qi) => `<fieldset class="card pad qitem" data-answer="${qq.answer}"><legend class="q">${qi + 1}. ${esc(qq.q)}</legend>${qq.options.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}" required> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}
     <div class="quiz-actions"><button class="btn" type="submit">Corrigir respostas</button><span class="muted small">Para concluir a aula: ${Math.ceil(PASS_RATIO * l.quiz.length)} de ${l.quiz.length} acertos.</span></div><div id="quiz-result" aria-live="polite"></div></form>
     ${qs.tries.length ? `<p class="small muted">Suas tentativas: ${qs.tries.slice(-5).map((t) => `${t.score}/${t.total} (${new Date(t.at).toLocaleDateString('pt-BR')})`).join(' · ')}</p>` : ''}`;
+  const secs = SECTIONS.flatMap((x) => (x[0] === 'pro' && l.evolution ? [x, ['evolucao', 'Antes e agora']] : [x])).concat([['proxima', 'Próxima aula']]);
   const crit = [['Ler a aula e estudar os diagramas e fotos', true], [`Fazer o exercício: ${l.exercise.deliver}`, st.challenges.includes(exKey), exKey], [`Acertar pelo menos ${Math.ceil(PASS_RATIO * l.quiz.length)} de ${l.quiz.length} questões no quiz`, qs.passed || done]];
   app().innerHTML = `<div class="readbar" aria-hidden="true"><i></i></div><article class="wrap page narrow lesson">${head}
-    <details class="toc card pad"><summary>Nesta aula (${SECTIONS.length} seções)</summary><ol>${SECTIONS.map(([id, n]) => `<li><a href="#s-${id}" data-jump="s-${id}">${n}</a></li>`).join('')}</ol></details>
+    <details class="toc card pad"><summary>Nesta aula (${secs.length} seções)</summary><ol>${secs.map(([id, n]) => `<li><a href="#s-${id}" data-jump="s-${id}">${n}</a></li>`).join('')}</ol></details>
     ${sec('intro', 'Introdução', l.intro.map((p) => `<p>${esc(p)}</p>`).join(''))}
     ${sec('tecnica', 'Explicação técnica', l.technical.map((p) => `<p>${esc(p)}</p>`).join(''))}
     ${sec('conceitos', 'Conceitos fundamentais', `<dl class="concepts">${l.concepts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`)}
@@ -495,12 +496,14 @@ pages.aula = async ([mid, lid]) => {
     ${sec('aplicacoes', 'Exemplos de aplicação', `<ul class="checks">${l.applications.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`)}
     ${sec('celular', 'Configurações no smartphone', `<div class="phone-tips">${l.phone.map(([w, d]) => `<div class="card pad"><b>${esc(w)}</b><p>${esc(d)}</p></div>`).join('')}</div><p class="small muted">Nomes de menus mudam entre marcas e versões do sistema. Veja os <a class="link" href="#/tutoriais">tutoriais por aparelho</a>.</p>`)}
     ${sec('pro', 'Técnicas profissionais', `<ul class="checks">${l.pro.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`)}
+    ${l.evolution ? sec('evolucao', 'Antes e agora: como isso mudou', `<div class="evo">${l.evolution.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`) : ''}
     ${sec('erros', 'Erros frequentes e como corrigir', `<div class="errors">${l.mistakes.map(([e, fix]) => `<div class="card pad err"><p class="e">✗ ${esc(e)}</p><p class="fix">✓ ${esc(fix)}</p></div>`).join('')}</div>`)}
     ${sec('exercicio', 'Exercício passo a passo', `<div class="card pad exercise"><h3>${esc(l.exercise.title)}</h3><ol class="steps">${l.exercise.steps.map((p) => `<li>${esc(p)}</li>`).join('')}</ol><p class="small"><b>Entrega:</b> ${esc(l.exercise.deliver)}.</p><label class="row"><input type="checkbox" id="ex-done" ${st.challenges.includes(exKey) ? 'checked' : ''}> Fiz o exercício</label></div>`)}
     ${sec('desafio', 'Desafio fotográfico', `<div class="card pad challenge"><p>${esc(l.challenge)}</p><label class="row"><input type="checkbox" id="ch-done" ${st.challenges.includes(chKey) ? 'checked' : ''}> Cumpri o desafio</label><div id="uploads"></div></div>`)}
     ${sec('quiz', `Quiz — ${l.quiz.length} questões com respostas comentadas`, quizHtml)}
     ${sec('resumo', 'Resumo técnico', `<div class="card pad"><ul>${l.summary.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`)}
     ${sec('material', 'Material complementar', `<ul class="res">${l.resources.map(([n, u]) => `<li><a class="link" href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a></li>`).join('')}</ul>`)}
+    ${sec('proxima', 'Próxima aula', next ? `<a class="card pad next-lesson" href="#/aula/${m.id}/${next.id}"><small class="eyebrow">Aula ${idx + 2} · ${next.minutes} min · ${next.level}</small><h3>${esc(next.title)}</h3><p class="muted">${esc(next.goal)}</p></a>` : `<p>Esta é a última aula do módulo. <a class="link" href="#/certificado/${m.id}">Veja o certificado do módulo</a> ou <a class="link" href="#/escola">escolha o próximo módulo</a>.</p>`)}
     ${sec('criterios', 'Critérios de conclusão', `<ul class="criteria">${crit.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? ico('check', 'ok') : '○ '}${esc(t)}</li>`).join('')}</ul><p class="small muted">${done ? 'Aula concluída.' : 'A aula é marcada como concluída automaticamente quando você atinge a nota mínima no quiz.'}</p>`)}
     ${nav}</article>`;
 

@@ -93,7 +93,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   ok(/Wikimedia Commons/.test(await page.locator('.photo figcaption').first().textContent()) && /CC BY/.test(await page.locator('.photo figcaption').first().textContent()), 'foto com autor e licença');
   ok((await page.locator('.photo img').first().getAttribute('alt')).length > 10, 'foto com texto alternativo');
   ok(await page.locator('.steps li').count() >= 3, 'passo a passo');
-  ok(await page.locator('.lesson section.ls').count() === 15, 'aula tem as 15 seções do roteiro');
+  ok(await page.locator('.lesson section.ls').count() >= 16 && await page.locator('#s-proxima').count() === 1, 'aula tem as seções do roteiro, com próxima aula');
   ok(await page.locator('.diagram svg').count() === 1, 'diagrama original');
   ok(await page.locator('.qitem').count() >= 5, 'quiz com pelo menos 5 questões');
   // erra tudo: não conclui
@@ -119,6 +119,11 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   ok(await page.locator('.zacc').count() === 6, 'treino: missões em acordeão');
   await go('#/escola'); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.body.classList.contains('zest'))), 'sai do estilo da galeria');
+  await go('#/escola/liturgica'); await page.waitForTimeout(300);
+  ok((await page.locator('main').textContent()).includes('Fotografia católica e litúrgica'), 'módulo litúrgico listado');
+  await go('#/aula/liturgica/lit-missa'); await page.waitForTimeout(300);
+  ok(await page.locator('#s-evolucao').count() === 1 && await page.locator('#s-proxima .next-lesson').count() === 1, 'aula: seções antes e agora e próxima aula');
+  ok(await page.locator('.qitem').count() >= 5 && await page.locator('#s-diagrama svg').count() === 1, 'aula litúrgica: quiz e diagrama');
   await go('#/celulares'); await page.waitForTimeout(300);
   ok(await page.locator('.cmx tbody tr').count() === 25, 'celulares: tabela do iPhone com 25 linhas');
   ok(await page.locator('.fam').count() === 11, 'celulares: 11 famílias Android');

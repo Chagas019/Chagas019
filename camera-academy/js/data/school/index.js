@@ -7,6 +7,7 @@
 //   phone [[onde, o que fazer]] · pro [técnicas profissionais]
 //   mistakes [[erro, como corrigir]] · exercise {title, deliver, steps[]} · challenge
 //   quiz [q(...)] (mínimo 5) · summary [resumo técnico] · resources [[nome, link]]
+//   evolution [antes e agora] (opcional) · próxima aula (gerada a partir da ordem do módulo)
 //   critérios de conclusão: gerados a partir do quiz (PASS_RATIO) e do exercício.
 //
 // Para adicionar uma aula: acrescente um objeto no arquivo do módulo com um id novo.
@@ -17,6 +18,7 @@ import composicao from './m3-composicao.js';
 import iluminacao from './m4-iluminacao.js';
 import edicao from './m5-edicao.js';
 import avancada from './m6-profissional.js';
+import liturgica from './m7-liturgica.js';
 
 export const PASS_RATIO = 0.8; // acertar 4 de 5 (80%) para concluir a aula
 
@@ -30,7 +32,7 @@ function shuffleQuestion(qq) {
   return { ...qq, options: order.map((i) => qq.options[i]), answer: order.indexOf(qq.answer) };
 }
 
-export const MODULES = [fundamentos, mobile, composicao, iluminacao, edicao, avancada].map((m) => ({
+export const MODULES = [fundamentos, mobile, composicao, iluminacao, edicao, avancada, liturgica].map((m) => ({
   ...m,
   lessons: m.lessons.map((l) => ({
     ...l,

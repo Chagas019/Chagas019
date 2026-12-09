@@ -147,6 +147,24 @@ const D = {
     [['Redes sociais', '1080–2160 px', 'JPEG · sRGB · 80–90%'], ['Site / portfólio', '1600–2560 px', 'JPEG ou WebP · sRGB'], ['Impressão', '300 ppi no tamanho final', 'perfil indicado pela gráfica']].map(([a, b, cc], i) => r(30 + i * 200, 70, 180, 150, { s: C.blue }) + t(120 + i * 200, 105, a, { w: 700 }) + t(120 + i * 200, 145, b, { c: C.blue2, w: 600 }) + t(120 + i * 200, 175, cc, { c: C.mut, s: 11.5 })).join('') + t(W / 2, 260, '10×15 cm a 300 ppi ≈ 1181 × 1772 px', { c: C.mut })],
   'verticais': ['Verticais convergentes', 'Inclinar o celular para cima faz as paredes “caírem”. Mantenha-o paralelo à fachada ou corrija na edição.', () =>
     p('M80 270 L130 60 L250 60 L300 270 Z', { f: '#1c2740', s: C.bad }) + t(190, 290, 'celular inclinado', { c: C.bad, s: 12 }) + r(380, 60, 200, 210, { f: '#1c2740', s: C.ok, rx: 2 }) + t(480, 290, 'celular nivelado / corrigido', { c: C.ok, s: 12 }) + [0, 1, 2].map((i) => r(410 + i * 55, 90, 30, 40, { f: '#0b111c', rx: 2 }) + r(410 + i * 55, 170, 30, 40, { f: '#0b111c', rx: 2 })).join('')],
+  'missa-estrutura': ['A Missa em quatro partes', 'Verde: momentos com movimento, bons para fotografar e mudar de lugar. Vermelho: recolhimento — fique parado e, se fotografar, faça em silêncio e de onde está.', () =>
+    [['Ritos iniciais', ['entrada', 'saudação', 'Glória']], ['Liturgia da Palavra', ['leituras', 'Evangelho', 'homilia']], ['Liturgia Eucarística', ['oferendas', 'consagração', 'comunhão']], ['Ritos finais', ['bênção', 'saída', '']]].map(([h, it], i) => {
+      const x = 20 + i * 152; const mv = { entrada: 1, oferendas: 1, comunhão: 1, saída: 1 }; const st = { consagração: 1, leituras: 1, Evangelho: 1, homilia: 1 };
+      return r(x, 40, 140, 46, { s: C.blue }) + t(x + 70, 68, h, { s: 12.5, w: 600 }) + (i < 3 ? l(x + 142, 63, x + 150, 63, { m: 1 }) : '') +
+        it.filter(Boolean).map((w, j) => r(x + 10, 104 + j * 50, 120, 38, { s: mv[w] ? C.ok : st[w] ? C.bad : C.line, f: '#0f1626' }) + t(x + 70, 128 + j * 50, w, { s: 12 })).join('');
+    }).join('') + c(40, 275, 6, { f: C.ok, s: C.ok }) + t(52, 279, 'movimento', { a: 'start', s: 12, c: C.mut }) + c(170, 275, 6, { f: C.bad, s: C.bad }) + t(182, 279, 'recolhimento', { a: 'start', s: 12, c: C.mut })],
+  'cores-liturgicas': ['Cores litúrgicas', 'A cor das vestes indica o tempo ou a festa. Rosa e preto são de uso facultativo, onde for costume (IGMR 346).', () =>
+    [['#2f8f4e', 'Verde', 'Tempo Comum'], ['#6b3fa0', 'Roxo', 'Advento · Quaresma'], ['#f2efe6', 'Branco', 'Natal · Páscoa · festas'], ['#c0392b', 'Vermelho', 'Ramos · Paixão · Pentecostes · mártires'], ['#e58fb0', 'Rosa', 'Gaudete · Laetare'], ['#1b1b1b', 'Preto', 'Missas pelos falecidos']].map(([col, n, u], i) => {
+      const x = 20 + (i % 3) * 205, y = 40 + Math.floor(i / 3) * 125;
+      return r(x, y, 60, 90, { f: col, s: C.line, rx: 10 }) + t(x + 72, y + 34, n, { a: 'start', s: 15, w: 700 }) + u.split(' · ').map((w, k) => t(x + 72, y + 56 + k * 16, w, { a: 'start', s: 11.5, c: C.mut })).join('');
+    }).join('')],
+  'igreja-posicoes': ['Onde ficar na igreja', 'Planta simplificada. Fundo e corredores laterais são as posições mais seguras; o presbitério só com autorização.', () =>
+    r(170, 20, 300, 260, { f: '#0f1626' }) + r(220, 28, 200, 62, { f: '#1c2740', s: C.bad, d: '5 4' }) + t(320, 52, 'presbitério', { s: 12, w: 600 }) + t(320, 70, 'só com autorização', { s: 10.5, c: C.bad }) + r(296, 76, 48, 10, { f: C.warm, s: C.warm, rx: 2 }) +
+    [0, 1, 2, 3, 4].map((k) => r(200, 112 + k * 30, 100, 16, { rx: 3 }) + r(340, 112 + k * 30, 100, 16, { rx: 3 })).join('') + t(320, 275, 'corredor central', { s: 10.5, c: C.mut }) +
+    [[185, 150], [455, 150], [320, 250]].map(([x, y]) => c(x, y, 9, { f: C.ok, s: C.ok })).join('') +
+    t(100, 120, 'corredor lateral', { s: 12, c: C.ok }) + t(100, 138, 'entrada, oferendas', { s: 11, c: C.mut }) + l(130, 145, 176, 150, { c: C.ok, m: 1 }) +
+    t(545, 120, 'tele a partir', { s: 12, c: C.ok }) + t(545, 138, 'da nave', { s: 12, c: C.ok }) + l(510, 145, 464, 150, { c: C.ok, m: 1 }) +
+    t(545, 230, 'fundo da nave', { s: 12, c: C.ok }) + t(545, 248, 'plano geral', { s: 11, c: C.mut }) + l(500, 245, 334, 250, { c: C.ok, m: 1 })],
   'poses': ['Checklist de pose', 'Pequenos ajustes que deixam a pessoa mais natural diante da câmera.', () =>
     c(200, 70, 24, { f: '#1c2740' }) + l(200, 94, 200, 190, { c: C.fg, w: 5 }) + l(200, 120, 160, 170, { c: C.fg, w: 4 }) + l(200, 120, 240, 160, { c: C.fg, w: 4 }) + l(240, 160, 225, 185, { c: C.fg, w: 4 }) + l(200, 190, 175, 270, { c: C.fg, w: 5 }) + l(200, 190, 230, 270, { c: C.fg, w: 5 }) +
     ['queixo levemente à frente e para baixo', 'ombros virados, não de frente', 'mãos com função (bolso, objeto)', 'espaço entre braço e corpo', 'peso numa perna', 'ação em vez de pose estática'].map((s, i) => t(300, 70 + i * 34, '✓ ' + s, { a: 'start', s: 13 })).join('')],
