@@ -3,7 +3,8 @@
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const BASE = process.env.BASE || 'http://localhost:8765/';
+// ?modo-local: os testes não tocam o Supabase real.
+const BASE = process.env.BASE || 'http://localhost:8765/?modo-local';
 const SHOTS = process.env.SHOT_DIR || (await import('os')).tmpdir();
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log('FALHOU:', m); } };
@@ -14,7 +15,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(m.text()); });
-  const go = async (h) => { await page.goto(BASE + h); await page.waitForTimeout(250); };
+  const go = async (h) => { await page.goto(BASE + h.replace(/^\//, '')); await page.waitForTimeout(250); };
 
   const routes = ['#/', '#/biblioteca', '#/fabricante/apple', '#/fabricante/oppo', '#/celular/iphone-11', '#/celular/galaxy-s7', '#/tutoriais', '#/tutoriais/iphone-13-pro',
     '#/tutorial/iphone-13-pro/grade', '#/tutorial/galaxy-a54/raw', '#/tutoriais/moto-g-2013', '#/escola', '#/escola/fundamentos', '#/aula/fundamentos/iso', '#/aula/edicao/curvas',

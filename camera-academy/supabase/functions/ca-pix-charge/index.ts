@@ -22,10 +22,10 @@ Deno.serve(async (req) => {
   const { data: { user } } = await service.auth.getUser(jwt);
   if (!user) return json({ error: 'Entre na sua conta.' }, 401);
 
-  const { data: setting } = await service.from('app_settings').select('value').eq('key', 'premium').single();
+  const { data: setting } = await service.from('ca_app_settings').select('value').eq('key', 'premium').single();
   const cents = Number(setting?.value?.price_cents ?? 3500);
 
-  const { data: request, error } = await service.from('payment_requests')
+  const { data: request, error } = await service.from('ca_payment_requests')
     .insert({ user_id: user.id, method: 'pix_provider', amount_cents: cents, provider: 'mercadopago' })
     .select().single();
   if (error) return json({ error: error.message }, 400);
@@ -38,16 +38,16 @@ Deno.serve(async (req) => {
       description: 'Camera Academy — Plano Premium',
       payment_method_id: 'pix',
       external_reference: request.id,
-      notification_url: Deno.env.get('MP_WEBHOOK_URL') || `${url}/functions/v1/pix-webhook`,
+      notification_url: Deno.env.get('MP_WEBHOOK_URL') || `${url}/functions/v1/ca-pix-webhook`,
       payer: { email: user.email },
     }),
   });
   const pay = await resp.json();
   if (!resp.ok) {
-    await service.from('payment_requests').update({ status: 'rejected', reference: 'erro ao criar cobrança' }).eq('id', request.id);
+    await service.from('ca_payment_requests').update({ status: 'rejected', reference: 'erro ao criar cobrança' }).eq('id', request.id);
     return json({ error: 'O provedor recusou a criação da cobrança.' }, 502);
   }
-  await service.from('payment_requests').update({ provider_payment_id: String(pay.id) }).eq('id', request.id);
+  await service.from('ca_payment_requests').update({ provider_payment_id: String(pay.id) }).eq('id', request.id);
   const td = pay.point_of_interaction?.transaction_data ?? {};
   return json({ request_id: request.id, qr_code: td.qr_code ?? null, qr_code_base64: td.qr_code_base64 ?? null, ticket_url: td.ticket_url ?? null, amount_cents: cents });
 });

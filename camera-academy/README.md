@@ -3,7 +3,7 @@
 Plataforma de educação fotográfica e câmeras de smartphones — **Seu celular. Seu olhar. Sua evolução.**
 
 Front-end estático (HTML + CSS + JavaScript em módulos, sem build) com dados separados da apresentação,
-e back-end preparado no Supabase (autenticação, banco com RLS e Edge Functions de pagamento PIX).
+e back-end preparado no Supabase (autenticação, banco com RLS e Edge Functions de pagamento PIX (ca-pix-charge, ca-pix-webhook)).
 
 ## O que está pronto
 
@@ -25,26 +25,44 @@ e back-end preparado no Supabase (autenticação, banco com RLS e Edge Functions
 
 ## Modos de funcionamento
 
-- **Modo local** (padrão, sem configuração): contas e progresso ficam só no navegador (senha com PBKDF2).
-  Uma faixa avisa isso no topo. **Não registra nem confirma pagamentos e nunca libera o Premium.**
-  Recuperação de senha por e-mail e painel administrativo ficam indisponíveis (e dizem por quê).
-- **Modo Supabase**: preencha `SUPABASE_URL` e `SUPABASE_ANON_KEY` em `js/config.js`. Autenticação real,
-  dados por usuário com RLS, painel admin com permissão verificada no banco.
+- **Modo Supabase** (configurado): `js/config.js` aponta para o projeto Supabase **preset-lab**
+  (`txhdwxwqmvxiipwygzvg`, São Paulo). Autenticação real, dados por usuário com RLS, painel admin
+  com permissão verificada no banco.
+- **Modo local**: sem `SUPABASE_URL`, ou abrindo o site com `?modo-local` (usado pelos testes para não
+  criar contas reais). Contas e progresso ficam só no navegador; não registra nem confirma pagamentos
+  e nunca libera o Premium.
 
-### Ativar o Supabase
+### Supabase
 
-1. Crie um projeto no Supabase e rode `supabase/migrations/001_camera_academy.sql` no SQL Editor.
-2. Em *Authentication → URL Configuration*, adicione a URL do site como Site URL / Redirect URL.
-3. Copie a URL do projeto e a chave pública (anon/publishable) para `js/config.js`.
-4. Torne-se administrador: `update public.profiles set is_admin = true where email = 'voce@exemplo.com';`
+O plano gratuito permite 2 projetos ativos, então a Camera Academy divide o projeto **preset-lab**
+com outro app. Para não alterar nada dele:
+
+- todas as tabelas e funções têm prefixo `ca_` (`ca_profiles`, `ca_user_activity`,
+  `ca_payment_requests`, `ca_app_settings`, `ca_content_items`, `ca_is_admin()` …);
+- nenhum gatilho foi criado em `auth.users`: o perfil é criado no primeiro acesso por `ca_ensure_profile()`;
+- a migração está em `supabase/migrations/001_camera_academy.sql` (já aplicada).
+
+Por dividir o projeto, a **base de usuários (auth.users) é compartilhada** com o preset-lab: quem já
+tem conta lá entra na Camera Academy com o mesmo e-mail e senha, e os e-mails de confirmação e
+recuperação usam os modelos e o remetente configurados nesse projeto.
+
+Falta fazer no painel do Supabase (Authentication → URL Configuration), quando o site tiver endereço
+público: adicionar a URL da Camera Academy em **Redirect URLs**, para que os links de confirmação e
+de recuperação de senha voltem para ela.
+
+Tornar-se administrador (SQL Editor):
+`update public.ca_profiles set is_admin = true where email = 'voce@exemplo.com';`
+(a pessoa precisa ter entrado no site ao menos uma vez).
+
+Para mover para um projeto próprio no futuro: rode a migração no projeto novo e troque URL e chave em `js/config.js`.
 
 ## Pagamentos (Premium R$ 35,00 via PIX)
 
 Regra central: **o Premium só é liberado depois da confirmação do pagamento no servidor.**
 Clicar em “Assinar”, copiar a chave ou clicar em “Já fiz o PIX” não altera o plano.
-O usuário não tem permissão de banco para mudar `profiles.plan` (coluna sem `grant update`);
-só a função `activate_premium` muda o plano, e ela só é chamada pelo webhook (service role) ou por
-`admin_confirm_payment`, que verifica `is_admin()`.
+O usuário não tem permissão de banco para mudar `ca_profiles.plan` (coluna sem `grant update`);
+só a função `ca_activate_premium` muda o plano, e ela só é chamada pelo webhook (service role) ou por
+`ca_admin_confirm_payment`, que verifica `ca_is_admin()`.
 
 Dois caminhos, ambos na página de planos:
 
@@ -54,17 +72,17 @@ Dois caminhos, ambos na página de planos:
 2. **QR Code PIX com confirmação automática** (preparado para Mercado Pago):
    ```bash
    supabase secrets set MP_ACCESS_TOKEN=...            # token de produção do Mercado Pago
-   supabase functions deploy pix-charge
-   supabase functions deploy pix-webhook --no-verify-jwt
+   supabase functions deploy ca-pix-charge --project-ref txhdwxwqmvxiipwygzvg
+   supabase functions deploy ca-pix-webhook --no-verify-jwt --project-ref txhdwxwqmvxiipwygzvg
    ```
-   Configure a URL de notificação do Mercado Pago para `https://<projeto>.supabase.co/functions/v1/pix-webhook`.
+   Configure a URL de notificação do Mercado Pago para `https://txhdwxwqmvxiipwygzvg.supabase.co/functions/v1/ca-pix-webhook`.
    O webhook **não confia no corpo da notificação**: consulta o pagamento na API do provedor, confere
    status `approved`, valor e `external_reference`, e ativa o Premium uma única vez.
    Sem `MP_ACCESS_TOKEN`, a função responde “não configurado” e a página não mostra QR Code.
 
 Pendência de produto: a **duração** do acesso Premium não foi definida. Hoje `period_days` é `null`
 (acesso sem data de término). Para mensal, rode
-`update app_settings set value = jsonb_set(value,'{period_days}','30') where key='premium';`
+`update ca_app_settings set value = jsonb_set(value,'{period_days}','30') where key='premium';`
 e ajuste `PREMIUM_PERIOD_DAYS` em `js/config.js`.
 
 ## Dados e confiabilidade
@@ -74,7 +92,7 @@ e ajuste `PREMIUM_PERIOD_DAYS` em `js/config.js`.
   devem ser conferidos na fonte antes de publicação pública (a página diz isso).
 - **Imagens**: nenhuma foto de aparelho foi incluída (não há imagens licenciadas no repositório).
   Todas as galerias mostram “Imagem indisponível”. Imagens entram pelo painel com URL, fabricante/modelo,
-  tipo, fonte, licença, texto alternativo e data de verificação (`content_items` tipo `image`).
+  tipo, fonte, licença, texto alternativo e data de verificação (`ca_content_items` tipo `image`).
 - Tutoriais são escritos por app de câmera e versão (`TUTORIAL_PLATFORMS`); fabricantes sem tutorial
   verificado mostram estado vazio, sem instruções genéricas de “Android”.
 - Simulações do Camera Lab são marcadas como didáticas; EV e profundidade de campo usam fórmulas reais.

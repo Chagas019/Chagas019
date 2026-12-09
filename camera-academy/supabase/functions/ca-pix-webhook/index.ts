@@ -1,7 +1,7 @@
 // Edge Function: recebe notificações do Mercado Pago.
 // O corpo da notificação NÃO é confiável: buscamos o pagamento direto na API do
 // provedor com o token do servidor e só então ativamos o Premium.
-// Publicar com: supabase functions deploy pix-webhook --no-verify-jwt
+// Publicar com: supabase functions deploy ca-pix-webhook --no-verify-jwt
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 Deno.serve(async (req) => {
@@ -18,19 +18,19 @@ Deno.serve(async (req) => {
   const pay = await r.json();
 
   const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-  const { data: request } = await service.from('payment_requests').select('*')
+  const { data: request } = await service.from('ca_payment_requests').select('*')
     .eq('id', pay.external_reference).eq('provider_payment_id', String(pay.id)).maybeSingle();
   if (!request) return new Response('unknown payment', { status: 200 });
 
   const paidEnough = Math.round(Number(pay.transaction_amount) * 100) >= request.amount_cents;
   if (pay.status === 'approved' && paidEnough && request.status === 'pending') {
-    const { data: changed } = await service.from('payment_requests')
+    const { data: changed } = await service.from('ca_payment_requests')
       .update({ status: 'confirmed', reference: `mp:${pay.id}`, reviewed_at: new Date().toISOString() })
       .eq('id', request.id).eq('status', 'pending').select('id');
     // Só ativa uma vez, mesmo que o provedor reenvie a notificação.
-    if (changed?.length) await service.rpc('activate_premium', { p_user: request.user_id });
+    if (changed?.length) await service.rpc('ca_activate_premium', { p_user: request.user_id });
   } else if (['rejected', 'cancelled', 'expired'].includes(pay.status) && request.status === 'pending') {
-    await service.from('payment_requests').update({ status: pay.status === 'expired' ? 'expired' : 'rejected', reference: `mp:${pay.status}` }).eq('id', request.id);
+    await service.from('ca_payment_requests').update({ status: pay.status === 'expired' ? 'expired' : 'rejected', reference: `mp:${pay.status}` }).eq('id', request.id);
   }
   return new Response('ok', { status: 200 });
 });

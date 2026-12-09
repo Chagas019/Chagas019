@@ -3,8 +3,8 @@
 // Sem SUPABASE_URL, a plataforma roda em MODO LOCAL (dados só neste navegador,
 // sem confirmação de pagamento e sem Premium).
 export const CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://txhdwxwqmvxiipwygzvg.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_Vqy214dbsfF2QI9HVvM97w_v4REOsqb',
 
   // Plano Premium — valor autorizado pelo responsável do produto.
   PREMIUM_PRICE_CENTS: 3500,
