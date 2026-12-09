@@ -1,0 +1,675 @@
+import { CONFIG } from './config.js';
+import { store, onChange } from './store.js';
+import { DEVICES as BASE_DEVICES, MANUFACTURERS, SOURCES, brandById, searchText, osFamily, cameraHighlight } from './data/devices.js';
+import { MODULES, findLesson, lessonCount } from './data/school.js';
+import { TUTORIALS, TUTORIAL_PLATFORMS, CHALLENGES, ACHIEVEMENTS, GLOSSARY } from './data/content.js';
+import { TOOLS, mountTool } from './lab.js';
+
+// ------------------------------------------------------------ utilidades
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const NC = '<span class="nc">Não confirmado</span>';
+const app = () => $('#app');
+const icon = (n) => ({
+  search: '<path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.3-4.3"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/>',
+  flask: '<path d="M9 3h6M10 3v6L4 20h16L14 9V3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+}[n] || '');
+const ico = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${icon(n)}</svg>`;
+
+let CONTENT = []; // itens criados pelo painel administrativo
+let DEVICES = BASE_DEVICES;
+const deviceById = (id) => DEVICES.find((d) => d.id === id) || null;
+const user = () => store.user();
+const isPremium = () => user()?.plan === 'premium';
+
+function toast(msg, kind = '') {
+  const t = document.createElement('div'); t.className = `toast ${kind}`; t.role = 'status'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copiado!', 'ok'); }
+  catch { const i = document.createElement('textarea'); i.value = text; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); toast('Copiado!', 'ok'); }
+}
+function setMeta(title, desc) {
+  document.title = title ? `${title} · Camera Academy` : 'Camera Academy — Seu celular. Seu olhar. Sua evolução.';
+  if (desc) $('meta[name="description"]').setAttribute('content', desc);
+}
+
+// --------------------------------------------------------- dados mesclados
+function applyContent() {
+  const extra = CONTENT.filter((c) => c.type === 'device').map((c) => normalizeAdminDevice(c.data, c.slug)).filter(Boolean);
+  DEVICES = [...BASE_DEVICES.filter((d) => !extra.some((e) => e.id === d.id)), ...extra];
+}
+function normalizeAdminDevice(x, slug) {
+  if (!x?.name || !x?.brand) return null;
+  const num = (v) => (v === '' || v == null ? null : Number(v));
+  const c = (mp, ap) => (mp ? { mp: num(mp), aperture: ap || null } : null);
+  return {
+    id: slug, brand: x.brand, line: x.line || '', name: x.name, variant: x.variant || null, year: num(x.year), os: x.os || 'Não confirmado',
+    category: x.category || 'Não classificado', display: x.display || null, chip: x.chip || null,
+    cameras: { main: c(x.mainMp, x.mainAperture) || { mp: null, aperture: null }, ultrawide: c(x.uwMp, x.uwAperture), tele: x.teleMp ? [{ mp: num(x.teleMp), aperture: x.teleAperture || null, zoom: x.teleZoom || null }] : [], front: c(x.frontMp, x.frontAperture) },
+    video: (x.video || '').split(';').map((s) => s.trim()).filter(Boolean), photo: (x.photo || '').split(';').map((s) => s.trim()).filter(Boolean),
+    software: (x.software || '').split(';').map((s) => s.trim()).filter(Boolean), formats: [], strengths: [], limits: [],
+    sourceCustom: x.sourceUrl ? { label: x.sourceLabel || x.sourceUrl, url: x.sourceUrl } : null, adminAdded: true,
+  };
+}
+const imagesFor = (id) => CONTENT.filter((c) => c.type === 'image' && c.data?.deviceId === id).map((c) => c.data);
+
+// -------------------------------------------------------------- componentes
+function imageSlot(device, kind, label) {
+  const img = imagesFor(device.id).find((i) => i.kind === kind);
+  if (img && /^https:\/\//.test(img.url)) {
+    return `<figure class="shot"><img src="${esc(img.url)}" alt="${esc(img.alt || `${device.name} — ${label}`)}" loading="lazy" decoding="async">
+      <figcaption>${esc(label)} · Fonte: ${esc(img.source)} · Licença: ${esc(img.license)}${img.verifiedAt ? ` · Verificada em ${esc(img.verifiedAt)}` : ''}</figcaption></figure>`;
+  }
+  return `<figure class="shot none" role="img" aria-label="${esc(label)}: imagem indisponível">${ico('camera')}<b>Imagem indisponível</b><span>${esc(label)} — aguardando imagem oficial ou licenciada deste modelo.</span></figure>`;
+}
+function deviceCard(d) {
+  const b = brandById(d.brand);
+  const img = imagesFor(d.id).find((i) => i.kind === 'traseira' || i.kind === 'frontal');
+  return `<a class="card dcard" href="#/celular/${d.id}">
+    <div class="thumb">${img ? `<img src="${esc(img.url)}" alt="${esc(img.alt || d.name)}" loading="lazy">` : `${ico('phone')}<small>Imagem indisponível</small>`}</div>
+    <div class="body"><small class="eyebrow">${esc(b?.name)} · ${d.year ?? 's/ ano'}</small><h3>${esc(d.name)}</h3>
+    <p class="muted">${esc(d.category)} · ${esc(osFamily(d))}</p><p class="hl">${esc(cameraHighlight(d))}</p></div></a>`;
+}
+function lockedBox(what) {
+  return `<div class="locked">${ico('lock')}<div><b>${esc(what)} faz parte do Premium.</b><p class="muted">O plano Free continua com a biblioteca completa, ficha básica dos aparelhos, tutoriais introdutórios e ferramentas essenciais.</p><a class="btn" href="#/planos">Ver planos</a></div></div>`;
+}
+const section = (id, eyebrow, title, inner, extra = '') => `<section class="sec ${extra}" id="${id}"><div class="wrap"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2>${inner}</div></section>`;
+
+// ---------------------------------------------------------------- busca
+function searchBox(id, placeholder = 'Ex.: iPhone 11, Galaxy S10, Pixel…') {
+  return `<form class="search" data-search="${id}" role="search" autocomplete="off">
+    ${ico('search')}<input id="${id}" type="search" placeholder="${placeholder}" aria-label="Pesquisar celular" aria-autocomplete="list" aria-controls="${id}-list">
+    <button class="btn">Buscar</button><ul class="suggest" id="${id}-list" role="listbox" hidden></ul></form>`;
+}
+function wireSearch(root = document) {
+  root.querySelectorAll('[data-search]').forEach((form) => {
+    const input = form.querySelector('input'); const list = form.querySelector('.suggest'); let idx = -1; let items = [];
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      items = q ? DEVICES.filter((d) => searchText(d).includes(q)).slice(0, 6) : [];
+      idx = -1; list.hidden = !items.length;
+      list.innerHTML = items.map((d, i) => `<li role="option" id="${form.dataset.search}-o${i}"><a href="#/celular/${d.id}">${esc(d.name)} <small>${esc(brandById(d.brand)?.name)} · ${d.year ?? ''}</small></a></li>`).join('');
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', (e) => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); idx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; list.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === idx)); input.setAttribute('aria-activedescendant', `${form.dataset.search}-o${idx}`); }
+      if (e.key === 'Escape') list.hidden = true;
+    });
+    input.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (idx >= 0 && items[idx]) { location.hash = `#/celular/${items[idx].id}`; return; }
+      location.hash = `#/biblioteca?q=${encodeURIComponent(input.value.trim())}`;
+    });
+  });
+}
+
+// ================================================================ PÁGINAS
+const pages = {};
+
+pages.home = async () => {
+  setMeta('', 'Aprenda fotografia, descubra todos os recursos da câmera do seu celular e transforme seu olhar.');
+  const brands = MANUFACTURERS.map((m) => `<a class="chip" href="#/fabricante/${m.id}">${esc(m.name)} <small>${DEVICES.filter((d) => d.brand === m.id).length}</small></a>`).join('');
+  const featured = ['iphone-16-pro', 'galaxy-s24-ultra', 'pixel-8-pro', 'redmi-note-8', 'iphone-11', 'moto-g-2013'].map(deviceById).filter(Boolean);
+  const freeTools = TOOLS.filter((t) => t.free);
+  const popular = [['fundamentos', 'triangulo'], ['composicao', 'tercos'], ['mobile', 'iphone'], ['iluminacao', 'luz-natural'], ['edicao', 'ed-exposicao'], ['avancada', 'eventos']].map(([m, l]) => findLesson(m, l)).filter(Boolean);
+  app().innerHTML = `
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 200 200" class="aperture">${Array.from({ length: 8 }, (_, i) => `<path d="M100 100 L100 8 A92 92 0 0 1 165 35 Z" transform="rotate(${i * 45} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="34"/></svg><div class="grain"></div></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow">Camera Academy · Seu celular. Seu olhar. Sua evolução.</p>
+      <h1>Seu celular tem mais potencial do que você imagina.</h1>
+      <p class="lead">Aprenda fotografia, descubra todos os recursos da sua câmera e transforme seu olhar com a Camera Academy.</p>
+      <div class="cta"><a class="btn lg" href="${user() ? '#/escola' : '#/cadastro'}">Começar gratuitamente</a><a class="btn ghost lg" href="#busca">Encontrar meu celular</a></div>
+    </div>
+  </section>
+  <section class="sec search-sec" id="busca"><div class="wrap narrow"><h2>Qual celular você usa?</h2><p class="muted">Pesquise pelo nome, fabricante, linha ou ano.</p>${searchBox('home-q')}</div></section>
+  ${section('plataforma', 'A plataforma', 'Escola, enciclopédia e laboratório em um só lugar', `<div class="grid3">
+     <div class="card pad"><h3>${ico('phone')} Biblioteca de câmeras</h3><p class="muted">${DEVICES.length} aparelhos com ficha técnica, separação entre hardware e software e indicação de fonte oficial.</p></div>
+     <div class="card pad"><h3>${ico('book')} Escola de fotografia</h3><p class="muted">${MODULES.length} módulos e ${lessonCount()} aulas com exercícios práticos.</p></div>
+     <div class="card pad"><h3>${ico('flask')} Camera Lab</h3><p class="muted">${TOOLS.length} ferramentas: simuladores didáticos e calculadoras técnicas reais.</p></div></div>`)}
+  ${section('biblioteca', 'Mobile Camera Library', 'Biblioteca de celulares', `<div class="chips">${brands}</div><div class="grid3">${featured.map(deviceCard).join('')}</div><p><a class="link" href="#/biblioteca">Ver biblioteca completa ${ico('arrow')}</a></p>`)}
+  ${section('escola', 'Photography School', 'Escola de fotografia', `<div class="grid3">${MODULES.map((m) => `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><small>${m.lessons.length} aulas · ${m.lessons.filter((l) => l.free).length} gratuitas</small></a>`).join('')}</div>`)}
+  ${section('lab', 'Camera Lab', 'Experimente antes de fotografar', `<div class="card pad labprev" id="home-lab"></div><p><a class="link" href="#/lab">Abrir o Camera Lab ${ico('arrow')}</a></p>`)}
+  ${section('ferramentas', 'Gratuito', 'Ferramentas gratuitas', `<div class="grid3">${freeTools.map((t) => `<a class="card pad" href="#/lab/${t.id}"><h3>${esc(t.title)}</h3><p class="muted">${esc(t.desc)}</p></a>`).join('')}</div>`)}
+  ${section('cursos', 'Comece por aqui', 'Cursos populares', `<div class="grid3">${popular.map(({ m, l }) => `<a class="card pad" href="#/aula/${m.id}/${l.id}"><small class="eyebrow">Módulo ${m.n} · ${l.minutes} min · ${l.level}</small><h3>${esc(l.title)}</h3><p class="muted">${esc(l.body[0].slice(0, 120))}…</p>${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</a>`).join('')}</div>`)}
+  ${section('desafios', 'Creative Challenges', 'Desafios fotográficos', `<div class="grid4">${CHALLENGES.slice(0, 4).map((c) => `<a class="card pad" href="#/desafios"><small class="eyebrow">${c.level}</small><h3>${esc(c.title)}</h3><p class="muted">${esc(c.desc)}</p></a>`).join('')}</div>`)}
+  ${section('comparador', 'Comparador', 'Compare câmeras com dados lado a lado', `<p class="muted">Sem notas inventadas nem "vencedores": apenas especificações, com campos não confirmados sinalizados.</p><a class="btn" href="#/comparar?ids=iphone-15-pro-max,galaxy-s24-ultra">Comparar iPhone 15 Pro Max × Galaxy S24 Ultra</a>`)}
+  ${section('premium', 'Premium', 'Vá além com o Premium', `<div class="card pad premium-cta"><div><h3>${brl(CONFIG.PREMIUM_PRICE_CENTS)} · pagamento via PIX</h3><p class="muted">Todos os cursos, tutoriais avançados, ferramentas profissionais, comparação de 3 aparelhos e certificados.</p></div><a class="btn" href="#/planos">Ver planos</a></div>`)}
+  ${section('faq', 'Dúvidas', 'Perguntas frequentes', faq())}
+  `;
+  wireSearch(app());
+  mountTool('triangulo', $('#home-lab'), { glossary: GLOSSARY });
+};
+
+function faq() {
+  const qa = [
+    ['Preciso de um celular moderno?', 'Não. A escola foi escrita para funcionar de um celular antigo a um modelo atual. Quando um recurso depende do aparelho, isso é indicado.'],
+    ['De onde vêm as especificações?', 'Da documentação dos fabricantes. Cada ficha indica a fonte oficial e mostra "Não confirmado" quando um dado ainda não foi verificado.'],
+    ['As imagens dos aparelhos são reais?', 'Só exibimos imagens oficiais ou licenciadas, específicas do modelo, com fonte e licença. Quando não há imagem disponível, mostramos esse estado em vez de uma foto genérica.'],
+    ['Como funciona o pagamento do Premium?', `Via PIX, no valor de ${brl(CONFIG.PREMIUM_PRICE_CENTS)}. O Premium é liberado somente depois que o pagamento é confirmado no servidor — clicar em pagar ou copiar a chave não ativa nada.`],
+    ['O plano Free tem limite de tempo?', 'Não. Biblioteca, fichas básicas, tutoriais introdutórios, ferramentas essenciais e aulas selecionadas continuam gratuitas.'],
+  ];
+  return `<div class="faq">${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+}
+
+// ------------------------------------------------------------ biblioteca
+pages.biblioteca = async (_p, qs) => {
+  setMeta('Biblioteca de celulares', 'Enciclopédia de câmeras de smartphones por fabricante, linha e ano.');
+  const years = [...new Set(DEVICES.map((d) => d.year).filter(Boolean))].sort((a, b) => b - a);
+  const cats = [...new Set(DEVICES.map((d) => d.category))];
+  const lines = [...new Set(DEVICES.map((d) => d.line).filter(Boolean))].sort();
+  const decades = ['2007-2012', '2013-2017', '2018-2021', '2022-2026'];
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Mobile Camera Library</p><h1>Biblioteca de celulares</h1>
+    <p class="muted">${DEVICES.length} aparelhos cadastrados de ${new Set(DEVICES.map((d) => d.brand)).size} fabricantes. A biblioteca cresce pelo painel administrativo, sempre com fonte.</p>
+    ${searchBox('lib-q', 'Filtrar por nome, linha, ano…')}
+    <div class="filters">
+      <label>Fabricante<select id="f-brand"><option value="">Todos</option>${MANUFACTURERS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+      <label>Linha<select id="f-line"><option value="">Todas</option>${lines.map((l) => `<option>${esc(l)}</option>`).join('')}</select></label>
+      <label>Sistema<select id="f-os"><option value="">Todos</option><option>iOS</option><option>Android</option><option>Outro</option></select></label>
+      <label>Ano<select id="f-year"><option value="">Todos</option>${years.map((y) => `<option>${y}</option>`).join('')}</select></label>
+      <label>Geração<select id="f-gen"><option value="">Todas</option>${decades.map((d) => `<option>${d}</option>`).join('')}</select></label>
+      <label>Categoria<select id="f-cat"><option value="">Todas</option>${cats.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label>
+      <button class="btn ghost sm" id="f-clear" type="button">Limpar</button>
+    </div><p class="muted small" id="f-count" aria-live="polite"></p><div class="grid3" id="lib-grid"></div></div>`;
+  const q = $('#lib-q'); q.value = qs.get('q') || ''; $('#f-brand').value = qs.get('brand') || '';
+  const apply = () => {
+    const t = q.value.trim().toLowerCase(), b = $('#f-brand').value, l = $('#f-line').value, o = $('#f-os').value, y = $('#f-year').value, g = $('#f-gen').value, c = $('#f-cat').value;
+    const res = DEVICES.filter((d) => (!t || searchText(d).includes(t)) && (!b || d.brand === b) && (!l || d.line === l) && (!o || osFamily(d) === o) && (!y || String(d.year) === y) && (!c || d.category === c)
+      && (!g || (d.year >= +g.split('-')[0] && d.year <= +g.split('-')[1]))).sort((a, z) => (z.year || 0) - (a.year || 0));
+    $('#f-count').textContent = `${res.length} resultado(s)`;
+    $('#lib-grid').innerHTML = res.length ? res.map(deviceCard).join('') : `<div class="empty">Nenhum aparelho encontrado com esses filtros. ${b ? `Veja a página do fabricante <a class="link" href="#/fabricante/${b}">${esc(brandById(b)?.name)}</a>.` : ''}</div>`;
+  };
+  wireSearch(app());
+  q.addEventListener('input', apply);
+  app().querySelectorAll('.filters select').forEach((s) => s.addEventListener('change', apply));
+  $('#f-clear').addEventListener('click', () => { q.value = ''; app().querySelectorAll('.filters select').forEach((s) => { s.value = ''; }); apply(); });
+  apply();
+};
+
+pages.fabricante = async ([id]) => {
+  const m = brandById(id); if (!m) return notFound();
+  setMeta(m.name, `Câmeras dos celulares ${m.name}`);
+  const list = DEVICES.filter((d) => d.brand === id).sort((a, b) => (b.year || 0) - (a.year || 0));
+  app().innerHTML = `<div class="wrap page"><a class="link" href="#/biblioteca">← Biblioteca</a><p class="eyebrow">Fabricante</p><h1>${esc(m.name)}</h1>
+    <p class="muted">Sistema: ${esc(m.os)} · <a class="link" href="${m.site}" target="_blank" rel="noopener">Site oficial</a></p>
+    ${m.lines.map((line) => { const ds = list.filter((d) => d.line === line); return `<h2 class="h3">${esc(line)}</h2>${ds.length ? `<div class="grid3">${ds.map(deviceCard).join('')}</div>` : '<p class="empty">Nenhum modelo desta linha cadastrado ainda. Os modelos são adicionados com especificações verificadas pelo painel administrativo.</p>'}`; }).join('')}
+    ${list.filter((d) => !m.lines.includes(d.line)).length ? `<h2 class="h3">Outros</h2><div class="grid3">${list.filter((d) => !m.lines.includes(d.line)).map(deviceCard).join('')}</div>` : ''}</div>`;
+};
+
+function camRow(label, c, kind = 'Hardware') {
+  if (!c) return `<tr><th>${label}</th><td colspan="3" class="muted">Não possui</td></tr>`;
+  return `<tr><th>${label}</th><td>${c.mp != null ? `${c.mp} MP` : NC}</td><td>${c.aperture ? esc(c.aperture) : NC}</td><td>${[c.zoom ? `Zoom ${esc(c.zoom)}` : '', c.ois ? 'OIS' : '', c.af ? 'AF' : '', c.fov ? esc(c.fov) : '', c.notes ? esc(c.notes) : ''].filter(Boolean).join(' · ') || '—'}<span class="kind">${kind}</span></td></tr>`;
+}
+
+pages.celular = async ([id]) => {
+  const d = deviceById(id); if (!d) return notFound('Aparelho não encontrado na biblioteca.');
+  const b = brandById(d.brand); const src = d.sourceCustom || SOURCES[d.source];
+  setMeta(d.name, `Câmeras, recursos e tutoriais do ${d.name}.`);
+  const st = await store.getState();
+  if (st.history[0] !== id) store.mutate((s) => { s.history = [id, ...s.history.filter((x) => x !== id)].slice(0, 30); });
+  const fav = st.favorites.includes(id);
+  const tutCount = TUTORIALS.filter((t) => !t.compat || t.compat(d)).length;
+  const platform = TUTORIAL_PLATFORMS.find((p) => p.appliesTo(d));
+  const others = { 'Ultra-angular': d.cameras.ultrawide, ...Object.fromEntries((d.cameras.tele || []).map((t, i) => [`Teleobjetiva ${i + 1}`, t])) };
+  const extras = { Macro: d.cameras.macro, Profundidade: d.cameras.depth, Monocromática: d.cameras.mono };
+  app().innerHTML = `<div class="wrap page device">
+    <a class="link" href="#/fabricante/${d.brand}">← ${esc(b?.name)}</a>
+    <div class="dhead"><div><p class="eyebrow">${esc(b?.name)} · ${esc(d.line)} · ${d.year ?? 's/ ano'}</p><h1>${esc(d.name)}</h1>
+      <p class="muted">${d.variant ? `Modelo/variante: ${esc(d.variant)} · ` : ''}${esc(d.category)}</p></div>
+      <div class="actions"><button class="btn ghost" id="fav" aria-pressed="${fav}">${ico('heart')} ${fav ? 'Favorito' : 'Favoritar'}</button>
+      <a class="btn ghost" href="#/comparar?ids=${d.id}">Comparar</a>${user() ? `<button class="btn ghost" id="main">${user().mainDevice === d.id ? 'Meu celular ✓' : 'Este é meu celular'}</button>` : ''}</div></div>
+    ${d.regionalNote ? `<div class="note"><b>Variantes regionais:</b> ${esc(d.regionalNote)}</div>` : ''}
+    <div class="gallery">${imageSlot(d, 'frontal', 'Imagem frontal')}${imageSlot(d, 'traseira', 'Imagem traseira')}${imageSlot(d, 'modulo', 'Detalhe do módulo de câmeras')}</div>
+    <div class="cols"><div>
+      <h2 class="h3">Especificações <span class="badge">Especificação oficial</span></h2>
+      <table class="spec"><tbody>
+        <tr><th>Nome comercial</th><td colspan="3">${esc(d.name)}</td></tr>
+        <tr><th>Fabricante</th><td colspan="3">${esc(b?.name)}</td></tr>
+        <tr><th>Ano de lançamento</th><td colspan="3">${d.year ?? NC}</td></tr>
+        <tr><th>Sistema (lançamento)</th><td colspan="3">${esc(d.os)}</td></tr>
+        <tr><th>Tela</th><td colspan="3">${d.display ? esc(d.display) : NC}</td></tr>
+        <tr><th>Processador</th><td colspan="3">${d.chip ? esc(d.chip) : NC}</td></tr>
+      </tbody></table>
+      <h2 class="h3">Câmeras</h2>
+      <table class="spec cams"><thead><tr><th>Câmera</th><th>Resolução</th><th>Abertura</th><th>Detalhes</th></tr></thead><tbody>
+        ${camRow('Principal', d.cameras.main)}${Object.entries(others).map(([k, v]) => camRow(k, v)).join('')}${Object.entries(extras).filter(([, v]) => v).map(([k, v]) => camRow(k, v)).join('')}${camRow('Frontal', d.cameras.front)}
+      </tbody></table>
+      <div class="two"><div><h3>Recursos de fotografia <span class="kind">Hardware + software</span></h3><ul>${d.photo.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Não confirmado</li>'}</ul></div>
+      <div><h3>Recursos de vídeo</h3><ul>${d.video.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Sem gravação de vídeo no app nativo ou não confirmado</li>'}</ul></div>
+      <div><h3>Recursos de software <span class="kind">Software</span></h3><ul>${d.software.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Não confirmado</li>'}</ul></div>
+      <div><h3>Formatos de imagem</h3><ul>${(d.formats || []).map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Não confirmado</li>'}</ul></div></div>
+      <h2 class="h3">Análise <span class="badge alt">Conteúdo editorial</span></h2>
+      <div class="two"><div><h3>Pontos fortes</h3><ul>${d.strengths.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Em elaboração</li>'}</ul></div>
+      <div><h3>Limitações</h3><ul>${d.limits.map((x) => `<li>${esc(x)}</li>`).join('') || '<li class="muted">Em elaboração</li>'}</ul></div></div>
+      <h2 class="h3">Dicas de fotografia <span class="badge alt">Dica profissional</span></h2>
+      <ul>${tipsFor(d).map((t) => `<li>${t}</li>`).join('')}</ul>
+    </div><aside>
+      <div class="card pad"><h3>Aprenda a usar sua câmera</h3><p class="muted">${platform ? `${tutCount} tutoriais para o ${esc(platform.name)}.` : 'Os tutoriais passo a passo para este fabricante ainda estão em produção. Os menus variam por fabricante e versão do sistema, por isso não usamos instruções genéricas.'}</p>${platform ? `<a class="btn" href="#/tutoriais/${d.id}">Ver tutoriais</a>` : ''}</div>
+      <div class="card pad"><h3>Fonte</h3><p class="muted small">Especificações compiladas pela equipe editorial a partir da documentação do fabricante. Confira sempre na fonte oficial; campos não verificados aparecem como “Não confirmado”.</p>${src ? `<a class="link" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label)}</a>` : '<p class="nc">Fonte não informada</p>'}</div>
+    </aside></div></div>`;
+  $('#fav').addEventListener('click', async () => { await store.mutate((s) => { s.favorites = s.favorites.includes(id) ? s.favorites.filter((x) => x !== id) : [...s.favorites, id]; }); route(); });
+  $('#main')?.addEventListener('click', async () => { try { await store.updateProfile({ mainDevice: d.id }); toast('Celular principal salvo.', 'ok'); route(); } catch (e) { toast(e.message, 'err'); } });
+};
+
+function tipsFor(d) {
+  const t = [];
+  if (d.cameras.ultrawide) t.push('Na ultra-angular, mantenha linhas retas longe das bordas para reduzir a distorção.');
+  if (d.cameras.tele?.length) t.push(`Use a teleobjetiva (${d.cameras.tele.map((x) => esc(x.zoom)).join(', ')}) para retratos: o rosto fica mais proporcional.`);
+  if (!d.cameras.main.ois) t.push('Sem estabilização óptica confirmada: apoie o celular em pouca luz e prefira velocidades mais rápidas.');
+  if (!d.cameras.tele?.length) t.push('Sem teleobjetiva: aproxime-se do assunto em vez de usar zoom digital.');
+  if ((d.formats || []).join(' ').match(/raw|dng/i)) t.push('Seu aparelho registra RAW: use em cenas de alto contraste para recuperar detalhes na edição.');
+  if (d.year && d.year < 2015) t.push('Em aparelhos mais antigos, a luz natural abundante compensa a limitação do sensor: fotografe perto de janelas e ao ar livre.');
+  t.push('Limpe a lente antes de fotografar — é a melhoria de qualidade mais barata que existe.');
+  return t;
+}
+
+// -------------------------------------------------------------- tutoriais
+pages.tutoriais = async ([id]) => {
+  if (!id) {
+    setMeta('Aprenda a usar sua câmera');
+    const u = user();
+    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Tutoriais personalizados</p><h1>Aprenda a usar sua câmera</h1>
+      <p class="muted">Selecione seu smartphone para ver instruções específicas para o app de câmera dele. Disponível hoje para: ${TUTORIAL_PLATFORMS.map((p) => `${esc(p.name)} (${esc(p.versions)})`).join(', ')}.</p>
+      ${u?.mainDevice ? `<p><a class="btn" href="#/tutoriais/${u.mainDevice}">Tutoriais do meu celular (${esc(deviceById(u.mainDevice)?.name)})</a></p>` : ''}
+      <div class="grid3">${DEVICES.filter((d) => TUTORIAL_PLATFORMS.some((p) => p.appliesTo(d))).map((d) => `<a class="card pad" href="#/tutoriais/${d.id}"><small class="eyebrow">${esc(brandById(d.brand)?.name)}</small><h3>${esc(d.name)}</h3></a>`).join('')}</div>
+      <p class="muted small">Aparelhos de outros fabricantes aparecem aqui assim que tutoriais verificados para o app de câmera deles forem publicados.</p></div>`;
+    return;
+  }
+  const d = deviceById(id); if (!d) return notFound();
+  const p = TUTORIAL_PLATFORMS.find((x) => x.appliesTo(d));
+  setMeta(`Tutoriais — ${d.name}`);
+  if (!p) { app().innerHTML = `<div class="wrap page"><h1>Tutoriais — ${esc(d.name)}</h1><p class="empty">Ainda não há tutoriais verificados para o app de câmera deste aparelho (${esc(d.os)}). Os menus de Android variam por fabricante e versão, por isso não publicamos instruções genéricas.</p><a class="btn" href="#/celular/${d.id}">Voltar à ficha</a></div>`; return; }
+  app().innerHTML = `<div class="wrap page"><a class="link" href="#/celular/${d.id}">← ${esc(d.name)}</a><p class="eyebrow">Aprenda a usar sua câmera</p><h1>${esc(d.name)}</h1>
+    <p class="muted">App: ${esc(p.name)} · Instruções válidas para ${esc(p.versions)}. Seu aparelho foi lançado com ${esc(d.os)}; se ele não recebe essa versão, os menus podem ser diferentes.</p>
+    <div class="grid3">${TUTORIALS.map((t) => { const comp = !t.compat || t.compat(d); return `<a class="card pad ${comp ? '' : 'dim'}" href="#/tutorial/${d.id}/${t.id}"><small class="eyebrow">${t.level} · ${t.minutes} min</small><h3>${esc(t.title)}</h3><p class="muted">${esc(t.desc)}</p>${comp ? '' : '<span class="badge alt">Não compatível com este aparelho</span>'} ${t.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</a>`; }).join('')}</div></div>`;
+};
+
+pages.tutorial = async ([id, tid]) => {
+  const d = deviceById(id); const t = TUTORIALS.find((x) => x.id === tid); if (!d || !t) return notFound();
+  const p = TUTORIAL_PLATFORMS.find((x) => x.appliesTo(d)); if (!p) return notFound();
+  const comp = !t.compat || t.compat(d);
+  setMeta(`${t.title} — ${d.name}`);
+  const body = !t.free && !isPremium() ? lockedBox('Este tutorial') : `
+    <div class="shot none">${ico('camera')}<b>Captura real da interface indisponível</b><span>Publicamos apenas capturas reais do app ${esc(p.name)}. Esta ainda não foi cadastrada.</span></div>
+    <h2 class="h3">Passo a passo</h2><ol class="steps">${(t.byPlatform[p.id] || []).map((s) => `<li>${esc(s).replace(/"([^"]+)"/g, '<mark>$1</mark>')}</li>`).join('')}</ol>
+    <div class="two"><div class="card pad"><h3>Resultado esperado</h3><p>${esc(t.result)}</p></div><div class="card pad"><h3>Dica profissional <span class="badge alt">Editorial</span></h3><p>${esc(t.tip)}</p></div></div>
+    <p class="muted small">Compatibilidade: ${comp ? `${esc(d.name)} com ${esc(p.versions)}` : '<b>este recurso não está disponível neste aparelho segundo a ficha técnica.</b>'} · Referência: <a class="link" href="${p.ref.url}" target="_blank" rel="noopener">${esc(p.ref.label)}</a>. Os nomes dos menus podem mudar entre versões do sistema.</p>`;
+  app().innerHTML = `<div class="wrap page narrow"><a class="link" href="#/tutoriais/${d.id}">← Tutoriais do ${esc(d.name)}</a><p class="eyebrow">${t.level} · ${t.minutes} min · ${esc(p.name)}</p><h1>${esc(t.title)}</h1><p class="lead">${esc(t.desc)}</p>${body}</div>`;
+};
+
+// ------------------------------------------------------------------ escola
+pages.escola = async ([mid]) => {
+  const st = await store.getState();
+  if (!mid) {
+    setMeta('Escola de fotografia');
+    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Photography School</p><h1>Escola de fotografia</h1><p class="muted">${lessonCount()} aulas em ${MODULES.length} módulos. Aulas marcadas como grátis estão disponíveis no plano Free.</p>
+      <div class="grid3">${MODULES.map((m) => { const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length; return `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><small>${done}/${m.lessons.length} concluídas</small></a>`; }).join('')}</div></div>`;
+    return;
+  }
+  const m = MODULES.find((x) => x.id === mid); if (!m) return notFound();
+  setMeta(`Módulo ${m.n} — ${m.title}`);
+  const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length;
+  app().innerHTML = `<div class="wrap page"><a class="link" href="#/escola">← Escola</a><p class="eyebrow">Módulo ${m.n}</p><h1>${esc(m.title)}</h1><p class="muted">${esc(m.desc)}</p>
+    <div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><p class="small muted">${done}/${m.lessons.length} aulas concluídas ${done === m.lessons.length ? `· <a class="link" href="#/certificado/${m.id}">Certificado</a>` : ''}</p>
+    <ol class="lessons">${m.lessons.map((l) => `<li><a href="#/aula/${m.id}/${l.id}"><span>${st.lessons.includes(`${m.id}/${l.id}`) ? ico('check', 'ok') : ''}${esc(l.title)}</span><small>${l.minutes} min · ${l.level} ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</small></a></li>`).join('')}</ol></div>`;
+};
+
+pages.aula = async ([mid, lid]) => {
+  const f = findLesson(mid, lid); if (!f) return notFound();
+  const { m, l } = f; const key = `${m.id}/${l.id}`; const st = await store.getState();
+  setMeta(l.title, l.body[0]);
+  const idx = m.lessons.indexOf(l); const next = m.lessons[idx + 1];
+  const locked = !l.free && !isPremium();
+  app().innerHTML = `<article class="wrap page narrow lesson"><a class="link" href="#/escola/${m.id}">← ${esc(m.title)}</a><p class="eyebrow">Módulo ${m.n} · Aula ${idx + 1} · ${l.minutes} min · ${l.level}</p><h1>${esc(l.title)}</h1>
+    ${locked ? `<p class="lead">${esc(l.body[0])}</p>${lockedBox('A aula completa')}` : `
+    ${l.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    <div class="card pad"><h3>Pontos-chave</h3><ul>${l.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div class="card pad exercise"><h3>Exercício prático</h3><p>${esc(l.exercise)}</p></div>
+    <div class="actions"><button class="btn" id="done">${st.lessons.includes(key) ? `${ico('check')} Concluída` : 'Marcar como concluída'}</button>${next ? `<a class="btn ghost" href="#/aula/${m.id}/${next.id}">Próxima: ${esc(next.title)} ${ico('arrow')}</a>` : ''}</div>`}
+  </article>`;
+  $('#done')?.addEventListener('click', async () => {
+    await store.mutate((s) => { s.lessons = s.lessons.includes(key) ? s.lessons.filter((x) => x !== key) : [...s.lessons, key]; });
+    if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
+    route();
+  });
+};
+
+pages.certificado = async ([mid]) => {
+  const m = MODULES.find((x) => x.id === mid); if (!m) return notFound();
+  const st = await store.getState(); const u = user();
+  const complete = m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`));
+  setMeta(`Certificado — ${m.title}`);
+  let body;
+  if (!u) body = '<p class="empty">Entre na sua conta para emitir certificados.</p><a class="btn" href="#/entrar">Entrar</a>';
+  else if (!isPremium()) body = lockedBox('O certificado');
+  else if (!complete) body = '<p class="empty">Conclua todas as aulas do módulo para emitir o certificado.</p>';
+  else body = `<div class="cert"><p class="eyebrow">Camera Academy</p><h2>Certificado de conclusão</h2><p>Certificamos que <b>${esc(u.name)}</b> concluiu o módulo <b>${m.n} — ${esc(m.title)}</b>, com ${m.lessons.length} aulas e ${m.lessons.reduce((a, l) => a + l.minutes, 0)} minutos de conteúdo.</p><p class="muted">Emitido em ${new Date().toLocaleDateString('pt-BR')} · ${esc(u.email)}</p></div><button class="btn" onclick="print()">Imprimir / salvar PDF</button>`;
+  app().innerHTML = `<div class="wrap page narrow"><a class="link" href="#/escola/${m.id}">← ${esc(m.title)}</a><h1>Certificado</h1>${body}</div>`;
+};
+
+// --------------------------------------------------------------------- lab
+pages.lab = async ([tid]) => {
+  if (!tid) {
+    setMeta('Camera Lab');
+    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Camera Lab</p><h1>Ferramentas interativas</h1>
+      <p class="muted">Cada ferramenta indica se é <b>simulação didática</b> ou <b>cálculo técnico real</b>.</p>
+      <div class="grid3">${TOOLS.map((t) => `<a class="card pad" href="#/lab/${t.id}"><small class="eyebrow">${t.kind === 'sim' ? 'Simulação didática' : t.kind === 'calc' ? 'Cálculo técnico' : 'Ferramenta'}</small><h3>${esc(t.title)}</h3><p class="muted">${esc(t.desc)}</p>${t.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</a>`).join('')}</div></div>`;
+    return;
+  }
+  const t = TOOLS.find((x) => x.id === tid); if (!t) return notFound();
+  setMeta(t.title);
+  app().innerHTML = `<div class="wrap page"><a class="link" href="#/lab">← Camera Lab</a><h1>${esc(t.title)}</h1><p class="muted">${esc(t.desc)}</p><div class="card pad" id="tool"></div></div>`;
+  if (!t.free && !isPremium()) { $('#tool').innerHTML = lockedBox('Esta ferramenta profissional'); return; }
+  mountTool(t.id, $('#tool'), { glossary: GLOSSARY });
+};
+
+// -------------------------------------------------------------- comparador
+pages.comparar = async (_p, qs) => {
+  setMeta('Comparador de câmeras');
+  const max = isPremium() ? 3 : 2;
+  let ids = (qs.get('ids') || '').split(',').filter((id) => deviceById(id)).slice(0, max);
+  const opts = (sel) => `<option value="">— escolher —</option>${MANUFACTURERS.filter((m) => DEVICES.some((d) => d.brand === m.id)).map((m) => `<optgroup label="${esc(m.name)}">${DEVICES.filter((d) => d.brand === m.id).map((d) => `<option value="${d.id}" ${d.id === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</optgroup>`).join('')}`;
+  const ds = ids.map(deviceById);
+  const fmt = (c) => (c ? `${c.mp != null ? c.mp + ' MP' : 'MP ' + NC}${c.aperture ? ' · ' + esc(c.aperture) : ''}${c.zoom ? ' · ' + esc(c.zoom) : ''}` : '<span class="muted">Não possui</span>');
+  const rows = [
+    ['Imagem', (d) => { const i = imagesFor(d.id).find((x) => x.kind === 'traseira'); return i ? `<img class="cmpimg" src="${esc(i.url)}" alt="${esc(i.alt || d.name)}">` : '<span class="muted small">Imagem indisponível</span>'; }],
+    ['Ano', (d) => d.year ?? NC], ['Sensor principal', (d) => fmt(d.cameras.main)], ['Ultra-angular', (d) => fmt(d.cameras.ultrawide)],
+    ['Teleobjetiva', (d) => (d.cameras.tele?.length ? d.cameras.tele.map(fmt).join('<br>') : '<span class="muted">Não possui</span>')],
+    ['Câmera frontal', (d) => fmt(d.cameras.front)],
+    ['Estabilização óptica (principal)', (d) => (d.cameras.main.ois ? 'Sim' : NC)],
+    ['Zoom óptico', (d) => (d.cameras.tele?.length ? d.cameras.tele.map((t) => esc(t.zoom)).join(', ') : 'Não possui')],
+    ['Fotografia noturna', (d) => esc(d.photo.concat(d.software).filter((x) => /noite|night|nightography/i.test(x)).join('; ') || 'Sem modo noturno dedicado informado')],
+    ['Vídeo', (d) => esc(d.video.join('; ') || '—')], ['Recursos especiais', (d) => esc(d.software.join('; ') || '—')],
+  ];
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Smartphone Comparison</p><h1>Comparador de câmeras</h1>
+    <p class="muted">Compare até ${max} aparelhos ${isPremium() ? '' : '(3 aparelhos no Premium)'}. Não atribuímos notas nem vencedores: comparamos apenas especificações.</p>
+    <div class="cmpsel">${Array.from({ length: max }, (_, i) => `<label>Aparelho ${i + 1}<select data-i="${i}">${opts(ids[i])}</select></label>`).join('')}</div>
+    ${ds.length ? `<div class="tablewrap"><table class="spec cmp"><thead><tr><th></th>${ds.map((d) => `<th><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([k, f]) => `<tr><th>${k}</th>${ds.map((d) => `<td>${f(d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="muted small">Teleobjetivas com mesmo fator de zoom podem ter sensores muito diferentes; consulte as fichas completas.</p>` : '<p class="empty">Escolha pelo menos um aparelho para começar.</p>'}</div>`;
+  app().querySelectorAll('.cmpsel select').forEach((s) => s.addEventListener('change', () => {
+    const v = [...app().querySelectorAll('.cmpsel select')].map((x) => x.value).filter(Boolean);
+    location.hash = `#/comparar?ids=${[...new Set(v)].join(',')}`;
+  }));
+};
+
+// --------------------------------------------------------------- desafios
+pages.desafios = async () => {
+  setMeta('Desafios fotográficos');
+  const st = await store.getState();
+  const stats = { lessons: st.lessons.length, challenges: st.challenges.length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Creative Challenges</p><h1>Desafios fotográficos</h1>
+    <p class="muted">${st.challenges.length}/${CHALLENGES.length} concluídos. ${user() ? '' : 'Sem conta, o progresso fica salvo apenas neste navegador.'}</p>
+    <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${a.test(stats) ? ico('check') : ico('lock')} ${esc(a.title)}</span>`).join('')}</div>
+    <div class="grid2">${CHALLENGES.map((c) => { const done = st.challenges.includes(c.id); const locked = !c.free && !isPremium(); return `<div class="card pad chal">
+      <canvas class="ex" data-ex="${c.example}" width="320" height="180" aria-label="Exemplo visual ilustrativo: ${esc(c.title)}"></canvas>
+      <small class="eyebrow">${c.level} ${c.free ? '' : '· Premium'}</small><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+      ${locked ? `<p class="muted"><a class="link" href="#/planos">Disponível no Premium</a></p>` : `<p><b>Objetivo:</b> ${esc(c.goal)}</p><ol>${c.guide.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
+      <button class="btn ${done ? 'ghost' : ''}" data-ch="${c.id}">${done ? `${ico('check')} Concluído` : 'Marcar como concluído'}</button>`}</div>`; }).join('')}</div>
+    <p class="muted small">Os exemplos visuais são ilustrações esquemáticas geradas em código, não fotografias.</p></div>`;
+  app().querySelectorAll('canvas.ex').forEach(drawExample);
+  app().querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.ch; await store.mutate((s) => { s.challenges = s.challenges.includes(id) ? s.challenges.filter((x) => x !== id) : [...s.challenges, id]; }); route();
+  }));
+};
+
+function drawExample(c) {
+  const x = c.getContext('2d'); const w = c.width, h = c.height; const k = c.dataset.ex;
+  const bg = { contraluz: ['#f7b267', '#5b2a86'], noturna: ['#0b1028', '#1b2a5a'], minimal: ['#dfe6ee', '#c8d3df'], sombras: ['#e8d9c4', '#cdb89b'] }[k] || ['#2b6fd6', '#9ec2f0'];
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#111827';
+  if (k === 'tercos') { x.fillRect(0, h * 0.67, w, h); x.beginPath(); x.arc(w / 3, h * 0.67 - 14, 14, 0, 7); x.fill(); }
+  if (k === 'minimal') { x.beginPath(); x.arc(w * 0.72, h * 0.62, 6, 0, 7); x.fill(); }
+  if (k === 'contraluz') { x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(w * 0.5, h * 0.55, 26, 0, 7); x.fill(); x.fillStyle = '#120a1c'; x.fillRect(w * 0.47, h * 0.42, 18, 70); x.beginPath(); x.arc(w * 0.5, h * 0.38, 12, 0, 7); x.fill(); x.fillRect(0, h * 0.82, w, h); }
+  if (k === 'retrato') { x.fillStyle = '#f2d4b7'; x.beginPath(); x.arc(w * 0.55, h * 0.45, 30, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(w * 0.55, h * 0.45, 30, -Math.PI / 2, Math.PI / 2); x.fill(); x.fillStyle = '#fff'; x.fillRect(0, 0, 18, h); }
+  if (k === 'noturna') { for (let i = 0; i < 9; i++) { x.fillStyle = '#ffd27a'; x.fillRect(20 + i * 33, h * 0.5 + (i % 3) * 12, 14, 40); } x.fillStyle = '#ffd27a55'; x.fillRect(0, h * 0.86, w, 4); }
+  if (k === 'reflexos') { x.fillRect(w * 0.2, h * 0.2, 40, h * 0.3); x.fillStyle = '#11182766'; x.fillRect(w * 0.2, h * 0.5, 40, h * 0.3); x.fillStyle = '#ffffff44'; x.fillRect(0, h * 0.5, w, 1); }
+  if (k === 'sombras') { x.fillStyle = '#00000055'; for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(i * 50, 0); x.lineTo(i * 50 + 22, 0); x.lineTo(i * 50 + 80, h); x.lineTo(i * 50 + 58, h); x.fill(); } }
+  if (k === 'perspectiva') { x.fillStyle = '#1f2937'; x.beginPath(); x.moveTo(w * 0.1, h); x.lineTo(w * 0.45, 0); x.lineTo(w * 0.55, 0); x.lineTo(w * 0.9, h); x.fill(); }
+}
+
+// ------------------------------------------------------------------ planos
+pages.planos = async () => {
+  setMeta('Planos', `Plano Free e Premium da Camera Academy. Premium: ${brl(CONFIG.PREMIUM_PRICE_CENTS)} via PIX.`);
+  const u = user(); const prem = isPremium();
+  const payments = u ? await store.listPayments().catch(() => []) : [];
+  const statusLabel = { pending: 'Aguardando confirmação', confirmed: 'Confirmado', rejected: 'Não confirmado', expired: 'Expirado' };
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Planos</p><h1>Escolha como aprender</h1>
+    <p class="muted">O plano Free tem valor real e não expira. O Premium amplia a escola e as ferramentas.</p>
+    <div class="plans">
+      <div class="card pad plan"><h2>Free</h2><p class="price">R$ 0</p><ul>${['Cadastro gratuito', 'Biblioteca de smartphones completa', 'Informações básicas e compatibilidade de aparelhos', 'Tutoriais introdutórios', 'Cursos selecionados', 'Glossário', 'Ferramentas essenciais', 'Desafios básicos', 'Progresso de aprendizagem'].map((x) => `<li>${ico('check')} ${x}</li>`).join('')}</ul>${u ? '<span class="badge">Seu plano atual</span>' : '<a class="btn ghost" href="#/cadastro">Criar conta grátis</a>'}</div>
+      <div class="card pad plan pro"><h2>Premium</h2><p class="price">${brl(CONFIG.PREMIUM_PRICE_CENTS)}</p><p class="muted small">Pagamento via PIX${CONFIG.PREMIUM_PERIOD_DAYS ? ` · acesso por ${CONFIG.PREMIUM_PERIOD_DAYS} dias` : ''}</p>
+        <ul>${['Tudo do plano Free', 'Todos os cursos e aulas', 'Conteúdos avançados', 'Tutoriais avançados (RAW, modo Pro, noite, vídeo)', 'Ferramentas profissionais (calculadora de profundidade de campo)', 'Comparação avançada de 3 aparelhos', 'Cursos completos de edição', 'Trilhas especiais', 'Certificados de conclusão', 'Conteúdos exclusivos'].map((x) => `<li>${ico('check')} ${x}</li>`).join('')}</ul>
+        ${prem ? `<span class="badge got">Premium ativo${u.premiumUntil ? ` até ${new Date(u.premiumUntil).toLocaleDateString('pt-BR')}` : ''}</span>` : '<button class="btn lg" id="subscribe">Assinar Premium</button>'}</div>
+    </div>
+    <div id="checkout" ${prem ? 'hidden' : ''}></div>
+    ${payments.length ? `<div class="card pad"><h3>Seus pagamentos</h3><table class="spec"><thead><tr><th>Data</th><th>Forma</th><th>Valor</th><th>Situação</th></tr></thead><tbody>${payments.map((p) => `<tr><td>${new Date(p.created_at).toLocaleString('pt-BR')}</td><td>${p.method === 'pix_provider' ? 'PIX (QR Code)' : 'PIX (chave)'}</td><td>${brl(p.amount_cents)}</td><td><span class="badge ${p.status === 'confirmed' ? 'got' : 'alt'}">${statusLabel[p.status] || esc(p.status)}</span></td></tr>`).join('')}</tbody></table></div>` : ''}
+  </div>`;
+  $('#subscribe')?.addEventListener('click', () => {
+    if (!user()) { sessionStorage.setItem('ca.after', '#/planos'); toast('Entre ou crie sua conta para assinar.'); location.hash = '#/entrar'; return; }
+    renderCheckout(); $('#checkout').scrollIntoView({ behavior: 'smooth' });
+  });
+  if (sessionStorage.getItem('ca.openCheckout') && u && !prem) { sessionStorage.removeItem('ca.openCheckout'); renderCheckout(); }
+};
+
+function renderCheckout() {
+  const box = $('#checkout'); const local = store.mode === 'local';
+  box.innerHTML = `<div class="card pad checkout"><h2 class="h3">Pagamento via PIX — ${brl(CONFIG.PREMIUM_PRICE_CENTS)}</h2>
+    <p class="note"><b>Importante:</b> o Premium é liberado somente depois que o pagamento for confirmado. Copiar a chave ou clicar em pagar não ativa o plano.</p>
+    ${local ? '<p class="note warn"><b>Este ambiente ainda não está conectado ao servidor de pagamentos.</b> Não é possível registrar nem confirmar pagamentos aqui. Não faça um PIX até a confirmação estar disponível.</p>' : ''}
+    <div class="two">
+      <div class="pix"><h3>QR Code PIX</h3><div id="qr"><p class="muted small">O QR Code é gerado pelo provedor de pagamentos e confirmado automaticamente.</p><button class="btn ghost" id="gen-qr" ${local ? 'disabled' : ''}>Gerar QR Code</button></div></div>
+      <div class="pix"><h3>Chave PIX</h3><p class="muted small">Pague ${brl(CONFIG.PREMIUM_PRICE_CENTS)} para a chave abaixo no app do seu banco.</p>
+        <div class="key"><code id="pix-key">${esc(CONFIG.PIX_KEY)}</code><button class="btn sm" id="copy-key">${ico('copy')} Copiar chave</button></div>
+        <label class="small">Nome de quem pagou ou ID da transação (ajuda na conferência)<input class="input" id="pix-note" maxlength="120"></label>
+        <button class="btn" id="paid" ${local ? 'disabled' : ''}>Já fiz o PIX — enviar para confirmação</button>
+        <p class="muted small">Pagamentos pela chave são conferidos manualmente no extrato antes da liberação.</p></div>
+    </div><p id="pay-msg" role="status" aria-live="polite"></p></div>`;
+  $('#copy-key').addEventListener('click', () => copy(CONFIG.PIX_KEY));
+  $('#paid').addEventListener('click', async () => {
+    try { await store.createPaymentRequest({ note: $('#pix-note').value.trim() }); toast('Pedido enviado. Aguardando confirmação.', 'ok'); sessionStorage.setItem('ca.openCheckout', ''); route(); }
+    catch (e) { $('#pay-msg').textContent = e.message; }
+  });
+  $('#gen-qr').addEventListener('click', async () => {
+    const qr = $('#qr'); qr.innerHTML = '<p class="muted">Gerando cobrança…</p>';
+    try {
+      const r = await store.createPixCharge();
+      if (!r.configured) { qr.innerHTML = '<p class="note">QR Code automático indisponível: o provedor de pagamentos ainda não foi configurado. Use a chave PIX ao lado.</p>'; return; }
+      qr.innerHTML = `${r.qr_code_base64 ? `<img class="qrimg" src="data:image/png;base64,${esc(r.qr_code_base64)}" alt="QR Code PIX de ${brl(r.amount_cents)}">` : ''}
+        ${r.qr_code ? `<p class="small">PIX copia e cola:</p><div class="key"><code class="wrapcode">${esc(r.qr_code)}</code><button class="btn sm" id="copy-qr">${ico('copy')} Copiar</button></div>` : ''}
+        <p class="muted small" id="qr-status">Aguardando confirmação do provedor…</p>`;
+      $('#copy-qr')?.addEventListener('click', () => copy(r.qr_code));
+      let n = 0; const poll = setInterval(async () => {
+        n++; await store.refreshUser?.();
+        if (isPremium()) { clearInterval(poll); toast('Pagamento confirmado! Premium ativo.', 'ok'); route(); }
+        if (n > 120 || !document.body.contains(qr)) clearInterval(poll);
+      }, 5000);
+    } catch (e) { qr.innerHTML = `<p class="note warn">${esc(e.message)}</p>`; }
+  });
+}
+
+// ----------------------------------------------------------- autenticação
+function authPage(kind) {
+  const t = { entrar: 'Entrar', cadastro: 'Criar conta', recuperar: 'Recuperar senha' }[kind];
+  setMeta(t);
+  const local = store.mode === 'local';
+  app().innerHTML = `<div class="wrap page auth"><div class="card pad"><h1>${t}</h1>
+    ${local ? '<p class="note">Modo local: sua conta e seu progresso ficam salvos apenas neste navegador. Para contas reais com recuperação por e-mail, o servidor (Supabase) precisa estar configurado.</p>' : ''}
+    <form id="auth" novalidate>
+      ${kind === 'cadastro' ? '<label>Nome<input class="input" name="name" autocomplete="name" required></label>' : ''}
+      <label>E-mail<input class="input" name="email" type="email" autocomplete="email" required></label>
+      ${kind !== 'recuperar' ? `<label>Senha<input class="input" name="password" type="password" minlength="8" autocomplete="${kind === 'cadastro' ? 'new-password' : 'current-password'}" required></label>` : ''}
+      <button class="btn lg">${t}</button><p id="auth-msg" role="alert" class="msg"></p></form>
+    <p class="small">${kind === 'entrar' ? '<a class="link" href="#/cadastro">Criar conta</a> · <a class="link" href="#/recuperar">Esqueci minha senha</a>' : '<a class="link" href="#/entrar">Já tenho conta</a>'}</p></div></div>`;
+  $('#auth').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = new FormData(e.target); const msg = $('#auth-msg'); msg.textContent = '';
+    const email = String(f.get('email') || '').trim(); const password = String(f.get('password') || '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Informe um e-mail válido.'; return; }
+    try {
+      if (kind === 'cadastro') {
+        if (password.length < 8) { msg.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+        const r = await store.signUp(email, password, String(f.get('name') || ''));
+        if (r.needsConfirmation) { msg.className = 'msg ok'; msg.textContent = 'Conta criada. Confirme pelo link enviado ao seu e-mail.'; return; }
+      } else if (kind === 'entrar') await store.signIn(email, password);
+      else { await store.resetPassword(email); msg.className = 'msg ok'; msg.textContent = 'Se houver uma conta com este e-mail, enviamos um link de recuperação.'; return; }
+      const after = sessionStorage.getItem('ca.after'); sessionStorage.removeItem('ca.after');
+      if (after === '#/planos') sessionStorage.setItem('ca.openCheckout', '1');
+      location.hash = after || '#/perfil';
+    } catch (err) { msg.textContent = err.message; }
+  });
+}
+pages.entrar = () => authPage('entrar');
+pages.cadastro = () => authPage('cadastro');
+pages.recuperar = () => authPage('recuperar');
+
+pages.perfil = async () => {
+  const u = user(); if (!u) { sessionStorage.setItem('ca.after', '#/perfil'); location.hash = '#/entrar'; return; }
+  setMeta('Meu perfil');
+  const st = await store.getState();
+  const recovering = /type=recovery/.test(location.href);
+  const stats = { lessons: st.lessons.length, challenges: st.challenges.length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Perfil</p><h1>Olá, ${esc(u.name)}</h1>
+    <p class="muted">${esc(u.email)} · Plano <b>${u.plan === 'premium' ? 'Premium' : 'Free'}</b> ${store.mode === 'local' ? '· conta local neste navegador' : ''} ${u.isAdmin ? '· <a class="link" href="#/admin">Painel administrativo</a>' : ''}</p>
+    <div class="grid2">
+      <form class="card pad" id="prof"><h3>Dados e preferências</h3>
+        <label>Nome<input class="input" name="name" value="${esc(u.name)}"></label>
+        <label>Smartphone principal<select class="input" name="mainDevice"><option value="">— nenhum —</option>${DEVICES.map((d) => `<option value="${d.id}" ${u.mainDevice === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>
+        <label>Nível de experiência<select class="input" name="level">${['Iniciante', 'Intermediário', 'Avançado'].map((l) => `<option ${u.prefs?.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="row"><input type="checkbox" name="reduceMotion" ${u.prefs?.reduceMotion ? 'checked' : ''}> Reduzir animações</label>
+        <button class="btn">Salvar</button></form>
+      <div class="card pad"><h3>Progresso</h3><p>${st.lessons.length}/${lessonCount()} aulas · ${st.challenges.length}/${CHALLENGES.length} desafios</p><div class="bar"><i style="width:${(st.lessons.length / lessonCount()) * 100}%"></i></div>
+        <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${esc(a.title)}</span>`).join('')}</div>
+        <h3>Certificados</h3>${stats.modulesDone.length ? stats.modulesDone.map((id) => `<a class="link" href="#/certificado/${id}">${esc(MODULES.find((m) => m.id === id).title)}</a>`).join('<br>') : '<p class="muted small">Conclua um módulo inteiro para emitir certificado (Premium).</p>'}</div>
+      ${recovering && store.updatePassword ? '<form class="card pad" id="newpass"><h3>Definir nova senha</h3><input class="input" type="password" name="p" minlength="8" autocomplete="new-password"><button class="btn">Salvar senha</button></form>' : ''}
+      <div class="card pad"><h3>Favoritos</h3>${st.favorites.length ? `<ul>${st.favorites.map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Nenhum favorito ainda.</p>'}</div>
+      <div class="card pad"><h3>Histórico</h3>${st.history.length ? `<ul>${st.history.slice(0, 10).map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Os aparelhos que você visitar aparecem aqui.</p>'}</div>
+    </div><button class="btn ghost" id="logout">Sair</button></div>`;
+  $('#prof').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = new FormData(e.target);
+    try { await store.updateProfile({ name: String(f.get('name')).trim() || u.name, mainDevice: f.get('mainDevice') || null, prefs: { level: f.get('level'), reduceMotion: !!f.get('reduceMotion') } }); toast('Perfil salvo.', 'ok'); applyPrefs(); }
+    catch (err) { toast(err.message, 'err'); }
+  });
+  $('#newpass')?.addEventListener('submit', async (e) => { e.preventDefault(); try { await store.updatePassword(new FormData(e.target).get('p')); toast('Senha alterada.', 'ok'); } catch (err) { toast(err.message, 'err'); } });
+  $('#logout').addEventListener('click', async () => { await store.signOut(); location.hash = '#/'; });
+};
+
+// ---------------------------------------------------------------- admin
+pages.admin = async () => {
+  setMeta('Painel administrativo');
+  const u = user();
+  if (!store.admin) {
+    app().innerHTML = `<div class="wrap page narrow"><h1>Painel administrativo</h1><p class="empty">O painel exige o servidor (Supabase) configurado: as permissões de administrador são verificadas no banco de dados (função <code>is_admin()</code> e políticas RLS). No modo local não existe forma segura de conceder esse acesso.</p><p class="muted">Veja <code>camera-academy/README.md</code> para ativar.</p></div>`;
+    return;
+  }
+  if (!u) { sessionStorage.setItem('ca.after', '#/admin'); location.hash = '#/entrar'; return; }
+  if (!u.isAdmin) { app().innerHTML = '<div class="wrap page narrow"><h1>Acesso negado</h1><p class="empty">Sua conta não tem permissão de administrador.</p></div>'; return; }
+  const [pays, users] = await Promise.all([store.admin.pendingPayments(), store.admin.users()]);
+  const field = (n, l, type = 'text', extra = '') => `<label>${l}<input class="input" name="${n}" type="${type}" ${extra}></label>`;
+  app().innerHTML = `<div class="wrap page"><p class="eyebrow">Admin</p><h1>Painel administrativo</h1>
+    <nav class="tabs" role="tablist">${['Pagamentos', 'Smartphones', 'Imagens', 'Conteúdos', 'Usuários'].map((t, i) => `<button role="tab" class="tab ${i ? '' : 'on'}" data-t="${i}">${t}</button>`).join('')}</nav>
+    <section data-p="0"><h2 class="h3">Pedidos de pagamento</h2><p class="muted small">Pedidos “PIX (chave)” devem ser conferidos no extrato bancário antes de confirmar. Informe o ID/E2E da transação.</p>
+      <div class="tablewrap"><table class="spec"><thead><tr><th>Data</th><th>Usuário</th><th>Forma</th><th>Valor</th><th>Observação</th><th>Situação</th><th></th></tr></thead><tbody>
+      ${pays.map((p) => `<tr><td>${new Date(p.created_at).toLocaleString('pt-BR')}</td><td>${esc(p.profiles?.name)}<br><small>${esc(p.profiles?.email)}</small></td><td>${p.method === 'pix_provider' ? 'QR (provedor)' : 'Chave'}</td><td>${brl(p.amount_cents)}</td><td>${esc(p.payer_note || '—')}</td><td>${esc(p.status)}${p.reference ? `<br><small>${esc(p.reference)}</small>` : ''}</td>
+      <td>${p.status === 'pending' && p.method === 'pix_manual' ? `<button class="btn sm" data-ok="${p.id}">Confirmar</button> <button class="btn sm ghost" data-no="${p.id}">Recusar</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nenhum pedido.</td></tr>'}</tbody></table></div></section>
+    <section data-p="1" hidden><h2 class="h3">Cadastrar / editar smartphone</h2><p class="muted small">Preencha apenas dados verificados. Campos vazios aparecem como “Não confirmado”. Listas separadas por “;”.</p>
+      <form class="card pad adminform" data-type="device">
+        ${field('slug', 'Identificador (ex.: galaxy-s25)', 'text', 'required pattern="[a-z0-9-]+"')}${field('name', 'Nome comercial', 'text', 'required')}
+        <label>Fabricante<select class="input" name="brand">${MANUFACTURERS.map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+        ${field('line', 'Linha')}${field('variant', 'Modelo/variante')}${field('year', 'Ano', 'number')}${field('os', 'Sistema de lançamento')}${field('category', 'Categoria')}${field('display', 'Tela')}${field('chip', 'Processador')}
+        ${field('mainMp', 'Principal (MP)', 'number', 'step="0.1"')}${field('mainAperture', 'Principal abertura')}${field('uwMp', 'Ultra-angular (MP)', 'number', 'step="0.1"')}${field('uwAperture', 'Ultra-angular abertura')}
+        ${field('teleMp', 'Tele (MP)', 'number', 'step="0.1"')}${field('teleAperture', 'Tele abertura')}${field('teleZoom', 'Tele zoom (ex.: 3×)')}${field('frontMp', 'Frontal (MP)', 'number', 'step="0.1"')}${field('frontAperture', 'Frontal abertura')}
+        ${field('photo', 'Recursos de foto')}${field('video', 'Recursos de vídeo')}${field('software', 'Recursos de software')}${field('sourceLabel', 'Fonte (nome)', 'text', 'required')}${field('sourceUrl', 'Fonte (URL oficial)', 'url', 'required')}
+        <button class="btn">Salvar smartphone</button></form>${contentList('device')}</section>
+    <section data-p="2" hidden><h2 class="h3">Adicionar fotografia</h2><p class="muted small">Somente imagens oficiais ou com licença de uso, específicas do modelo.</p>
+      <form class="card pad adminform" data-type="image">
+        ${field('slug', 'Identificador', 'text', 'required pattern="[a-z0-9-]+"')}
+        <label>Aparelho<select class="input" name="deviceId">${DEVICES.map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
+        <label>Tipo<select class="input" name="kind"><option value="frontal">Frontal</option><option value="traseira">Traseira</option><option value="modulo">Módulo de câmeras</option><option value="interface">Captura de interface</option><option value="exemplo">Exemplo fotográfico</option></select></label>
+        ${field('url', 'URL (https)', 'url', 'required')}${field('source', 'Fonte', 'text', 'required')}${field('license', 'Licença', 'text', 'required')}${field('alt', 'Texto alternativo', 'text', 'required')}${field('verifiedAt', 'Data de verificação', 'date', 'required')}
+        <button class="btn">Salvar imagem</button></form>${contentList('image')}</section>
+    <section data-p="3" hidden><h2 class="h3">Conteúdos (tutoriais, cursos, aulas, desafios, fabricantes, fontes)</h2>
+      <form class="card pad adminform" data-type="generic"><label>Tipo<select class="input" name="__type">${['tutorial', 'course', 'lesson', 'challenge', 'manufacturer', 'source'].map((t) => `<option>${t}</option>`).join('')}</select></label>
+        ${field('slug', 'Identificador', 'text', 'required pattern="[a-z0-9-]+"')}${field('title', 'Título', 'text', 'required')}<label>Conteúdo<textarea class="input" name="body" rows="6" required></textarea></label>${field('reference', 'Referência / fonte')}
+        <button class="btn">Salvar conteúdo</button></form>${['tutorial', 'course', 'lesson', 'challenge', 'manufacturer', 'source'].map(contentList).join('')}</section>
+    <section data-p="4" hidden><h2 class="h3">Usuários (${users.length})</h2><div class="tablewrap"><table class="spec"><thead><tr><th>Nome</th><th>E-mail</th><th>Plano</th><th>Até</th><th>Admin</th><th>Desde</th></tr></thead><tbody>${users.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.plan)}</td><td>${x.premium_until ? new Date(x.premium_until).toLocaleDateString('pt-BR') : '—'}</td><td>${x.is_admin ? 'Sim' : ''}</td><td>${new Date(x.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table></div></section>
+  </div>`;
+  app().querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { app().querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === b)); app().querySelectorAll('[data-p]').forEach((s) => { s.hidden = s.dataset.p !== b.dataset.t; }); }));
+  app().querySelectorAll('[data-ok]').forEach((b) => b.addEventListener('click', async () => { const ref = prompt('ID/E2E da transação PIX conferida no extrato:'); if (!ref) return; try { await store.admin.confirmPayment(b.dataset.ok, ref); toast('Pagamento confirmado e Premium ativado.', 'ok'); route(); } catch (e) { toast(e.message, 'err'); } }));
+  app().querySelectorAll('[data-no]').forEach((b) => b.addEventListener('click', async () => { const why = prompt('Motivo:') || 'não localizado no extrato'; try { await store.admin.rejectPayment(b.dataset.no, why); route(); } catch (e) { toast(e.message, 'err'); } }));
+  app().querySelectorAll('.adminform').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault(); const data = Object.fromEntries(new FormData(f)); const slug = data.slug; delete data.slug;
+    const type = f.dataset.type === 'generic' ? data.__type : f.dataset.type; delete data.__type;
+    try { await store.admin.saveContent(type, slug, data); CONTENT = await store.content(); applyContent(); toast('Salvo.', 'ok'); route(); } catch (err) { toast(err.message, 'err'); }
+  }));
+  app().querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', async () => { if (!confirm('Excluir este item?')) return; try { await store.admin.deleteContent(b.dataset.del); CONTENT = await store.content(); applyContent(); route(); } catch (e) { toast(e.message, 'err'); } }));
+};
+function contentList(type) {
+  const items = CONTENT.filter((c) => c.type === type);
+  return items.length ? `<h3>${type} (${items.length})</h3><ul class="clist">${items.map((c) => `<li><code>${esc(c.slug)}</code> ${esc(c.data?.name || c.data?.title || c.data?.alt || '')} <button class="btn sm ghost" data-del="${c.id}">Excluir</button></li>`).join('')}</ul>` : '';
+}
+
+pages.fontes = async () => {
+  setMeta('Fontes e metodologia');
+  app().innerHTML = `<div class="wrap page narrow"><h1>Fontes e metodologia</h1>
+    <p>A Camera Academy separa quatro tipos de conteúdo, sempre identificados na interface:</p>
+    <ul><li><span class="badge">Especificação oficial</span> dados técnicos da documentação do fabricante.</li><li><span class="badge alt">Conteúdo editorial</span> tutoriais, análises e aulas escritas pela equipe.</li><li><span class="badge alt">Dica profissional</span> recomendações práticas.</li><li><span class="badge alt">Simulação didática</span> representações visuais que ilustram um conceito, sem reproduzir um sensor real.</li></ul>
+    <h2 class="h3">Regras</h2><ul><li>Nenhum aparelho ou especificação é inventado. Campos não verificados aparecem como “Não confirmado”.</li><li>Variantes regionais são indicadas quando mudam chip ou processamento.</li><li>Imagens só com fonte, licença, texto alternativo e data de verificação; sem imagem, mostramos “Imagem indisponível”.</li><li>Tutoriais são escritos por app de câmera e versão do sistema, nunca para “Android em geral”.</li></ul>
+    <h2 class="h3">Fontes oficiais usadas</h2><ul>${Object.values(SOURCES).map((s) => `<li><a class="link" href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>`;
+};
+
+function notFound(msg = 'Esta página não existe.') {
+  setMeta('Não encontrado');
+  app().innerHTML = `<div class="wrap page narrow"><h1>Não encontrado</h1><p class="empty">${esc(msg)}</p><a class="btn" href="#/">Ir para o início</a> <a class="btn ghost" href="#/biblioteca">Biblioteca</a></div>`;
+}
+
+// ------------------------------------------------------------------ router
+function applyPrefs() {
+  document.documentElement.classList.toggle('reduce', !!user()?.prefs?.reduceMotion);
+}
+function renderNav() {
+  const u = user();
+  $('#nav-user').innerHTML = u ? `<a href="#/perfil" class="btn ghost sm">${ico('user')} ${esc(u.name.split(' ')[0])}${u.plan === 'premium' ? ' · Premium' : ''}</a>` : `<a href="#/entrar" class="link">Entrar</a> <a href="#/cadastro" class="btn sm">Começar grátis</a>`;
+  $('#mode').textContent = store.mode === 'local' ? 'Modo local: contas e progresso ficam neste navegador. Pagamentos e Premium exigem o servidor configurado.' : '';
+  $('#mode').hidden = store.mode !== 'local';
+}
+async function route() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  if (raw && !raw.includes('/') && document.getElementById(raw)) return; // âncora da home
+  if (/access_token|type=recovery/.test(raw)) { location.hash = '#/perfil'; return; }
+  const [path, query = ''] = raw.split('?');
+  const [name = 'home', ...params] = path.split('/').filter(Boolean);
+  const page = pages[name] || (name === '' ? pages.home : null);
+  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
+  $('#menu')?.classList.remove('open');
+  renderNav();
+  try { if (page) await page(params.map(decodeURIComponent), new URLSearchParams(query)); else notFound(); }
+  catch (e) { console.error(e); app().innerHTML = `<div class="wrap page narrow"><h1>Algo deu errado</h1><p class="empty">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; }
+  if (!raw.includes('#')) window.scrollTo(0, 0);
+  $('#app').focus({ preventScroll: true });
+}
+
+async function start() {
+  try { await store.init(); } catch (e) { console.error(e); toast('Não foi possível conectar ao servidor. Tente novamente.', 'err'); }
+  try { CONTENT = await store.content(); applyContent(); } catch { CONTENT = []; }
+  applyPrefs();
+  onChange(() => { renderNav(); applyPrefs(); });
+  window.addEventListener('hashchange', route);
+  $('#burger').addEventListener('click', () => { const m = $('#menu'); m.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', m.classList.contains('open')); });
+  $('#year').textContent = new Date().getFullYear();
+  route();
+}
+start();
