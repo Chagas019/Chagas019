@@ -493,7 +493,7 @@ pages.treino = async ([id], qs) => {
   if (!id) {
     setMeta('Galeria de treino', 'Caminhe por uma galeria 3D com fotos reais de paisagens e treine composição, luz, recorte e edição no celular.');
     document.body.classList.add('zg');
-    app().innerHTML = `<div class="zroot">${galleryShell(PRACTICE, doneSet)}</div>`;
+    app().innerHTML = `<div class="zroot vroot">${galleryShell(PRACTICE, doneSet)}</div>`;
     const root = $('.zroot');
     root.addEventListener('click', cardFly);
     let g = null, alive = true;
@@ -508,12 +508,12 @@ pages.treino = async ([id], qs) => {
   const i = PRACTICE.findIndex((x) => x.id === id); if (i < 0) { document.body.classList.remove('zest'); return notFound(); }
   const p = PRACTICE[i];
   setMeta(p.title, p.alt);
-  app().innerHTML = `<div class="zroot zpaper-page">${zestNav(doneSet.size, PRACTICE.length).replace('href="#/treino" data-g="galeria"', `href="#/treino?foco=${p.id}" data-g="galeria"`)}<section class="zpage" id="practice"></section></div>`;
+  app().innerHTML = `<div class="zroot zpaper-page">${zestNav(doneSet.size, PRACTICE.length, p.id)}<section class="zpage" id="practice"></section></div>`;
   $('.zroot').addEventListener('click', cardFly);
   mountPractice($('#practice'), p, { items: PRACTICE, index: i, done: doneSet.has(p.id), onDone: async (v) => {
     await store.mutate((s) => { const k = doneKey(p.id); s.challenges = v ? [...new Set([...s.challenges, k])] : s.challenges.filter((x) => x !== k); });
     v ? doneSet.add(p.id) : doneSet.delete(p.id);
-    const c = $('.zcount'); if (c) c.textContent = `${doneSet.size}/${PRACTICE.length} FEITOS`;
+    const c = $('.zcount'); if (c) c.textContent = `${doneSet.size}/${PRACTICE.length} feitos`;
     if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
   } });
 };
