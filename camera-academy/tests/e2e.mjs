@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
+const SHOTS = process.env.SHOT_DIR || (await import('os')).tmpdir();
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.log('FALHOU:', m); } };
 
@@ -122,7 +123,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   for (const h of hrefs) { await go(h); ok(!(await page.locator('main').textContent()).includes('Esta página não existe'), `link quebrado ${h}`); }
 
   ok(errors.length === 0, `${vp.name} erros no console: ${errors.join(' | ')}`);
-  await page.screenshot({ path: `/tmp/claude-0/s/935581724509/scratchpad/ca-${vp.name}.png` });
+  await page.screenshot({ path: `${SHOTS}/ca-${vp.name}.png` });
   await page.close();
 }
 await browser.close();
