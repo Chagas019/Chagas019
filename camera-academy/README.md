@@ -97,7 +97,7 @@ diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.js
 
 ## Aulas e fotos
 
-A Escola tem **73 aulas em 6 módulos** (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
+A Escola de fotografia com celular tem **73 aulas em 6 módulos**, todas escritas para quem fotografa com iPhone ou Android (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
 Edição 14, Profissional 12), em `js/data/school/m1-…m6-….js`. Cada aula segue o mesmo esquema
 (documentado em `js/data/school/index.js`): objetivo, introdução, explicação técnica, conceitos,
 aplicações, fotos reais, diagrama, comparação, configuração no celular, técnicas profissionais,
