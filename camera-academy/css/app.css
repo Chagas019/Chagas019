@@ -333,3 +333,30 @@ details p { color: var(--gray); }
 .quiz-full legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; }
 .quiz-full legend + * { clear: both; }
 .lesson .ls { scroll-margin-top: 140px; }
+
+/* Galeria de treino */
+.treino-link { text-decoration: none; color: inherit; }
+.treino-grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.treino-card { display: block; overflow: hidden; text-decoration: none; color: inherit; padding: 0; }
+.treino-card img { display: block; width: 100%; height: 180px; object-fit: cover; }
+.treino-card h3 { margin: 4px 0; }
+.treino-stage { position: relative; width: 100%; max-width: 900px; overflow: hidden; border-radius: 14px; background: #0b111c; margin: 16px 0 6px; touch-action: none; }
+.treino-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.treino-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.treino-grid path { fill: none; stroke-width: .35; vector-effect: non-scaling-stroke; }
+.treino-grid .g-tercos path { stroke: rgba(255,255,255,.9); stroke-width: 1.5; }
+.treino-grid .g-aurea path { stroke: #ffb547; stroke-width: 1.5; }
+.treino-grid .g-diagonais path { stroke: #5aa2ff; stroke-width: 1.5; }
+.treino-grid .g-centro path { stroke: #2fbf71; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.crop { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.6); cursor: grab; display: grid; place-items: center; }
+.crop:active { cursor: grabbing; }
+.crop:focus-visible { outline: 3px solid var(--blue, #1677FF); }
+.crop span { font-size: 12px; background: rgba(0,0,0,.55); color: #fff; padding: 2px 8px; border-radius: 99px; pointer-events: none; }
+.treino-tools { display: grid; gap: 14px; margin: 14px 0 24px; }
+.treino-tools .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip[aria-pressed="true"] { background: var(--blue, #1677FF); border-color: var(--blue, #1677FF); color: #fff; }
+#cropout canvas { display: block; max-width: 100%; height: auto; border-radius: 10px; margin-top: 10px; background: #0b111c; }
+.missions { padding-left: 0; list-style: none; display: grid; gap: 12px; counter-reset: m; }
+.missions li { counter-increment: m; }
+.missions li > p::before { content: counter(m) ". "; font-weight: 700; color: var(--blue2, #5aa2ff); }
+.missions summary { cursor: pointer; color: var(--blue2, #5aa2ff); margin-top: 6px; }

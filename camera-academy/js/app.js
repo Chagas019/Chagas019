@@ -6,6 +6,8 @@ import { diagram } from './diagrams.js';
 import { TUTORIALS, TUTORIAL_PLATFORMS, CHALLENGES, ACHIEVEMENTS, GLOSSARY } from './data/content.js';
 import { TOOLS, mountTool, LAB_PHOTO } from './lab.js';
 import { LESSON_IMAGES } from './data/lesson-images.js';
+import { PRACTICE } from './data/practice.js';
+import { practiceCard, mountPractice } from './treino.js';
 
 // Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
 const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
@@ -341,6 +343,7 @@ pages.escola = async ([mid]) => {
     const total = lessonCount(); const doneAll = st.lessons.filter((k) => findLesson(...k.split('/'))).length;
     app().innerHTML = `<div class="wrap page"><p class="eyebrow">Mobile Photography School</p><h1>Escola de fotografia com celular</h1><p class="muted">${total} aulas em ${MODULES.length} módulos, do iniciante ao profissional — tudo pensado para quem fotografa com iPhone ou Android, sem câmera profissional. Cada aula tem explicação técnica, fotos reais, diagramas, passo a passo no celular, exercício, desafio e quiz com correção comentada. Aulas marcadas como grátis estão disponíveis no plano Free.</p>
       <div class="card pad resume"><div><small class="eyebrow">${resume ? 'Continue de onde parou' : 'Comece por aqui'}</small><h3>${cont ? esc(cont.l.title) : 'Você concluiu todas as aulas!'}</h3>${cont ? `<p class="muted small">Módulo ${cont.m.n} — ${esc(cont.m.title)} · ${cont.l.minutes} min · ${cont.l.level}</p>` : ''}<div class="bar"><i style="width:${(doneAll / total) * 100}%"></i></div><small>${doneAll}/${total} aulas concluídas</small></div>${cont ? `<a class="btn" href="#/aula/${cont.m.id}/${cont.l.id}">${resume ? 'Continuar' : 'Começar'} ${ico('arrow')}</a>` : ''}</div>
+      ${PRACTICE.length ? `<a class="card pad resume treino-link" href="#/treino"><div><small class="eyebrow">Galeria de treino</small><h3>Pratique com ${PRACTICE.length} paisagens reais</h3><p class="muted small">Grades de composição, recorte para feed e stories, missões com resposta comentada e treino de edição.</p></div><span class="btn ghost">Treinar</span></a>` : ''}
       <div class="grid3">${MODULES.map((m) => { const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length; const levels = [...new Set(m.lessons.map((l) => l.level))].join(' · '); return `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><p class="small muted">${m.lessons.length} aulas · ${levels}</p><div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><small>${done}/${m.lessons.length} concluídas</small></a>`; }).join('')}</div></div>`;
     return;
   }
@@ -472,6 +475,30 @@ pages.lab = async ([tid]) => {
   app().innerHTML = `<div class="wrap page"><a class="link" href="#/lab">← Camera Lab</a><h1>${esc(t.title)}</h1><p class="muted">${esc(t.desc)}</p><div class="card pad" id="tool"></div></div>`;
   if (!t.free && !isPremium()) { $('#tool').innerHTML = lockedBox('Esta ferramenta profissional'); return; }
   mountTool(t.id, $('#tool'), { glossary: GLOSSARY });
+};
+
+
+// -------------------------------------------------------------- galeria de treino
+pages.treino = async ([id]) => {
+  const st = await store.getState();
+  const doneKey = (pid) => `treino:${pid}`;
+  if (!id) {
+    setMeta('Galeria de treino', 'Fotos reais de paisagens para treinar composição, luz, recorte e edição no celular.');
+    const n = PRACTICE.filter((p) => st.challenges.includes(doneKey(p.id))).length;
+    app().innerHTML = `<div class="wrap page"><a class="link" href="#/escola">← Escola</a><p class="eyebrow">Galeria de treino</p><h1>Treine o olhar com paisagens reais</h1>
+      <p class="muted">Fotos reais do Wikimedia Commons, com licença livre. Em cada uma: sobreponha grades de composição, faça recortes nas proporções do celular e das redes sociais, responda às missões e baixe o original para treinar edição no celular. ${n}/${PRACTICE.length} treinos feitos.</p>
+      <div class="treino-grid-list">${PRACTICE.map((p) => practiceCard(p, st.challenges.includes(doneKey(p.id)))).join('')}</div></div>`;
+    return;
+  }
+  const i = PRACTICE.findIndex((x) => x.id === id); if (i < 0) return notFound();
+  const p = PRACTICE[i], prev = PRACTICE[i - 1], next = PRACTICE[i + 1];
+  setMeta(p.title, p.alt);
+  app().innerHTML = `<div class="wrap page treino"><a class="link" href="#/treino">← Galeria de treino</a><p class="eyebrow">${esc(p.place)} · treino ${i + 1} de ${PRACTICE.length}</p><h1>${esc(p.title)}</h1><p class="muted">${esc(p.intro)}</p><div id="practice"></div>
+    <nav class="lesson-nav">${prev ? `<a class="card pad" href="#/treino/${prev.id}"><small>← Anterior</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="card pad" href="#/treino/${next.id}"><small>Próximo →</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
+  mountPractice($('#practice'), p, { done: st.challenges.includes(doneKey(p.id)), onDone: async (v) => {
+    await store.mutate((s) => { const k = doneKey(p.id); s.challenges = v ? [...new Set([...s.challenges, k])] : s.challenges.filter((x) => x !== k); });
+    if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
+  } });
 };
 
 // -------------------------------------------------------------- comparador
