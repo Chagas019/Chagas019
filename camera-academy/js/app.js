@@ -1,14 +1,12 @@
 import { CONFIG } from './config.js';
 import { store, onChange } from './store.js';
 import { DEVICES as BASE_DEVICES, MANUFACTURERS, SOURCES, brandById, searchText, osFamily, cameraHighlight } from './data/devices.js';
-import { MODULES, findLesson, lessonCount } from './data/school.js';
+import { MODULES, findLesson, lessonCount, allLessons, PASS_RATIO } from './data/school.js';
+import { diagram } from './diagrams.js';
 import { TUTORIALS, TUTORIAL_PLATFORMS, CHALLENGES, ACHIEVEMENTS, GLOSSARY } from './data/content.js';
-import { TOOLS, mountTool } from './lab.js';
-import { EXTRA_1 } from './data/lessons-extra-1.js';
-import { EXTRA_2 } from './data/lessons-extra-2.js';
+import { TOOLS, mountTool, LAB_PHOTO } from './lab.js';
 import { LESSON_IMAGES } from './data/lesson-images.js';
 
-const LESSON_EXTRA = { ...EXTRA_1, ...EXTRA_2 };
 // Miniaturas padrão do Wikimedia (500/960/1280 px) para carregar o tamanho certo em cada tela.
 const wmSize = (src, w) => src.replace(/\/\d+px-/, `/${w}px-`);
 function photo(img, { eager = false } = {}) {
@@ -16,12 +14,13 @@ function photo(img, { eager = false } = {}) {
   return `<figure class="photo"><a href="${esc(img.page)}" target="_blank" rel="noopener" aria-label="Ver a foto original no Wikimedia Commons"><img src="${esc(wmSize(img.src, 960))}" srcset="${esc(wmSize(img.src, 500))} 500w, ${esc(wmSize(img.src, 960))} 960w, ${esc(img.src)} 1280w" sizes="(max-width: 760px) 100vw, 720px" width="${img.w}" height="${img.h}" alt="${esc(img.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"></a>
     <figcaption><span>${esc(img.caption)}</span><small>Foto: ${esc(img.author)} · ${licence} · <a href="${esc(img.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`;
 }
-function quizBlock(q) {
-  if (!q) return '';
-  return `<div class="card pad quiz" data-answer="${q.answer}"><h3>Teste rápido</h3><p class="q">${esc(q.q)}</p>
-    <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
-    <p class="why" hidden></p></div>`;
-}
+// Melhor nota e última tentativa de quiz de uma aula.
+const quizStats = (st, key) => {
+  const tries = (st.quiz || []).filter((t) => t.ref === key);
+  const best = tries.reduce((m, t) => Math.max(m, t.score / t.total), 0);
+  return { tries, best, passed: tries.some((t) => t.score / t.total >= PASS_RATIO), last: tries[tries.length - 1] };
+};
+const pct = (x) => `${Math.round(x * 100)}%`;
 
 // ------------------------------------------------------------ utilidades
 const $ = (s, r = document) => r.querySelector(s);
@@ -336,51 +335,111 @@ pages.escola = async ([mid]) => {
   const st = await store.getState();
   if (!mid) {
     setMeta('Escola de fotografia');
-    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Photography School</p><h1>Escola de fotografia</h1><p class="muted">${lessonCount()} aulas em ${MODULES.length} módulos. Aulas marcadas como grátis estão disponíveis no plano Free.</p>
-      <div class="grid3">${MODULES.map((m) => { const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length; return `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><small>${done}/${m.lessons.length} concluídas</small></a>`; }).join('')}</div></div>`;
+    const resume = st.resume && findLesson(...st.resume.split('/'));
+    const firstOpen = allLessons().find(({ m, l }) => !st.lessons.includes(`${m.id}/${l.id}`));
+    const cont = resume || firstOpen;
+    const total = lessonCount(); const doneAll = st.lessons.filter((k) => findLesson(...k.split('/'))).length;
+    app().innerHTML = `<div class="wrap page"><p class="eyebrow">Photography School</p><h1>Escola de fotografia</h1><p class="muted">${total} aulas em ${MODULES.length} módulos, do iniciante ao profissional. Cada aula tem explicação técnica, fotos reais, diagramas, passo a passo no celular, exercício, desafio e quiz com correção comentada. Aulas marcadas como grátis estão disponíveis no plano Free.</p>
+      <div class="card pad resume"><div><small class="eyebrow">${resume ? 'Continue de onde parou' : 'Comece por aqui'}</small><h3>${cont ? esc(cont.l.title) : 'Você concluiu todas as aulas!'}</h3>${cont ? `<p class="muted small">Módulo ${cont.m.n} — ${esc(cont.m.title)} · ${cont.l.minutes} min · ${cont.l.level}</p>` : ''}<div class="bar"><i style="width:${(doneAll / total) * 100}%"></i></div><small>${doneAll}/${total} aulas concluídas</small></div>${cont ? `<a class="btn" href="#/aula/${cont.m.id}/${cont.l.id}">${resume ? 'Continuar' : 'Começar'} ${ico('arrow')}</a>` : ''}</div>
+      <div class="grid3">${MODULES.map((m) => { const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length; const levels = [...new Set(m.lessons.map((l) => l.level))].join(' · '); return `<a class="card pad mod" href="#/escola/${m.id}"><span class="num">${m.n}</span><h3>${esc(m.title)}</h3><p class="muted">${esc(m.desc)}</p><p class="small muted">${m.lessons.length} aulas · ${levels}</p><div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><small>${done}/${m.lessons.length} concluídas</small></a>`; }).join('')}</div></div>`;
     return;
   }
   const m = MODULES.find((x) => x.id === mid); if (!m) return notFound();
   setMeta(`Módulo ${m.n} — ${m.title}`);
   const done = m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length;
   app().innerHTML = `<div class="wrap page"><a class="link" href="#/escola">← Escola</a><p class="eyebrow">Módulo ${m.n}</p><h1>${esc(m.title)}</h1><p class="muted">${esc(m.desc)}</p>
-    <div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><p class="small muted">${done}/${m.lessons.length} aulas concluídas ${done === m.lessons.length ? `· <a class="link" href="#/certificado/${m.id}">Certificado</a>` : ''}</p>
-    <ol class="lessons">${m.lessons.map((l) => `<li><a href="#/aula/${m.id}/${l.id}"><span>${st.lessons.includes(`${m.id}/${l.id}`) ? ico('check', 'ok') : ''}${esc(l.title)}</span><small>${l.minutes} min · ${l.level} ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</small></a></li>`).join('')}</ol></div>`;
+    <div class="bar"><i style="width:${(done / m.lessons.length) * 100}%"></i></div><p class="small muted">${done}/${m.lessons.length} aulas concluídas · ${m.lessons.reduce((a, l) => a + l.minutes, 0)} min de conteúdo ${done === m.lessons.length ? `· <a class="link" href="#/certificado/${m.id}">Certificado</a>` : ''}</p>
+    <ol class="lessons">${m.lessons.map((l) => { const k = `${m.id}/${l.id}`; const qs = quizStats(st, k); return `<li><a href="#/aula/${m.id}/${l.id}"><span>${st.lessons.includes(k) ? ico('check', 'ok') : ''}${esc(l.title)}</span><small>${l.minutes} min · ${l.level}${qs.tries.length ? ` · quiz ${pct(qs.best)}` : ''} ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</small></a></li>`; }).join('')}</ol></div>`;
 };
+
+const SECTIONS = [['intro', 'Introdução'], ['tecnica', 'Explicação técnica'], ['conceitos', 'Conceitos fundamentais'], ['fotos', 'Fotos e comparação'], ['diagrama', 'Diagrama'], ['aplicacoes', 'Exemplos de aplicação'], ['celular', 'No seu celular'], ['pro', 'Técnicas profissionais'], ['erros', 'Erros e correções'], ['exercicio', 'Exercício passo a passo'], ['desafio', 'Desafio fotográfico'], ['quiz', 'Quiz'], ['resumo', 'Resumo técnico'], ['material', 'Material complementar'], ['criterios', 'Critérios de conclusão']];
 
 pages.aula = async ([mid, lid]) => {
   const f = findLesson(mid, lid); if (!f) return notFound();
-  const { m, l } = f; const key = `${m.id}/${l.id}`; const st = await store.getState();
-  setMeta(l.title, l.body[0]);
-  const idx = m.lessons.indexOf(l); const next = m.lessons[idx + 1];
+  const { m, l } = f; const key = `${m.id}/${l.id}`; let st = await store.getState();
+  setMeta(l.title, l.goal);
+  const idx = m.lessons.indexOf(l); const prev = m.lessons[idx - 1]; const next = m.lessons[idx + 1];
   const locked = !l.free && !isPremium();
-  const x = LESSON_EXTRA[l.id]; const imgs = LESSON_IMAGES[l.id] || [];
-  app().innerHTML = `<article class="wrap page narrow lesson"><a class="link" href="#/escola/${m.id}">← ${esc(m.title)}</a><p class="eyebrow">Módulo ${m.n} · Aula ${idx + 1} · ${l.minutes} min · ${l.level}</p><h1>${esc(l.title)}</h1>
-    ${x?.goal ? `<p class="goal"><b>Objetivo da aula:</b> ${esc(x.goal)}</p>` : ''}
-    ${imgs[0] ? photo(imgs[0], { eager: true }) : ''}
-    ${locked ? `<p class="lead">${esc(l.body[0])}</p>${lockedBox('A aula completa')}` : `
-    ${l.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-    ${imgs.length > 1 ? `<div class="photos ${imgs.length === 2 ? 'pair' : ''}">${imgs.slice(1).map((i) => photo(i)).join('')}</div>` : ''}
-    ${x?.deep ? `<h2 class="h3">Aprofundando</h2>${x.deep.map((p) => `<p>${esc(p)}</p>`).join('')}` : ''}
-    ${x?.steps ? `<div class="card pad"><h3>Passo a passo no celular</h3><ol class="steps">${x.steps.map((p) => `<li>${esc(p)}</li>`).join('')}</ol></div>` : ''}
-    ${x?.mistakes ? `<div class="card pad warn"><h3>Erros comuns</h3><ul>${x.mistakes.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
-    <div class="card pad"><h3>Pontos-chave</h3><ul>${l.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
-    <div class="card pad exercise"><h3>Exercício prático</h3><p>${esc(l.exercise)}</p></div>
-    ${quizBlock(x?.quiz)}
-    <div class="actions"><button class="btn" id="done">${st.lessons.includes(key) ? `${ico('check')} Concluída` : 'Marcar como concluída'}</button>${next ? `<a class="btn ghost" href="#/aula/${m.id}/${next.id}">Próxima: ${esc(next.title)} ${ico('arrow')}</a>` : ''}</div>`}
-  </article>`;
-  document.querySelectorAll('.quiz .opt').forEach((b) => b.addEventListener('click', () => {
-    const box = b.closest('.quiz'); const right = Number(box.dataset.answer); const i = Number(b.dataset.i);
-    box.querySelectorAll('.opt').forEach((o) => { o.disabled = true; o.classList.toggle('right', Number(o.dataset.i) === right); });
-    if (i !== right) b.classList.add('wrong');
-    const why = box.querySelector('.why'); why.hidden = false;
-    why.textContent = (i === right ? 'Correto! ' : 'Ainda não. ') + (x?.quiz?.why || '');
-  }));
-  $('#done')?.addEventListener('click', async () => {
-    await store.mutate((s) => { s.lessons = s.lessons.includes(key) ? s.lessons.filter((x) => x !== key) : [...s.lessons, key]; });
-    if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.');
-    route();
+  const imgs = LESSON_IMAGES[l.id] || [];
+  const done = st.lessons.includes(key); const qs = quizStats(st, key);
+  const exKey = `exercicio:${key}`; const chKey = `desafio:${key}`;
+  const nav = `<nav class="lesson-nav">${prev ? `<a class="btn ghost" href="#/aula/${m.id}/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/aula/${m.id}/${next.id}">${esc(next.title)} ${ico('arrow')}</a>` : `<a class="btn ghost" href="#/escola/${m.id}">Voltar ao módulo</a>`}</nav>`;
+  const head = `<a class="link" href="#/escola/${m.id}">← Módulo ${m.n} · ${esc(m.title)}</a><p class="eyebrow">Aula ${idx + 1} de ${m.lessons.length} · ${l.minutes} min · ${l.level} ${l.free ? '<span class="badge">Grátis</span>' : '<span class="badge pro">Premium</span>'}</p><h1>${esc(l.title)}</h1>
+    <p class="goal"><b>Objetivo de aprendizagem:</b> ${esc(l.goal)}</p>
+    ${done ? `<p class="small ok-line">${ico('check', 'ok')}Aula concluída${qs.tries.length ? ` · melhor nota no quiz: ${pct(qs.best)}` : ''}</p>` : ''}
+    ${imgs[0] ? photo(imgs[0], { eager: true }) : ''}`;
+  if (locked) {
+    app().innerHTML = `<article class="wrap page narrow lesson">${head}
+      <h2 class="h3">Introdução</h2>${l.intro.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <div class="card pad preview"><h3>O que você vai aprender nesta aula</h3><ul>${l.concepts.map(([t, d]) => `<li><b>${esc(t)}</b> — ${esc(d)}</li>`).join('')}</ul>
+        <p class="small muted">A aula completa inclui: ${SECTIONS.slice(1).map(([, n]) => n.toLowerCase()).join(', ')} — com ${l.quiz.length} perguntas comentadas, exercício em ${l.exercise.steps.length} passos e um desafio fotográfico.</p></div>
+      ${lockedBox('A aula completa')}${nav}</article>`;
+    return;
+  }
+  const sec = (id, title, body) => `<section id="s-${id}" class="ls"><h2 class="h3">${title}</h2>${body}</section>`;
+  const rest = imgs.slice(1);
+  const photos = rest.length ? `${l.compare ? `<p class="compare-note"><b>Comparação visual:</b> ${esc(l.compare)}</p>` : ''}<div class="photos ${rest.length === 2 ? 'pair' : ''}">${rest.map((i) => photo(i)).join('')}</div>` : (imgs[0] ? '<p class="muted small">A foto real desta aula está no topo da página, com legenda e créditos.</p>' : '<p class="muted small">Esta aula usa o diagrama abaixo como referência visual; ainda não há uma foto real com licença verificada para este tema.</p>');
+  const quizHtml = `<form id="quiz" class="quiz-full">${l.quiz.map((qq, qi) => `<fieldset class="card pad qitem" data-answer="${qq.answer}"><legend class="q">${qi + 1}. ${esc(qq.q)}</legend>${qq.options.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}" required> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}
+    <div class="quiz-actions"><button class="btn" type="submit">Corrigir respostas</button><span class="muted small">Para concluir a aula: ${Math.ceil(PASS_RATIO * l.quiz.length)} de ${l.quiz.length} acertos.</span></div><div id="quiz-result" aria-live="polite"></div></form>
+    ${qs.tries.length ? `<p class="small muted">Suas tentativas: ${qs.tries.slice(-5).map((t) => `${t.score}/${t.total} (${new Date(t.at).toLocaleDateString('pt-BR')})`).join(' · ')}</p>` : ''}`;
+  const crit = [['Ler a aula e estudar os diagramas e fotos', true], [`Fazer o exercício: ${l.exercise.deliver}`, st.challenges.includes(exKey), exKey], [`Acertar pelo menos ${Math.ceil(PASS_RATIO * l.quiz.length)} de ${l.quiz.length} questões no quiz`, qs.passed || done]];
+  app().innerHTML = `<div class="readbar" aria-hidden="true"><i></i></div><article class="wrap page narrow lesson">${head}
+    <details class="toc card pad"><summary>Nesta aula (${SECTIONS.length} seções)</summary><ol>${SECTIONS.map(([id, n]) => `<li><a href="#s-${id}" data-jump="s-${id}">${n}</a></li>`).join('')}</ol></details>
+    ${sec('intro', 'Introdução', l.intro.map((p) => `<p>${esc(p)}</p>`).join(''))}
+    ${sec('tecnica', 'Explicação técnica', l.technical.map((p) => `<p>${esc(p)}</p>`).join(''))}
+    ${sec('conceitos', 'Conceitos fundamentais', `<dl class="concepts">${l.concepts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`)}
+    ${sec('fotos', 'Fotos e comparação visual', photos)}
+    ${sec('diagrama', 'Diagrama', diagram(l.diagram))}
+    ${sec('aplicacoes', 'Exemplos de aplicação', `<ul class="checks">${l.applications.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`)}
+    ${sec('celular', 'Configurações no smartphone', `<div class="phone-tips">${l.phone.map(([w, d]) => `<div class="card pad"><b>${esc(w)}</b><p>${esc(d)}</p></div>`).join('')}</div><p class="small muted">Nomes de menus mudam entre marcas e versões do sistema. Veja os <a class="link" href="#/tutoriais">tutoriais por aparelho</a>.</p>`)}
+    ${sec('pro', 'Técnicas profissionais', `<ul class="checks">${l.pro.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`)}
+    ${sec('erros', 'Erros frequentes e como corrigir', `<div class="errors">${l.mistakes.map(([e, fix]) => `<div class="card pad err"><p class="e">✗ ${esc(e)}</p><p class="fix">✓ ${esc(fix)}</p></div>`).join('')}</div>`)}
+    ${sec('exercicio', 'Exercício passo a passo', `<div class="card pad exercise"><h3>${esc(l.exercise.title)}</h3><ol class="steps">${l.exercise.steps.map((p) => `<li>${esc(p)}</li>`).join('')}</ol><p class="small"><b>Entrega:</b> ${esc(l.exercise.deliver)}.</p><label class="row"><input type="checkbox" id="ex-done" ${st.challenges.includes(exKey) ? 'checked' : ''}> Fiz o exercício</label></div>`)}
+    ${sec('desafio', 'Desafio fotográfico', `<div class="card pad challenge"><p>${esc(l.challenge)}</p><label class="row"><input type="checkbox" id="ch-done" ${st.challenges.includes(chKey) ? 'checked' : ''}> Cumpri o desafio</label><div id="uploads"></div></div>`)}
+    ${sec('quiz', `Quiz — ${l.quiz.length} questões com respostas comentadas`, quizHtml)}
+    ${sec('resumo', 'Resumo técnico', `<div class="card pad"><ul>${l.summary.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`)}
+    ${sec('material', 'Material complementar', `<ul class="res">${l.resources.map(([n, u]) => `<li><a class="link" href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a></li>`).join('')}</ul>`)}
+    ${sec('criterios', 'Critérios de conclusão', `<ul class="criteria">${crit.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? ico('check', 'ok') : '○ '}${esc(t)}</li>`).join('')}</ul><p class="small muted">${done ? 'Aula concluída.' : 'A aula é marcada como concluída automaticamente quando você atinge a nota mínima no quiz.'}</p>`)}
+    ${nav}</article>`;
+
+  // retomar de onde parou
+  if (st.resume !== key) store.mutate((s) => { s.resume = key; }).catch(() => {});
+  // barra de progresso de leitura
+  const bar = $('.readbar i'); const art = $('.lesson');
+  const onScroll = () => { if (!bar.isConnected) return removeEventListener('scroll', onScroll); const r = art.getBoundingClientRect(); const pr = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.width = `${pr * 100}%`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }); }));
+  const toggle = (id, k) => $(id).addEventListener('change', async (e) => { await store.mutate((s) => { s.challenges = e.target.checked ? [...new Set([...s.challenges, k])] : s.challenges.filter((x) => x !== k); }); if (!user()) toast('Progresso salvo neste navegador. Crie uma conta para guardá-lo no seu perfil.'); });
+  toggle('#ex-done', exKey); toggle('#ch-done', chKey);
+
+  $('#quiz').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target); let score = 0;
+    e.target.querySelectorAll('.qitem').forEach((fs, qi) => {
+      const right = Number(fs.dataset.answer); const pick = Number(fd.get(`q${qi}`)); const ok = pick === right; if (ok) score++;
+      fs.classList.toggle('right', ok); fs.classList.toggle('wrong', !ok);
+      fs.querySelectorAll('.opt').forEach((o) => { const v = Number(o.querySelector('input').value); o.classList.toggle('right', v === right); o.classList.toggle('wrong', v === pick && !ok); });
+      const why = fs.querySelector('.why'); why.hidden = false; why.textContent = `${ok ? 'Correto.' : `Resposta certa: “${l.quiz[qi].options[right]}”.`} ${l.quiz[qi].why}`;
+    });
+    const total = l.quiz.length; const passed = score / total >= PASS_RATIO;
+    await store.mutate((s) => { s.quiz = [...(s.quiz || []), { ref: key, score, total, at: Date.now() }]; if (passed && !s.lessons.includes(key)) s.lessons = [...s.lessons, key]; });
+    $('#quiz-result').innerHTML = `<div class="card pad ${passed ? 'pass' : 'fail'}"><h3>${score}/${total} acertos (${pct(score / total)})</h3><p>${passed ? `Aula concluída! ${next ? `<a class="link" href="#/aula/${m.id}/${next.id}">Próxima aula: ${esc(next.title)} →</a>` : `<a class="link" href="#/escola/${m.id}">Ver o módulo</a>`}` : `Faltou pouco: é preciso acertar ${Math.ceil(PASS_RATIO * total)}. Releia as explicações acima e tente de novo.`}</p><button type="button" class="btn ghost" id="retry">Refazer o quiz</button></div>`;
+    $('#retry').addEventListener('click', () => { e.target.reset(); e.target.querySelectorAll('.qitem, .opt').forEach((x) => x.classList.remove('right', 'wrong')); e.target.querySelectorAll('.why').forEach((w) => { w.hidden = true; }); $('#quiz-result').innerHTML = ''; $('#s-quiz').scrollIntoView({ behavior: 'smooth' }); });
+    if (!user()) toast('Nota salva neste navegador. Crie uma conta para guardar seu histórico.');
   });
+
+  // envio de fotos do desafio (somente com servidor e conta)
+  const up = $('#uploads');
+  if (!store.uploads) { up.innerHTML = '<p class="small muted">O envio de fotos do desafio fica disponível com conta no servidor.</p>'; return; }
+  if (!user()) { up.innerHTML = '<p class="small muted"><a class="link" href="#/entrar">Entre na sua conta</a> para enviar a foto do seu desafio.</p>'; return; }
+  const renderUploads = async () => {
+    let list = []; try { list = await store.uploads.list(key); } catch (err) { up.innerHTML = `<p class="small muted">Não foi possível carregar suas fotos: ${esc(err.message)}</p>`; return; }
+    up.innerHTML = `<form id="upf" class="upload"><label class="btn ghost">Enviar foto do desafio<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden></label><span class="small muted">Até 8 MB. Só você vê suas fotos.</span></form>
+      ${list.length ? `<div class="my-photos">${list.map((f) => `<figure><img src="${esc(f.url)}" alt="Sua foto do desafio" loading="lazy"><button type="button" class="link small" data-del="${esc(f.path)}">Apagar</button></figure>`).join('')}</div>` : ''}`;
+    up.querySelector('input[type=file]').addEventListener('change', async (e) => { const file = e.target.files[0]; if (!file) return; try { await store.uploads.add(key, file); toast('Foto enviada.', 'ok'); renderUploads(); } catch (err) { toast(err.message, 'err'); } });
+    up.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', async () => { try { await store.uploads.remove(b.dataset.del); renderUploads(); } catch (err) { toast(err.message, 'err'); } }));
+  };
+  renderUploads();
 };
 
 pages.certificado = async ([mid]) => {
@@ -388,11 +447,14 @@ pages.certificado = async ([mid]) => {
   const st = await store.getState(); const u = user();
   const complete = m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`));
   setMeta(`Certificado — ${m.title}`);
+  const bests = m.lessons.map((l) => quizStats(st, `${m.id}/${l.id}`)).filter((s) => s.tries.length).map((s) => s.best);
+  const avg = bests.length ? bests.reduce((a, b) => a + b, 0) / bests.length : null;
+  const code = (() => { let h = 0; for (const ch of `${u?.id}|${m.id}`) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0; return `CA-${m.n}-${h.toString(36).toUpperCase().padStart(7, '0')}`; })();
   let body;
   if (!u) body = '<p class="empty">Entre na sua conta para emitir certificados.</p><a class="btn" href="#/entrar">Entrar</a>';
   else if (!isPremium()) body = lockedBox('O certificado');
-  else if (!complete) body = '<p class="empty">Conclua todas as aulas do módulo para emitir o certificado.</p>';
-  else body = `<div class="cert"><p class="eyebrow">Camera Academy</p><h2>Certificado de conclusão</h2><p>Certificamos que <b>${esc(u.name)}</b> concluiu o módulo <b>${m.n} — ${esc(m.title)}</b>, com ${m.lessons.length} aulas e ${m.lessons.reduce((a, l) => a + l.minutes, 0)} minutos de conteúdo.</p><p class="muted">Emitido em ${new Date().toLocaleDateString('pt-BR')} · ${esc(u.email)}</p></div><button class="btn" onclick="print()">Imprimir / salvar PDF</button>`;
+  else if (!complete) body = `<p class="empty">Conclua todas as aulas do módulo para emitir o certificado (${m.lessons.filter((l) => st.lessons.includes(`${m.id}/${l.id}`)).length}/${m.lessons.length}).</p>`;
+  else body = `<div class="cert"><p class="eyebrow">Camera Academy</p><h2>Certificado de conclusão</h2><p>Certificamos que <b>${esc(u.name)}</b> concluiu o módulo <b>${m.n} — ${esc(m.title)}</b>, com ${m.lessons.length} aulas e ${m.lessons.reduce((a, l) => a + l.minutes, 0)} minutos de conteúdo${avg != null ? `, com média de ${pct(avg)} nos quizzes` : ''}.</p><p class="small">Conteúdos: ${m.lessons.map((l) => esc(l.title)).join(' · ')}.</p><p class="muted">Emitido em ${new Date().toLocaleDateString('pt-BR')} · Código ${code}</p></div><button class="btn" onclick="print()">Imprimir / salvar PDF</button>`;
   app().innerHTML = `<div class="wrap page narrow"><a class="link" href="#/escola/${m.id}">← ${esc(m.title)}</a><h1>Certificado</h1>${body}</div>`;
 };
 
@@ -444,9 +506,9 @@ pages.comparar = async (_p, qs) => {
 pages.desafios = async () => {
   setMeta('Desafios fotográficos');
   const st = await store.getState();
-  const stats = { lessons: st.lessons.length, challenges: st.challenges.length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  const stats = { lessons: st.lessons.filter((k) => findLesson(...k.split('/'))).length, challenges: st.challenges.filter((x) => CHALLENGES.some((c) => c.id === x)).length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
   app().innerHTML = `<div class="wrap page"><p class="eyebrow">Creative Challenges</p><h1>Desafios fotográficos</h1>
-    <p class="muted">${st.challenges.length}/${CHALLENGES.length} concluídos. ${user() ? '' : 'Sem conta, o progresso fica salvo apenas neste navegador.'}</p>
+    <p class="muted">${stats.challenges}/${CHALLENGES.length} concluídos. ${user() ? '' : 'Sem conta, o progresso fica salvo apenas neste navegador.'}</p>
     <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${a.test(stats) ? ico('check') : ico('lock')} ${esc(a.title)}</span>`).join('')}</div>
     <div class="grid2">${CHALLENGES.map((c) => { const done = st.challenges.includes(c.id); const locked = !c.free && !isPremium(); return `<div class="card pad chal">
       <canvas class="ex" data-ex="${c.example}" width="320" height="180" aria-label="Exemplo visual ilustrativo: ${esc(c.title)}"></canvas>
@@ -574,7 +636,7 @@ pages.perfil = async () => {
   setMeta('Meu perfil');
   const st = await store.getState();
   const recovering = /type=recovery/.test(location.href);
-  const stats = { lessons: st.lessons.length, challenges: st.challenges.length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
+  const stats = { lessons: st.lessons.filter((k) => findLesson(...k.split('/'))).length, challenges: st.challenges.filter((x) => CHALLENGES.some((c) => c.id === x)).length, favorites: st.favorites.length, modulesDone: MODULES.filter((m) => m.lessons.every((l) => st.lessons.includes(`${m.id}/${l.id}`))).map((m) => m.id) };
   app().innerHTML = `<div class="wrap page"><p class="eyebrow">Perfil</p><h1>Olá, ${esc(u.name)}</h1>
     <p class="muted">${esc(u.email)} · Plano <b>${u.plan === 'premium' ? 'Premium' : 'Free'}</b> ${store.mode === 'local' ? '· conta local neste navegador' : ''} ${u.isAdmin ? '· <a class="link" href="#/admin">Painel administrativo</a>' : ''}</p>
     <div class="grid2">
@@ -584,8 +646,10 @@ pages.perfil = async () => {
         <label>Nível de experiência<select class="input" name="level">${['Iniciante', 'Intermediário', 'Avançado'].map((l) => `<option ${u.prefs?.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="row"><input type="checkbox" name="reduceMotion" ${u.prefs?.reduceMotion ? 'checked' : ''}> Reduzir animações</label>
         <button class="btn">Salvar</button></form>
-      <div class="card pad"><h3>Progresso</h3><p>${st.lessons.length}/${lessonCount()} aulas · ${st.challenges.length}/${CHALLENGES.length} desafios</p><div class="bar"><i style="width:${(st.lessons.length / lessonCount()) * 100}%"></i></div>
+      <div class="card pad"><h3>Progresso</h3><p>${stats.lessons}/${lessonCount()} aulas · ${stats.challenges}/${CHALLENGES.length} desafios</p><div class="bar"><i style="width:${(stats.lessons / lessonCount()) * 100}%"></i></div>
         <div class="ach">${ACHIEVEMENTS.map((a) => `<span class="badge ${a.test(stats) ? 'got' : 'alt'}">${esc(a.title)}</span>`).join('')}</div>
+        <h3>Desempenho nos quizzes</h3>${(() => { const q = st.quiz || []; if (!q.length) return '<p class="muted small">Faça o quiz no fim de cada aula para acompanhar sua evolução.</p>'; const avg = q.reduce((a, t) => a + t.score / t.total, 0) / q.length; return `<p class="small">${q.length} tentativas · média ${pct(avg)} · ${new Set(q.filter((t) => t.score / t.total >= PASS_RATIO).map((t) => t.ref)).size} aulas aprovadas</p><ul class="small">${q.slice(-6).reverse().map((t) => { const f = findLesson(...t.ref.split('/')); return f ? `<li><a class="link" href="#/aula/${t.ref}">${esc(f.l.title)}</a> — ${t.score}/${t.total} · ${new Date(t.at).toLocaleDateString('pt-BR')}</li>` : ''; }).join('')}</ul>`; })()}
+        ${st.resume && findLesson(...st.resume.split('/')) ? `<p><a class="btn ghost" href="#/aula/${st.resume}">Continuar: ${esc(findLesson(...st.resume.split('/')).l.title)}</a></p>` : ''}
         <h3>Certificados</h3>${stats.modulesDone.length ? stats.modulesDone.map((id) => `<a class="link" href="#/certificado/${id}">${esc(MODULES.find((m) => m.id === id).title)}</a>`).join('<br>') : '<p class="muted small">Conclua um módulo inteiro para emitir certificado (Premium).</p>'}</div>
       ${recovering && store.updatePassword ? '<form class="card pad" id="newpass"><h3>Definir nova senha</h3><input class="input" type="password" name="p" minlength="8" autocomplete="new-password"><button class="btn">Salvar senha</button></form>' : ''}
       <div class="card pad"><h3>Favoritos</h3>${st.favorites.length ? `<ul>${st.favorites.map((id) => deviceById(id)).filter(Boolean).map((d) => `<li><a class="link" href="#/celular/${d.id}">${esc(d.name)}</a></li>`).join('')}</ul>` : '<p class="muted small">Nenhum favorito ainda.</p>'}</div>
@@ -662,7 +726,7 @@ pages.fontes = async () => {
     <ul><li><span class="badge">Especificação oficial</span> dados técnicos da documentação do fabricante.</li><li><span class="badge alt">Conteúdo editorial</span> tutoriais, análises e aulas escritas pela equipe.</li><li><span class="badge alt">Dica profissional</span> recomendações práticas.</li><li><span class="badge alt">Simulação didática</span> representações visuais que ilustram um conceito, sem reproduzir um sensor real.</li></ul>
     <h2 class="h3">Regras</h2><ul><li>Nenhum aparelho ou especificação é inventado. Campos não verificados aparecem como “Não confirmado”.</li><li>Variantes regionais são indicadas quando mudam chip ou processamento.</li><li>Imagens só com fonte, licença, texto alternativo e data de verificação; sem imagem, mostramos “Imagem indisponível”.</li><li>Tutoriais são escritos por app de câmera e versão do sistema, nunca para “Android em geral”.</li></ul>
     <h2 class="h3">Fotos das aulas</h2><p class="muted small">Fotos reais do Wikimedia Commons, todas com licença livre (licenças verificadas em 09/12/2026). As legendas didáticas são da Camera Academy.</p>
-    <ul class="credits">${Object.entries(LESSON_IMAGES).flatMap(([lid, arr]) => arr.map((i) => `<li><a class="link" href="${esc(i.page)}" target="_blank" rel="noopener">${esc(i.title.replace(/\.[a-z]+$/i, ''))}</a> — ${esc(i.author)} · ${esc(i.license)} <span class="muted">(aula: ${esc(MODULES.flatMap((m) => m.lessons).find((l) => l.id === lid)?.title || lid)})</span></li>`)).join('')}</ul>
+    <ul class="credits"><li><a class="link" href="${esc(LAB_PHOTO.page)}" target="_blank" rel="noopener">Teton Sunset with Flowers</a> — ${esc(LAB_PHOTO.author)} · ${esc(LAB_PHOTO.license)} <span class="muted">(simuladores do Camera Lab)</span></li>${Object.entries(LESSON_IMAGES).flatMap(([lid, arr]) => arr.map((i) => `<li><a class="link" href="${esc(i.page)}" target="_blank" rel="noopener">${esc(i.title.replace(/\.[a-z]+$/i, ''))}</a> — ${esc(i.author)} · ${esc(i.license)} <span class="muted">(aula: ${esc(MODULES.flatMap((m) => m.lessons).find((l) => l.id === lid)?.title || lid)})</span></li>`)).join('')}</ul>
     <h2 class="h3">Fontes oficiais usadas</h2><ul>${Object.values(SOURCES).map((s) => `<li><a class="link" href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>`;
 };
 

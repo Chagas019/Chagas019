@@ -8,7 +8,10 @@ const LS = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
 };
-const emptyState = () => ({ favorites: [], history: [], lessons: [], challenges: [] });
+// quiz: tentativas [{ ref:'modulo/aula', score, total, at }] · resume: última aula aberta ('modulo/aula')
+const emptyState = () => ({ favorites: [], history: [], lessons: [], challenges: [], quiz: [], resume: null });
+const quizRef = (a) => `${a.ref}|${a.score}|${a.total}|${a.at}`;
+const parseQuiz = (ref) => { const [r, score, total, at] = ref.split('|'); return { ref: r, score: Number(score), total: Number(total), at: Number(at) }; };
 const listeners = new Set();
 const emit = () => listeners.forEach((f) => f());
 
@@ -68,6 +71,7 @@ function localBackend() {
     async listPayments() { return []; },
     async createPixCharge() { return { configured: false }; },
     async content() { return LS.get('ca.content', []); },
+    uploads: null, // envio de fotos exige o servidor (Supabase)
     admin: null,
   };
 }
@@ -120,7 +124,10 @@ function supabaseBackend() {
         if (r.kind === 'lesson') s.lessons.push(r.ref);
         if (r.kind === 'challenge') s.challenges.push(r.ref);
         if (r.kind === 'history' && !s.history.includes(r.ref)) s.history.push(r.ref);
+        if (r.kind === 'quiz') s.quiz.push(parseQuiz(r.ref));
+        if (r.kind === 'resume' && !s.resume) s.resume = r.ref;
       }
+      s.quiz.sort((a, b) => a.at - b.at);
       return s;
     },
     async mutate(fn) {
@@ -135,6 +142,13 @@ function supabaseBackend() {
         for (const ref of removed) ok(await sb.from('ca_user_activity').delete().eq('user_id', user.id).eq('kind', k).eq('ref', ref));
       }
       if (after.history[0] && after.history[0] !== before.history[0]) ok(await sb.from('ca_user_activity').insert({ user_id: user.id, kind: 'history', ref: after.history[0] }));
+      const known = new Set(before.quiz.map(quizRef));
+      const newQuiz = after.quiz.filter((a) => !known.has(quizRef(a)));
+      if (newQuiz.length) ok(await sb.from('ca_user_activity').insert(newQuiz.map((a) => ({ user_id: user.id, kind: 'quiz', ref: quizRef(a) }))));
+      if (after.resume && after.resume !== before.resume) {
+        ok(await sb.from('ca_user_activity').delete().eq('user_id', user.id).eq('kind', 'resume'));
+        ok(await sb.from('ca_user_activity').insert({ user_id: user.id, kind: 'resume', ref: after.resume }));
+      }
       emit(); return after;
     },
     // Registra a intenção de pagamento. Status SEMPRE começa "pending" (garantido no banco).
@@ -157,6 +171,30 @@ function supabaseBackend() {
         throw new Error(body?.error || 'Não foi possível gerar a cobrança PIX agora.');
       }
       return { configured: true, ...data };
+    },
+    // Fotos dos alunos (desafios das aulas): bucket privado, cada aluno só acessa a própria pasta.
+    uploads: {
+      async list(lessonRef) {
+        if (!user) return [];
+        const dir = `${user.id}/${lessonRef.replace('/', '__')}`;
+        const { data, error } = await sb.storage.from('ca-student-photos').list(dir, { sortBy: { column: 'created_at', order: 'desc' } });
+        if (error) throw new Error(error.message);
+        const files = (data || []).filter((f) => f.name && !f.name.startsWith('.'));
+        if (!files.length) return [];
+        const { data: signed, error: e2 } = await sb.storage.from('ca-student-photos').createSignedUrls(files.map((f) => `${dir}/${f.name}`), 3600);
+        if (e2) throw new Error(e2.message);
+        return signed.map((x, i) => ({ name: files[i].name, path: `${dir}/${files[i].name}`, url: x.signedUrl }));
+      },
+      async add(lessonRef, file) {
+        need();
+        if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type)) throw new Error('Envie uma foto em JPEG, PNG, WebP ou HEIC.');
+        if (file.size > 8 * 1024 * 1024) throw new Error('A foto pode ter no máximo 8 MB.');
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const path = `${user.id}/${lessonRef.replace('/', '__')}/${Date.now()}.${ext}`;
+        const { error } = await sb.storage.from('ca-student-photos').upload(path, file, { contentType: file.type, upsert: false });
+        if (error) throw new Error(error.message);
+      },
+      async remove(path) { need(); const { error } = await sb.storage.from('ca-student-photos').remove([path]); if (error) throw new Error(error.message); },
     },
     async refreshUser() { const { data } = await sb.auth.getSession(); await loadProfile(data.session?.user); emit(); },
     async content() { return ok(await sb.from('ca_content_items').select('*').order('created_at')); },

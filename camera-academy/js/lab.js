@@ -5,7 +5,7 @@ const STOPS_T = [1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 60
 const STOPS_N = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
 export const fmtT = (t) => (t >= 1 ? `${t} s` : `1/${Math.round(1 / t)} s`);
 
-// Cena desenhada em código: céu, sol, montanhas, árvore distante, pessoa no plano médio
+// Cena ilustrativa desenhada em código: usada só se a foto real não carregar (sem internet, por exemplo).
 // e uma bola em movimento (para mostrar o borrão do obturador).
 function drawScene(ctx, w, h, opt) {
   const { exposure = 0, noise = 0, motion = 0, blurBg = 0, blurFg = 0 } = opt;
@@ -46,11 +46,82 @@ function drawScene(ctx, w, h, opt) {
   ctx.putImageData(img, 0, 0);
 }
 
-function canvas(el) {
+function canvas(el, ratio = 0.56) {
   const c = el.querySelector('canvas'); const r = c.getBoundingClientRect();
-  c.width = Math.max(320, Math.round(r.width)); c.height = Math.round(c.width * 0.56);
+  c.width = Math.max(320, Math.round(r.width)); c.height = Math.round(c.width * ratio);
   return c;
 }
+
+// Foto real usada nos simuladores (Wikimedia Commons, licença livre). Foi feita com tudo nítido,
+// do primeiro plano às montanhas: os efeitos de exposição, ruído, tremido e desfoque são aplicados por cima.
+export const LAB_PHOTO = {
+  src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Teton_Sunset_with_Flowers.jpg/960px-Teton_Sunset_with_Flowers.jpg',
+  page: 'https://commons.wikimedia.org/wiki/File:Teton_Sunset_with_Flowers.jpg',
+  author: 'John Fowler', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  ratio: 878 / 1280,
+  focusY: 0.70, // flores do primeiro plano (plano de foco)
+  farY: 0.42, // linha das montanhas e do céu (mais distante)
+};
+let photoPromise = null;
+function loadPhoto() {
+  if (!photoPromise) {
+    photoPromise = new Promise((resolve) => {
+      const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.decoding = 'async';
+      i.onload = () => resolve(i); i.onerror = () => { photoPromise = null; resolve(null); };
+      i.src = LAB_PHOTO.src;
+    });
+  }
+  return photoPromise;
+}
+const offscreen = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// Desfoque por redução e ampliação: funciona em qualquer navegador, inclusive Safari antigo.
+function softBlur(src, w, h, r) {
+  const k = Math.max(1, r / 1.6);
+  const sw = Math.max(4, Math.round(w / k)), sh = Math.max(4, Math.round(h / k));
+  const a = offscreen(sw, sh); const actx = a.getContext('2d'); actx.imageSmoothingQuality = 'high'; actx.drawImage(src, 0, 0, sw, sh);
+  const b = offscreen(w, h); const bctx = b.getContext('2d'); bctx.imageSmoothingQuality = 'high'; bctx.drawImage(a, 0, 0, w, h);
+  return b;
+}
+const LIN = Array.from({ length: 256 }, (_, i) => Math.pow(i / 255, 2.2));
+function renderPhoto(ctx, w, h, img, { exposure = 0, noise = 0, shake = 0, bgBlur = 0 }) {
+  const base = offscreen(w, h); const bctx = base.getContext('2d');
+  bctx.imageSmoothingQuality = 'high'; bctx.drawImage(img, 0, 0, w, h);
+  if (bgBlur > 0.4) {
+    const bl = softBlur(base, w, h, bgBlur); const m = bl.getContext('2d');
+    const g = m.createLinearGradient(0, h * LAB_PHOTO.farY, 0, h * LAB_PHOTO.focusY);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    m.globalCompositeOperation = 'destination-in'; m.fillStyle = g; m.fillRect(0, 0, w, h);
+    bctx.drawImage(bl, 0, 0);
+  }
+  ctx.clearRect(0, 0, w, h);
+  if (shake > 0.6) {
+    // Tremido da mão: média de cópias deslocadas ao longo de uma trajetória curta.
+    const n = Math.min(14, Math.max(4, Math.round(shake)));
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1) - 0.5;
+      ctx.globalAlpha = 1 / (i + 1);
+      ctx.drawImage(base, t * shake, t * shake * 0.45 + Math.sin(t * 6) * shake * 0.08);
+    }
+    ctx.globalAlpha = 1;
+  } else ctx.drawImage(base, 0, 0);
+  // Exposição em pontos (luz linear) e ruído mais visível nas sombras, como num sensor amplificado.
+  const k = Math.pow(2, exposure);
+  const lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) lut[i] = Math.round(255 * Math.pow(Math.min(1, LIN[i] * k), 1 / 2.2));
+  const im = ctx.getImageData(0, 0, w, h); const d = im.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = lut[d[i]], gg = lut[d[i + 1]], b = lut[d[i + 2]];
+    if (noise) {
+      const lum = (r * 0.3 + gg * 0.59 + b * 0.11) / 255;
+      const amp = noise * (1.15 - lum * 0.7);
+      const n0 = (Math.random() - 0.5) * amp, c = (Math.random() - 0.5) * amp * 0.7;
+      r += n0 + c; gg += n0; b += n0 - c;
+    }
+    d[i] = r; d[i + 1] = gg; d[i + 2] = b;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+const photoCredit = () => `<p class="small muted photo-credit">Foto real: ${LAB_PHOTO.author} · <a href="${LAB_PHOTO.licenseUrl}" target="_blank" rel="noopener">${LAB_PHOTO.license}</a> · <a href="${LAB_PHOTO.page}" target="_blank" rel="noopener">Wikimedia Commons</a>. Os efeitos são simulados sobre ela.</p>`;
 
 const slider = (id, label, max, val) => `<label class="ctl"><span>${label} <b id="${id}-v"></b></span><input type="range" id="${id}" min="0" max="${max}" step="1" value="${val}"></label>`;
 
@@ -68,16 +139,17 @@ export const TOOLS = [
 ];
 
 export function mountTool(id, el, { glossary }) {
-  const tag = (k) => `<p class="tag ${k}">${k === 'sim' ? 'Simulação didática — representa o efeito, não reproduz um sensor real.' : k === 'calc' ? 'Cálculo técnico real — fórmulas ópticas padrão.' : 'Ferramenta editorial.'}</p>`;
+  const tag = (k) => `<p class="tag ${k}">${k === 'sim' ? 'Simulação didática sobre uma foto real — representa o efeito, não reproduz um sensor real.' : k === 'calc' ? 'Cálculo técnico real — fórmulas ópticas padrão.' : 'Ferramenta editorial.'}</p>`;
   const t = TOOLS.find((x) => x.id === id);
   if (id === 'triangulo' || id === 'iso' || id === 'velocidade' || id === 'abertura') {
     const show = { iso: id !== 'velocidade' && id !== 'abertura', t: id !== 'iso' && id !== 'abertura', n: id !== 'iso' && id !== 'velocidade' };
-    el.innerHTML = `${tag('sim')}<div class="sim"><canvas aria-label="Cena simulada"></canvas><div class="ctls">
+    el.innerHTML = `${tag('sim')}<div class="sim"><canvas role="img" aria-label="Paisagem real com flores no primeiro plano e montanhas ao fundo, com os efeitos da configuração escolhida"></canvas><p class="loading small muted" id="s-load">Carregando a foto…</p><div class="ctls">
       ${show.iso ? slider('s-iso', 'ISO', STOPS_ISO.length - 1, 1) : ''}
       ${show.t ? slider('s-t', 'Velocidade', STOPS_T.length - 1, 5) : ''}
       ${show.n ? slider('s-n', 'Abertura', STOPS_N.length - 1, 3) : ''}
-      <p class="readout" id="s-ev"></p></div></div>`;
-    const c = canvas(el); const ctx = c.getContext('2d', { willReadFrequently: true });
+      <p class="readout" id="s-ev"></p></div></div>${photoCredit()}`;
+    const c = canvas(el, LAB_PHOTO.ratio); const ctx = c.getContext('2d', { willReadFrequently: true });
+    let photo = null;
     const get = (s, arr, def) => arr[+(el.querySelector('#' + s)?.value ?? def)];
     const render = () => {
       const iso = show.iso ? get('s-iso', STOPS_ISO) : 100;
@@ -88,17 +160,25 @@ export function mountTool(id, el, { glossary }) {
       if (!show.t && !show.n) ev = 0; // simulador de ISO isolado: brilho compensado para mostrar só o ruído
       if (id === 'velocidade') ev = 0; // aqui só o movimento
       if (id === 'abertura') ev = Math.log2(16 / (n * n)) * 0.5;
-      const noise = show.iso ? Math.max(0, Math.log2(iso / 50)) * 14 : 0;
-      const motion = show.t ? tt * 1200 : 0;
-      const blurBg = show.n ? Math.max(0, 9 - n) * 0.9 : 0;
-      drawScene(ctx, c.width, c.height, { exposure: Math.max(-4, Math.min(4, ev)) * 0.7, noise, motion, blurBg });
+      const noise = show.iso ? Math.max(0, Math.log2(iso / 50)) * 13 : 0;
+      // Celular na mão, lente principal sem estabilização: abaixo de ~1/60 s começa o tremido.
+      const shake = show.t && tt >= 1 / 60 ? Math.min(c.width * 0.05, (Math.log2(tt * 60) + 1) * c.width * 0.006) : 0;
+      const bgBlur = show.n ? c.width * 0.008 * Math.max(0, Math.log2(16 / n)) : 0;
+      const expo = Math.max(-4, Math.min(4, ev));
+      if (photo) renderPhoto(ctx, c.width, c.height, photo, { exposure: expo, noise, shake, bgBlur });
+      else drawScene(ctx, c.width, c.height, { exposure: expo * 0.7, noise, motion: show.t ? tt * 1200 : 0, blurBg: bgBlur / 4 });
       if (show.iso) el.querySelector('#s-iso-v').textContent = iso;
       if (show.t) el.querySelector('#s-t-v').textContent = fmtT(tt);
       if (show.n) el.querySelector('#s-n-v').textContent = 'f/' + n;
-      const msg = id === 'triangulo' ? (Math.abs(ev) < 0.5 ? 'Exposição equilibrada' : ev > 0 ? `Superexposta em ${ev.toFixed(1)} pontos` : `Subexposta em ${(-ev).toFixed(1)} pontos`) + ' (referência: ISO 100 · 1/125 s · f/4).' : id === 'iso' ? 'Brilho compensado para você comparar apenas o ruído.' : id === 'velocidade' ? 'Brilho compensado para você comparar apenas o movimento da bola.' : 'Aberturas maiores (f/ menor) desfocam mais o fundo e deixam entrar mais luz.';
+      const msg = id === 'triangulo' ? (Math.abs(ev) < 0.5 ? 'Exposição equilibrada' : ev > 0 ? `Superexposta em ${ev.toFixed(1)} pontos` : `Subexposta em ${(-ev).toFixed(1)} pontos`) + ' (referência: ISO 100 · 1/125 s · f/4).' : id === 'iso' ? 'Brilho compensado para você comparar apenas o ruído.' : id === 'velocidade' ? `Brilho compensado para você comparar só o tremido. Celular na mão: ${tt >= 1 / 30 ? 'nessa velocidade a foto treme; apoie o celular ou use tripé.' : tt >= 1 / 60 ? 'limite do seguro, pode haver um leve tremido.' : 'velocidade segura, foto nítida.'}` : 'Foco nas flores do primeiro plano. Aberturas maiores (f/ menor) desfocam mais as montanhas e deixam entrar mais luz.';
       el.querySelector('#s-ev').textContent = msg;
     };
-    el.querySelectorAll('input').forEach((i) => i.addEventListener('input', render)); render();
+    let raf = 0; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+    el.querySelectorAll('input').forEach((i) => i.addEventListener('input', schedule)); render();
+    loadPhoto().then((img) => {
+      const l = el.querySelector('#s-load');
+      if (img) { photo = img; if (l) l.remove(); render(); } else if (l) l.textContent = 'Foto indisponível no momento; exibindo uma cena ilustrativa.';
+    });
     return;
   }
   if (id === 'dof') {
@@ -153,19 +233,21 @@ export function mountTool(id, el, { glossary }) {
   }
   if (id === 'composicao') {
     el.innerHTML = `${tag('tool')}<div class="calc"><label>Sobreposição<select id="g-k"><option value="tercos">Regra dos terços</option><option value="aurea">Proporção áurea (phi)</option><option value="diag">Diagonais</option><option value="centro">Centro e simetria</option></select></label></div>
-      <div class="sim"><canvas aria-label="Guia de composição"></canvas></div><p class="muted small" id="g-t"></p>`;
-    const c = canvas(el); const ctx = c.getContext('2d', { willReadFrequently: true });
+      <div class="sim"><canvas role="img" aria-label="Paisagem real com linhas de composição sobrepostas"></canvas></div><p class="muted small" id="g-t"></p>${photoCredit().replace(' Os efeitos são simulados sobre ela.', '')}`;
+    const c = canvas(el, LAB_PHOTO.ratio); const ctx = c.getContext('2d', { willReadFrequently: true });
+    let photo = null;
     const txt = { tercos: 'Assunto em uma interseção e horizonte em uma linha.', aurea: 'Linhas em 38,2% e 61,8% — variação mais próxima do centro que os terços.', diag: 'Diagonais conduzem o olhar e dão dinamismo.', centro: 'Centralização para simetria, retratos frontais e arquitetura.' };
     const render = () => {
       const k = el.querySelector('#g-k').value; const w = c.width, h = c.height;
-      drawScene(ctx, w, h, {});
+      if (photo) ctx.drawImage(photo, 0, 0, w, h); else drawScene(ctx, w, h, {});
       ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.5; ctx.beginPath();
       const lines = k === 'tercos' ? [1 / 3, 2 / 3] : k === 'aurea' ? [0.382, 0.618] : k === 'centro' ? [0.5] : [];
       lines.forEach((p) => { ctx.moveTo(w * p, 0); ctx.lineTo(w * p, h); ctx.moveTo(0, h * p); ctx.lineTo(w, h * p); });
       if (k === 'diag') { ctx.moveTo(0, 0); ctx.lineTo(w, h); ctx.moveTo(w, 0); ctx.lineTo(0, h); }
       ctx.stroke(); el.querySelector('#g-t').textContent = txt[k];
     };
-    el.querySelector('#g-k').addEventListener('input', render); render(); return;
+    el.querySelector('#g-k').addEventListener('input', render); render();
+    loadPhoto().then((img) => { if (img) { photo = img; render(); } }); return;
   }
   if (id === 'glossario') {
     el.innerHTML = `${tag('tool')}<input class="input" id="gl-q" placeholder="Filtrar termos…" aria-label="Filtrar glossário"><dl class="gloss" id="gl-l"></dl>`;

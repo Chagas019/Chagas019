@@ -14,7 +14,7 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   const page = await browser.newPage({ viewport: vp });
   const errors = [];
   // Fotos do Wikimedia não são baixadas nos testes (evita tráfego externo); devolvemos 1 pixel.
-  await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
+  await page.route(/upload\.wikimedia\.org/, (r) => r.fulfill({ contentType: 'image/gif', headers: { 'Access-Control-Allow-Origin': '*' }, body: Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64') }));
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(m.text()); });
   const go = async (h) => { await page.goto(BASE + h.replace(/^\//, '')); await page.waitForTimeout(250); };
@@ -60,7 +60,8 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   // premium bloqueado no free
   await go('#/aula/edicao/curvas');
   ok(await page.locator('.locked').count() === 1, 'aula premium bloqueada');
-  ok(await page.locator('.quiz, .steps').count() === 0, 'conteúdo premium não aparece bloqueado');
+  ok(await page.locator('.quiz-full, .steps, .diagram').count() === 0, 'conteúdo premium não aparece bloqueado');
+  ok(await page.locator('.preview li').count() >= 3, 'prévia premium mostra o que será aprendido');
   await go('#/fontes');
   ok(await page.locator('.credits li').count() >= 40, 'créditos das fotos');
   await go('#/lab/dof');
@@ -71,6 +72,9 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   const before = await page.locator('#s-ev').textContent();
   await page.locator('#s-iso').fill('7'); await page.waitForTimeout(100);
   ok(before !== (await page.locator('#s-ev').textContent()), 'simulador atualiza');
+  await page.waitForTimeout(300);
+  ok(await page.locator('#s-load').count() === 0, 'simulador carregou a foto real');
+  ok(/John Fowler/.test(await page.locator('.photo-credit').textContent()), 'crédito da foto do simulador');
   await go('#/lab/exposicao');
   await page.fill('#e-n', '2'); await page.fill('#e-t', '125'); await page.fill('#e-i', '100');
   ok((await page.locator('#e-out').textContent()).includes('8.97'), 'EV calculado (f/2, 1/125, ISO100 = 8.97)');
@@ -89,11 +93,27 @@ for (const vp of [{ width: 1366, height: 860, name: 'desktop' }, { width: 375, h
   ok(/Wikimedia Commons/.test(await page.locator('.photo figcaption').first().textContent()) && /CC BY/.test(await page.locator('.photo figcaption').first().textContent()), 'foto com autor e licença');
   ok((await page.locator('.photo img').first().getAttribute('alt')).length > 10, 'foto com texto alternativo');
   ok(await page.locator('.steps li').count() >= 3, 'passo a passo');
-  await page.locator('.quiz .opt').first().click();
-  ok(!(await page.locator('.quiz .why').isHidden()) && (await page.locator('.quiz .opt.right').count()) === 1, 'quiz mostra resposta');
-  await page.click('#done'); await page.waitForTimeout(200);
+  ok(await page.locator('.lesson section.ls').count() === 15, 'aula tem as 15 seções do roteiro');
+  ok(await page.locator('.diagram svg').count() === 1, 'diagrama original');
+  ok(await page.locator('.qitem').count() >= 5, 'quiz com pelo menos 5 questões');
+  // erra tudo: não conclui
+  const answers = await page.locator('.qitem').evaluateAll((fs) => fs.map((f) => Number(f.dataset.answer)));
+  for (let i = 0; i < answers.length; i++) await page.locator(`.qitem >> nth=${i}`).locator(`input[value="${(answers[i] + 1) % 3}"]`).check();
+  await page.click('#quiz button[type=submit]'); await page.waitForTimeout(300);
+  ok((await page.locator('#quiz-result').textContent()).includes('0/'), 'quiz corrige e dá nota');
+  ok(!(await page.locator('.qitem .why').first().isHidden()), 'resposta comentada');
   await go('#/escola/fundamentos');
-  ok((await page.locator('main').textContent()).includes('1/10'), 'progresso salvo');
+  ok((await page.locator('main').textContent()).includes('0/11'), 'quiz reprovado não conclui a aula');
+  await go('#/aula/fundamentos/iso');
+  for (let i = 0; i < answers.length; i++) await page.locator(`.qitem >> nth=${i}`).locator(`input[value="${answers[i]}"]`).check();
+  await page.click('#quiz button[type=submit]'); await page.waitForTimeout(300);
+  ok((await page.locator('#quiz-result').textContent()).includes('Aula concluída'), 'quiz aprovado conclui a aula');
+  await go('#/escola/fundamentos');
+  ok((await page.locator('main').textContent()).includes('1/11'), 'progresso salvo');
+  await go('#/escola');
+  ok((await page.locator('.resume').textContent()).includes('ISO'), 'continuar de onde parou');
+  await go('#/perfil');
+  ok((await page.locator('main').textContent()).includes('Desempenho nos quizzes'), 'histórico de desempenho no perfil');
   await go('#/desafios'); await page.locator('[data-ch=tercos]').click(); await page.waitForTimeout(200);
   ok((await page.locator('[data-ch=tercos]').textContent()).includes('Concluído'), 'desafio concluído');
 

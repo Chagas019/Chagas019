@@ -97,11 +97,29 @@ diretório raiz `camera-academy` (aí cada push publica sozinho com o `vercel.js
 
 ## Aulas e fotos
 
-Cada uma das 48 aulas tem objetivo, aprofundamento, passo a passo no celular, erros comuns, pontos-chave,
-exercício e um teste rápido (`js/data/lessons-extra-1.js` e `-2.js`). 43 aulas têm fotos reais do
-**Wikimedia Commons** (`js/data/lesson-images.js`), todas com licença livre (CC0, CC BY, CC BY-SA ou
-domínio público), com autor, licença e link exibidos na legenda e listados em *Fontes e metodologia*.
-Imagens geradas por IA foram excluídas. Para buscar novas candidatas: `node tools/commons-candidates.mjs`.
+A Escola tem **73 aulas em 6 módulos** (Fundamentos 11, Celular 12, Composição 12, Iluminação 12,
+Edição 14, Profissional 12), em `js/data/school/m1-…m6-….js`. Cada aula segue o mesmo esquema
+(documentado em `js/data/school/index.js`): objetivo, introdução, explicação técnica, conceitos,
+aplicações, fotos reais, diagrama, comparação, configuração no celular, técnicas profissionais,
+erros e correções, exercício passo a passo, desafio, quiz (≥5 questões com resposta comentada),
+resumo técnico, material complementar e critérios de conclusão.
+
+- **Para criar uma aula**: acrescente um objeto ao array `lessons` do módulo (use `q()` de
+  `helpers.js` nas questões) e, se quiser, um diagrama novo em `js/diagrams.js`. Nunca renomeie o
+  `id` de uma aula: o progresso dos alunos é salvo como `módulo/aula`.
+- **Quiz**: correção automática, aprovação com 80% (`PASS_RATIO`) conclui a aula; todas as
+  tentativas ficam no histórico (Perfil → Desempenho) e a média entra no certificado.
+- **Retomar**: a última aula aberta aparece em “Continue de onde parou”.
+- **Fotos dos alunos**: com Supabase, cada aula aceita envio de fotos do desafio para o bucket
+  privado `ca-student-photos` (até 8 MB, só imagens, cada aluno só vê a própria pasta) —
+  migração `supabase/migrations/002_escola_quiz_fotos.sql`. No modo local o envio fica oculto.
+- **Diagramas**: 48 SVGs originais (`js/diagrams.js`), sem imagens de terceiros.
+
+43 aulas têm fotos reais do **Wikimedia Commons** (`js/data/lesson-images.js`), todas com licença
+livre (CC0, CC BY, CC BY-SA ou domínio público), com autor, licença e link na legenda e listadas em
+*Fontes e metodologia*. Imagens geradas por IA foram excluídas. As 30 restantes mostram um aviso
+honesto no lugar da foto até que uma imagem licenciada seja verificada. Para buscar candidatas:
+`node tools/commons-candidates.mjs`.
 
 ## Dados e confiabilidade
 
