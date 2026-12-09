@@ -20,8 +20,10 @@ export const BASE_IDS = ['corte', 'barba', 'combo', 'navalha'];
 
 const HORAS_A = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 const HORAS_B = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+// Vitinho: das 06:30 às 23:00, de 30 em 30 minutos
+const HORAS_V = Array.from({ length: 34 }, (_, i) => { const m = 390 + i * 30; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); });
 export const BARBEIROS = {
-  vitinho: { nome: 'Vitinho', dias: [2, 3, 4, 5, 6], horas: HORAS_A },
+  vitinho: { nome: 'Vitinho', dias: [2, 3, 4, 5, 6], horas: HORAS_V },
   mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5], horas: HORAS_B },
   rian:    { nome: 'Rian',    dias: [3, 4, 5, 6, 0], horas: HORAS_A }
 };
