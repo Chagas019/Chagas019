@@ -1,0 +1,3383 @@
+{
+ "nome": "exemplo-infinito",
+ "slides": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "erros": [],
+ "avisos": [
+  {
+   "nivel": "aviso",
+   "slide": 3,
+   "id": "texto-coberto",
+   "texto": "\"agenda de dezembro aberta\": 8% do texto está coberto por vidro: confira se ainda se lê"
+  }
+ ],
+ "travessias": [
+  {
+   "id": "travessia-1",
+   "arq": "maos-recorte",
+   "desfoque": 0,
+   "cards": {
+    "1": 66.6,
+    "2": 33.4
+   }
+  },
+  {
+   "id": "acima-1",
+   "arq": "forma",
+   "desfoque": 24,
+   "cards": {
+    "2": 52.7,
+    "3": 47.3
+   }
+  },
+  {
+   "id": "travessia-2",
+   "arq": "maos-recorte",
+   "desfoque": 0,
+   "cards": {
+    "3": 19.7,
+    "4": 80.3
+   }
+  }
+ ],
+ "medidas": [
+  {
+   "slide": 1,
+   "total": 4,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": true,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "Formato",
+     "tam": 250.8,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 101.7,
+      "y": 312,
+      "x2": 966.3,
+      "y2": 504,
+      "w": 864.6,
+      "h": 192
+     },
+     "linhas": [
+      {
+       "texto": "Formato",
+       "tam": 250.8,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 101.7,
+        "y": 312,
+        "x2": 966.3,
+        "y2": 504,
+        "w": 864.6,
+        "h": 192
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 101.7,
+      "direita": 113.7,
+      "cima": 312,
+      "baixo": 846
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.39,
+      "de": 39
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "Qual o melhor",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 420.7,
+      "y": 245.3,
+      "x2": 647.3,
+      "y2": 276.3,
+      "w": 226.6,
+      "h": 31
+     },
+     "linhas": [
+      {
+       "texto": "Qual o melhor",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 420.7,
+        "y": 245.3,
+        "x2": 647.3,
+        "y2": 276.3,
+        "w": 226.6,
+        "h": 31
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 420.7,
+      "direita": 432.7,
+      "cima": 245.3,
+      "baixo": 1073.7
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.21,
+      "de": 51
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "de unha para / a sua rotina?",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 102.7,
+      "y": 530,
+      "x2": 313.7,
+      "y2": 593.7,
+      "w": 210.9,
+      "h": 63.7
+     },
+     "linhas": [
+      {
+       "texto": "de unha para",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 102.7,
+        "y": 530,
+        "x2": 311.4,
+        "y2": 563,
+        "w": 208.6,
+        "h": 33
+       }
+      },
+      {
+       "texto": "a sua rotina?",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 103.7,
+        "y": 565.7,
+        "x2": 313.7,
+        "y2": 593.7,
+        "w": 209.9,
+        "h": 28
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 102.7,
+      "direita": 766.3,
+      "cima": 530,
+      "baixo": 756.3
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.69,
+      "de": 54
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "formatos de unha para / a sua rotina",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 110,
+      "x2": 262.6,
+      "y2": 146.5,
+      "w": 155.6,
+      "h": 36.5
+     },
+     "linhas": [
+      {
+       "texto": "formatos de unha para",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 110,
+        "x2": 262.6,
+        "y2": 124,
+        "w": 155.6,
+        "h": 14
+       }
+      },
+      {
+       "texto": "a sua rotina",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 134.5,
+        "x2": 185.7,
+        "y2": 146.5,
+        "w": 78.7,
+        "h": 12
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 817.4,
+      "cima": 110,
+      "baixo": 1203.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.94,
+      "de": 42
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.03,
+      "de": 50
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "nail design / em gel",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 899,
+      "y": 110,
+      "x2": 972.7,
+      "y2": 148.5,
+      "w": 73.7,
+      "h": 38.5
+     },
+     "linhas": [
+      {
+       "texto": "nail design",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 899,
+        "y": 110,
+        "x2": 972.7,
+        "y2": 124,
+        "w": 73.7,
+        "h": 14
+       }
+      },
+      {
+       "texto": "em gel",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 925,
+        "y": 134.5,
+        "x2": 972.4,
+        "y2": 148.5,
+        "w": 47.3,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 899,
+      "direita": 107.3,
+      "cima": 110,
+      "baixo": 1201.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.89,
+      "de": 42
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "Formato",
+      "tam": 250.8,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 101.7,
+       "y": 312,
+       "x2": 966.3,
+       "y2": 504,
+       "w": 864.6,
+       "h": 192
+      }
+     }
+    ],
+    "bloco": {
+     "x": 101.7,
+     "y": 312,
+     "x2": 966.3,
+     "y2": 504,
+     "w": 864.6,
+     "h": 192
+    },
+    "larguras": [
+     864.6
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 101.7,
+     "direita": 113.7,
+     "cima": 312,
+     "baixo": 846
+    }
+   },
+   "elementos": [
+    {
+     "id": "panorama-1",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": true,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 0,
+      "y": 0,
+      "x2": 4320,
+      "y2": 1350,
+      "w": 4320,
+      "h": 1350
+     },
+     "largura": 4320,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-ot4qty",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-2",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -0.7,
+     "zMapa": -0.7,
+     "blur": 7,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.9,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 114.9,
+      "y": 914.2,
+      "x2": 305.1,
+      "y2": 1143.8,
+      "w": 190.2,
+      "h": 229.7
+     },
+     "largura": 120,
+     "altura": 198,
+     "angulo": 24,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": false
+     }
+    },
+    {
+     "id": "panorama-3",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -1,
+     "zMapa": -1,
+     "blur": 10,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.88,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 3005.4,
+      "y": 406.1,
+      "x2": 3174.6,
+      "y2": 598.9,
+      "w": 169.1,
+      "h": 192.9
+     },
+     "largura": 100,
+     "altura": 165,
+     "angulo": -150,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "travessia-1",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -71.6,
+      "y": 114.5,
+      "x2": 1831.6,
+      "y2": 2085.5,
+      "w": 1903.2,
+      "h": 1971
+     },
+     "largura": 1100,
+     "altura": 1650,
+     "angulo": -40,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.747,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": true
+     }
+    },
+    {
+     "id": "travessia-2",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 2751.4,
+      "y": 339.7,
+      "x2": 4308.6,
+      "y2": 1952.3,
+      "w": 1557.2,
+      "h": 1612.7
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": -140,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "acima-1",
+     "arq": "forma",
+     "camada": "acima",
+     "z": 0.8,
+     "zMapa": 0.8,
+     "blur": 24,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 1800.3,
+      "y": -224.3,
+      "x2": 2519.7,
+      "y2": 284.3,
+      "w": 719.4,
+      "h": 508.5
+     },
+     "largura": 400,
+     "altura": 660,
+     "angulo": 100,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "acima-2",
+     "arq": "vidro",
+     "camada": "acima",
+     "z": null,
+     "zMapa": 0.6,
+     "blur": 16,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": true,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 2695.6,
+      "y": 915.7,
+      "x2": 3084.4,
+      "y2": 1066.3,
+      "w": 388.8,
+      "h": 150.7
+     },
+     "largura": 380,
+     "altura": 118,
+     "angulo": -5,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "vidro",
+     "visivel": false,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": {
+    "forca": 0.2,
+    "de": 0.45,
+    "centro": "50% 50%"
+   },
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 2,
+   "total": 4,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": true,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "anotacao",
+     "classe": "anotacao",
+     "texto": "amendoada,a mais pedida",
+     "tam": 44,
+     "fonte": "Caveat",
+     "opacidade": 0.6,
+     "desfoque": 0.6,
+     "girado": true,
+     "decorativo": true,
+     "naCaixa": null,
+     "caixa": {
+      "x": 473.2,
+      "y": 922.2,
+      "x2": 679.3,
+      "y2": 1102,
+      "w": 206.2,
+      "h": 179.9
+     },
+     "linhas": [
+      {
+       "texto": "amendoada,a mais pedida",
+       "tam": 44,
+       "fonte": "Caveat",
+       "caixa": {
+        "x": 473.2,
+        "y": 922.2,
+        "x2": 679.3,
+        "y2": 1102,
+        "w": 206.2,
+        "h": 179.9
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 473.2,
+      "direita": 400.7,
+      "cima": 922.2,
+      "baixo": 248
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.58,
+      "de": 40
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "PARA A SUA ROTINA",
+     "tam": 18,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108,
+      "y": 304,
+      "x2": 351.6,
+      "y2": 318,
+      "w": 243.6,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "PARA A SUA ROTINA",
+       "tam": 18,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 108,
+        "y": 304,
+        "x2": 351.6,
+        "y2": 318,
+        "w": 243.6,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108,
+      "direita": 728.4,
+      "cima": 304,
+      "baixo": 1032
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.11,
+      "de": 50
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Cada formato combina / com um jeito de viver",
+     "tam": 92,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 109,
+      "y": 358,
+      "x2": 961.2,
+      "y2": 545.8,
+      "w": 852.2,
+      "h": 187.8
+     },
+     "linhas": [
+      {
+       "texto": "Cada formato combina",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 112,
+        "y": 358,
+        "x2": 961.2,
+        "y2": 452,
+        "w": 849.2,
+        "h": 94
+       }
+      },
+      {
+       "texto": "com um jeito de viver",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 109,
+        "y": 451.8,
+        "x2": 886,
+        "y2": 545.8,
+        "w": 777,
+        "h": 94
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 109,
+      "direita": 118.8,
+      "cima": 358,
+      "baixo": 804.2
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 13.31,
+      "de": 81
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "ed-texto",
+     "texto": "Me conta como é o seu dia que eu te ajudo a / escolher. É sobre se priorizar , até na unha",
+     "tam": 32,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 108,
+      "y": 574.7,
+      "x2": 770.9,
+      "y2": 649.8,
+      "w": 662.9,
+      "h": 75.2
+     },
+     "linhas": [
+      {
+       "texto": "Me conta como é o seu dia que eu te ajudo a",
+       "tam": 32,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 110,
+        "y": 574.7,
+        "x2": 770.9,
+        "y2": 605.7,
+        "w": 660.9,
+        "h": 31
+       }
+      },
+      {
+       "texto": "escolher. É sobre se priorizar , até na unha.",
+       "tam": 32,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 108,
+        "y": 614.8,
+        "x2": 735.3,
+        "y2": 649.8,
+        "w": 627.3,
+        "h": 35
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 108,
+      "direita": 309.1,
+      "cima": 574.7,
+      "baixo": 700.2
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-1"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 11.38,
+      "de": 74
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.03,
+      "de": 50
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "02 / 04",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 926.2,
+      "y": 1226.5,
+      "x2": 973.9,
+      "y2": 1240.5,
+      "w": 47.7,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "02 / 04",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 926.2,
+        "y": 1226.5,
+        "x2": 973.9,
+        "y2": 1240.5,
+        "w": 47.7,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 926.2,
+      "direita": 106.1,
+      "cima": 1226.5,
+      "baixo": 109.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.18,
+      "de": 44
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t3"
+    ],
+    "linhas": [
+     {
+      "texto": "Cada formato combina",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 112,
+       "y": 358,
+       "x2": 961.2,
+       "y2": 452,
+       "w": 849.2,
+       "h": 94
+      }
+     },
+     {
+      "texto": "com um jeito de viver",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 109,
+       "y": 451.8,
+       "x2": 886,
+       "y2": 545.8,
+       "w": 777,
+       "h": 94
+      }
+     }
+    ],
+    "bloco": {
+     "x": 109,
+     "y": 358,
+     "x2": 961.2,
+     "y2": 545.8,
+     "w": 852.2,
+     "h": 187.8
+    },
+    "larguras": [
+     849.2,
+     777
+    ],
+    "vaos": [
+     -0.2
+    ],
+    "margens": {
+     "esquerda": 109,
+     "direita": 118.8,
+     "cima": 358,
+     "baixo": 804.2
+    }
+   },
+   "elementos": [
+    {
+     "id": "panorama-1",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": true,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -1080,
+      "y": 0,
+      "x2": 3240,
+      "y2": 1350,
+      "w": 4320,
+      "h": 1350
+     },
+     "largura": 4320,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-ot4qty",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-2",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -0.7,
+     "zMapa": -0.7,
+     "blur": 7,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.9,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -965.1,
+      "y": 914.2,
+      "x2": -774.9,
+      "y2": 1143.8,
+      "w": 190.2,
+      "h": 229.7
+     },
+     "largura": 120,
+     "altura": 198,
+     "angulo": 24,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-3",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -1,
+     "zMapa": -1,
+     "blur": 10,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.88,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 1925.4,
+      "y": 406.1,
+      "x2": 2094.6,
+      "y2": 598.9,
+      "w": 169.1,
+      "h": 192.9
+     },
+     "largura": 100,
+     "altura": 165,
+     "angulo": -150,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "travessia-1",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -1151.6,
+      "y": 114.5,
+      "x2": 751.6,
+      "y2": 2085.5,
+      "w": 1903.2,
+      "h": 1971
+     },
+     "largura": 1100,
+     "altura": 1650,
+     "angulo": -40,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.747,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": true,
+      "direita": false
+     }
+    },
+    {
+     "id": "travessia-2",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 1671.4,
+      "y": 339.7,
+      "x2": 3228.6,
+      "y2": 1952.3,
+      "w": 1557.2,
+      "h": 1612.7
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": -140,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "acima-1",
+     "arq": "forma",
+     "camada": "acima",
+     "z": 0.8,
+     "zMapa": 0.8,
+     "blur": 24,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 720.3,
+      "y": -224.3,
+      "x2": 1439.7,
+      "y2": 284.3,
+      "w": 719.4,
+      "h": 508.5
+     },
+     "largura": 400,
+     "altura": 660,
+     "angulo": 100,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": true
+     }
+    },
+    {
+     "id": "acima-2",
+     "arq": "vidro",
+     "camada": "acima",
+     "z": null,
+     "zMapa": 0.6,
+     "blur": 16,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": true,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 1615.6,
+      "y": 915.7,
+      "x2": 2004.4,
+      "y2": 1066.3,
+      "w": 388.8,
+      "h": 150.7
+     },
+     "largura": 380,
+     "altura": 118,
+     "angulo": -5,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "vidro",
+     "visivel": false,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": {
+    "forca": 0.2,
+    "de": 0.45,
+    "centro": "50% 50%"
+   },
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 3,
+   "total": 4,
+   "tipo": "miolo-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": true,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "rotulo",
+     "classe": "ed-rotulo-miolo",
+     "texto": "OS TRÊS QUE EU MAIS FAÇO",
+     "tam": 18,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 300,
+      "x2": 447.2,
+      "y2": 322,
+      "w": 340.2,
+      "h": 22
+     },
+     "linhas": [
+      {
+       "texto": "OS TRÊS QUE EU MAIS FAÇO",
+       "tam": 18,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 300,
+        "x2": 447.2,
+        "y2": 322,
+        "w": 340.2,
+        "h": 22
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 632.8,
+      "cima": 300,
+      "baixo": 1028
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.06,
+      "de": 49
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "titulo",
+     "classe": "ed-titulo",
+     "texto": "Qual é o seu?",
+     "tam": 92,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 112,
+      "y": 358,
+      "x2": 611,
+      "y2": 451,
+      "w": 499,
+      "h": 93
+     },
+     "linhas": [
+      {
+       "texto": "Qual é o seu?",
+       "tam": 92,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 112,
+        "y": 358,
+        "x2": 611,
+        "y2": 451,
+        "w": 499,
+        "h": 93
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 112,
+      "direita": 469,
+      "cima": 358,
+      "baixo": 899
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-2"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 13.06,
+      "de": 80
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "01",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 517.8,
+      "x2": 157.2,
+      "y2": 558.8,
+      "w": 47.2,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "01",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 517.8,
+        "x2": 157.2,
+        "y2": 558.8,
+        "w": 47.2,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 922.8,
+      "cima": 517.8,
+      "baixo": 791.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.68,
+      "de": 32
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Amendoada",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 198,
+      "y": 531.8,
+      "x2": 415.1,
+      "y2": 558.8,
+      "w": 217.1,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "Amendoada",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 198,
+        "y": 531.8,
+        "x2": 415.1,
+        "y2": 558.8,
+        "w": 217.1,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 198,
+      "direita": 664.9,
+      "cima": 531.8,
+      "baixo": 791.2
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 11.88,
+      "de": 75
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "alonga os dedos e quase não enrosca",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 578.6,
+      "x2": 676.5,
+      "y2": 604.6,
+      "w": 476.5,
+      "h": 26
+     },
+     "linhas": [
+      {
+       "texto": "alonga os dedos e quase não enrosca",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 578.6,
+        "x2": 676.5,
+        "y2": 604.6,
+        "w": 476.5,
+        "h": 26
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 403.5,
+      "cima": 578.6,
+      "baixo": 745.4
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-2"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.43,
+      "de": 46
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "02",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 665.7,
+      "x2": 169.2,
+      "y2": 706.7,
+      "w": 59.2,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "02",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 665.7,
+        "x2": 169.2,
+        "y2": 706.7,
+        "w": 59.2,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 910.8,
+      "cima": 665.7,
+      "baixo": 643.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.39,
+      "de": 28
+     }
+    },
+    {
+     "id": "t7",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Quadrada",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 679.7,
+      "x2": 372.7,
+      "y2": 711.7,
+      "w": 172.7,
+      "h": 32
+     },
+     "linhas": [
+      {
+       "texto": "Quadrada",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 679.7,
+        "x2": 372.7,
+        "y2": 711.7,
+        "w": 172.7,
+        "h": 32
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 707.3,
+      "cima": 679.7,
+      "baixo": 638.3
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 10.53,
+      "de": 71
+     }
+    },
+    {
+     "id": "t8",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "para quem digita o dia todo",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 201,
+      "y": 726.5,
+      "x2": 555.2,
+      "y2": 752.5,
+      "w": 354.2,
+      "h": 26
+     },
+     "linhas": [
+      {
+       "texto": "para quem digita o dia todo",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 201,
+        "y": 726.5,
+        "x2": 555.2,
+        "y2": 752.5,
+        "w": 354.2,
+        "h": 26
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 201,
+      "direita": 524.8,
+      "cima": 726.5,
+      "baixo": 597.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.59,
+      "de": 47
+     }
+    },
+    {
+     "id": "t9",
+     "papel": "rotulo",
+     "classe": "ed-num",
+     "texto": "03",
+     "tam": 52,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 110,
+      "y": 813.6,
+      "x2": 168.1,
+      "y2": 854.6,
+      "w": 58.1,
+      "h": 41
+     },
+     "linhas": [
+      {
+       "texto": "03",
+       "tam": 52,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 110,
+        "y": 813.6,
+        "x2": 168.1,
+        "y2": 854.6,
+        "w": 58.1,
+        "h": 41
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 110,
+      "direita": 911.9,
+      "cima": 813.6,
+      "baixo": 495.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 2.68,
+      "de": 32
+     }
+    },
+    {
+     "id": "t10",
+     "papel": "texto",
+     "classe": "b",
+     "texto": "Redonda",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 201,
+      "y": 827.6,
+      "x2": 357.4,
+      "y2": 854.6,
+      "w": 156.4,
+      "h": 27
+     },
+     "linhas": [
+      {
+       "texto": "Redonda",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 201,
+        "y": 827.6,
+        "x2": 357.4,
+        "y2": 854.6,
+        "w": 156.4,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 201,
+      "direita": 722.6,
+      "cima": 827.6,
+      "baixo": 495.4
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 12.1,
+      "de": 76
+     }
+    },
+    {
+     "id": "t11",
+     "papel": "legenda",
+     "classe": "p",
+     "texto": "a mais fácil de manter",
+     "tam": 26,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 200,
+      "y": 874.4,
+      "x2": 482.9,
+      "y2": 895.4,
+      "w": 282.9,
+      "h": 21
+     },
+     "linhas": [
+      {
+       "texto": "a mais fácil de manter",
+       "tam": 26,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 200,
+        "y": 874.4,
+        "x2": 482.9,
+        "y2": 895.4,
+        "w": 282.9,
+        "h": 21
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 200,
+      "direita": 597.1,
+      "cima": 874.4,
+      "baixo": 454.6
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.35,
+      "de": 52
+     }
+    },
+    {
+     "id": "t12",
+     "papel": "texto",
+     "classe": "ed-el",
+     "texto": "agenda de dezembro aberta",
+     "tam": 30,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": "ed-el",
+     "caixa": {
+      "x": 148,
+      "y": 980,
+      "x2": 573.1,
+      "y2": 1009,
+      "w": 425.1,
+      "h": 29
+     },
+     "linhas": [
+      {
+       "texto": "agenda de dezembro aberta",
+       "tam": 30,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 148,
+        "y": 980,
+        "x2": 573.1,
+        "y2": 1009,
+        "w": 425.1,
+        "h": 29
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 148,
+      "direita": 506.9,
+      "cima": 980,
+      "baixo": 341
+     },
+     "visivel": true,
+     "sobre": [
+      "acima-2"
+     ],
+     "cobertura": 0.079,
+     "contraste": {
+      "c": 15.63,
+      "de": 87
+     }
+    },
+    {
+     "id": "t13",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.03,
+      "de": 50
+     }
+    },
+    {
+     "id": "t14",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "03 / 04",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 1226.5,
+      "x2": 154.5,
+      "y2": 1240.5,
+      "w": 47.5,
+      "h": 14
+     },
+     "linhas": [
+      {
+       "texto": "03 / 04",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 1226.5,
+        "x2": 154.5,
+        "y2": 1240.5,
+        "w": 47.5,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 925.5,
+      "cima": 1226.5,
+      "baixo": 109.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 4.03,
+      "de": 43
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t2"
+    ],
+    "linhas": [
+     {
+      "texto": "Qual é o seu?",
+      "tam": 92,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 112,
+       "y": 358,
+       "x2": 611,
+       "y2": 451,
+       "w": 499,
+       "h": 93
+      }
+     }
+    ],
+    "bloco": {
+     "x": 112,
+     "y": 358,
+     "x2": 611,
+     "y2": 451,
+     "w": 499,
+     "h": 93
+    },
+    "larguras": [
+     499
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 112,
+     "direita": 469,
+     "cima": 358,
+     "baixo": 899
+    }
+   },
+   "elementos": [
+    {
+     "id": "panorama-1",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": true,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -2160,
+      "y": 0,
+      "x2": 2160,
+      "y2": 1350,
+      "w": 4320,
+      "h": 1350
+     },
+     "largura": 4320,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-ot4qty",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-2",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -0.7,
+     "zMapa": -0.7,
+     "blur": 7,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.9,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -2045.1,
+      "y": 914.2,
+      "x2": -1854.9,
+      "y2": 1143.8,
+      "w": 190.2,
+      "h": 229.7
+     },
+     "largura": 120,
+     "altura": 198,
+     "angulo": 24,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-3",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -1,
+     "zMapa": -1,
+     "blur": 10,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.88,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 845.4,
+      "y": 406.1,
+      "x2": 1014.6,
+      "y2": 598.9,
+      "w": 169.1,
+      "h": 192.9
+     },
+     "largura": 100,
+     "altura": 165,
+     "angulo": -150,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": false
+     }
+    },
+    {
+     "id": "travessia-1",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -2231.6,
+      "y": 114.5,
+      "x2": -328.4,
+      "y2": 2085.5,
+      "w": 1903.2,
+      "h": 1971
+     },
+     "largura": 1100,
+     "altura": 1650,
+     "angulo": -40,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.747,
+     "especie": "maos",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "travessia-2",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 591.4,
+      "y": 339.7,
+      "x2": 2148.6,
+      "y2": 1952.3,
+      "w": 1557.2,
+      "h": 1612.7
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": -140,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": true
+     }
+    },
+    {
+     "id": "acima-1",
+     "arq": "forma",
+     "camada": "acima",
+     "z": 0.8,
+     "zMapa": 0.8,
+     "blur": 24,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -359.7,
+      "y": -224.3,
+      "x2": 359.7,
+      "y2": 284.3,
+      "w": 719.4,
+      "h": 508.5
+     },
+     "largura": 400,
+     "altura": 660,
+     "angulo": 100,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": true,
+      "direita": false
+     }
+    },
+    {
+     "id": "acima-2",
+     "arq": "vidro",
+     "camada": "acima",
+     "z": null,
+     "zMapa": 0.6,
+     "blur": 16,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": true,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 535.6,
+      "y": 915.7,
+      "x2": 924.4,
+      "y2": 1066.3,
+      "w": 388.8,
+      "h": 150.7
+     },
+     "largura": 380,
+     "altura": 118,
+     "angulo": -5,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "vidro",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": false,
+      "direita": false
+     }
+    },
+    {
+     "id": "caixa-1",
+     "arq": "el",
+     "camada": "caixa",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": true,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": 107,
+      "y": 950,
+      "x2": 615.8,
+      "y2": 1035,
+      "w": 508.8,
+      "h": 85
+     },
+     "largura": 509,
+     "altura": 85,
+     "angulo": 0,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "el",
+     "visivel": true,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": {
+    "forca": 0.2,
+    "de": 0.45,
+    "centro": "50% 50%"
+   },
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  },
+  {
+   "slide": 4,
+   "total": 4,
+   "tipo": "capa-editorial",
+   "editorial": true,
+   "tema": "",
+   "infinito": true,
+   "quadro": {
+    "x": 0,
+    "y": 0,
+    "x2": 1080,
+    "y2": 1350,
+    "w": 1080,
+    "h": 1350
+   },
+   "margem": {
+    "x": 107,
+    "y": 104,
+    "origem": "estilo"
+   },
+   "conf": {
+    "margemMin": null,
+    "colado": 0.5,
+    "palavraSangra": false,
+    "tituloEmBloco": false,
+    "blocoTolerancia": 0.025,
+    "textoMin": 26,
+    "cobreTitulo": [
+     0.3,
+     0.5
+    ],
+    "cobreTexto": [
+     0.05,
+     0.15
+    ],
+    "elementosMax": 3,
+    "fatiaMin": 0.06,
+    "ampliada": [
+     1.15,
+     1.5
+    ],
+    "mesmoPlano": 1.6,
+    "emenda": true,
+    "ignorar": []
+   },
+   "textos": [
+    {
+     "id": "t1",
+     "papel": "palavra",
+     "classe": "ed-palavra",
+     "texto": "Formato",
+     "tam": 250.8,
+     "fonte": "Bodoni Moda",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 101.7,
+      "y": 312,
+      "x2": 966.3,
+      "y2": 504,
+      "w": 864.6,
+      "h": 192
+     },
+     "linhas": [
+      {
+       "texto": "Formato",
+       "tam": 250.8,
+       "fonte": "Bodoni Moda",
+       "caixa": {
+        "x": 101.7,
+        "y": 312,
+        "x2": 966.3,
+        "y2": 504,
+        "w": 864.6,
+        "h": 192
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 101.7,
+      "direita": 113.7,
+      "cima": 312,
+      "baixo": 846
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-2"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.39,
+      "de": 39
+     }
+    },
+    {
+     "id": "t2",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "comenta",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 462.4,
+      "y": 249.3,
+      "x2": 604.2,
+      "y2": 272.3,
+      "w": 141.7,
+      "h": 23
+     },
+     "linhas": [
+      {
+       "texto": "comenta",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 462.4,
+        "y": 249.3,
+        "x2": 604.2,
+        "y2": 272.3,
+        "w": 141.7,
+        "h": 23
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 462.4,
+      "direita": 475.8,
+      "cima": 249.3,
+      "baixo": 1077.7
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.7,
+      "de": 54
+     }
+    },
+    {
+     "id": "t3",
+     "papel": "apoio",
+     "classe": "ed-apoio",
+     "texto": "que eu te ajudo a / escolher o seu",
+     "tam": 34,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 691.4,
+      "y": 530,
+      "x2": 964.3,
+      "y2": 593.7,
+      "w": 273,
+      "h": 63.7
+     },
+     "linhas": [
+      {
+       "texto": "que eu te ajudo a",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 691.4,
+        "y": 530,
+        "x2": 963.9,
+        "y2": 563,
+        "w": 272.5,
+        "h": 33
+       }
+      },
+      {
+       "texto": "escolher o seu",
+       "tam": 34,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 735.8,
+        "y": 566.7,
+        "x2": 964.3,
+        "y2": 593.7,
+        "w": 228.5,
+        "h": 27
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 691.4,
+      "direita": 115.7,
+      "cima": 530,
+      "baixo": 756.3
+     },
+     "visivel": true,
+     "sobre": [
+      "travessia-2"
+     ],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.04,
+      "de": 50
+     }
+    },
+    {
+     "id": "t4",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "formatos de unha para / a sua rotina",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 107,
+      "y": 110,
+      "x2": 262.6,
+      "y2": 146.5,
+      "w": 155.6,
+      "h": 36.5
+     },
+     "linhas": [
+      {
+       "texto": "formatos de unha para",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 110,
+        "x2": 262.6,
+        "y2": 124,
+        "w": 155.6,
+        "h": 14
+       }
+      },
+      {
+       "texto": "a sua rotina",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 107,
+        "y": 134.5,
+        "x2": 185.7,
+        "y2": 146.5,
+        "w": 78.7,
+        "h": 12
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 107,
+      "direita": 817.4,
+      "cima": 110,
+      "baixo": 1203.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.94,
+      "de": 42
+     }
+    },
+    {
+     "id": "t5",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "ANA LOURENÇO",
+     "tam": 15,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 430.4,
+      "y": 121,
+      "x2": 640.5,
+      "y2": 136,
+      "w": 210.2,
+      "h": 15
+     },
+     "linhas": [
+      {
+       "texto": "ANA LOURENÇO",
+       "tam": 15,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 430.4,
+        "y": 121,
+        "x2": 640.5,
+        "y2": 136,
+        "w": 210.2,
+        "h": 15
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 430.4,
+      "direita": 439.5,
+      "cima": 121,
+      "baixo": 1214
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 5.03,
+      "de": 50
+     }
+    },
+    {
+     "id": "t6",
+     "papel": "rotulo",
+     "classe": "ed-micro",
+     "texto": "nail design / em gel",
+     "tam": 14,
+     "fonte": "Montserrat",
+     "opacidade": 1,
+     "desfoque": 0,
+     "girado": false,
+     "decorativo": false,
+     "naCaixa": null,
+     "caixa": {
+      "x": 899,
+      "y": 110,
+      "x2": 972.7,
+      "y2": 148.5,
+      "w": 73.7,
+      "h": 38.5
+     },
+     "linhas": [
+      {
+       "texto": "nail design",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 899,
+        "y": 110,
+        "x2": 972.7,
+        "y2": 124,
+        "w": 73.7,
+        "h": 14
+       }
+      },
+      {
+       "texto": "em gel",
+       "tam": 14,
+       "fonte": "Montserrat",
+       "caixa": {
+        "x": 925,
+        "y": 134.5,
+        "x2": 972.4,
+        "y2": 148.5,
+        "w": 47.3,
+        "h": 14
+       }
+      }
+     ],
+     "margens": {
+      "esquerda": 899,
+      "direita": 107.3,
+      "cima": 110,
+      "baixo": 1201.5
+     },
+     "visivel": true,
+     "sobre": [],
+     "cobertura": 0,
+     "contraste": {
+      "c": 3.89,
+      "de": 42
+     }
+    }
+   ],
+   "titulo": {
+    "ids": [
+     "t1"
+    ],
+    "linhas": [
+     {
+      "texto": "Formato",
+      "tam": 250.8,
+      "fonte": "Bodoni Moda",
+      "caixa": {
+       "x": 101.7,
+       "y": 312,
+       "x2": 966.3,
+       "y2": 504,
+       "w": 864.6,
+       "h": 192
+      }
+     }
+    ],
+    "bloco": {
+     "x": 101.7,
+     "y": 312,
+     "x2": 966.3,
+     "y2": 504,
+     "w": 864.6,
+     "h": 192
+    },
+    "larguras": [
+     864.6
+    ],
+    "vaos": [],
+    "margens": {
+     "esquerda": 101.7,
+     "direita": 113.7,
+     "cima": 312,
+     "baixo": 846
+    }
+   },
+   "elementos": [
+    {
+     "id": "panorama-1",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": null,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": true,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -3240,
+      "y": 0,
+      "x2": 1080,
+      "y2": 1350,
+      "w": 4320,
+      "h": 1350
+     },
+     "largura": 4320,
+     "altura": 1350,
+     "angulo": 0,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-ot4qty",
+     "visivel": true,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-2",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -0.7,
+     "zMapa": -0.7,
+     "blur": 7,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.9,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -3125.1,
+      "y": 914.2,
+      "x2": -2934.9,
+      "y2": 1143.8,
+      "w": 190.2,
+      "h": 229.7
+     },
+     "largura": 120,
+     "altura": 198,
+     "angulo": 24,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "panorama-3",
+     "arq": "forma",
+     "camada": "panorama",
+     "z": -1,
+     "zMapa": -1,
+     "blur": 10,
+     "op": 0.8,
+     "sat": null,
+     "luz": 0.88,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -234.6,
+      "y": 406.1,
+      "x2": -65.4,
+      "y2": 598.9,
+      "w": 169.1,
+      "h": 192.9
+     },
+     "largura": 100,
+     "altura": 165,
+     "angulo": -150,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "travessia-1",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -3311.6,
+      "y": 114.5,
+      "x2": -1408.4,
+      "y2": 2085.5,
+      "w": 1903.2,
+      "h": 1971
+     },
+     "largura": 1100,
+     "altura": 1650,
+     "angulo": -40,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.747,
+     "especie": "maos",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "travessia-2",
+     "arq": "maos-recorte",
+     "camada": "travessia",
+     "z": 0,
+     "zMapa": 0,
+     "blur": 0,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": false,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -488.6,
+      "y": 339.7,
+      "x2": 1068.6,
+      "y2": 1952.3,
+      "w": 1557.2,
+      "h": 1612.7
+     },
+     "largura": 900,
+     "altura": 1350,
+     "angulo": -140,
+     "natural": 1472,
+     "vetor": false,
+     "escala": 0.611,
+     "especie": "maos",
+     "visivel": true,
+     "atravessa": {
+      "esquerda": true,
+      "direita": false
+     }
+    },
+    {
+     "id": "acima-1",
+     "arq": "forma",
+     "camada": "acima",
+     "z": 0.8,
+     "zMapa": 0.8,
+     "blur": 24,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": false,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -1439.7,
+      "y": -224.3,
+      "x2": -720.3,
+      "y2": 284.3,
+      "w": 719.4,
+      "h": 508.5
+     },
+     "largura": 400,
+     "altura": 660,
+     "angulo": 100,
+     "natural": null,
+     "vetor": true,
+     "escala": null,
+     "especie": "forma-qktus7",
+     "visivel": false,
+     "atravessa": null
+    },
+    {
+     "id": "acima-2",
+     "arq": "vidro",
+     "camada": "acima",
+     "z": null,
+     "zMapa": 0.6,
+     "blur": 16,
+     "op": 1,
+     "sat": null,
+     "luz": null,
+     "sombra": null,
+     "rastro": null,
+     "fundo": false,
+     "suave": true,
+     "vidro": true,
+     "contorno": false,
+     "escurece": false,
+     "mistura": null,
+     "caixaDeTexto": false,
+     "soEscala": false,
+     "naJanela": false,
+     "caixa": {
+      "x": -544.4,
+      "y": 915.7,
+      "x2": -155.6,
+      "y2": 1066.3,
+      "w": 388.8,
+      "h": 150.7
+     },
+     "largura": 380,
+     "altura": 118,
+     "angulo": -5,
+     "natural": null,
+     "vetor": false,
+     "escala": null,
+     "especie": "vidro",
+     "visivel": false,
+     "atravessa": null
+    }
+   ],
+   "luzes": [],
+   "vinheta": {
+    "forca": 0.2,
+    "de": 0.45,
+    "centro": "50% 50%"
+   },
+   "cantos": null,
+   "semPanorama": false,
+   "semTravessia": false,
+   "vizinhos": [
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    },
+    {
+     "semPanorama": false,
+     "semTravessia": false
+    }
+   ],
+   "regras": []
+  }
+ ]
+}

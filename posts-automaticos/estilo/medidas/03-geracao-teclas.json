@@ -1,0 +1,599 @@
+{
+  "arquivo": "03-geracao-teclas.jpg",
+  "original": {
+    "largura": 1200,
+    "altura": 1500
+  },
+  "base": {
+    "largura": 1080,
+    "altura": 1350
+  },
+  "medida_em": {
+    "largura": 1080,
+    "altura": 1350
+  },
+  "formato": "4:5",
+  "paleta": [
+    {
+      "hex": "#f5f2ec",
+      "parte": 51.2,
+      "luz": 95
+    },
+    {
+      "hex": "#242224",
+      "parte": 17.4,
+      "luz": 13
+    },
+    {
+      "hex": "#2549f5",
+      "parte": 12.1,
+      "luz": 31
+    },
+    {
+      "hex": "#2441cc",
+      "parte": 3.8,
+      "luz": 27
+    },
+    {
+      "hex": "#dddad5",
+      "parte": 3.3,
+      "luz": 86
+    },
+    {
+      "hex": "#4d525d",
+      "parte": 2.8,
+      "luz": 32
+    }
+  ],
+  "paleta_soma": 90.6,
+  "fundo": {
+    "hex": "#f5f2ec",
+    "parte_da_borda": 94.2,
+    "parte": 51.2,
+    "liso": true
+  },
+  "destaque": {
+    "hex": "#2549f5",
+    "parte": 12.1,
+    "croma": 0.255
+  },
+  "tom": {
+    "tipo": "claro",
+    "luz_media": 62.4,
+    "luz_mediana": 89
+  },
+  "contraste": {
+    "tipo": "alto",
+    "faixa": 84.3,
+    "luz_p5": 11.4,
+    "luz_p95": 95.7
+  },
+  "nitidez": {
+    "colunas": 12,
+    "linhas": 15,
+    "bloco_px": 90,
+    "legenda": "N = nítido, M = quase nítido (desfoque leve), D = desfocado, L = liso (sem detalhe para medir)",
+    "mapa": [
+      "LLLLNNLLLLLL",
+      "LNNNNNNNNNLL",
+      "LNNNNNNNNNLL",
+      "LNNNNNNNNNNL",
+      "NNNNNNNNNNNL",
+      "NNNNNNNNNNNN",
+      "NLNNNNNNNNNN",
+      "NNLNNNNNNNNL",
+      "NLLNNNNNNLLL",
+      "NNNNNNNNNNLL",
+      "LNNNNNNNNNNN",
+      "LNNNNNNNNNNN",
+      "NNLNNNNNNNNN",
+      "LLLNNNNNNNNN",
+      "LLLLLLLLLLLL"
+    ],
+    "variancia_do_laplaciano": [
+      [
+        7.2,
+        5.2,
+        13.2,
+        14.5,
+        1027.3,
+        156.7,
+        5.6,
+        8.5,
+        11.8,
+        13.3,
+        23.4,
+        3.7
+      ],
+      [
+        3,
+        648.2,
+        746,
+        1156.5,
+        1102.8,
+        1768,
+        1211.2,
+        1216.5,
+        1122.7,
+        418.5,
+        18.1,
+        4
+      ],
+      [
+        3,
+        2738.3,
+        2294.4,
+        3690.7,
+        646.5,
+        1692.5,
+        4589.7,
+        4295.4,
+        3339.4,
+        1452.5,
+        13.4,
+        5.1
+      ],
+      [
+        38.5,
+        3084.8,
+        3093.8,
+        2795.1,
+        771.6,
+        2110.4,
+        3341.4,
+        3944.6,
+        4383.1,
+        2983.8,
+        82.6,
+        19.3
+      ],
+      [
+        978,
+        3470.3,
+        2093.4,
+        4981.1,
+        3426.7,
+        2736,
+        3577.6,
+        2921.8,
+        2954.8,
+        3046.8,
+        1565.2,
+        30.7
+      ],
+      [
+        597.6,
+        1715.3,
+        1100.4,
+        1219.1,
+        679.3,
+        1096.9,
+        1754.1,
+        2115.5,
+        1255.4,
+        806.7,
+        1425.4,
+        138.7
+      ],
+      [
+        1298,
+        77,
+        383.4,
+        1374.1,
+        2693,
+        1449.1,
+        5120.7,
+        20046.7,
+        1119.6,
+        517.4,
+        955.6,
+        1336.5
+      ],
+      [
+        532.5,
+        991.7,
+        69.6,
+        326.6,
+        481.7,
+        445.7,
+        394.7,
+        634.4,
+        490.6,
+        808.9,
+        529.8,
+        9.3
+      ],
+      [
+        571.9,
+        65.8,
+        95.7,
+        186.6,
+        3551.1,
+        920.9,
+        730.9,
+        2220.4,
+        501.5,
+        12.6,
+        42.3,
+        11
+      ],
+      [
+        543.3,
+        523.8,
+        1082,
+        279.8,
+        4901.3,
+        944.2,
+        639.8,
+        1394.2,
+        841.4,
+        65.6,
+        4.8,
+        9.3
+      ],
+      [
+        12.2,
+        731.4,
+        356.8,
+        1340.1,
+        1225.4,
+        255.5,
+        1345.4,
+        1839.2,
+        1306.1,
+        1643.2,
+        3237.6,
+        506.9
+      ],
+      [
+        4.9,
+        1496.8,
+        1829.1,
+        2817,
+        3255.2,
+        1427.3,
+        2237.8,
+        3753.7,
+        3304.6,
+        2975.2,
+        3370,
+        1159.5
+      ],
+      [
+        273.4,
+        671.6,
+        3.6,
+        2687.2,
+        1385.7,
+        156.4,
+        184.9,
+        837.4,
+        880.6,
+        858.7,
+        1824.3,
+        1243.7
+      ],
+      [
+        4,
+        3.4,
+        5.7,
+        1735.7,
+        872.9,
+        832.2,
+        1235.3,
+        1721.5,
+        1514.5,
+        828.4,
+        1272.1,
+        589.9
+      ],
+      [
+        3.3,
+        3.1,
+        13.1,
+        16.2,
+        14,
+        34,
+        28.1,
+        27,
+        38.6,
+        29.9,
+        13,
+        14.2
+      ]
+    ],
+    "medido_em": "a imagem com 540 px de largura",
+    "sem_os_blocos_de_texto": true,
+    "nitido": 73,
+    "quase": 0,
+    "desfocado": 0,
+    "liso": 27,
+    "onde_nitido": [
+      "na imagem toda"
+    ],
+    "onde_quase": [],
+    "onde_desfocado": [],
+    "onde_liso": [],
+    "frase_nitido": "o que está nítido fica em: na imagem toda (contado sem os blocos de texto)",
+    "frase_desfocado": "nada desfocado: o que tem detalhe está nítido"
+  },
+  "vinheta": {
+    "tipo": "sem vinheta",
+    "queda": -3.6,
+    "unidade": "pontos de luz (0 a 100) do centro até o canto",
+    "como": "medida só no fundo liso",
+    "no_fundo_liso": {
+      "parte_lisa": 43.4,
+      "comparado": "o fundo no centro contra o fundo nos cantos",
+      "luz_de_dentro": 91.4,
+      "luz_nos_cantos": 95,
+      "queda": -3.6,
+      "cantos_medidos": 4,
+      "cantos_mais_escuros": 0
+    },
+    "na_imagem_toda": {
+      "luz_do_centro": 36.6,
+      "luz_das_bordas": 94.9,
+      "luz_dos_cantos": 94.1,
+      "cantos": {
+        "em_cima_esquerda": 95.3,
+        "em_cima_direita": 95.1,
+        "embaixo_esquerda": 94.9,
+        "embaixo_direita": 91.1
+      },
+      "cantos_mais_escuros_que_o_centro": 0,
+      "queda_nos_cantos": -57.5,
+      "queda_nas_bordas": -58.3
+    }
+  },
+  "luz": {
+    "de_onde": "de cima à direita",
+    "lado_mais_claro": "em cima à direita",
+    "diferenca": 11.5,
+    "forca": "leve",
+    "unidade": "pontos de luz (0 a 100) de um lado ao outro da imagem",
+    "no_fundo_liso": {
+      "parte_lisa": 43.4,
+      "lado_mais_claro": "nenhum (fundo chapado, sem degradê)",
+      "diferenca": 2.7
+    },
+    "luz_por_zona": {
+      "ordem": "três linhas (em cima, meio, embaixo), cada uma da esquerda para a direita",
+      "valores": [
+        [
+          73.5,
+          57,
+          78.5
+        ],
+        [
+          50.9,
+          47,
+          72.5
+        ],
+        [
+          78.6,
+          45.6,
+          58
+        ]
+      ]
+    }
+  },
+  "ponto_de_luz": null,
+  "grao": {
+    "tipo": "médio",
+    "ruido": 2.56,
+    "unidade": "desvio do ruído, em níveis de 0 a 255, na imagem medida",
+    "ruido_fino": 0.24,
+    "ruido_fino_mediano": 0.63,
+    "ruido_no_fundo_liso": 2.56
+  },
+  "margens": {
+    "base": {
+      "largura": 1080,
+      "altura": 1350
+    },
+    "caixa": {
+      "x": 1,
+      "y": 1,
+      "largura": 1078,
+      "altura": 1276
+    },
+    "esquerda": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "direita": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "cima": {
+      "px": 1,
+      "pct": 0.1
+    },
+    "baixo": {
+      "px": 73,
+      "pct": 5.4
+    },
+    "encosta_na_borda": [
+      "esquerda",
+      "direita",
+      "cima"
+    ]
+  },
+  "texto": {
+    "medido": true,
+    "como": "fileiras de letras achadas pela forma (as palavras não são lidas)",
+    "base": {
+      "largura": 1080,
+      "altura": 1350
+    },
+    "linhas": [
+      {
+        "x": 417,
+        "y": 186,
+        "largura": 297,
+        "altura": 78,
+        "altura_da_letra": 75,
+        "tinta": "clara",
+        "papel": "título"
+      },
+      {
+        "x": 608,
+        "y": 531,
+        "largura": 106,
+        "altura": 66,
+        "altura_da_letra": 35,
+        "tinta": "escura",
+        "papel": "apoio"
+      }
+    ],
+    "blocos": [
+      {
+        "papel": "título",
+        "x": 417,
+        "y": 186,
+        "largura": 297,
+        "altura": 78,
+        "linhas": 1,
+        "altura_da_letra": 75,
+        "altura_da_letra_pct_largura": 6.94,
+        "largura_pct": 27.5,
+        "centro_x_pct": 52.3,
+        "centro_y_pct": 16.6,
+        "tinta": "clara",
+        "alinhamento": "centralizado"
+      },
+      {
+        "papel": "apoio",
+        "x": 608,
+        "y": 531,
+        "largura": 106,
+        "altura": 66,
+        "linhas": 1,
+        "altura_da_letra": 35,
+        "altura_da_letra_pct_largura": 3.24,
+        "largura_pct": 9.8,
+        "centro_x_pct": 61.2,
+        "centro_y_pct": 41.7,
+        "tinta": "escura",
+        "alinhamento": "à direita"
+      }
+    ],
+    "niveis": {
+      "quantos": 2,
+      "alturas_da_letra": [
+        75,
+        35
+      ]
+    },
+    "margem_do_texto": {
+      "esquerda": {
+        "px": 417,
+        "pct": 38.6
+      },
+      "direita": {
+        "px": 366,
+        "pct": 33.9
+      },
+      "cima": {
+        "px": 186,
+        "pct": 13.8
+      },
+      "baixo": {
+        "px": 753,
+        "pct": 55.8
+      }
+    },
+    "margem_sem_micro": {
+      "esquerda": {
+        "px": 417,
+        "pct": 38.6
+      },
+      "direita": {
+        "px": 366,
+        "pct": 33.9
+      },
+      "cima": {
+        "px": 186,
+        "pct": 13.8
+      },
+      "baixo": {
+        "px": 753,
+        "pct": 55.8
+      }
+    },
+    "titulo": {
+      "papel": "título",
+      "x": 417,
+      "y": 186,
+      "largura": 297,
+      "altura": 78,
+      "linhas": 1,
+      "altura_da_letra": 75,
+      "altura_da_letra_pct_largura": 6.94,
+      "largura_pct": 27.5,
+      "centro_x_pct": 52.3,
+      "centro_y_pct": 16.6,
+      "tinta": "clara",
+      "alinhamento": "centralizado",
+      "letra": {
+        "medida": true,
+        "fundo_com_foto": false,
+        "tinta": "clara",
+        "peso": "pesada",
+        "traco_sobre_altura": 0.218,
+        "contraste_do_traco": "médio",
+        "contraste_valor": 1.46,
+        "italico": "não",
+        "inclinacao_graus": 0,
+        "caixa": "não medi",
+        "ligada": true,
+        "cor": "#f3f0ec",
+        "degrade": null
+      }
+    },
+    "apoio": {
+      "papel": "apoio",
+      "x": 608,
+      "y": 531,
+      "largura": 106,
+      "altura": 66,
+      "linhas": 1,
+      "altura_da_letra": 35,
+      "altura_da_letra_pct_largura": 3.24,
+      "largura_pct": 9.8,
+      "centro_x_pct": 61.2,
+      "centro_y_pct": 41.7,
+      "tinta": "escura",
+      "alinhamento": "à direita",
+      "letra": {
+        "peso": "pesada",
+        "cor": "#1d2a75",
+        "italico": "não"
+      },
+      "faixa_atras": {
+        "tem": false
+      }
+    },
+    "micro": {
+      "quantos": 0,
+      "onde": []
+    }
+  },
+  "planos": null,
+  "planos_aviso": "Leitura de planos pulada (--sem-planos).",
+  "frases": [
+    "Tom claro (luz média 62 de 100). Contraste alto (do 11 ao 96).",
+    "Nitidez: o que está nítido fica em: na imagem toda (contado sem os blocos de texto); nada desfocado: o que tem detalhe está nítido.",
+    "Vinheta: não tem (medida no fundo liso: os cantos ficam 4 pontos mais claros que o fundo de dentro).",
+    "Luz: o lado mais claro da imagem é em cima à direita (leve, 12 pontos de um lado ao outro). No fundo liso: chapado, sem degradê. Ponto de luz forte: não.",
+    "Grão: médio (ruído 2,6).",
+    "Margens do conteúdo na base 1080: esquerda 1 px, direita 1 px, em cima 1 px, embaixo 73 px.",
+    "Texto: 2 bloco(s), 2 nível(is) de tamanho. Margem do texto (todo o texto): esquerda 417 px, direita 366 px, em cima 186 px, embaixo 753 px.",
+    "Título: letra de 75 px de altura (6,94% da largura), 1 linha(s), ocupa 27,5% da largura, centro em x 52,3% y 16,6%, centralizado, tinta clara; peso pesada, contraste do traço médio, itálico não (0°), caixa não medi, cor #f3f0ec, cor chapada.",
+    "Apoio: letra de 35 px, 1 linha(s), à direita, peso pesada, cor #1d2a75."
+  ],
+  "avisos": [
+    "O conteúdo encosta na borda (esquerda, direita, cima): deve ser foto ou forma que sangra. Use a margem do TEXTO (a linha \"Texto\"), não esta."
+  ]
+}
