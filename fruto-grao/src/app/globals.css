@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Sistema visual "Estrada & Torra"
+ * - kraft / creme: papel da embalagem, fundo principal
+ * - torra / asfalto: café torrado e asfalto da BR-116
+ * - brasa: o calor da torra, cor de ação
+ * - faixa: amarelo da sinalização, usado com parcimônia
+ * - placa: verde das placas de rodovia
+ */
+@theme {
+  /* Paleta inspirada na referência: espresso, caramelo e cinzas claros */
+  --color-creme: #efeeec;
+  --color-kraft: #e3e1de;
+  --color-kraft-escuro: #cfcac4;
+  --color-torra: #3b1f17;
+  --color-torra-claro: #5a3226;
+  --color-asfalto: #24130d;
+  --color-brasa: #d9a066;
+  --color-brasa-escuro: #c4874b;
+  --color-faixa: #e7b77f;
+  --color-placa: #3b1f17;
+  --color-placa-escuro: #24130d;
+
+  --font-display: "Outfit Variable", "Arial", sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --ease-estrada: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-road: road 1.2s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes wave {
+  to { transform: translateX(-50%); }
+}
+@keyframes road {
+  to { background-position-x: -64px; }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-creme text-torra font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-brasa); color: var(--color-torra); }
+  :focus-visible { outline: 3px solid var(--color-faixa); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.02em; }
+  .outline-text { -webkit-text-fill-color: transparent; -webkit-text-stroke: 2px currentColor; }
+  .outline-text-thin { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+  .eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+
+  /* Textura de papel kraft, gerada em SVG para não depender de imagem */
+  .paper {
+    background-color: var(--color-kraft);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grain-dark {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Faixa central de rodovia */
+  .road-line {
+    background-image: linear-gradient(90deg, var(--color-faixa) 0 36px, transparent 36px 64px);
+    background-size: 64px 100%;
+  }
+
+  /* Papel amassado do hero (vincos em gradientes, sem imagem externa) */
+  .crumpled {
+    background-color: #e9e8e6;
+    background-image:
+      linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,.55) 38.3%, transparent 41%),
+      linear-gradient(62deg, transparent 0 55%, rgba(0,0,0,.05) 55.2%, transparent 58%),
+      linear-gradient(160deg, transparent 0 22%, rgba(0,0,0,.045) 22.2%, transparent 26%),
+      linear-gradient(20deg, transparent 0 70%, rgba(255,255,255,.6) 70.2%, transparent 74%),
+      linear-gradient(140deg, transparent 0 80%, rgba(0,0,0,.04) 80.2%, transparent 84%),
+      radial-gradient(ellipse at 70% 40%, rgba(255,255,255,.7), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    background-size: auto, auto, auto, auto, auto, auto, 600px 600px;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold uppercase tracking-wider transition-[transform,background-color,color,box-shadow] duration-300 ease-(--ease-estrada) active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply bg-brasa text-torra hover:bg-brasa-escuro shadow-[0_10px_24px_-12px_rgba(59,31,23,.6)]; }
+  .btn-dark { @apply bg-torra text-creme hover:bg-asfalto; }
+  .btn-ghost { @apply border-2 border-current hover:bg-torra hover:text-creme hover:border-torra; }
+  .btn-light { @apply bg-creme text-torra hover:bg-faixa; }
+
+  .field {
+    @apply w-full rounded-xl border-2 border-torra/15 bg-white/70 px-4 py-3 text-base text-torra placeholder:text-torra/40 transition-colors focus:border-brasa focus:outline-none;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-torra/70; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+@keyframes beanfall {
+  0% { transform: translateY(-4vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(24vh) rotate(260deg); opacity: 0; }
+}
+
+.story-band {
+  mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .story-band { mask-image: none; }
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* superfície do café ondulando na cena da gota */
+.story-liquid {
+  filter: url(#liquid);
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.07) translateY(-1%); }
+}
