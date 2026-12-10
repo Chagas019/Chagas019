@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual do Comunicador — Guia Nacional para Agentes da PASCOM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="livro.css">
+<link rel="stylesheet" href="sprites.css">
+<link rel="stylesheet" href="tema-retro.css">
+</head>
+<body>
+
+<!-- ============================ CAPA ============================ -->
+<section class="page capa" data-titulo="Capa">
+  <header class="hud"><i class="vidas"></i><span class="titulo">MANUAL DO COMUNICADOR</span><span>NÍVEL <b>01</b></span><span>ED. <b>2026</b></span></header>
+  <div class="capa-centro">
+    <p class="capa-kicker">Guia Nacional de Comunicação, Fotografia,<br>Audiovisual e Evangelização Digital</p>
+    <h1 class="capa-titulo">MANUAL<br><span>DO</span> COMUNICADOR</h1>
+    <p class="capa-slogan">Comunicar é servir.</p>
+  </div>
+  <div class="capa-palco" aria-hidden="true">
+    <i class="nave"></i><i class="tiro" style="top:6mm"></i><i class="tiro" style="top:0"></i>
+    <i class="camera"></i><i class="cruz"></i><i class="balao"></i><i class="mic"></i>
+    <p class="start">▶ PRESSIONE START PARA SERVIR</p>
+  </div>
+  <div class="capa-rodape">
+    <p class="capa-sub">Guia Nacional para Agentes da PASCOM</p>
+    <p class="capa-partes">Missão · Imagem · Vídeo · Digital · Organização</p>
+  </div>
+</section>
+
+<!-- ============================ EXPEDIENTE ============================ -->
+<section class="page miolo" data-titulo="Expediente">
+  <div class="corpo">
+    <p class="rotulo">Expediente</p>
+    <h2 class="titulo-sec">Ficha da publicação</h2>
+    <div class="grade-2 expediente">
+      <div>
+        <h4>Título</h4><p>MANUAL DO COMUNICADOR — Guia Nacional de Comunicação, Fotografia, Audiovisual e Evangelização Digital</p>
+        <h4>Subtítulo</h4><p>Guia Nacional para Agentes da PASCOM</p>
+        <h4>Lema</h4><p>Comunicar é servir.</p>
+        <h4>Público</h4><p>Agentes da Pastoral da Comunicação — iniciantes e experientes — de paróquias, dioceses, movimentos e comunidades católicas de todo o Brasil.</p>
+        <h4>Formato</h4><p>E-book em PDF, formato A4, com versão de leitura on-line.</p>
+      </div>
+      <div>
+        <h4>Coordenação editorial</h4><p class="lacuna">[nome a definir]</p>
+        <h4>Redação e pesquisa</h4><p class="lacuna">[nome a definir]</p>
+        <h4>Revisão teológica e pastoral</h4><p class="lacuna">[nome do revisor eclesiástico]</p>
+        <h4>Projeto gráfico e diagramação</h4><p>Identidade MANUAL DO COMUNICADOR — azul profundo, degradê laranja e branco.</p>
+        <h4>Edição</h4><p>1ª edição · em produção contínua · 2026</p>
+      </div>
+    </div>
+    <div class="box box-info">
+      <p class="box-tit">Sobre o uso deste material</p>
+      <p>Este manual é um material de formação. Pode ser usado em encontros da PASCOM, cursos paroquiais e diocesanos, citando-se a fonte. Os documentos da Igreja citados devem ser lidos sempre em seus textos integrais, publicados pela Santa Sé (vatican.va) e pela CNBB.</p>
+    </div>
+    <div class="box box-alerta">
+      <p class="box-tit">Antes da publicação oficial</p>
+      <p>Os campos entre colchetes precisam ser preenchidos pela equipe responsável. Se o manual for distribuído em nome de uma diocese ou da CNBB, a publicação depende da aprovação da autoridade eclesiástica competente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SUMÁRIO ============================ -->
+<section class="page miolo" data-titulo="Sumário">
+  <div class="corpo">
+    <p class="rotulo">Sumário</p>
+    <h2 class="titulo-sec">O caminho da formação</h2>
+    <div class="sumario">
+      <div class="sum-pre" data-sum="#apresentacao"><span>Apresentação</span><i></i><b>—</b></div>
+      <div class="sum-pre" data-sum="#introducao"><span>Introdução — Como usar este manual</span><i></i><b>—</b></div>
+      <div class="sum-parte"><em>Parte I</em> A missão de comunicar</div>
+      <div class="sum-cap" data-sum="#cap01"><span>01 · História da comunicação na Igreja</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap02"><span>02 · Identidade e missão da PASCOM</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap03"><span>03 · Documentos oficiais e fundamentos da comunicação católica</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap04"><span>04 · Espiritualidade e perfil do comunicador</span><i></i><b>—</b></div>
+      <div class="sum-parte"><em>Parte II</em> A linguagem da imagem</div>
+      <div class="sum-cap" data-sum="#cap05"><span>05 · Fundamentos da fotografia</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap06"><span>06 · Fotografia com Android</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap07"><span>07 · Fotografia com iPhone</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap08"><span>08 · Iluminação, composição e fotografia litúrgica</span><i></i><b>—</b></div>
+      <div class="sum-parte"><em>Parte III</em> A linguagem do vídeo</div>
+      <div class="sum-cap" data-sum="#cap09"><span>09 · Fundamentos do audiovisual</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap10"><span>10 · Videomaker na Igreja</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap11"><span>11 · Edição de fotos e vídeos</span><i></i><b>—</b></div>
+      <div class="sum-parte"><em>Parte IV</em> A comunicação digital</div>
+      <div class="sum-cap" data-sum="#cap12"><span>12 · Design e identidade visual</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap13"><span>13 · Redes sociais e evangelização digital</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap14"><span>14 · Criatividade e storytelling</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap15"><span>15 · Ética, responsabilidade e direitos de imagem</span><i></i><b>—</b></div>
+      <div class="sum-parte"><em>Parte V</em> A organização da missão</div>
+      <div class="sum-cap" data-sum="#cap16"><span>16 · Organização e gestão da PASCOM</span><i></i><b>—</b></div>
+      <div class="sum-cap" data-sum="#cap17"><span>17 · Guias práticos, checklists e formação de novos agentes</span><i></i><b>—</b></div>
+      <div class="sum-pre" data-sum="#bibliografia"><span>Bibliografia geral</span><i></i><b>—</b></div>
+    </div>
+    <p class="nota-sum">Cada capítulo traz: introdução, fundamentação, explicações, exemplos da paróquia, aplicações práticas, erros comuns, dicas profissionais, exercícios, resumo e referências.</p>
+  </div>
+</section>
+
+<!-- ============================ APRESENTAÇÃO ============================ -->
+<section class="page miolo" id="apresentacao" data-titulo="Apresentação">
+  <div class="corpo">
+    <p class="rotulo">Apresentação</p>
+    <h2 class="titulo-sec">A tecnologia é uma ferramenta.<br>A comunicação é um serviço.<br><span class="grad">A evangelização é a missão.</span></h2>
+    <div class="colunas-2 texto">
+      <p class="capitular">Toda semana, em milhares de comunidades do Brasil, alguém chega mais cedo à missa com um celular carregado, ajusta a luz do salão para a transmissão, escreve a legenda do aviso da catequese ou responde, já tarde da noite, à mensagem de quem pergunta o horário da confissão. Quase sempre é um voluntário. Quase nunca recebeu formação para isso.</p>
+      <p>O <b>MANUAL DO COMUNICADOR</b> nasce para essas pessoas. Não é um curso de fotografia, nem um tutorial de redes sociais: é um itinerário de formação para quem entende que comunicar, na Igreja, é uma forma concreta de servir.</p>
+      <p>O manual está organizado em cinco partes. A primeira volta às raízes — a história, a identidade, os documentos e a espiritualidade do comunicador. As três seguintes ensinam as linguagens da imagem, do vídeo e do ambiente digital, com explicações técnicas desde o primeiro passo até o nível profissional. A última trata da organização da equipe e oferece guias práticos para formar novos agentes.</p>
+      <p>Cada capítulo traz fundamentação, exemplos da rotina paroquial, aplicações práticas, erros comuns, dicas profissionais, exercícios, resumo e referências. Nada aqui substitui a leitura dos documentos da Igreja: o manual quer conduzir o leitor até eles.</p>
+      <p>Que estas páginas ajudem cada agente da PASCOM a fazer bem o que já faz com amor — e a lembrar, a cada clique, que por trás de cada imagem está uma comunidade que reza, celebra e anuncia.</p>
+    </div>
+    <div class="assinatura">
+      <p><b>Equipe editorial</b><br>MANUAL DO COMUNICADOR</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INTRODUÇÃO ============================ -->
+<section class="page miolo" id="introducao" data-titulo="Introdução">
+  <div class="corpo">
+    <p class="rotulo">Introdução</p>
+    <h2 class="titulo-sec">Como usar este manual</h2>
+    <p class="lead">Este material foi escrito para ser estudado, não apenas lido. Use-o sozinho, em dupla ou nos encontros da equipe.</p>
+    <div class="grade-2">
+      <div class="passo"><span class="n">1</span><div><h4>Leia em ordem na primeira vez</h4><p>As partes se apoiam umas nas outras. A técnica da Parte II faz mais sentido depois de compreender a missão da Parte I.</p></div></div>
+      <div class="passo"><span class="n">2</span><div><h4>Faça os exercícios</h4><p>Cada capítulo termina com atividades de nível básico, intermediário e avançado. Elas transformam a leitura em prática.</p></div></div>
+      <div class="passo"><span class="n">3</span><div><h4>Use os QR Codes</h4><p>Os códigos levam aos textos integrais dos documentos citados. Aponte a câmera do celular e abra o link.</p></div></div>
+      <div class="passo"><span class="n">4</span><div><h4>Volte quando precisar</h4><p>Checklists, tabelas e resumos foram pensados para consulta rápida na véspera de uma celebração ou de um evento.</p></div></div>
+    </div>
+    <h3 class="sub">Os sinais deste manual</h3>
+    <div class="legenda-boxes">
+      <div class="box box-dica mini"><p class="box-tit">Dica profissional</p><p>Conhecimento de quem já trabalha na área.</p></div>
+      <div class="box box-alerta mini"><p class="box-tit">Atenção</p><p>Erros frequentes e cuidados indispensáveis.</p></div>
+      <div class="box box-info mini"><p class="box-tit">Documento</p><p>O que a Igreja ensina, com a fonte.</p></div>
+      <div class="box box-pratica mini"><p class="box-tit">Na prática</p><p>Situações reais da vida paroquial.</p></div>
+    </div>
+    <div class="box box-info">
+      <p class="box-tit">Um compromisso com a verdade</p>
+      <p>Citações, datas e documentos deste manual foram conferidos nas fontes oficiais listadas ao final de cada capítulo. Configurações de equipamentos seguem os manuais dos fabricantes. Quando algo depender do modelo do aparelho ou da realidade local, o texto dirá isso claramente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABERTURA PARTE I ============================ -->
+<section class="page parte" data-titulo="Parte I">
+  <div class="parte-num">I</div>
+  <div class="parte-conteudo">
+    <p class="rotulo claro">Parte I</p>
+    <h2>A missão<br>de comunicar</h2>
+    <p class="parte-desc">Antes da câmera, a vocação. Antes da técnica, a missão. Esta parte apresenta as raízes históricas, a identidade, os documentos e a espiritualidade que dão sentido a todo o trabalho da Pastoral da Comunicação.</p>
+    <ol class="parte-lista">
+      <li><b>01</b> História da comunicação na Igreja</li>
+      <li><b>02</b> Identidade e missão da PASCOM</li>
+      <li><b>03</b> Documentos oficiais e fundamentos da comunicação católica</li>
+      <li><b>04</b> Espiritualidade e perfil do comunicador</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ ABERTURA CAP 1 ============================ -->
+<section class="page abertura" id="cap01" data-titulo="Capítulo 1">
+  <div class="ab-num">01</div>
+  <div class="ab-conteudo">
+    <p class="rotulo claro">Parte I · Capítulo 1</p>
+    <h2>História da comunicação na Igreja</h2>
+    <p class="ab-citacao">“Ide por todo o mundo e pregai o Evangelho a toda criatura.”<br><span>Marcos 16,15</span></p>
+    <div class="ab-objetivos">
+      <p class="box-tit">Ao final deste capítulo você será capaz de</p>
+      <ul>
+        <li>reconhecer que a Igreja comunica desde a sua origem, porque nasce do anúncio;</li>
+        <li>situar os grandes marcos da comunicação católica — dos manuscritos à internet;</li>
+        <li>identificar os principais documentos do Magistério sobre a comunicação;</li>
+        <li>compreender de onde vem a PASCOM e por que ela existe na sua paróquia;</li>
+        <li>organizar a memória comunicativa da sua própria comunidade.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fluxo" data-titulo="Cap. 1 · História da comunicação na Igreja">
+<p class="rotulo">1.1 · Introdução</p>
+    <h2 class="titulo-sec">Uma Igreja que nasce do anúncio</h2>
+    <div class="colunas-2 texto">
+      <p class="capitular">A comunicação não é um departamento que a Igreja criou recentemente para acompanhar a moda das redes sociais. Ela está no centro da sua identidade. O cristianismo nasce de uma notícia — o Evangelho, a “boa-nova” — e se espalha porque pessoas a contam a outras pessoas.</p>
+      <p>Quando um agente da PASCOM fotografa uma Primeira Eucaristia ou transmite a missa de domingo, ele não está inaugurando nada. Está continuando um caminho de dois mil anos, percorrido por apóstolos que escreveram cartas, monges que copiaram livros à mão, artistas que contaram a fé em vitrais, papas que falaram ao mundo pelo rádio.</p>
+      <p>Conhecer essa história tem três utilidades práticas. Primeiro, dá <b>identidade</b>: o comunicador entende que faz parte de uma tradição. Segundo, dá <b>critério</b>: em cada época, a Igreja usou os meios disponíveis sem confundir o meio com a mensagem. Terceiro, dá <b>esperança</b>: os desafios de hoje não são maiores do que os de outras épocas.</p>
+    </div>
+
+    <p class="rotulo mt">1.2 · Fundamentação bíblica e teológica</p>
+    <h3 class="sub">Deus é o primeiro comunicador</h3>
+    <div class="colunas-2 texto">
+      <p>A Bíblia começa com Deus que fala: “Deus disse: ‘Haja luz’” (Gn 1,3). Toda a história da salvação é a história de um Deus que se comunica — pelos patriarcas, pelos profetas e, por fim, pelo próprio Filho: “O Verbo se fez carne e habitou entre nós” (Jo 1,14).</p>
+      <p>A instrução pastoral <i>Communio et Progressio</i> (1971) chama Cristo de “perfeito comunicador” (n. 11): Ele se fez um de nós, falou a linguagem do povo, usou parábolas tiradas do cotidiano — sementes, redes, moedas, ovelhas — e adaptou a mensagem a quem o ouvia.</p>
+      <p>Depois da Ressurreição, vem o envio: “Ide por todo o mundo e pregai o Evangelho a toda criatura” (Mc 16,15). Em Pentecostes, cada um ouvia os apóstolos “falar em sua própria língua” (At 2,6). São Paulo resume a lógica da evangelização: “Como crerão naquele de quem não ouviram falar? E como ouvirão, se não houver quem pregue?” (Rm 10,14).</p>
+    </div>
+    <div class="box box-info">
+      <p class="box-tit">Para guardar</p>
+      <p>A fé vem da escuta (cf. Rm 10,17). Por isso, comunicar não é um acessório da evangelização: é a forma pela qual a mensagem chega às pessoas. O comunicador católico serve a essa escuta.</p>
+    </div>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">Dois mil anos em uma linha</h2>
+    <p class="lead">Cada época teve o seu “meio novo”. Em todas, a Igreja precisou aprender uma nova linguagem sem mudar o conteúdo do anúncio.</p>
+    <svg class="diagrama" viewBox="0 0 700 560" role="img" aria-label="Linha do tempo da comunicação na Igreja">
+      <defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs>
+      <rect x="96" y="20" width="8" height="520" rx="4" fill="url(#lt)"/>
+      <g font-family="Inter, sans-serif">
+        <g transform="translate(0,30)"><circle cx="100" cy="0" r="14" fill="#0A1F44" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">séc. I</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Palavra falada e cartas</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">Pregação apostólica; cartas de Paulo circulam entre as comunidades.</text></g>
+        <g transform="translate(0,100)"><circle cx="100" cy="0" r="14" fill="#0A1F44" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">séc. II–IV</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Símbolos e imagens</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">Peixe (ICHTHYS), Bom Pastor e outros sinais nas catacumbas.</text></g>
+        <g transform="translate(0,170)"><circle cx="100" cy="0" r="14" fill="#0A1F44" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">Idade Média</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Manuscritos, arte e arquitetura</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">Mosteiros copiam e preservam livros; vitrais e afrescos narram a fé.</text></g>
+        <g transform="translate(0,240)"><circle cx="100" cy="0" r="14" fill="#FF6A00" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">c. 1455</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Imprensa de tipos móveis</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">A Bíblia de Gutenberg inaugura a era do livro impresso.</text></g>
+        <g transform="translate(0,310)"><circle cx="100" cy="0" r="14" fill="#0A1F44" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">1861</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Jornal: L’Osservatore Romano</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">A Santa Sé passa a contar com um jornal diário.</text></g>
+        <g transform="translate(0,380)"><circle cx="100" cy="0" r="14" fill="#FF6A00" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">1931</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Rádio Vaticano</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">Pio XI fala ao mundo pelo rádio, com Guglielmo Marconi.</text></g>
+        <g transform="translate(0,450)"><circle cx="100" cy="0" r="14" fill="#FF6A00" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">1963</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Concílio Vaticano II: Inter Mirifica</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">Primeiro documento conciliar dedicado à comunicação social.</text></g>
+        <g transform="translate(0,520)"><circle cx="100" cy="0" r="14" fill="#FF6A00" stroke="#fff" stroke-width="4"/><text x="0" y="5" font-size="15" font-weight="800" fill="#0A1F44">1995 →</text><text x="130" y="-4" font-size="17" font-weight="800" fill="#0A1F44">Internet, redes e ambiente digital</text><text x="130" y="18" font-size="13.5" fill="#3B4A66">vatican.va (1995), @Pontifex (2012), Dicastério para a Comunicação.</text></g>
+      </g>
+    </svg>
+    <p class="legenda">Diagrama 1.1 — Marcos da comunicação na história da Igreja. Os pontos em laranja indicam mudanças de “meio” que transformaram a forma de evangelizar.</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">Das cartas aos livros impressos</h2>
+    <div class="colunas-2 texto">
+      <h4 class="int">As primeiras comunidades</h4>
+      <p>O Novo Testamento é, em grande parte, um conjunto de textos de comunicação. As cartas de Paulo eram escritas para serem lidas em voz alta nas assembleias e copiadas para outras comunidades (cf. Cl 4,16). Já havia ali uma lógica que todo comunicador conhece: <b>um texto pensado para um público concreto</b>, com saudação, assunto principal e encerramento.</p>
+      <h4 class="int">A linguagem dos símbolos</h4>
+      <p>Nos primeiros séculos, os cristãos usaram imagens simples e carregadas de sentido. O peixe — em grego <i>ichthys</i> — tornou-se acróstico de “Jesus Cristo, Filho de Deus, Salvador”. A figura do Bom Pastor aparece nas catacumbas romanas. São os primeiros “ícones” da comunicação cristã: um sinal visual que resume uma mensagem inteira.</p>
+      <h4 class="int">Mosteiros, arte e catequese visual</h4>
+      <p>Na Idade Média, os mosteiros mantiveram vivos os textos por meio dos <i>scriptoria</i>, onde monges copiavam e iluminavam livros à mão. Para uma população em grande parte analfabeta, as igrejas se tornaram catequese em pedra e vidro: vitrais, afrescos, esculturas e retábulos contavam a história da salvação. Ao entrar numa catedral, o fiel “lia” a fé com os olhos.</p>
+      <h4 class="int">A revolução da imprensa</h4>
+      <p>Por volta de 1455, a Bíblia impressa por Johannes Gutenberg marcou o início de uma nova era. O livro deixou de ser raro. Catecismos, missais e obras de espiritualidade passaram a circular em grande escala. Em 1622, a Igreja criou a Sagrada Congregação <i>de Propaganda Fide</i> — “para a propagação da fé” —, responsável pelas missões, que manteve uma tipografia própria para imprimir textos em muitas línguas.</p>
+    </div>
+    <div class="box box-pratica">
+      <p class="box-tit">Na prática: o que isso ensina ao agente da PASCOM</p>
+      <p>O vitral medieval e o card de hoje para o Instagram têm a mesma função: <b>comunicar com a imagem a quem não vai ler um texto longo</b>. A pergunta de um artista do século XIII e a de um designer da PASCOM é a mesma: que imagem resume esta mensagem?</p>
+    </div>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">Jornal, cinema, rádio e televisão</h2>
+    <div class="colunas-2 texto">
+      <p>No século XIX, a imprensa periódica se torna o grande meio de formação da opinião pública. Em 1º de julho de 1861 surge <i>L’Osservatore Romano</i>, jornal que até hoje divulga a atividade do Papa e da Santa Sé.</p>
+      <p>Em 1923, na encíclica <i>Rerum omnium perturbationem</i>, Pio XI proclamou <b>São Francisco de Sales</b> padroeiro dos escritores e jornalistas católicos. Bispo de Genebra no início do século XVII, ele escrevia folhetos para quem não ia ouvir sua pregação — um exemplo antigo de “ir aonde o público está”.</p>
+      <p>No século XX, a Igreja passa a refletir sobre os meios eletrônicos. Em <b>12 de fevereiro de 1931</b>, Pio XI inaugurou a <b>Rádio Vaticano</b>, construída por Guglielmo Marconi, o pioneiro da radiotransmissão. Pela primeira vez, a voz de um papa podia ser ouvida ao mesmo tempo em vários continentes.</p>
+      <p>Pio XI dedicou ao cinema a encíclica <i>Vigilanti cura</i> (1936), e Pio XII publicou a encíclica <i>Miranda prorsus</i> (1957) sobre cinema, rádio e televisão. Esses textos olham os novos meios com atenção crítica, mas também os reconhecem como dons capazes de servir ao bem.</p>
+      <p>Na mesma época, santos e fundadores usaram os meios com criatividade. São Maximiliano Kolbe, por exemplo, fundou na Polônia a revista <i>O Cavaleiro da Imaculada</i>, impressa em grande escala pelos frades de Niepokalanów.</p>
+    </div>
+    <table class="tabela">
+      <thead><tr><th>Meio</th><th>O que mudou</th><th>Lição para hoje</th></tr></thead>
+      <tbody>
+        <tr><td><b>Jornal</b></td><td>Notícia periódica, para um público amplo.</td><td>Regularidade cria confiança: o boletim sai sempre no mesmo dia.</td></tr>
+        <tr><td><b>Cinema</b></td><td>Imagem em movimento e emoção coletiva.</td><td>Narrativa visual exige roteiro, não só gravação.</td></tr>
+        <tr><td><b>Rádio</b></td><td>Voz ao vivo, a longa distância.</td><td>A qualidade do áudio importa tanto quanto a imagem.</td></tr>
+        <tr><td><b>Televisão</b></td><td>Som e imagem dentro de casa.</td><td>A celebração transmitida chega a quem não pode ir à igreja.</td></tr>
+      </tbody>
+    </table>
+    <p class="legenda">Tabela 1.1 — Cada meio trouxe uma nova linguagem — e uma nova responsabilidade.</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">O Concílio e a comunicação social</h2>
+    <div class="destaque-data"><b>4 de dezembro de 1963</b><span>Paulo VI promulga o decreto <i>Inter Mirifica</i>, do Concílio Vaticano II.</span></div>
+    <div class="colunas-2 texto">
+      <p>O <i>Inter Mirifica</i> foi um dos dois primeiros documentos aprovados pelo Concílio Vaticano II, no mesmo dia da constituição sobre a Liturgia, <i>Sacrosanctum Concilium</i>. Seu título vem das primeiras palavras do texto: “entre as maravilhosas invenções” da técnica.</p>
+      <p>O decreto consagrou a expressão <b>“meios de comunicação social”</b>, afirmou que a Igreja tem o direito e o dever de utilizá-los na evangelização e pediu a formação dos leigos para atuar neles. Dois pontos têm consequência direta para a PASCOM:</p>
+      <ul class="lista">
+        <li><b>O Dia Mundial das Comunicações Sociais</b> (n. 18): o decreto pede que se celebre todos os anos um dia dedicado ao tema. O primeiro foi celebrado em 7 de maio de 1967, com mensagem de Paulo VI, e desde então o Papa publica uma mensagem anual. No Brasil, a data é celebrada no domingo da Ascensão do Senhor.</li>
+        <li><b>Uma instrução pastoral</b> (n. 23): o Concílio pediu um documento mais detalhado, que viria a ser a <i>Communio et Progressio</i>.</li>
+      </ul>
+      <h4 class="int">Communio et Progressio (1971)</h4>
+      <p>Publicada em 23 de maio de 1971 pela Pontifícia Comissão para as Comunicações Sociais, a instrução desenvolve o ensino conciliar com um tom positivo: a comunicação serve à <b>comunhão</b> e ao <b>progresso</b> da convivência humana. É nela que Cristo é apresentado como o “perfeito comunicador”.</p>
+    </div>
+    <div class="qr-linha">
+      <figure class="qr"><img src="qr/inter-mirifica.svg" alt="QR Code para o decreto Inter Mirifica"><figcaption>Inter Mirifica<br><small>texto integral · vatican.va</small></figcaption></figure>
+      <figure class="qr"><img src="qr/communio-et-progressio.svg" alt="QR Code para a instrução Communio et Progressio"><figcaption>Communio et Progressio<br><small>texto oficial · vatican.va (inglês)</small></figcaption></figure>
+      <div class="box box-dica"><p class="box-tit">Dica profissional</p><p>Planeje a pauta do Dia Mundial com antecedência: a mensagem do Papa costuma ser divulgada em 24 de janeiro, memória de São Francisco de Sales. Há tempo para estudá-la com a equipe antes da celebração.</p></div>
+    </div>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">Da “aldeia global” ao ambiente digital</h2>
+    <div class="colunas-2 texto">
+      <p>Em 1990, na encíclica <i>Redemptoris Missio</i>, São João Paulo II escreveu que “o primeiro areópago dos tempos modernos é o mundo das comunicações” (n. 37). A imagem lembra o discurso de Paulo no Areópago de Atenas (At 17): anunciar o Evangelho no lugar onde as ideias da sociedade são debatidas.</p>
+      <p>Em 1992, a instrução <i>Aetatis Novae</i> celebrou os vinte anos da <i>Communio et Progressio</i> e propôs que dioceses e conferências episcopais elaborassem <b>planos pastorais de comunicação</b>. É uma das bases de uma pastoral da comunicação organizada, e não apenas de iniciativas isoladas.</p>
+      <p>A internet entra no horizonte da Igreja na década de 1990: o site <b>vatican.va</b> foi lançado em 1995. Em 2002, o Pontifício Conselho para as Comunicações Sociais publicou os documentos <i>A Igreja e a Internet</i> e <i>Ética na Internet</i>. Em 2005, João Paulo II assinou a carta apostólica <i>O rápido desenvolvimento</i>, dirigida aos responsáveis pelas comunicações sociais.</p>
+      <p>Em 12 de dezembro de 2012, Bento XVI publicou sua primeira mensagem na conta <b>@Pontifex</b>. Em 2015, o Papa Francisco criou a Secretaria para a Comunicação, que em 2018 passou a ser o <b>Dicastério para a Comunicação</b>, reunindo os meios de comunicação da Santa Sé.</p>
+      <p>Em 28 de maio de 2023, o Dicastério publicou <i>Rumo a uma presença plena</i>, reflexão pastoral sobre o envolvimento com as redes sociais. O texto convida a passar da simples presença à <b>proximidade</b>: ser nas redes um “próximo”, como o bom samaritano. Em 2025, a nota <i>Antiqua et nova</i> tratou da relação entre inteligência artificial e inteligência humana.</p>
+    </div>
+    <svg class="diagrama baixo" viewBox="0 0 700 150" role="img" aria-label="Da presença à proximidade">
+      <defs><linearGradient id="pp" x1="0" x2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF4D1A"/></linearGradient></defs>
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <rect x="10" y="30" width="190" height="90" rx="16" fill="#E8EEF9"/><text x="105" y="68" font-size="17" font-weight="800" fill="#0A1F44">Estar na rede</text><text x="105" y="92" font-size="13" fill="#3B4A66">perfil, postagens</text>
+        <path d="M210 75 h60" stroke="url(#pp)" stroke-width="6" stroke-linecap="round"/><path d="M262 63 l14 12 -14 12" fill="none" stroke="#FF4D1A" stroke-width="6" stroke-linecap="round"/>
+        <rect x="285" y="30" width="190" height="90" rx="16" fill="#C9D7F2"/><text x="380" y="68" font-size="17" font-weight="800" fill="#0A1F44">Escutar</text><text x="380" y="92" font-size="13" fill="#3B4A66">comentários, pedidos</text>
+        <path d="M485 75 h60" stroke="url(#pp)" stroke-width="6" stroke-linecap="round"/><path d="M537 63 l14 12 -14 12" fill="none" stroke="#FF4D1A" stroke-width="6" stroke-linecap="round"/>
+        <rect x="560" y="30" width="130" height="90" rx="16" fill="#0A1F44"/><text x="625" y="68" font-size="17" font-weight="800" fill="#fff">Ser próximo</text><text x="625" y="92" font-size="13" fill="#FFC58A">encontro real</text>
+      </g>
+    </svg>
+    <p class="legenda">Diagrama 1.2 — O movimento proposto por <i>Rumo a uma presença plena</i>: da presença à proximidade.</p>
+<p class="rotulo">1.3 · Explicação detalhada</p>
+    <h2 class="titulo-sec">A comunicação da Igreja no Brasil</h2>
+    <div class="colunas-2 texto">
+      <p>A Conferência Nacional dos Bispos do Brasil (CNBB) foi fundada em 14 de outubro de 1952. Ao longo das décadas, a comunicação ganhou espaço nas suas assembleias, planos e publicações.</p>
+      <p>O país desenvolveu uma das maiores redes de comunicação católica do mundo: emissoras de rádio diocesanas e comunitárias, jornais e revistas, editoras católicas e redes de televisão — como a Rádio Aparecida (1951), a Canção Nova (fundada em 1978), a Rede Vida (1995) e a TV Aparecida (2005), entre muitas outras iniciativas.</p>
+      <p>Em 2014, a CNBB aprovou o <b>Diretório de Comunicação da Igreja no Brasil</b> (Documentos da CNBB, n. 99). É o principal documento de referência nacional para quem atua na área: apresenta os fundamentos da comunicação, orienta a ação pastoral e trata da organização da Pastoral da Comunicação nos diversos níveis da Igreja.</p>
+      <p>A <b>PASCOM</b> não é uma “assessoria de imprensa” da paróquia, nem um grupo de pessoas que gostam de fotografar. É uma pastoral: tem missão, espiritualidade e planejamento, e atua a serviço de toda a comunidade e das demais pastorais. Esse tema será aprofundado no Capítulo 2.</p>
+    </div>
+    <svg class="diagrama baixo" viewBox="0 0 700 210" role="img" aria-label="Níveis da comunicação na Igreja">
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <rect x="10" y="20" width="680" height="34" rx="10" fill="#0A1F44"/><text x="350" y="43" font-size="15" font-weight="800" fill="#fff">Santa Sé · Dicastério para a Comunicação</text>
+        <rect x="60" y="64" width="580" height="34" rx="10" fill="#183D7A"/><text x="350" y="87" font-size="15" font-weight="800" fill="#fff">CNBB · Conferência Episcopal</text>
+        <rect x="110" y="108" width="480" height="34" rx="10" fill="#2D5BA8"/><text x="350" y="131" font-size="15" font-weight="800" fill="#fff">Regionais e (arqui)dioceses</text>
+        <rect x="160" y="152" width="380" height="40" rx="10" fill="#FF6A00"/><text x="350" y="178" font-size="16" font-weight="900" fill="#fff">Paróquias e comunidades · PASCOM</text>
+      </g>
+    </svg>
+    <p class="legenda">Diagrama 1.3 — A PASCOM paroquial está ligada a uma rede mais ampla de comunicação eclesial. A organização concreta varia de diocese para diocese.</p>
+<p class="rotulo">1.4 · Exemplos da rotina de uma paróquia</p>
+    <h2 class="titulo-sec">A história acontece na sua comunidade</h2>
+    <p class="lead">Três situações comuns na vida paroquial — e o que a história da comunicação na Igreja ensina sobre cada uma.</p>
+    <div class="caso">
+      <span class="caso-n">A</span>
+      <div><h4>“A transmissão da missa é só para a pandemia?”</h4>
+      <p>Uma paróquia começou a transmitir as missas em 2020. Anos depois, alguém pergunta se ainda vale a pena. A equipe lembra que a Igreja transmite celebrações pelo rádio desde o século passado, e que idosos, doentes e pessoas que moram longe continuam acompanhando. A decisão deixa de ser “manter ou não por hábito” e passa a ser: <b>a quem servimos com essa transmissão, e como servi-los melhor?</b></p></div>
+    </div>
+    <div class="caso">
+      <span class="caso-n">B</span>
+      <div><h4>O jubileu da paróquia sem fotos antigas</h4>
+      <p>Uma comunidade vai celebrar 50 anos e descobre que quase não há registro da sua história: fotos espalhadas em celulares, boletins perdidos, nenhum arquivo. A PASCOM organiza uma campanha para digitalizar fotografias das famílias e entrevistar os paroquianos mais antigos. Assim como os mosteiros guardaram os livros, <b>a PASCOM também é guardiã da memória</b> da comunidade.</p></div>
+    </div>
+    <div class="caso">
+      <span class="caso-n">C</span>
+      <div><h4>O aviso que ninguém leu</h4>
+      <p>O aviso da inscrição para a crisma foi lido no fim da missa e publicado num texto longo no grupo da comunidade. Poucas famílias se inscreveram. Na semana seguinte, a equipe fez um card simples (data, local, documentos necessários), um vídeo curto com o catequista e um lembrete no boletim. Como nos vitrais medievais e nas cartas de Paulo, <b>cada meio pede uma linguagem própria</b>.</p></div>
+    </div>
+    <div class="box box-alerta">
+      <p class="box-tit">Atenção</p>
+      <p>Ao digitalizar fotos antigas de famílias, peça autorização para publicá-las. Guardar no arquivo da paróquia é diferente de divulgar nas redes. O tema de direitos de imagem será tratado no Capítulo 15.</p>
+    </div>
+<p class="rotulo">1.5 · Aplicações práticas</p>
+    <h2 class="titulo-sec">Tutorial: a linha do tempo da sua paróquia</h2>
+    <p class="lead">Uma atividade para a equipe da PASCOM que une estudo da história, pesquisa, fotografia e produção de conteúdo.</p>
+    <ol class="tutorial">
+      <li><b>Reúna as fontes.</b> Livro do Tombo (consultado com autorização do pároco), boletins antigos, fotos de famílias, placas de inauguração, registros da diocese.</li>
+      <li><b>Escolha de 8 a 12 marcos.</b> Fundação, construção da igreja, chegada de párocos, festas marcantes, criação das pastorais, início da PASCOM e das transmissões.</li>
+      <li><b>Confirme cada data em pelo menos duas fontes.</b> Memória oral é preciosa, mas pode falhar. Registre de onde veio cada informação.</li>
+      <li><b>Digitalize com cuidado.</b> Fotografe as imagens antigas sem reflexo: luz difusa vinda de lado, celular paralelo à foto, enquadramento sem cortar as bordas.</li>
+      <li><b>Monte a linha do tempo.</b> Pode ser um painel no salão, uma série de posts semanais ou uma página no site da paróquia.</li>
+      <li><b>Arquive tudo.</b> Crie uma pasta organizada por ano (ex.: <code>1975_fundacao</code>) com cópia em dois lugares diferentes.</li>
+    </ol>
+    <div class="grade-2">
+      <div class="box box-pratica"><p class="box-tit">Modelo de ficha de registro</p>
+        <table class="tabela mini"><tbody>
+          <tr><td><b>Fato</b></td><td>Bênção da pedra fundamental</td></tr>
+          <tr><td><b>Data</b></td><td>dia/mês/ano</td></tr>
+          <tr><td><b>Fonte 1</b></td><td>Livro do Tombo, p. __</td></tr>
+          <tr><td><b>Fonte 2</b></td><td>Boletim, foto, entrevista</td></tr>
+          <tr><td><b>Arquivo</b></td><td>pasta/nome-do-arquivo</td></tr>
+        </tbody></table></div>
+      <div class="box box-dica"><p class="box-tit">Dica profissional</p><p>Dê nomes padronizados aos arquivos desde o início: <code>AAAA-MM-DD_evento_01.jpg</code>. Em poucos anos a equipe terá milhares de fotos, e um bom nome vale mais que qualquer aplicativo de busca.</p></div>
+    </div>
+<p class="rotulo">1.6 · Erros comuns</p>
+    <h2 class="titulo-sec">O que evitar</h2>
+    <div class="erros">
+      <div class="erro"><span>✕</span><div><h4>Achar que a comunicação “começou com a internet”</h4><p>Leva a equipe a correr atrás de tendências sem critério. A Igreja tem séculos de experiência e um ensino consolidado sobre o tema.</p></div></div>
+      <div class="erro"><span>✕</span><div><h4>Confundir o meio com a mensagem</h4><p>Ter câmera nova, transmissão em alta definição ou muitos seguidores não substitui o conteúdo. O meio está a serviço do anúncio.</p></div></div>
+      <div class="erro"><span>✕</span><div><h4>Citar documentos sem ler</h4><p>Frases atribuídas a papas e santos circulam sem fonte. Antes de publicar uma citação, confira o texto original em vatican.va ou na CNBB.</p></div></div>
+      <div class="erro"><span>✕</span><div><h4>Ignorar a memória da comunidade</h4><p>Publicar e apagar, sem arquivo. Daqui a vinte anos, o que a PASCOM de hoje terá deixado como registro?</p></div></div>
+    </div>
+    <p class="rotulo mt">1.7 · Dicas profissionais</p>
+    <div class="grade-2">
+      <div class="box box-dica"><p class="box-tit">Monte uma biblioteca básica</p><p>Salve em uma pasta compartilhada os PDFs dos documentos citados neste capítulo e a mensagem do Papa para o Dia Mundial de cada ano. Um bom comunicador consulta as fontes.</p></div>
+      <div class="box box-dica"><p class="box-tit">Use datas como pauta</p><p>Aniversário do <i>Inter Mirifica</i> (4/12), São Francisco de Sales (24/1), Dia Mundial das Comunicações (domingo da Ascensão) e aniversário da paróquia rendem conteúdos formativos.</p></div>
+      <div class="box box-dica"><p class="box-tit">Conte a história com rostos</p><p>Uma entrevista de dois minutos com a primeira catequista da comunidade comunica mais do que um texto com dez datas.</p></div>
+      <div class="box box-dica"><p class="box-tit">Pense em gerações</p><p>Os meios mudam a cada década. Documente processos e guarde arquivos em formatos abertos (JPG, PDF, MP4) para que a próxima equipe consiga usá-los.</p></div>
+    </div>
+<p class="rotulo">1.8 · Exercícios de aprendizagem</p>
+    <h2 class="titulo-sec">Hora de praticar</h2>
+    <div class="exercicios">
+      <div class="nivel"><span class="tag basico">Básico</span>
+        <ol>
+          <li>Explique, com suas palavras, por que se pode dizer que a Igreja “nasce do anúncio”. Use ao menos uma passagem bíblica.</li>
+          <li>Em que data foi promulgado o <i>Inter Mirifica</i> e qual dia anual ele instituiu?</li>
+          <li>Relacione: (a) 1931 (b) 1971 (c) 2014 (d) 2023 — ( ) Diretório de Comunicação da CNBB ( ) Rádio Vaticano ( ) <i>Rumo a uma presença plena</i> ( ) <i>Communio et Progressio</i>.</li>
+        </ol></div>
+      <div class="nivel"><span class="tag inter">Intermediário</span>
+        <ol start="4">
+          <li>Escolha um vitral, pintura ou imagem da sua igreja. Fotografe-o e escreva uma legenda de até 300 caracteres explicando o que ele “comunica”.</li>
+          <li>Leia o n. 18 do <i>Inter Mirifica</i> (QR Code na seção sobre o Concílio) e proponha três ações da PASCOM para o próximo Dia Mundial das Comunicações Sociais.</li>
+        </ol></div>
+      <div class="nivel"><span class="tag avanc">Avançado</span>
+        <ol start="6">
+          <li>Faça o tutorial da linha do tempo da paróquia (seção 1.5) com no mínimo oito marcos, cada um confirmado por duas fontes.</li>
+          <li>Leia a introdução de <i>Rumo a uma presença plena</i> e avalie as redes da sua paróquia: elas apenas “estão presentes” ou promovem proximidade? Escreva um diagnóstico de uma página com três propostas.</li>
+        </ol></div>
+    </div>
+    <div class="box box-pratica">
+      <p class="box-tit">Exercício visual — antes e depois</p>
+      <div class="antes-depois">
+        <div class="ad antes"><b>Antes</b><p>“Atenção!!! As inscrições para a crisma estão abertas a partir de segunda e vão até o dia 30 e os documentos necessários são certidão de batismo, RG e comprovante e quem tiver dúvida procure a secretaria no horário…”</p></div>
+        <div class="ad depois"><b>Depois</b><p><strong>CRISMA 2027</strong><br>Inscrições: segunda a dia 30<br>Onde: secretaria paroquial<br>Leve: certidão de batismo · RG · comprovante de endereço</p></div>
+      </div>
+      <p class="pequeno">Reescreva um aviso real da sua paróquia aplicando o mesmo princípio: título, informação essencial, ação clara.</p>
+    </div>
+<p class="rotulo">1.9 · Resumo do capítulo</p>
+    <h2 class="titulo-sec">O essencial em uma página</h2>
+    <div class="resumo">
+      <div><b>1</b><p>A Igreja comunica desde a origem: nasce do anúncio do Evangelho e do mandato de Cristo (Mc 16,15).</p></div>
+      <div><b>2</b><p>Deus é o primeiro comunicador; Cristo é apresentado pela <i>Communio et Progressio</i> como o “perfeito comunicador”.</p></div>
+      <div><b>3</b><p>Cada época teve seu meio novo — cartas, símbolos, manuscritos, arte, imprensa, jornal, rádio, TV, internet — e a Igreja aprendeu cada linguagem.</p></div>
+      <div><b>4</b><p>O <i>Inter Mirifica</i> (1963) é o primeiro documento conciliar sobre a comunicação e instituiu o Dia Mundial das Comunicações Sociais.</p></div>
+      <div><b>5</b><p><i>Communio et Progressio</i> (1971), <i>Aetatis Novae</i> (1992) e <i>Rumo a uma presença plena</i> (2023) marcam o desenvolvimento desse ensino.</p></div>
+      <div><b>6</b><p>No Brasil, o Diretório de Comunicação da Igreja (CNBB, Doc. 99, 2014) é a referência para a organização da Pastoral da Comunicação.</p></div>
+      <div><b>7</b><p>O comunicador católico continua essa história: usa os meios do seu tempo, guarda a memória da comunidade e coloca tudo a serviço da evangelização.</p></div>
+    </div>
+    <div class="box box-info">
+      <p class="box-tit">Para rezar com a equipe</p>
+      <p>Leiam juntos Romanos 10,14-17. Depois, cada pessoa completa a frase: “Na minha comunidade, alguém só vai ouvir falar de Jesus se…”. Encerrem com um Pai-Nosso pelas pessoas que serão alcançadas pelo trabalho da PASCOM.</p>
+    </div>
+    <div class="proximo est"><span>Próximo capítulo</span><b>02 · Identidade e missão da PASCOM</b></div>
+<p class="rotulo">1.10 · Referências e fontes confiáveis</p>
+    <h2 class="titulo-sec">Referências do capítulo</h2>
+    <ul class="refs">
+      <li>BÍBLIA SAGRADA. Tradução oficial da CNBB. Brasília: Edições CNBB.</li>
+      <li>CONCÍLIO VATICANO II. Decreto <i>Inter Mirifica</i> sobre os meios de comunicação social. 4 dez. 1963. Disponível em: vatican.va.</li>
+      <li>PONTIFÍCIA COMISSÃO PARA AS COMUNICAÇÕES SOCIAIS. Instrução pastoral <i>Communio et Progressio</i>. 23 maio 1971. Disponível em: vatican.va.</li>
+      <li>PONTIFÍCIO CONSELHO PARA AS COMUNICAÇÕES SOCIAIS. Instrução pastoral <i>Aetatis Novae</i>. 22 fev. 1992. Disponível em: vatican.va.</li>
+      <li>PONTIFÍCIO CONSELHO PARA AS COMUNICAÇÕES SOCIAIS. <i>A Igreja e a Internet</i>; <i>Ética na Internet</i>. 2002. Disponível em: vatican.va.</li>
+      <li>JOÃO PAULO II. Carta encíclica <i>Redemptoris Missio</i>. 1990. Disponível em: vatican.va.</li>
+      <li>JOÃO PAULO II. Carta apostólica <i>O rápido desenvolvimento</i>. 2005. Disponível em: vatican.va.</li>
+      <li>PAULO VI. Exortação apostólica <i>Evangelii Nuntiandi</i>. 1975. Disponível em: vatican.va.</li>
+      <li>PIO XI. Carta encíclica <i>Vigilanti cura</i>. 1936. Disponível em: vatican.va.</li>
+      <li>PIO XII. Carta encíclica <i>Miranda prorsus</i>. 1957. Disponível em: vatican.va.</li>
+      <li>DICASTÉRIO PARA A COMUNICAÇÃO. <i>Rumo a uma presença plena: reflexão pastoral sobre o envolvimento com as redes sociais</i>. 28 maio 2023. Disponível em: vatican.va.</li>
+      <li>DICASTÉRIO PARA A DOUTRINA DA FÉ; DICASTÉRIO PARA A CULTURA E A EDUCAÇÃO. Nota <i>Antiqua et nova</i>. 2025. Disponível em: vatican.va.</li>
+      <li>CONFERÊNCIA NACIONAL DOS BISPOS DO BRASIL. <i>Diretório de Comunicação da Igreja no Brasil</i>. Documentos da CNBB, 99. Brasília: Edições CNBB, 2014.</li>
+      <li>MENSAGENS DOS PAPAS para o Dia Mundial das Comunicações Sociais (1967 em diante). Disponível em: vatican.va.</li>
+    </ul>
+    <div class="qr-linha">
+      <figure class="qr"><img src="qr/aetatis-novae.svg" alt="QR Code para Aetatis Novae"><figcaption>Aetatis Novae<br><small>vatican.va (inglês)</small></figcaption></figure>
+      <figure class="qr"><img src="qr/dia-mundial.svg" alt="QR Code para as mensagens do Dia Mundial"><figcaption>Mensagens do Dia Mundial<br><small>vatican.va</small></figcaption></figure>
+      <figure class="qr"><img src="qr/vatican-news.svg" alt="QR Code para o Vatican News"><figcaption>Vatican News<br><small>vaticannews.va/pt</small></figcaption></figure>
+      <figure class="qr"><img src="qr/cnbb.svg" alt="QR Code para o site da CNBB"><figcaption>CNBB<br><small>cnbb.org.br</small></figcaption></figure>
+    </div>
+    <p class="pequeno">Os endereços dos QR Codes estão listados no arquivo <code>ferramentas/links.json</code>. Antes de imprimir, confira se continuam ativos.</p>
+</section>
+
+<!--INCLUIR capitulos/cap02.html-->
+<!--INCLUIR capitulos/cap03.html-->
+<!--INCLUIR capitulos/cap04.html-->
+<!--INCLUIR capitulos/cap05.html-->
+<!--INCLUIR capitulos/cap06.html-->
+<!--INCLUIR capitulos/cap07.html-->
+<!--INCLUIR capitulos/cap08.html-->
+<!--INCLUIR capitulos/cap09.html-->
+<!--INCLUIR capitulos/cap10.html-->
+<!--INCLUIR capitulos/cap11.html-->
+<!--INCLUIR capitulos/cap12.html-->
+<!--INCLUIR capitulos/cap13.html-->
+<!--INCLUIR capitulos/cap14.html-->
+<!--INCLUIR capitulos/cap15.html-->
+<!--INCLUIR capitulos/cap16.html-->
+<!--INCLUIR capitulos/cap17.html-->
+<!--INCLUIR capitulos/final.html-->
+
+<!-- ============================ CONTRACAPA ============================ -->
+<section class="page contracapa" data-titulo="Contracapa">
+  <div class="cc-conteudo">
+    <h2>MANUAL<br>DO COMUNICADOR</h2>
+    <p class="cc-texto">Um itinerário nacional de formação para agentes da Pastoral da Comunicação. Da história da Igreja às redes sociais; da primeira foto com o celular à organização de uma equipe — com fundamentação, técnica, exemplos reais, exercícios e fontes confiáveis.</p>
+    <ul class="cc-partes">
+      <li>I · A missão de comunicar</li>
+      <li>II · A linguagem da imagem</li>
+      <li>III · A linguagem do vídeo</li>
+      <li>IV · A comunicação digital</li>
+      <li>V · A organização da missão</li>
+    </ul>
+    <p class="cc-lema">A tecnologia é uma ferramenta.<br>A comunicação é um serviço.<br><span>A evangelização é a missão.</span></p>
+  </div>
+  <i class="cc-nave" aria-hidden="true"></i>
+  <div class="cc-rodape"><b>Comunicar é servir.</b><span>Guia Nacional para Agentes da PASCOM</span></div>
+</section>
+
+</body>
+</html>
