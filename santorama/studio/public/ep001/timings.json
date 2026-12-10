@@ -1,0 +1,1380 @@
+{
+ "fps": 30,
+ "duration": 90.024,
+ "scenes": [
+  {
+   "id": "s1-gancho",
+   "voiceStart": 1.6,
+   "voiceEnd": 6.723,
+   "start": 0.0,
+   "end": 7.273
+  },
+  {
+   "id": "s2-quem",
+   "voiceStart": 7.823,
+   "voiceEnd": 14.632,
+   "start": 7.273,
+   "end": 15.032
+  },
+  {
+   "id": "s3-missao",
+   "voiceStart": 15.432,
+   "voiceEnd": 23.096,
+   "start": 15.032,
+   "end": 23.596
+  },
+  {
+   "id": "s4-guerra",
+   "voiceStart": 24.096,
+   "voiceEnd": 36.501,
+   "start": 23.596,
+   "end": 37.001
+  },
+  {
+   "id": "s5-escolha",
+   "voiceStart": 37.501,
+   "voiceEnd": 48.134,
+   "start": 37.001,
+   "end": 48.734
+  },
+  {
+   "id": "s6-sacrificio",
+   "voiceStart": 49.334,
+   "voiceEnd": 55.615,
+   "start": 48.734,
+   "end": 56.215
+  },
+  {
+   "id": "s7-ultima-prova",
+   "voiceStart": 56.815,
+   "voiceEnd": 68.323,
+   "start": 56.215,
+   "end": 68.973
+  },
+  {
+   "id": "s8-mensagem",
+   "voiceStart": 69.623,
+   "voiceEnd": 76.422,
+   "start": 68.973,
+   "end": 77.022
+  },
+  {
+   "id": "s9-versiculo",
+   "voiceStart": 77.622,
+   "voiceEnd": 81.708,
+   "start": 77.022,
+   "end": 82.358
+  },
+  {
+   "id": "s10-final",
+   "voiceStart": 83.008,
+   "voiceEnd": 87.224,
+   "start": 82.358,
+   "end": 90.024
+  }
+ ],
+ "cues": [
+  {
+   "i": 0,
+   "scene": "s1-gancho",
+   "text": "Imagine estar condenado à morte…",
+   "start": 1.6,
+   "end": 3.798,
+   "words": [
+    {
+     "w": "Imagine",
+     "start": 1.6,
+     "end": 2.248,
+     "hl": false
+    },
+    {
+     "w": "estar",
+     "start": 2.248,
+     "end": 2.598,
+     "hl": false
+    },
+    {
+     "w": "condenado",
+     "start": 2.598,
+     "end": 3.247,
+     "hl": true
+    },
+    {
+     "w": "à",
+     "start": 3.247,
+     "end": 3.448,
+     "hl": false
+    },
+    {
+     "w": "morte…",
+     "start": 3.448,
+     "end": 3.798,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 1,
+   "scene": "s1-gancho",
+   "text": "e alguém decidir morrer no seu lugar.",
+   "start": 4.348,
+   "end": 6.723,
+   "words": [
+    {
+     "w": "e",
+     "start": 4.348,
+     "end": 4.57,
+     "hl": false
+    },
+    {
+     "w": "alguém",
+     "start": 4.57,
+     "end": 4.956,
+     "hl": false
+    },
+    {
+     "w": "decidir",
+     "start": 4.956,
+     "end": 5.507,
+     "hl": false
+    },
+    {
+     "w": "morrer",
+     "start": 5.507,
+     "end": 5.893,
+     "hl": true
+    },
+    {
+     "w": "no",
+     "start": 5.893,
+     "end": 6.115,
+     "hl": false
+    },
+    {
+     "w": "seu",
+     "start": 6.115,
+     "end": 6.337,
+     "hl": false
+    },
+    {
+     "w": "lugar.",
+     "start": 6.337,
+     "end": 6.723,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 2,
+   "scene": "s2-quem",
+   "text": "Esse era Maximiliano Kolbe,",
+   "start": 7.823,
+   "end": 9.7,
+   "words": [
+    {
+     "w": "Esse",
+     "start": 7.823,
+     "end": 8.179,
+     "hl": false
+    },
+    {
+     "w": "era",
+     "start": 8.179,
+     "end": 8.535,
+     "hl": false
+    },
+    {
+     "w": "Maximiliano",
+     "start": 8.535,
+     "end": 9.345,
+     "hl": true
+    },
+    {
+     "w": "Kolbe,",
+     "start": 9.345,
+     "end": 9.7,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 3,
+   "scene": "s2-quem",
+   "text": "um sacerdote franciscano que dedicou sua vida a anunciar o amor de Cristo.",
+   "start": 10.0,
+   "end": 14.632,
+   "words": [
+    {
+     "w": "um",
+     "start": 10.0,
+     "end": 10.205,
+     "hl": false
+    },
+    {
+     "w": "sacerdote",
+     "start": 10.205,
+     "end": 10.865,
+     "hl": false
+    },
+    {
+     "w": "franciscano",
+     "start": 10.865,
+     "end": 11.524,
+     "hl": true
+    },
+    {
+     "w": "que",
+     "start": 11.524,
+     "end": 11.729,
+     "hl": false
+    },
+    {
+     "w": "dedicou",
+     "start": 11.729,
+     "end": 12.236,
+     "hl": false
+    },
+    {
+     "w": "sua",
+     "start": 12.236,
+     "end": 12.441,
+     "hl": false
+    },
+    {
+     "w": "vida",
+     "start": 12.441,
+     "end": 12.797,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 12.797,
+     "end": 13.002,
+     "hl": false
+    },
+    {
+     "w": "anunciar",
+     "start": 13.002,
+     "end": 13.51,
+     "hl": false
+    },
+    {
+     "w": "o",
+     "start": 13.51,
+     "end": 13.714,
+     "hl": false
+    },
+    {
+     "w": "amor",
+     "start": 13.714,
+     "end": 14.071,
+     "hl": false
+    },
+    {
+     "w": "de",
+     "start": 14.071,
+     "end": 14.275,
+     "hl": false
+    },
+    {
+     "w": "Cristo.",
+     "start": 14.275,
+     "end": 14.632,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 4,
+   "scene": "s3-missao",
+   "text": "Ele acreditava tanto na evangelização",
+   "start": 15.432,
+   "end": 17.982,
+   "words": [
+    {
+     "w": "Ele",
+     "start": 15.432,
+     "end": 15.769,
+     "hl": false
+    },
+    {
+     "w": "acreditava",
+     "start": 15.769,
+     "end": 16.538,
+     "hl": false
+    },
+    {
+     "w": "tanto",
+     "start": 16.538,
+     "end": 16.876,
+     "hl": false
+    },
+    {
+     "w": "na",
+     "start": 16.876,
+     "end": 17.07,
+     "hl": false
+    },
+    {
+     "w": "evangelização",
+     "start": 17.07,
+     "end": 17.982,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 5,
+   "scene": "s3-missao",
+   "text": "que utilizou jornais, revistas e missões para levar a mensagem de Deus ao mundo.",
+   "start": 18.182,
+   "end": 23.096,
+   "words": [
+    {
+     "w": "que",
+     "start": 18.182,
+     "end": 18.397,
+     "hl": false
+    },
+    {
+     "w": "utilizou",
+     "start": 18.397,
+     "end": 19.089,
+     "hl": false
+    },
+    {
+     "w": "jornais,",
+     "start": 19.089,
+     "end": 19.462,
+     "hl": true
+    },
+    {
+     "w": "revistas",
+     "start": 19.462,
+     "end": 19.995,
+     "hl": true
+    },
+    {
+     "w": "e",
+     "start": 19.995,
+     "end": 20.21,
+     "hl": false
+    },
+    {
+     "w": "missões",
+     "start": 20.21,
+     "end": 20.583,
+     "hl": true
+    },
+    {
+     "w": "para",
+     "start": 20.583,
+     "end": 20.957,
+     "hl": false
+    },
+    {
+     "w": "levar",
+     "start": 20.957,
+     "end": 21.331,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 21.331,
+     "end": 21.546,
+     "hl": false
+    },
+    {
+     "w": "mensagem",
+     "start": 21.546,
+     "end": 22.078,
+     "hl": false
+    },
+    {
+     "w": "de",
+     "start": 22.078,
+     "end": 22.293,
+     "hl": false
+    },
+    {
+     "w": "Deus",
+     "start": 22.293,
+     "end": 22.508,
+     "hl": false
+    },
+    {
+     "w": "ao",
+     "start": 22.508,
+     "end": 22.722,
+     "hl": false
+    },
+    {
+     "w": "mundo.",
+     "start": 22.722,
+     "end": 23.096,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 6,
+   "scene": "s4-guerra",
+   "text": "Mas em 1941, durante a Segunda Guerra Mundial,",
+   "start": 24.096,
+   "end": 28.268,
+   "words": [
+    {
+     "w": "Mas",
+     "start": 24.096,
+     "end": 24.323,
+     "hl": false
+    },
+    {
+     "w": "em",
+     "start": 24.323,
+     "end": 24.55,
+     "hl": false
+    },
+    {
+     "w": "1941,",
+     "start": 24.55,
+     "end": 26.123,
+     "hl": true
+    },
+    {
+     "w": "durante",
+     "start": 26.123,
+     "end": 26.686,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 26.686,
+     "end": 26.914,
+     "hl": false
+    },
+    {
+     "w": "Segunda",
+     "start": 26.914,
+     "end": 27.477,
+     "hl": false
+    },
+    {
+     "w": "Guerra",
+     "start": 27.477,
+     "end": 27.872,
+     "hl": true
+    },
+    {
+     "w": "Mundial,",
+     "start": 27.872,
+     "end": 28.268,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 7,
+   "scene": "s4-guerra",
+   "text": "sua vida tomou um rumo terrível.",
+   "start": 28.518,
+   "end": 30.584,
+   "words": [
+    {
+     "w": "sua",
+     "start": 28.518,
+     "end": 28.731,
+     "hl": false
+    },
+    {
+     "w": "vida",
+     "start": 28.731,
+     "end": 29.101,
+     "hl": false
+    },
+    {
+     "w": "tomou",
+     "start": 29.101,
+     "end": 29.472,
+     "hl": false
+    },
+    {
+     "w": "um",
+     "start": 29.472,
+     "end": 29.685,
+     "hl": false
+    },
+    {
+     "w": "rumo",
+     "start": 29.685,
+     "end": 30.056,
+     "hl": false
+    },
+    {
+     "w": "terrível.",
+     "start": 30.056,
+     "end": 30.584,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 8,
+   "scene": "s4-guerra",
+   "text": "Ele foi levado para Auschwitz, onde recebeu o número 16670.",
+   "start": 31.184,
+   "end": 36.501,
+   "words": [
+    {
+     "w": "Ele",
+     "start": 31.184,
+     "end": 31.568,
+     "hl": false
+    },
+    {
+     "w": "foi",
+     "start": 31.568,
+     "end": 31.789,
+     "hl": false
+    },
+    {
+     "w": "levado",
+     "start": 31.789,
+     "end": 32.337,
+     "hl": false
+    },
+    {
+     "w": "para",
+     "start": 32.337,
+     "end": 32.722,
+     "hl": false
+    },
+    {
+     "w": "Auschwitz,",
+     "start": 32.722,
+     "end": 33.106,
+     "hl": true
+    },
+    {
+     "w": "onde",
+     "start": 33.106,
+     "end": 33.491,
+     "hl": false
+    },
+    {
+     "w": "recebeu",
+     "start": 33.491,
+     "end": 34.039,
+     "hl": false
+    },
+    {
+     "w": "o",
+     "start": 34.039,
+     "end": 34.26,
+     "hl": false
+    },
+    {
+     "w": "número",
+     "start": 34.26,
+     "end": 34.808,
+     "hl": false
+    },
+    {
+     "w": "16670.",
+     "start": 34.808,
+     "end": 36.501,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 9,
+   "scene": "s5-escolha",
+   "text": "Após a fuga de um prisioneiro, dez homens foram condenados à morte.",
+   "start": 37.501,
+   "end": 41.695,
+   "words": [
+    {
+     "w": "Após",
+     "start": 37.501,
+     "end": 37.864,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 37.864,
+     "end": 38.072,
+     "hl": false
+    },
+    {
+     "w": "fuga",
+     "start": 38.072,
+     "end": 38.434,
+     "hl": false
+    },
+    {
+     "w": "de",
+     "start": 38.434,
+     "end": 38.642,
+     "hl": false
+    },
+    {
+     "w": "um",
+     "start": 38.642,
+     "end": 38.85,
+     "hl": false
+    },
+    {
+     "w": "prisioneiro,",
+     "start": 38.85,
+     "end": 39.521,
+     "hl": false
+    },
+    {
+     "w": "dez",
+     "start": 39.521,
+     "end": 39.729,
+     "hl": true
+    },
+    {
+     "w": "homens",
+     "start": 39.729,
+     "end": 40.091,
+     "hl": true
+    },
+    {
+     "w": "foram",
+     "start": 40.091,
+     "end": 40.453,
+     "hl": false
+    },
+    {
+     "w": "condenados",
+     "start": 40.453,
+     "end": 41.124,
+     "hl": false
+    },
+    {
+     "w": "à",
+     "start": 41.124,
+     "end": 41.332,
+     "hl": false
+    },
+    {
+     "w": "morte.",
+     "start": 41.332,
+     "end": 41.695,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 10,
+   "scene": "s5-escolha",
+   "text": "Entre eles estava um pai de família",
+   "start": 42.195,
+   "end": 44.518,
+   "words": [
+    {
+     "w": "Entre",
+     "start": 42.195,
+     "end": 42.548,
+     "hl": false
+    },
+    {
+     "w": "eles",
+     "start": 42.548,
+     "end": 42.901,
+     "hl": false
+    },
+    {
+     "w": "estava",
+     "start": 42.901,
+     "end": 43.405,
+     "hl": false
+    },
+    {
+     "w": "um",
+     "start": 43.405,
+     "end": 43.608,
+     "hl": false
+    },
+    {
+     "w": "pai",
+     "start": 43.608,
+     "end": 43.811,
+     "hl": true
+    },
+    {
+     "w": "de",
+     "start": 43.811,
+     "end": 44.014,
+     "hl": false
+    },
+    {
+     "w": "família",
+     "start": 44.014,
+     "end": 44.518,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 11,
+   "scene": "s5-escolha",
+   "text": "que chorava desesperado ao pensar na esposa e nos filhos.",
+   "start": 44.668,
+   "end": 48.134,
+   "words": [
+    {
+     "w": "que",
+     "start": 44.668,
+     "end": 44.867,
+     "hl": false
+    },
+    {
+     "w": "chorava",
+     "start": 44.867,
+     "end": 45.361,
+     "hl": false
+    },
+    {
+     "w": "desesperado",
+     "start": 45.361,
+     "end": 46.15,
+     "hl": false
+    },
+    {
+     "w": "ao",
+     "start": 46.15,
+     "end": 46.349,
+     "hl": false
+    },
+    {
+     "w": "pensar",
+     "start": 46.349,
+     "end": 46.696,
+     "hl": false
+    },
+    {
+     "w": "na",
+     "start": 46.696,
+     "end": 46.895,
+     "hl": false
+    },
+    {
+     "w": "esposa",
+     "start": 46.895,
+     "end": 47.389,
+     "hl": true
+    },
+    {
+     "w": "e",
+     "start": 47.389,
+     "end": 47.588,
+     "hl": false
+    },
+    {
+     "w": "nos",
+     "start": 47.588,
+     "end": 47.787,
+     "hl": false
+    },
+    {
+     "w": "filhos.",
+     "start": 47.787,
+     "end": 48.134,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 12,
+   "scene": "s6-sacrificio",
+   "text": "Então… Maximiliano deu um passo à frente.",
+   "start": 49.334,
+   "end": 51.869,
+   "words": [
+    {
+     "w": "Então…",
+     "start": 49.334,
+     "end": 49.696,
+     "hl": false
+    },
+    {
+     "w": "Maximiliano",
+     "start": 49.696,
+     "end": 50.521,
+     "hl": false
+    },
+    {
+     "w": "deu",
+     "start": 50.521,
+     "end": 50.729,
+     "hl": false
+    },
+    {
+     "w": "um",
+     "start": 50.729,
+     "end": 50.937,
+     "hl": false
+    },
+    {
+     "w": "passo",
+     "start": 50.937,
+     "end": 51.299,
+     "hl": true
+    },
+    {
+     "w": "à",
+     "start": 51.299,
+     "end": 51.507,
+     "hl": false
+    },
+    {
+     "w": "frente.",
+     "start": 51.507,
+     "end": 51.869,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 13,
+   "scene": "s6-sacrificio",
+   "text": "Ele se ofereceu para morrer no lugar daquele homem.",
+   "start": 52.569,
+   "end": 55.615,
+   "words": [
+    {
+     "w": "Ele",
+     "start": 52.569,
+     "end": 52.892,
+     "hl": false
+    },
+    {
+     "w": "se",
+     "start": 52.892,
+     "end": 53.078,
+     "hl": false
+    },
+    {
+     "w": "ofereceu",
+     "start": 53.078,
+     "end": 53.676,
+     "hl": true
+    },
+    {
+     "w": "para",
+     "start": 53.676,
+     "end": 53.999,
+     "hl": false
+    },
+    {
+     "w": "morrer",
+     "start": 53.999,
+     "end": 54.322,
+     "hl": true
+    },
+    {
+     "w": "no",
+     "start": 54.322,
+     "end": 54.508,
+     "hl": false
+    },
+    {
+     "w": "lugar",
+     "start": 54.508,
+     "end": 54.831,
+     "hl": false
+    },
+    {
+     "w": "daquele",
+     "start": 54.831,
+     "end": 55.291,
+     "hl": false
+    },
+    {
+     "w": "homem.",
+     "start": 55.291,
+     "end": 55.615,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 14,
+   "scene": "s7-ultima-prova",
+   "text": "Durante dias, mesmo diante da morte,",
+   "start": 56.815,
+   "end": 59.43,
+   "words": [
+    {
+     "w": "Durante",
+     "start": 56.815,
+     "end": 57.483,
+     "hl": false
+    },
+    {
+     "w": "dias,",
+     "start": 57.483,
+     "end": 57.753,
+     "hl": true
+    },
+    {
+     "w": "mesmo",
+     "start": 57.753,
+     "end": 58.222,
+     "hl": false
+    },
+    {
+     "w": "diante",
+     "start": 58.222,
+     "end": 58.691,
+     "hl": false
+    },
+    {
+     "w": "da",
+     "start": 58.691,
+     "end": 58.961,
+     "hl": false
+    },
+    {
+     "w": "morte,",
+     "start": 58.961,
+     "end": 59.43,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 15,
+   "scene": "s7-ultima-prova",
+   "text": "continuou rezando e encorajando os outros prisioneiros.",
+   "start": 59.63,
+   "end": 62.972,
+   "words": [
+    {
+     "w": "continuou",
+     "start": 59.63,
+     "end": 60.152,
+     "hl": false
+    },
+    {
+     "w": "rezando",
+     "start": 60.152,
+     "end": 60.674,
+     "hl": true
+    },
+    {
+     "w": "e",
+     "start": 60.674,
+     "end": 60.884,
+     "hl": false
+    },
+    {
+     "w": "encorajando",
+     "start": 60.884,
+     "end": 61.717,
+     "hl": true
+    },
+    {
+     "w": "os",
+     "start": 61.717,
+     "end": 61.928,
+     "hl": false
+    },
+    {
+     "w": "outros",
+     "start": 61.928,
+     "end": 62.294,
+     "hl": false
+    },
+    {
+     "w": "prisioneiros.",
+     "start": 62.294,
+     "end": 62.972,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 16,
+   "scene": "s7-ultima-prova",
+   "text": "Em 14 de agosto de 1941… sua vida chegou ao fim.",
+   "start": 63.672,
+   "end": 68.323,
+   "words": [
+    {
+     "w": "Em",
+     "start": 63.672,
+     "end": 63.869,
+     "hl": false
+    },
+    {
+     "w": "14",
+     "start": 63.869,
+     "end": 64.796,
+     "hl": true
+    },
+    {
+     "w": "de",
+     "start": 64.796,
+     "end": 64.993,
+     "hl": false
+    },
+    {
+     "w": "agosto",
+     "start": 64.993,
+     "end": 65.483,
+     "hl": true
+    },
+    {
+     "w": "de",
+     "start": 65.483,
+     "end": 65.68,
+     "hl": false
+    },
+    {
+     "w": "1941…",
+     "start": 65.68,
+     "end": 67.045,
+     "hl": false
+    },
+    {
+     "w": "sua",
+     "start": 67.045,
+     "end": 67.242,
+     "hl": false
+    },
+    {
+     "w": "vida",
+     "start": 67.242,
+     "end": 67.586,
+     "hl": false
+    },
+    {
+     "w": "chegou",
+     "start": 67.586,
+     "end": 67.929,
+     "hl": false
+    },
+    {
+     "w": "ao",
+     "start": 67.929,
+     "end": 68.126,
+     "hl": false
+    },
+    {
+     "w": "fim.",
+     "start": 68.126,
+     "end": 68.323,
+     "hl": false
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 17,
+   "scene": "s8-mensagem",
+   "text": "São Maximiliano Kolbe nos deixou uma das maiores lições de amor:",
+   "start": 69.623,
+   "end": 73.645,
+   "words": [
+    {
+     "w": "São",
+     "start": 69.623,
+     "end": 69.842,
+     "hl": false
+    },
+    {
+     "w": "Maximiliano",
+     "start": 69.842,
+     "end": 70.708,
+     "hl": false
+    },
+    {
+     "w": "Kolbe",
+     "start": 70.708,
+     "end": 71.088,
+     "hl": false
+    },
+    {
+     "w": "nos",
+     "start": 71.088,
+     "end": 71.307,
+     "hl": false
+    },
+    {
+     "w": "deixou",
+     "start": 71.307,
+     "end": 71.687,
+     "hl": false
+    },
+    {
+     "w": "uma",
+     "start": 71.687,
+     "end": 72.067,
+     "hl": false
+    },
+    {
+     "w": "das",
+     "start": 72.067,
+     "end": 72.286,
+     "hl": false
+    },
+    {
+     "w": "maiores",
+     "start": 72.286,
+     "end": 72.666,
+     "hl": false
+    },
+    {
+     "w": "lições",
+     "start": 72.666,
+     "end": 73.047,
+     "hl": false
+    },
+    {
+     "w": "de",
+     "start": 73.047,
+     "end": 73.265,
+     "hl": false
+    },
+    {
+     "w": "amor:",
+     "start": 73.265,
+     "end": 73.645,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 18,
+   "scene": "s8-mensagem",
+   "text": "entregar a própria vida pelo próximo.",
+   "start": 74.095,
+   "end": 76.422,
+   "words": [
+    {
+     "w": "entregar",
+     "start": 74.095,
+     "end": 74.612,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 74.612,
+     "end": 74.82,
+     "hl": false
+    },
+    {
+     "w": "própria",
+     "start": 74.82,
+     "end": 75.182,
+     "hl": false
+    },
+    {
+     "w": "vida",
+     "start": 75.182,
+     "end": 75.544,
+     "hl": true
+    },
+    {
+     "w": "pelo",
+     "start": 75.544,
+     "end": 75.906,
+     "hl": false
+    },
+    {
+     "w": "próximo.",
+     "start": 75.906,
+     "end": 76.422,
+     "hl": true
+    }
+   ],
+   "subtitle": true
+  },
+  {
+   "i": 19,
+   "scene": "s9-versiculo",
+   "text": "“Ninguém tem amor maior do que aquele que dá a vida por seus amigos.”",
+   "start": 77.622,
+   "end": 81.708,
+   "words": [
+    {
+     "w": "“Ninguém",
+     "start": 77.622,
+     "end": 77.993,
+     "hl": false
+    },
+    {
+     "w": "tem",
+     "start": 77.993,
+     "end": 78.206,
+     "hl": false
+    },
+    {
+     "w": "amor",
+     "start": 78.206,
+     "end": 78.577,
+     "hl": true
+    },
+    {
+     "w": "maior",
+     "start": 78.577,
+     "end": 78.79,
+     "hl": true
+    },
+    {
+     "w": "do",
+     "start": 78.79,
+     "end": 79.003,
+     "hl": false
+    },
+    {
+     "w": "que",
+     "start": 79.003,
+     "end": 79.216,
+     "hl": false
+    },
+    {
+     "w": "aquele",
+     "start": 79.216,
+     "end": 79.744,
+     "hl": false
+    },
+    {
+     "w": "que",
+     "start": 79.744,
+     "end": 79.957,
+     "hl": false
+    },
+    {
+     "w": "dá",
+     "start": 79.957,
+     "end": 80.17,
+     "hl": false
+    },
+    {
+     "w": "a",
+     "start": 80.17,
+     "end": 80.383,
+     "hl": false
+    },
+    {
+     "w": "vida",
+     "start": 80.383,
+     "end": 80.754,
+     "hl": false
+    },
+    {
+     "w": "por",
+     "start": 80.754,
+     "end": 80.967,
+     "hl": false
+    },
+    {
+     "w": "seus",
+     "start": 80.967,
+     "end": 81.18,
+     "hl": false
+    },
+    {
+     "w": "amigos.”",
+     "start": 81.18,
+     "end": 81.708,
+     "hl": true
+    }
+   ],
+   "subtitle": false
+  },
+  {
+   "i": 20,
+   "scene": "s10-final",
+   "text": "Compartilhe essa história com alguém que precisa conhecer esse testemunho.",
+   "start": 83.008,
+   "end": 87.224,
+   "words": [
+    {
+     "w": "Compartilhe",
+     "start": 83.008,
+     "end": 83.652,
+     "hl": true
+    },
+    {
+     "w": "essa",
+     "start": 83.652,
+     "end": 83.999,
+     "hl": false
+    },
+    {
+     "w": "história",
+     "start": 83.999,
+     "end": 84.495,
+     "hl": false
+    },
+    {
+     "w": "com",
+     "start": 84.495,
+     "end": 84.695,
+     "hl": false
+    },
+    {
+     "w": "alguém",
+     "start": 84.695,
+     "end": 85.042,
+     "hl": false
+    },
+    {
+     "w": "que",
+     "start": 85.042,
+     "end": 85.242,
+     "hl": false
+    },
+    {
+     "w": "precisa",
+     "start": 85.242,
+     "end": 85.737,
+     "hl": false
+    },
+    {
+     "w": "conhecer",
+     "start": 85.737,
+     "end": 86.233,
+     "hl": false
+    },
+    {
+     "w": "esse",
+     "start": 86.233,
+     "end": 86.58,
+     "hl": false
+    },
+    {
+     "w": "testemunho.",
+     "start": 86.58,
+     "end": 87.224,
+     "hl": true
+    }
+   ],
+   "subtitle": false
+  }
+ ]
+}
