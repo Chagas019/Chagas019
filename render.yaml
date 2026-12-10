@@ -1,4 +1,4 @@
-# Deploy do SOCIAL AI no Render (Blueprint). Botão: https://render.com/deploy?repo=https://github.com/Chagas019/Chagas019
+# Deploy no Render (Blueprint): SOCIAL AI e LIVE CLIP AI. Botão: https://render.com/deploy?repo=https://github.com/Chagas019/Chagas019
 services:
   - type: web
     name: chagas-social-ai
@@ -37,3 +37,38 @@ services:
         sync: false
       - key: IMAGE_GEN_PROVIDER
         value: none
+
+  # LIVE CLIP AI — API + worker no mesmo contêiner (FFmpeg, yt-dlp e fontes já incluídos no Dockerfile)
+  - type: web
+    name: live-clip-ai
+    runtime: docker
+    rootDir: live-clip-ai
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter            # necessário para disco persistente (vídeos + banco)
+    region: virginia
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: live-clip-ai-data
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: ALLOW_SIGNUP
+        value: "true"
+      - key: WORKER_CONCURRENCY
+        value: "2"
+      - key: RTMP_ENABLED
+        value: "false"         # o Render só expõe HTTP; RTMP exige um servidor com portas TCP abertas
+      - key: AI_MODEL
+        value: claude-opus-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

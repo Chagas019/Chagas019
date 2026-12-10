@@ -1,0 +1,25 @@
+name: LIVE CLIP AI — testes
+
+on:
+  push:
+    paths: ['live-clip-ai/**', '.github/workflows/live-clip-ai.yml']
+  pull_request:
+    paths: ['live-clip-ai/**', '.github/workflows/live-clip-ai.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: live-clip-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: live-clip-ai/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
