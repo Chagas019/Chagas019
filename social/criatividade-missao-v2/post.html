@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criatividade é Missão</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff5a1f;--bk:#0f0f0f;--off:#f3efe8;--gray:#cfcfcc;--blue:#1f5fe0;--sky:#86aef8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111}
+#pano{position:relative;width:8640px;height:1350px;overflow:hidden;background:var(--gray);color:var(--bk);font-family:'Archivo',sans-serif}
+.concrete{position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .78  0 0 0 0 .78  0 0 0 0 .76  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>")}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pits{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle at 20% 30%,rgba(0,0,0,.25) 0 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.2) 0 1px,transparent 1.6px),radial-gradient(circle at 45% 85%,rgba(0,0,0,.22) 0 2px,transparent 2.6px);background-size:137px 151px,89px 97px,211px 173px}
+.sl{position:absolute;top:0;width:1080px;height:1350px}
+.abs{position:absolute}
+
+/* tipografia */
+.cond{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.003em}
+.gr{background:linear-gradient(180deg,#ff5a1f 0%,#ff8a3d 45%,#ffc8a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gray{color:#7d7d7b}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#1a1a1a;color:#fff;font:500 22px 'Archivo';padding:8px 14px 8px 10px;border-radius:6px;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.chip i{width:26px;height:26px;border-radius:4px;background:#ff5a1f}
+.pillg{position:absolute;background:#ff5a1f;color:#111;font:600 20px 'Archivo';padding:6px 18px;border-radius:30px}
+.print{position:absolute;box-shadow:0 26px 40px rgba(0,0,0,.35);background:#fff;padding:12px}
+.print img{display:block;width:100%}
+.tape{position:absolute;width:120px;height:34px;background:rgba(245,240,225,.75);box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.mono{font:500 13px 'JetBrains Mono';letter-spacing:.22em;text-transform:uppercase}
+.body{font:500 27px/1.32 'JetBrains Mono';letter-spacing:-.01em}
+.body p+p{margin-top:22px}
+.hl{background:var(--or);color:var(--bk);padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.px{font-family:'Silkscreen';text-transform:uppercase}
+
+/* HUD */
+.hex{position:absolute;top:56px;width:34px;height:30px}
+.top{position:absolute;top:62px;left:0;right:0;text-align:center;font:500 14px 'JetBrains Mono';letter-spacing:.22em;text-transform:uppercase;color:#2a2a2a}
+.foot{position:absolute;left:80px;right:80px;top:1105px;display:grid;grid-template-columns:1fr 1fr 120px;align-items:start;font:500 15px/1.35 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:#2a2a2a}
+
+/* teclas */
+.key{position:absolute;width:var(--w,150px);height:var(--h,150px);border-radius:26px;background:linear-gradient(180deg,#ece7e0,#b8b1a7);box-shadow:0 22px 26px rgba(0,0,0,.32),inset 0 -8px 0 rgba(0,0,0,.12);animation:press 6s ease-in-out infinite}
+.key b{position:absolute;left:16px;right:16px;top:11px;bottom:27px;border-radius:17px;background:radial-gradient(120% 95% at 50% 15%,#fcfaf6,#e0dad1);box-shadow:inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font:500 var(--f,36px) 'JetBrains Mono';color:#111;letter-spacing:-.02em}
+.key.or{background:linear-gradient(180deg,#ff8438,#c93c06)}
+.key.or b{background:radial-gradient(120% 95% at 50% 15%,#ff9148,#f0611a);color:#fff}
+@keyframes press{0%,10%,100%{transform:translateY(0);box-shadow:0 22px 26px rgba(0,0,0,.32),inset 0 -8px 0 rgba(0,0,0,.12)}4%{transform:translateY(8px);box-shadow:0 8px 10px rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.12)}}
+
+/* adesivo azul (caps) */
+.caps{position:absolute;border:16px solid var(--blue);border-radius:70px;background:var(--bk);overflow:hidden}
+.caps .face{position:absolute;right:0;top:0;border-radius:52px;background:#e0d6bf}
+.caps .shine{position:absolute;left:0;bottom:0;width:150px;height:170px;background:#e0d6bf;clip-path:polygon(0 30%,70% 0,100% 0,20% 100%,0 100%)}
+
+/* octógono */
+.octa{position:absolute;background:var(--bk);color:#fff;clip-path:polygon(28% 0,72% 0,75% 5%,71% 10%,100% 32%,100% 70%,72% 100%,28% 100%,0 70%,0 32%,29% 10%,25% 5%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* adesivos */
+.strip{position:absolute;background:var(--or);color:var(--bk);box-shadow:0 14px 26px rgba(0,0,0,.28);font:850 30px/1 'Archivo';font-stretch:80%;text-transform:uppercase;padding:16px 24px}
+.card{position:absolute;box-shadow:0 22px 36px rgba(0,0,0,.3)}
+.bc{display:block;width:100%}
+.ticket small{display:block;font:700 15px 'Archivo';letter-spacing:.06em;text-transform:uppercase}
+.ticket strong{display:block;font:850 62px/0.92 'Archivo';font-stretch:80%;text-transform:uppercase;margin:2px 0 16px}
+.stamp{position:absolute;border:7px solid var(--or);color:var(--or);font:850 52px/1 'Archivo';font-stretch:78%;padding:10px 22px;text-transform:uppercase;border-radius:10px;background:rgba(243,239,232,.6);animation:thump 6s ease-out infinite}
+@keyframes thump{0%,8%{transform:rotate(-10deg) scale(1.6);opacity:0}14%{transform:rotate(-10deg) scale(.94);opacity:1}18%,100%{transform:rotate(-10deg) scale(1);opacity:1}}
+.check{display:inline-flex;width:34px;height:34px;border:3px solid var(--bk);border-radius:6px;margin-right:16px;vertical-align:-6px;align-items:center;justify-content:center;font:700 22px 'JetBrains Mono';background:var(--off)}
+
+/* animações */
+.wig{animation:wig 3s ease-in-out infinite alternate}
+@keyframes wig{from{transform:rotate(var(--a1,-3deg)) translateY(-7px)}to{transform:rotate(var(--a2,2deg)) translateY(7px)}}
+.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scan{position:absolute;left:0;right:0;height:3px;background:#ff2a00;box-shadow:0 0 12px #ff2a00;animation:scan 1.5s ease-in-out infinite alternate}
+@keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
+.dash{stroke-dasharray:18 14;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-320}}
+.pulse{animation:pulse 1.5s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.8);opacity:.6}to{transform:scale(1.25);opacity:1}}
+.battery{display:inline-block;width:92px;height:42px;border:4px solid currentColor;border-radius:8px;position:relative;vertical-align:middle;margin-left:16px}
+.battery::after{content:"";position:absolute;right:-12px;top:11px;width:7px;height:12px;background:currentColor;border-radius:2px}
+.battery i{position:absolute;left:4px;top:4px;bottom:4px;background:#3fd65a;animation:charge 3s ease-in-out infinite}
+@keyframes charge{0%{width:6%}85%,100%{width:calc(100% - 8px)}}
+</style>
+</head>
+<body>
+<div id="pano">
+  <div class="concrete"></div><div class="pits"></div>
+
+  <!-- ROTA CONTÍNUA -->
+  <svg class="abs" style="left:0;top:1240px" width="8640" height="90">
+    <path class="dash" d="M0 45 H8640" stroke="#ff5a1f" stroke-width="5" fill="none"/>
+  </svg>
+  <div id="stops"></div>
+
+  <!-- ============ S1 ============ -->
+  <div class="sl" style="left:0">
+    <div class="top">→ Série Missão · Arquivo criativo</div>
+    <div class="key or" style="left:225px;top:200px;--f:40px"><b>sua</b></div>
+    <div class="key" style="left:385px;top:200px;--w:470px;--f:44px;animation-delay:.2s"><b>criatividade</b></div>
+    <div class="key" style="left:225px;top:360px;--w:310px;--f:44px;animation-delay:.4s"><b>também</b></div>
+    <div class="key" style="left:545px;top:360px;--f:44px;animation-delay:.6s"><b>é</b></div>
+    <div class="key or" style="left:705px;top:360px;--f:52px;animation-delay:.8s"><b>→</b></div>
+    <div class="key or" style="left:225px;top:520px;--w:470px;--f:48px;animation-delay:1s"><b>missão<span class="blink">_</span></b></div>
+    <div class="key" style="left:705px;top:520px;--f:52px;animation-delay:1.2s"><b>✝</b></div>
+    <div class="abs cond" style="left:140px;right:140px;top:760px;text-align:center;font-size:78px">Criar não é apenas produzir algo bonito.</div>
+    <div class="abs body" style="left:170px;right:170px;top:935px;text-align:center;font-size:25px">É usar aquilo que Deus colocou em suas mãos para <span class="hl">servir pessoas e comunicar o Evangelho.</span></div>
+    <div class="foot"><div>Comunica+Fé™</div><div>Criatividade &amp; missão<br>Evangelho em pixels.<br>Est. 2026 / Brasil</div><div style="text-align:right" class="glyph"></div></div>
+  </div>
+
+  <!-- ============ S2 ============ -->
+  <div class="sl" style="left:1080px">
+    <div class="top">→ Ref. Gênesis 1,27 · Imagem &amp; semelhança</div>
+    <div class="abs cond" style="left:80px;right:80px;top:140px;text-align:center;font-size:86px"><span class="gray">Fomos criados à imagem</span><br>de um Deus <span class="gr">criador.</span></div>
+    <div class="caps wig" style="left:130px;top:400px;width:820px;height:520px;--a1:-2deg;--a2:1deg">
+      <div class="shine"></div>
+      <div class="face" style="left:120px;bottom:110px;padding:50px 56px">
+        <div style="font:700 92px/0.7 'JetBrains Mono'" class="spin-wrap"><span style="display:inline-block" class="spin">*</span></div>
+        <div class="px" style="font-size:48px;line-height:1.08;margin-top:30px">Criatividade<br>faz parte de<br>quem somos!</div>
+      </div>
+    </div>
+    <div class="abs body" style="left:150px;right:230px;top:990px;text-align:center;font-size:24px">Quando organizamos ideias, resolvemos problemas e comunicamos verdades, <span class="u">expressamos algo que recebemos dele.</span></div>
+  </div>
+
+  <!-- ============ S3 ============ -->
+  <div class="sl" style="left:2160px">
+    <div class="top">→ Inspeção final · Todo mundo cria</div>
+    <div class="octa" style="left:200px;top:170px;width:680px;height:760px;padding:60px 70px 70px">
+      <svg width="150" height="230" viewBox="0 0 70 110"><defs><pattern id="st" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="22" height="22" fill="#ff4a10"/><rect width="9" height="22" fill="#b9b9b6"/></pattern></defs><path d="M35 0 L58 30 L58 104 L12 104 L12 30Z" fill="url(#st)"/><path d="M35 0 L46 15 L24 15Z" fill="#f3efe8"/><rect x="4" y="100" width="62" height="9" rx="3" fill="#ff4a10"/></svg>
+      <div class="cond" style="font-size:80px;margin-top:34px;color:#fff">Criatividade não pertence somente aos artistas.</div>
+    </div>
+    <div class="abs body" style="left:150px;right:150px;top:985px;text-align:center">Ela pode <b>servir</b> ao <b>propósito</b> de Deus <span class="hl">por meio de cada pessoa.</span></div>
+  </div>
+
+  <!-- ============ S4 ============ -->
+  <div class="sl" style="left:3240px">
+    <div class="top">→ Localização: aqui ◉</div>
+    <div class="abs cond" style="left:90px;top:130px;width:920px;font-size:116px"><span class="gray">A missão começa</span><br>onde <span class="gr">você</span> está!</div><div class="chip" style="left:400px;top:375px;transform:rotate(-6deg)"><i></i>#FF5A1F</div>
+    <div class="abs body" style="left:90px;top:530px;width:520px;font-size:24px">Nem todo chamado começa em outro país, em um grande projeto ou no cenário ideal.</div>
+    <div class="abs" style="left:90px;top:700px;width:520px;font:700 26px 'JetBrains Mono'">A missão também acontece:</div>
+    <div class="abs" style="left:90px;top:760px;font:500 28px/1.75 'JetBrains Mono'">
+      <div><span class="check">✓</span>No trabalho.</div><div><span class="check">✓</span>Na igreja.</div><div><span class="check">✓</span>Nas conversas.</div><div><span class="check">✓</span>Nas redes sociais.</div><div><span class="check">✓</span>Nas tarefas comuns.</div>
+    </div>
+    <div class="card ticket wig" style="left:660px;top:500px;width:330px;--a1:3deg;--a2:5deg">
+      <div style="background:var(--off);padding:24px 24px 6px"><small>Passageiro</small><strong>Você</strong><small>Portão</small><strong>Aqui</strong></div>
+      <div style="background:var(--or);padding:20px 24px 24px;border-top:3px dashed rgba(0,0,0,.35)"><small>Embarque</small><strong>Agora</strong><div style="position:relative"><svg class="bc" style="height:70px"></svg><div class="scan"></div></div></div>
+    </div>
+    <div class="abs mono" style="left:660px;top:1120px;width:340px;font-size:13px;line-height:1.5;letter-spacing:.08em;text-transform:none;font-size:17px">Antes de perguntar para onde Deus deseja enviá-lo, observe o que Ele já colocou ao seu redor.</div>
+  </div>
+
+  <!-- ============ S5 ============ -->
+  <div class="sl" style="left:4320px">
+    <div class="top">→ Função: ponte · Cristo no centro</div>
+    <div class="abs cond" style="left:90px;right:40px;top:140px;font-size:106px">O criativo é <span class="gr">ponte,</span><br><span class="gray">não protagonista</span></div>
+    <svg class="abs" style="left:-60px;top:470px" width="1200" height="230" viewBox="0 0 1200 230">
+      <path d="M0 170 H1200" stroke="#0f0f0f" stroke-width="14"/><path d="M0 160 H1200" stroke="#ff5a1f" stroke-width="6"/>
+      <rect x="300" y="20" width="22" height="200" fill="#0f0f0f"/><rect x="880" y="20" width="22" height="200" fill="#0f0f0f"/>
+      <path d="M0 120 Q150 30 311 24 Q600 150 891 24 Q1050 30 1200 120" stroke="#0f0f0f" stroke-width="5" fill="none"/>
+      <g stroke="#0f0f0f" stroke-width="3" id="hangers"></g>
+      <g transform="translate(588 104)"><circle cx="12" cy="8" r="9" fill="#ff5a1f"/><rect x="4" y="18" width="16" height="30" rx="5" fill="#f3efe8" stroke="#0f0f0f" stroke-width="3"/><path d="M6 46 L2 58 M18 46 L24 58" stroke="#0f0f0f" stroke-width="4"/></g>
+    </svg>
+    <div class="card" style="left:90px;top:740px;width:900px;background:var(--bk);color:#fff;padding:34px 40px">
+      <div class="body" style="font-size:24px">A criatividade no Reino não existe para colocar o criador no centro. Ela deve facilitar encontros, tornar a mensagem compreensível e <span class="hl">conduzir pessoas para mais perto de Cristo.</span></div>
+    </div>
+    <div class="strip wig" style="left:110px;top:1035px;width:860px;padding:18px 26px;--a1:-1.5deg;--a2:-.5deg"><div class="px" style="font-size:23px;line-height:1.3;font-stretch:normal">Antes de criar, pergunte: isso está servindo às pessoas e apontando para Deus ou apenas chamando atenção para mim?</div></div>
+  </div>
+
+  <!-- ============ S6 ============ -->
+  <div class="sl" style="left:5400px">
+    <div class="top">→ Equipamento: o que você tem</div>
+    <div class="abs cond" style="left:90px;right:60px;top:130px;font-size:132px"><span class="gray">Comece com</span><br>o que você <span class="gr">tem</span></div><div class="pillg" style="left:90px;top:425px">série missão</div>
+    <div class="abs body" style="left:90px;width:520px;top:520px;font-size:25px">
+      <p>Esperar pela câmera perfeita, pelo equipamento ideal ou por mais conhecimento pode se tornar <span class="u">uma desculpa para não começar.</span></p>
+      <p>Deus pode usar um celular, uma ideia simples e um coração disponível.</p>
+      <p><span class="hl">A excelência é construída durante o caminho.</span> A obediência começa com o próximo passo possível.</p>
+    </div>
+  </div>
+
+  <!-- ============ S7 ============ -->
+  <div class="sl" style="left:6480px">
+    <div class="top">→ Status: recarregando</div>
+    <div class="abs cond" style="left:90px;top:140px;width:560px;font-size:100px"><span class="gray">Criar também exige</span> <span class="gr">descanso</span></div>
+    <div class="octa wig" style="left:660px;top:150px;width:330px;height:370px;--a1:3deg;--a2:6deg">
+      <svg width="86" height="96" viewBox="0 0 56 60"><rect x="6" width="16" height="60" rx="3" fill="#ff5a1f"/><rect x="34" width="16" height="60" rx="3" fill="#ff5a1f"/></svg>
+      <div class="cond" style="font-size:70px;margin-top:20px">Pausa.</div>
+    </div>
+    <div class="abs body" style="left:90px;width:520px;top:560px;font-size:24px">
+      <p>Produzir sem parar não prova que você está vivendo seu chamado.</p>
+      <p>Comparação, cobrança e dependência de números <span class="u">podem transformar criatividade em peso.</span></p>
+      <p><span class="hl">Descansar não significa abandonar a missão.</span></p>
+      <p>Significa proteger o coração para continuar criando com saúde, verdade e propósito.</p>
+    </div>
+  </div>
+
+  <!-- ============ S8 ============ -->
+  <div class="sl" style="left:7560px">
+    <div class="top">→ Etapa final · Aprovado</div>
+    <div class="abs cond" style="left:90px;right:90px;top:130px;font-size:140px"><span class="gray">Criar também</span><br>é <span class="gr">obedecer</span></div><div class="chip" style="left:720px;top:300px;transform:rotate(5deg)"><i></i>#FF5A1F</div>
+    <div class="key or" style="left:90px;top:470px;--w:220px;--f:38px"><b>criar</b></div>
+    <div class="key" style="left:326px;top:470px;--w:150px;--f:48px;animation-delay:.3s"><b>=</b></div>
+    <div class="key" style="left:492px;top:470px;--w:498px;--f:38px;animation-delay:.6s"><b>obedecer ↵</b></div>
+    <div class="abs body" style="left:90px;right:90px;top:680px;font-size:25px">
+      <p><span class="u">O mundo não precisa apenas de mais conteúdo.</span> Precisa de mensagens que tenham sentido, verdade e intenção.</p>
+      <p>Crie com o que você tem. Sirva quem Deus colocou diante de você.</p>
+    </div>
+    <div class="strip" style="left:90px;top:920px;width:900px;font-size:48px;padding:22px 28px">Use sua criatividade para tornar Jesus conhecido.</div>
+    <div class="stamp" style="left:700px;top:1030px">Aprovado ✓</div>
+    <div class="foot" style="top:1120px"><div>Comunica+Fé™</div><div>Envie para<br>um criativo →</div><div style="text-align:right" class="glyph"></div></div>
+  </div>
+
+  <!-- ============ ELEMENTOS QUE ATRAVESSAM OS SLIDES ============ -->
+  <div class="card wig" style="left:3075px;top:1040px;width:320px;background:var(--off);padding:16px 18px 12px;--a1:-7deg;--a2:-4deg"><div style="position:relative"><svg class="bc" style="height:64px"></svg><div class="scan"></div></div><div class="mono" style="font-size:12px;margin-top:8px;letter-spacing:.12em">EAN · Todo mundo cria</div></div>
+  <div class="caps wig" style="left:5250px;top:1040px;width:300px;height:170px;border-width:10px;border-radius:40px;--a1:5deg;--a2:8deg"><div class="face" style="left:46px;bottom:40px;border-radius:30px;padding:16px 22px"><div class="px" style="font-size:34px;line-height:1">* Crie!</div></div></div>
+  <div class="key wig" style="left:6400px;top:1060px;--w:160px;--f:34px;--a1:10deg;--a2:14deg"><b>esc</b></div>
+  <div class="strip wig" style="left:7350px;top:600px;font-size:26px;padding:14px 22px;--a1:-82deg;--a2:-78deg;background:var(--bk);color:var(--or)">Recarregou ✓ → seguir</div>
+
+
+  <!-- ============ IMAGENS DE REFERÊNCIA ============ -->
+  <div class="print wig" style="left:905px;top:560px;width:330px;--a1:5deg;--a2:8deg"><img src="img/capsit.jpg" alt=""><div class="tape" style="left:105px;top:-16px;transform:rotate(-4deg)"></div></div>
+  <div class="print wig" style="left:2010px;top:820px;width:310px;padding:10px;--a1:-6deg;--a2:-3deg"><img src="img/cone.jpg" alt=""><div class="tape" style="left:95px;top:-16px;transform:rotate(5deg)"></div></div>
+  <div class="print wig" style="left:6040px;top:470px;width:370px;padding:10px;background:#111;--a1:3deg;--a2:5deg"><img src="img/adesivos.jpg" alt=""><div class="tape" style="left:125px;top:-16px;transform:rotate(-3deg)"></div></div>
+  <div class="abs wig" style="left:7090px;top:600px;width:470px;--a1:-2deg;--a2:1deg"><img src="img/teclas.jpg" alt="" style="width:100%;display:block;mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent 100%);mask:radial-gradient(closest-side,#000 70%,transparent 100%)"></div>
+  <div class="grain"></div>
+</div>
+
+<script>
+let seed=19; const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// hexágonos e marcas nos cantos de cada slide
+const hex=t=>`<svg viewBox="0 0 34 30" width="34" height="30"><polygon points="8,1 26,1 33,15 26,29 8,29 1,15" fill="none" stroke="#2a2a2a" stroke-width="1.6"/><text x="17" y="19" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2a2a2a">${t}</text></svg>`;
+document.querySelectorAll('.sl').forEach(sl=>{sl.insertAdjacentHTML('afterbegin',`<div class="hex" style="left:56px">${hex('CF')}</div><div class="hex" style="right:56px">${hex('CF')}</div>`)});
+// glifo do rodapé
+document.querySelectorAll('.glyph').forEach(g=>g.innerHTML=`<svg width="110" height="54" viewBox="0 0 110 54"><path d="M2 27 Q55 -14 108 27 Q55 68 2 27Z" fill="none" stroke="#1a1a1a" stroke-width="3"/><path d="M14 27 Q55 4 96 27 Q55 50 14 27Z" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M55 10 V44 M44 22 H66" stroke="#1a1a1a" stroke-width="5"/></svg>`);
+// paradas da rota
+const stops=['Criar','Imagem','Todos','Aqui','Ponte','Começo','Pausa','Envio'];
+document.getElementById('stops').innerHTML=stops.map((s,i)=>`<div class="abs" style="left:${i*1080+540-11}px;top:1274px;width:22px;height:22px;border-radius:50%;background:#ff5a1f;border:4px solid #0f0f0f" ></div><div class="abs pulse" style="left:${i*1080+540-20}px;top:1265px;width:40px;height:40px;border-radius:50%;border:2px solid #ff5a1f;animation-delay:${-i*.37}s"></div><div class="abs mono" style="left:${i*1080+570}px;top:1252px;font-size:13px;color:#1a1a1a">${String(i+1).padStart(2,'0') && ''}${s.toUpperCase()}</div>`).join('');
+// pendurais da ponte
+(()=>{const g=document.getElementById('hangers');let h='';for(let x=30;x<1200;x+=40){if(Math.abs(x-311)<14||Math.abs(x-891)<14)continue;let y;if(x<311){const t=x/311;y=(1-t)*(1-t)*120+2*(1-t)*t*30+t*t*24}else if(x<891){const t=(x-311)/580;y=(1-t)*(1-t)*24+2*(1-t)*t*150+t*t*24}else{const t=(x-891)/309;y=(1-t)*(1-t)*24+2*(1-t)*t*30+t*t*120}h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="160"/>`}g.innerHTML=h})();
+// códigos de barras
+document.querySelectorAll('svg.bc').forEach(sv=>{let x=0,r='';while(x<296){const w=[1,1,2,3,4][Math.floor(R()*5)];r+=`<rect x="${x}" y="0" width="${w}" height="60" fill="#0f0f0f"/>`;x+=w+[1,2,3][Math.floor(R()*3)]}sv.setAttribute('viewBox','0 0 300 60');sv.setAttribute('preserveAspectRatio','none');sv.innerHTML=r});
+</script>
+</body>
+</html>
