@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Camera Lab — Seu olhar. Sua câmera. Sem limites.</title>
+  <meta name="description" content="Aprenda fotografia com o celular. Simuladores interativos, trilhas do iniciante ao avançado e conteúdo para iPhone e Android. Comece grátis.">
+  <meta name="theme-color" content="#ebe6dc">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mobile Camera Lab — Seu olhar. Sua câmera. Sem limites.">
+  <meta property="og:description" content="Aprenda fotografia mobile com simuladores interativos e trilhas para iPhone e Android.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Mobile Camera Lab","description":"Laboratório interativo de fotografia mobile.","inLanguage":"pt-BR"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="page">
+    <header class="nav">
+      <nav class="nav__left" aria-label="Seções">
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#trilhas">Trilhas</a>
+        <a href="#simulador">Simulador</a>
+      </nav>
+      <a class="logo" href="#topo" aria-label="Mobile Camera Lab — início">
+        <span class="logo__top">MOBILE CAMERA</span>
+        <span class="logo__sub">L A B</span>
+      </a>
+      <div class="nav__right">
+        <a class="nav__link" href="#dispositivos">iPhone &amp; Android</a>
+        <a class="round" href="#comecar" aria-label="Entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+        <a class="pill pill--blue" href="#comecar">Começar grátis</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#trilhas">Trilhas</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#dispositivos">iPhone &amp; Android</a>
+      <a href="#evolucao">Evolução</a>
+      <a href="#comecar">Começar grátis</a>
+    </div>
+
+    <main id="conteudo">
+      <!-- HERO -->
+      <section class="hero" id="topo">
+        <div class="hero__price">
+          <span class="big">GRÁTIS</span>
+          <span class="small">para começar · sem cartão</span>
+        </div>
+        <p class="hero__note">Seu olhar. Sua câmera. Sem limites. Descubra o poder da fotografia mobile: aprenda técnicas, experimente ferramentas e transforme a maneira como você enxerga o mundo.</p>
+
+        <h1 class="hero__word" aria-label="Mobile Camera Lab — aprenda fotografia com o celular"><span class="fit" data-fit>CÂMERA</span></h1>
+
+        <div class="hero__stage">
+          <div class="flash" aria-hidden="true"></div>
+          <button class="phone" type="button" aria-label="Tirar uma foto com o celular" data-color="graphite">
+            <span class="phone__body">
+              <picture>
+                <source srcset="img/mao-celular.webp" type="image/webp">
+                <img src="img/mao-celular.png" width="760" height="1280" alt="Mão segurando um celular" fetchpriority="high" decoding="async" draggable="false">
+              </picture>
+              <span class="phone__screen" aria-hidden="true">
+                <span class="ps__top">LAB · 01</span>
+                <span class="ps__name"><b>MOBILE</b><b>CAMERA</b><b class="ps__lab">LAB</b></span>
+                <span class="ps__ring"><i></i></span>
+                <span class="ps__foot">toque para fotografar</span>
+              </span>
+              <span class="phone__glow" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="shots" aria-live="polite"></div>
+        </div>
+
+        <div class="hero__cta">
+          <a class="pill pill--white" href="#trilhas">Começar agora</a>
+          <a class="arrow" href="#trilhas" aria-label="Ver as trilhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <p class="hero__hint">Toque no celular para fotografar</p>
+      </section>
+
+      <!-- DECLARAÇÃO + TRILHAS -->
+      <section class="statement" id="trilhas">
+        <h2 class="statement__text" data-words>Fotografia não começa na câmera. Começa no olhar — na luz da janela às cinco da tarde, no reflexo que ninguém notou.</h2>
+
+        <div class="split">
+          <figure class="split__img">
+            <canvas role="img" aria-label="Retrato de uma mulher diante de folhagens, com luz natural suave"></canvas>
+            <figcaption>Luz natural de fim de tarde · retrato · ƒ/1.8</figcaption>
+          </figure>
+          <div class="split__txt">
+            <p class="kicker">Qual caminho combina com você? Escolha uma trilha e veja as aulas.</p>
+            <ol class="paths">
+              <li class="path">
+                <button class="path__row" type="button" aria-expanded="false" aria-controls="p1">
+                  <span class="path__name">Iniciante</span><span class="path__meta">12 aulas · 3h40</span><span class="plus" aria-hidden="true"></span>
+                </button>
+                <div class="path__body" id="p1" hidden>
+                  <p>Para quem fotografa no automático e quer entender o que acontece por trás do botão.</p>
+                  <ul><li>Conheça a sua câmera</li><li>Luz natural e horários</li><li>Regra dos terços na prática</li><li>Foco e exposição com um toque</li><li>Primeiras edições</li></ul>
+                </div>
+              </li>
+              <li class="path">
+                <button class="path__row" type="button" aria-expanded="false" aria-controls="p2">
+                  <span class="path__name">Intermediário</span><span class="path__meta">18 aulas · 6h10</span><span class="plus" aria-hidden="true"></span>
+                </button>
+                <div class="path__body" id="p2" hidden>
+                  <p>Saia do automático e decida cada parâmetro da imagem.</p>
+                  <ul><li>Modo Pro e controles manuais</li><li>Triângulo de exposição</li><li>Fotografia noturna urbana</li><li>Retrato e profundidade</li><li>Curvas, HSL e máscaras</li></ul>
+                </div>
+              </li>
+              <li class="path">
+                <button class="path__row" type="button" aria-expanded="false" aria-controls="p3">
+                  <span class="path__name">Avançado</span><span class="path__meta">22 aulas · 9h30</span><span class="plus" aria-hidden="true"></span>
+                </button>
+                <div class="path__body" id="p3" hidden>
+                  <p>Técnica a serviço de uma assinatura visual reconhecível.</p>
+                  <ul><li>RAW, ProRAW e DNG</li><li>Longa exposição criativa</li><li>Astrofotografia mobile</li><li>Color grading cinematográfico</li><li>Projeto e portfólio</li></ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- LABORATÓRIO -->
+      <section class="lab" id="laboratorio">
+        <div class="lab__head">
+          <h2 class="h2">O laboratório</h2>
+          <p>Seis missões com fotos reais. Cada uma treina uma decisão que você toma na câmera do celular, e você recebe nota e correção na hora.</p>
+          <div class="lab__nav">
+            <button class="arrow arrow--line" type="button" data-dir="-1" aria-label="Missões anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-dir="1" aria-label="Próximas missões"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ol class="tiles missions" tabindex="0" aria-label="Missões do laboratório"></ol>
+      </section>
+
+      <section class="sim" id="simulador" aria-labelledby="m-title">
+        <div class="sim__grid">
+          <div class="cam" data-cam>
+            <div class="cam__top" aria-hidden="true">
+              <span class="cam__mode">PRO</span>
+              <span class="cam__ev"><i data-out="evbar"></i><b data-out="ev">0.0</b></span>
+              <span class="cam__rec" data-out="tripodhud"></span>
+            </div>
+            <figure class="cam__view">
+              <canvas class="cam__canvas" role="img" data-out="viewlabel" aria-label="Visor da câmera"></canvas>
+              <svg class="cam__grid" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><g><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.6" x2="300" y2="66.6"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g></svg>
+              <span class="cam__focus" aria-hidden="true"></span>
+              <span class="cam__flash" aria-hidden="true"></span>
+              <span class="cam__hint" data-out="focushint">Toque para focar</span>
+            </figure>
+            <div class="cam__params" role="tablist" aria-label="Ajustes manuais">
+              <button type="button" role="tab" data-p="iso"><small>ISO</small><b data-v="iso"></b></button>
+              <button type="button" role="tab" data-p="shutter"><small>S</small><b data-v="shutter"></b></button>
+              <button type="button" role="tab" data-p="aperture"><small>ƒ</small><b data-v="aperture"></b></button>
+              <button type="button" role="tab" data-p="wb"><small>WB</small><b data-v="wb"></b></button>
+            </div>
+            <div class="dial" role="slider" tabindex="0" aria-label="ISO"><div class="dial__track"></div><i class="dial__mark" aria-hidden="true"></i></div>
+            <div class="cam__actions">
+              <button type="button" class="cam__thumb" aria-label="Última foto"><img alt="" hidden></button>
+              <button type="button" class="cam__shutter" aria-label="Fotografar"><span></span></button>
+              <div class="cam__toggles">
+                <button type="button" aria-pressed="false" data-toggle="tripod">Tripé</button>
+                <button type="button" aria-pressed="false" data-toggle="zebra">Zebra</button>
+                <button type="button" aria-pressed="true" data-toggle="grid">Grade</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="mission" aria-live="polite">
+            <p class="mission__kicker" data-out="kicker">Missão 1 de 6</p>
+            <h2 class="mission__title" id="m-title" data-out="mtitle">Missão</h2>
+            <p class="mission__brief" data-out="brief"></p>
+            <h3 class="mission__h">Para passar</h3>
+            <ul class="goals" data-out="goals"></ul>
+            <div class="mission__live">
+              <div><span>Fotômetro</span><b data-out="evtext">Exposição correta</b></div>
+              <canvas class="histo__canvas" aria-hidden="true"></canvas>
+            </div>
+            <details class="mission__tip"><summary>Preciso de uma dica</summary><p data-out="tip"></p></details>
+            <div class="result" hidden>
+              <div class="result__score"><b data-out="score">0</b><span>/100</span></div>
+              <p class="result__verdict" data-out="verdict"></p>
+              <div class="result__btns">
+                <button type="button" class="pill pill--line" data-act="retry">Tentar de novo</button>
+                <button type="button" class="pill pill--blue" data-act="next">Próxima missão</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="compare" id="revelacao">
+          <div class="compare__frame">
+            <canvas class="compare__img compare__img--after" aria-hidden="true"></canvas>
+            <canvas class="compare__img compare__img--before" aria-hidden="true"></canvas>
+            <span class="compare__tag compare__tag--l">RAW</span>
+            <span class="compare__tag compare__tag--r">Editada</span>
+            <div class="compare__handle" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+          </div>
+          <div class="compare__txt">
+            <h3 class="h3">Do arquivo cru à imagem com intenção.</h3>
+            <p>Arraste a barra sobre a foto: contraste, curva de tons e separação de cor fazem a diferença.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- iPHONE / ANDROID -->
+      <section class="device" id="dispositivos">
+        <div class="device__word" aria-hidden="true"><span class="fit" data-fit data-word>IPHONE</span></div>
+        <div class="device__grid">
+          <div class="device__left">
+            <h2 class="h2">Domine sua câmera</h2>
+            <div class="seg" role="tablist" aria-label="Escolha seu sistema">
+              <button role="tab" type="button" aria-selected="true" aria-controls="dev-panel" id="tab-ios" data-platform="ios">iPhone</button>
+              <button role="tab" type="button" aria-selected="false" aria-controls="dev-panel" id="tab-android" data-platform="android">Android</button>
+            </div>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mock__frame">
+              <div class="mock__island"></div>
+              <div class="mock__screen">
+                <canvas class="mock__view"></canvas>
+                <div class="mock__pro"><span>ISO <b>800</b></span><span>S <b>1/15</b></span><span>WB <b>4800K</b></span><span>MF</span></div>
+                <span class="mock__focus"></span>
+                <div class="mock__modes"></div>
+                <div class="mock__bottom"><span class="mock__thumb"></span><span class="mock__shutter"></span><span class="mock__flip"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="device__panel" id="dev-panel" role="tabpanel" aria-labelledby="tab-ios"><ol class="feats"></ol></div>
+        </div>
+      </section>
+
+      <!-- EVOLUÇÃO -->
+      <section class="journey" id="evolucao">
+        <div class="journey__head">
+          <h2 class="h2">Sua evolução</h2>
+          <div class="level" aria-live="polite">
+            <div class="level__n"><b data-out="xp">0</b><span>XP</span></div>
+            <div><strong data-out="lvlname">Olhar curioso</strong><span>Nível <b data-out="lvl">1</b> de 6</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-xp="50"><span>Dia 1</span><h3>Primeiro clique consciente</h3><p>Você observa a luz e decide o enquadramento antes de tocar no botão.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+          <li class="step" data-xp="120"><span>Semana 1</span><h3>Domínio da luz natural</h3><p>Hora dourada, hora azul e janela lateral viram ferramentas.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+          <li class="step" data-xp="200"><span>Semana 3</span><h3>Composição intencional</h3><p>Linhas, terços e espaço negativo guiam o olhar de quem vê.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+          <li class="step" data-xp="350"><span>Mês 2</span><h3>Controle manual total</h3><p>ISO, obturador e foco no modo Pro, sem medo do manual.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+          <li class="step" data-xp="500"><span>Mês 3</span><h3>Noite e longa exposição</h3><p>Rastros de luz, céu estrelado e cidades que brilham no escuro.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+          <li class="step" data-xp="800"><span>Mês 6</span><h3>Portfólio autoral</h3><p>Uma série coesa, com assinatura própria, pronta para ser mostrada.</p><button type="button" class="chip" aria-pressed="false">Marcar como feito</button></li>
+        </ol>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta" id="comecar">
+        <h2 class="cta__word"><span class="fit" data-fit>COMECE JÁ</span></h2>
+        <div class="cta__row">
+          <p>Acesso gratuito às trilhas iniciais, ao laboratório e ao simulador. Sem cartão de crédito.</p>
+          <form class="cta__form" novalidate>
+            <label class="sr-only" for="cta-email">Seu e-mail</label>
+            <input id="cta-email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+            <button class="pill pill--blue" type="submit">Começar grátis</button>
+            <p class="cta__msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="logo logo--foot"><span class="logo__top">MOBILE CAMERA</span><span class="logo__sub">L A B</span></span>
+      <nav aria-label="Rodapé"><a href="#laboratorio">Laboratório</a><a href="#trilhas">Trilhas</a><a href="#simulador">Simulador</a><a href="#dispositivos">iPhone &amp; Android</a></nav>
+      <p class="foot__credits">Fotos reais em domínio público (CC0), do Unsplash via Wikimedia Commons: Christopher Campbell, Alex Lambley, Alesia Kazantceva, Tiago Aguiar, WillSpirit, Anthony Ginsbrook, Chao Yan, Clem Onojeghuo, michael m, Jascha Huisman, Jay Dantinne, Allef Vinicius, Foto Sushi e A. Xromatik.</p>
+      <p>© 2026 Mobile Camera Lab</p>
+    </footer>
+  </div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
