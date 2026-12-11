@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Waves — Loja de Vinil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#6b1d35; --wine-d:#4e1426; --rose:#f2c4cb; --rose-d:#c24d6e;
+  --cream:#f6ece2; --ink:#241318;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(246,236,226,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(107,29,53,.15)}
+.logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 22%,var(--wine) 23% 100%)}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav ul a{text-decoration:none}
+.burger{display:none;width:28px;height:20px;background:none;border:0;cursor:pointer;
+  background:linear-gradient(var(--ink) 0 0) top/100% 2.5px no-repeat,linear-gradient(var(--ink) 0 0) center/100% 2.5px no-repeat,linear-gradient(var(--ink) 0 0) bottom/100% 2.5px no-repeat}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;overflow:hidden;padding-bottom:6vw}
+.hero-photo{position:absolute;inset:0 0 42% 0;filter:grayscale(1) contrast(1.05);
+  background:#bbb url("https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?w=1800&q=70") center 35%/cover}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--cream))}
+.hero-blob{position:absolute;right:4vw;top:38%;width:min(44vw,620px);aspect-ratio:1;border-radius:50%;
+  background:var(--rose);opacity:.85;mix-blend-mode:multiply}
+.hero-inner{position:relative;padding:30vh 5vw 0}
+.title{font-family:Anton,Impact,sans-serif;color:var(--wine);text-transform:uppercase;line-height:.84;
+  font-size:clamp(96px,19vw,330px);letter-spacing:-.01em}
+.title span{display:block}
+.title .soul{mix-blend-mode:multiply;opacity:.92}
+.tag{position:absolute;right:6vw;top:calc(30vh + 7vw);font-weight:700;font-size:clamp(14px,1.5vw,22px);
+  text-transform:uppercase;line-height:1.15;color:var(--ink)}
+.tag::after{content:"";display:block;width:100%;height:1.5px;background:var(--ink);margin-top:18px}
+.pillars{display:flex;align-items:center;gap:0;margin-top:5vw}
+.pillars .logo{width:52px;height:52px;margin-right:36px;flex:none}
+.pillars div{font-size:clamp(11px,1.05vw,15px);font-weight:600;text-transform:uppercase;letter-spacing:.03em;
+  padding:6px 36px;border-left:2px solid var(--ink);line-height:1.3}
+.pillars div:first-of-type{border-left:0;padding-left:0}
+
+/* COLLAGE */
+.collage{position:relative;padding:4vw 5vw 0;display:grid;grid-template-columns:1.6fr 1fr 1.6fr;gap:4vw;align-items:center}
+.collage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--wine)}
+.c1{position:relative;aspect-ratio:1.05;box-shadow:0 20px 40px rgba(0,0,0,.25);
+  background:#3a2a20 url("https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=1000&q=70") center/cover}
+.c2{position:relative;aspect-ratio:.8;align-self:start;margin-top:3vw;box-shadow:0 14px 30px rgba(0,0,0,.2);
+  background:#5a4535 url("https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?w=700&q=70") center/cover}
+.c2 b{position:absolute;inset:auto 0 0 0;padding:14px;font-family:Anton;color:var(--cream);font-size:26px;line-height:1;
+  background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.c3{position:relative;aspect-ratio:1;margin-bottom:4vw}
+.c3 .bg{position:absolute;right:8%;top:0;width:45%;height:80%;background:var(--rose-d)}
+.record{position:absolute;left:0;top:8%;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#111 0 3%,var(--rose-d) 3.5% 30%,#111 30.5% 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.4);animation:spin 9s linear infinite}
+.record::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.05) 3px 4px),
+  linear-gradient(135deg,rgba(255,255,255,.18),transparent 45%)}
+.sleeve{position:absolute;right:0;bottom:0;width:58%;aspect-ratio:1;transform:rotate(-8deg);
+  box-shadow:0 18px 40px rgba(0,0,0,.4);filter:grayscale(1);border:6px solid #eee;
+  background:#333 url("https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=70") center/cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* HISTORY */
+.story{background:var(--wine);color:var(--cream);padding:9vw 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
+.eyebrow::after{content:"";width:90px;height:1px;background:currentColor;opacity:.6}
+.story blockquote{font-size:clamp(26px,3.3vw,50px);font-weight:600;line-height:1.15}
+.story .img{aspect-ratio:1.3;filter:grayscale(1);
+  background:#222 url("https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=1100&q=70") center/cover}
+.story p{margin-top:28px;line-height:1.6;opacity:.85;max-width:46ch}
+.more{display:inline-block;margin-top:24px;font-weight:600;text-underline-offset:4px;color:var(--rose)}
+
+/* CATALOG */
+.catalog{padding:8vw 5vw}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+.cat-head h2{font-family:Anton;font-weight:400;font-size:clamp(40px,5vw,72px);color:var(--wine);text-transform:uppercase}
+.cat-head a{color:var(--wine);font-weight:600;font-size:14px;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.card{cursor:pointer}
+.cover{aspect-ratio:1;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.15);transition:transform .35s}
+.card:hover .cover{transform:translateY(-6px) rotate(-1deg)}
+.card h3{font-size:15px;margin-top:14px}
+.card small{display:block;color:#7a6168;font-size:13px;margin-top:2px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
+.price button{border:0;background:var(--wine);color:var(--cream);font:600 12px Inter;padding:9px 14px;border-radius:99px;cursor:pointer}
+.price button:hover{background:var(--rose-d)}
+/* capas desenhadas em CSS */
+.cv-a{background:var(--rose) url("https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=70") center/cover;filter:grayscale(.4) sepia(.25)}
+.cv-b{background:#0c0c0c}
+.cv-b::before{content:"";position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1/0.87;transform:translate(-50%,-55%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#fff,#bbb);opacity:.9;
+  -webkit-mask:linear-gradient(#000,#000);}
+.cv-b::after{content:"";position:absolute;left:62%;top:46%;width:38%;height:12%;
+  background:linear-gradient(#e33 0 16%,#f90 16% 33%,#fe3 33% 50%,#3c4 50% 66%,#38f 66% 83%,#83c 83%);transform:skewY(6deg)}
+.cv-c{background:#b5582a url("https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600&q=70") center/cover;filter:sepia(.5) saturate(1.3)}
+.cv-d{background:#8aa38a url("https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=70") center/cover}
+
+/* EVENTS + FOOTER */
+.events{background:var(--rose);padding:7vw 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.events h2{grid-column:1/-1;font-family:Anton;font-weight:400;font-size:clamp(40px,5vw,72px);color:var(--wine);text-transform:uppercase}
+.ev{background:var(--cream);padding:28px;border-top:6px solid var(--wine)}
+.ev time{font-family:Anton;font-size:40px;color:var(--wine)}
+.ev h3{margin:8px 0 6px}
+.ev p{font-size:14px;color:#6a5258}
+footer{background:var(--wine-d);color:var(--cream);padding:48px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+footer .big{font-family:Anton;font-size:40px;text-transform:uppercase}
+
+/* MOBILE */
+@media (max-width:820px){
+  .nav ul{display:none}
+  .nav ul.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:18px;padding:24px 5vw;background:var(--cream)}
+  .burger{display:block}
+  .hero{min-height:auto}
+  .hero-photo{inset:0 0 auto 0;height:46vh}
+  .hero-inner{padding-top:30vh}
+  .hero-blob{top:30vh;width:70vw;right:-10vw}
+  .title{font-size:27vw}
+  .tag{top:calc(30vh + 4vw);right:5vw;font-size:12px}
+  .tag::after{margin-top:8px}
+  .pillars{margin-top:24px}
+  .pillars .logo{width:30px;height:30px;margin-right:12px}
+  .pillars div{padding:2px 10px;font-size:9.5px;border-left-width:1.5px}
+  .collage{grid-template-columns:1.3fr .8fr 1.3fr;gap:3vw;padding-top:8vw}
+  .c2 b{font-size:13px;padding:6px}
+  .story{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr;gap:20px}
+  .events{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.record{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="logo" aria-label="Soul Waves"></div>
+  <ul id="menu">
+    <li><a href="#historia">Nossa história</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="burger" aria-label="Menu" onclick="menu.classList.toggle('open')"></button>
+</nav>
+
+<header class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <h1 class="title"><span class="soul">Soul</span><span>Waves</span></h1>
+    <div class="tag">Loja de<br>discos de vinil<br>em São Paulo</div>
+    <div class="pillars">
+      <span class="logo"></span>
+      <div>Discos<br>com história</div>
+      <div>Shows<br>e eventos</div>
+      <div>A atmosfera da<br>música de verdade</div>
+    </div>
+  </div>
+  <section class="collage">
+    <div class="c1"></div>
+    <div class="c2"><b>GOOD MUSIC<br>GOOD MOOD</b></div>
+    <div class="c3"><span class="bg"></span><span class="record"></span><span class="sleeve"></span></div>
+  </section>
+</header>
+
+<section class="story" id="historia">
+  <div>
+    <div class="eyebrow">Nossa história</div>
+    <blockquote>“Vinil não é só som. É um sentimento que fica com você por muito tempo.”</blockquote>
+    <p>Nossa loja é amor pela música, pela história e pelo som verdadeiro. Garimpamos discos, organizamos shows e criamos um espaço onde a música vive.</p>
+    <a class="more" href="#catalogo">Saiba mais →</a>
+  </div>
+  <div class="img"></div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="cat-head"><h2>Recomendamos</h2><a href="#catalogo">Ver catálogo →</a></div>
+  <div class="grid">
+    <article class="card"><div class="cover cv-a"></div><h3>Billie Holiday</h3><small>Lady Sings the Blues</small><div class="price">R$ 189<button>Comprar</button></div></article>
+    <article class="card"><div class="cover cv-b"></div><h3>Pink Floyd</h3><small>The Dark Side of the Moon</small><div class="price">R$ 249<button>Comprar</button></div></article>
+    <article class="card"><div class="cover cv-c"></div><h3>Jimi Hendrix</h3><small>Electric Ladyland</small><div class="price">R$ 229<button>Comprar</button></div></article>
+    <article class="card"><div class="cover cv-d"></div><h3>The Beatles</h3><small>Abbey Road</small><div class="price">R$ 239<button>Comprar</button></div></article>
+  </div>
+</section>
+
+<section class="events" id="eventos">
+  <h2>Shows e eventos</h2>
+  <div class="ev"><time>14.12</time><h3>Noite de Jazz ao vivo</h3><p>Trio acústico + audição de raridades Blue Note.</p></div>
+  <div class="ev"><time>20.12</time><h3>Feira de troca de discos</h3><p>Traga seus vinis e saia com novas histórias.</p></div>
+  <div class="ev"><time>28.12</time><h3>Listening session: Soul 70s</h3><p>Lado A, lado B e conversa sobre a época de ouro.</p></div>
+</section>
+
+<footer id="contato">
+  <span class="big">Soul Waves</span>
+  <span>Rua Augusta, 1000 · São Paulo · Ter–Dom, 11h–21h</span>
+  <span>@soulwaves</span>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+document.querySelectorAll('.price button').forEach(b=>b.onclick=()=>{b.textContent='Adicionado ✓';setTimeout(()=>b.textContent='Comprar',1500)});
+</script>
+</body>
+</html>
