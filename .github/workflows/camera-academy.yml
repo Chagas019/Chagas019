@@ -1,0 +1,58 @@
+name: Camera Academy — CI
+on:
+  push:
+    paths: ["camera-academy/**", ".github/workflows/camera-academy.yml"]
+  pull_request:
+    paths: ["camera-academy/**", ".github/workflows/camera-academy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: camera-academy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    name: Sintaxe e testes de ponta a ponta
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: camera-academy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Conferir sintaxe dos módulos JavaScript
+        run: for f in js/*.js js/data/*.js tests/*.mjs; do node --check "$f" || exit 1; done
+
+      - name: Conferir JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+
+      - name: Instalar Playwright (Chromium)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install playwright@1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Servir o site e rodar os testes
+        env:
+          SHOT_DIR: ${{ runner.temp }}/shots
+        run: |
+          mkdir -p "$SHOT_DIR"
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tests/e2e.mjs
+
+      - name: Guardar capturas de tela
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camera-academy-capturas
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore

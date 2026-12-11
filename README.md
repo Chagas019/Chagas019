@@ -1,6 +1,6 @@
 # Chagas019 — projetos
 
-Repositório com cinco projetos independentes. Cada pasta tem seu próprio README com detalhes.
+Repositório com sete projetos independentes. Cada pasta tem seu próprio README com detalhes.
 
 | Projeto | Pasta | O que é | Stack | Testes |
 |---|---|---|---|---|
@@ -8,6 +8,8 @@ Repositório com cinco projetos independentes. Cada pasta tem seu próprio READM
 | **OFERTA AI** | [`oferta-ai/`](oferta-ai/README.md) | Multiagente que garimpa ofertas da Shopee e publica no WhatsApp/Telegram | Next.js 15 + Fastify + Prisma/PostgreSQL + Redis | `npm test` |
 | **SOCIAL AI** | [`social-ai/`](social-ai/README.md) | Agência autônoma para Instagram (perfil católico pronto) | TypeScript + SQLite + React (Vite) + ffmpeg | `npm test` |
 | **Virtual Office AI** | [`virtual-office-ai/`](virtual-office-ai/README.md) | Agência de marketing com 31 funcionários de IA | Node 22 (SQLite nativo) + SDK Anthropic | `npm test` |
+| **Camera Academy** | [`camera-academy/`](camera-academy/README.md) | Plataforma de educação fotográfica: biblioteca de câmeras de celulares, escola, Camera Lab, comparador, desafios e Premium via PIX (R$ 35,00) | HTML/JS em módulos + Supabase (RLS, Edge Functions) | workflow `camera-academy.yml` |
+| **Facet (hero WebGL)** | `facet-hero/` | Hero em vidro fumê estilhaçado (estúdio fictício) | three.js 0.169 via import map | — |
 | **Brabo Club** | `brabo-club/` | Site de barbearia com agendamento e painel do dono | HTML estático + funções serverless (Vercel) | workflow `conferir-brabo.yml` |
 
 Requisitos gerais: **Node 22.13+**, `bash`, `python3`. Os testes de navegador usam Playwright com Chromium.
@@ -70,6 +72,7 @@ Site estático em `brabo-club/index.html`, API em `brabo-club/api/` (funções V
 |---|---|---|
 | `oferta-ai.yml` | push/PR em `oferta-ai/` | typecheck, testes (Postgres + Redis), build |
 | `social-ai.yml` | push/PR em `social-ai/` | typecheck, testes, build, imagem Docker + health check |
+| `camera-academy.yml` | push/PR em `camera-academy/` | sintaxe dos módulos JS e testes de ponta a ponta (Playwright, desktop + celular) |
 | `publicar-site.yml` | manual | verifica, publica o Comunica+Fé no Pages e confere no ar |
 | `conferir-brabo.yml` | agendado/manual | confere páginas e API do Brabo Club no ar |
 

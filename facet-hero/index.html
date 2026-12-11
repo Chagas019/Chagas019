@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facet — Designed in glass</title>
+<meta name="description" content="Facet, a real-time material studio. Author dispersion, transmission and refraction in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #050507; color: #fff; overflow: hidden; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Camada de texto transparente mapeada sobre o vidro (homografia). */
+  .layer { position: fixed; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; color: transparent; }
+  .layer * { position: absolute; white-space: pre; margin: 0; pointer-events: auto; color: transparent; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: text; }
+  .layer a, .layer button { cursor: pointer; }
+  .layer ::selection { background: rgba(70,130,255,.45); color: transparent; }
+  .layer:focus-within { outline: none; }
+  .layer a:focus-visible, .layer button:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 3px; border-radius: 4px; }
+  #defs { position: fixed; inset: 0; opacity: 0; pointer-events: none; }
+  #defs .col { position: absolute; left: 32.4vw; width: 33.9vw; }
+  #defs h2 { font-weight: 650; font-size: 1.36vw; letter-spacing: -.022em; margin: 0 0 1.05vw; line-height: 1.2; }
+  #defs p { font-size: .73vw; line-height: 1.72; color: rgba(255,255,255,.6); margin: 0 0 1.05vw; }
+  #defs b { color: #fff; font-weight: 600; }
+  #back { position: fixed; transform: translate(-50%, -50%); font: 500 .66vw Inter, sans-serif; color: #fff; background: none; border: 0; cursor: pointer; opacity: 0; pointer-events: none; padding: .6vw 1vw; transition: color .2s; }
+  #back:hover, #back:focus-visible { color: #b9abff; outline: none; }
+  /* Versão estática (movimento reduzido ou sem WebGL) */
+  .static { position: fixed; inset: 0; overflow: auto; }
+  .static .blk { position: absolute; left: 5.5vw; right: 5.5vw; top: 8.5vh; bottom: 8.5vh; display: grid; grid-template-rows: 10.8% 1fr; gap: 14px; }
+  .static .slab { background: linear-gradient(160deg, #1d1d22, #121215); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); position: relative; }
+  .static nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2vw; font-size: 14px; color: rgba(255,255,255,.6); }
+  .static nav .mk { color: #fff; font-weight: 600; display: flex; gap: 10px; align-items: center; } .static nav .mk i { width: 14px; height: 14px; background: #e6e6ea; display: inline-block; border-radius: 2px; }
+  .static nav .ln { display: flex; gap: 28px; } .static nav a { color: inherit; text-decoration: none; } .static nav a:hover { color: #fff; }
+  .static main { padding: 5vh 4.5%; }
+  .static h1 { font-weight: 500; font-size: min(7.8vw, 11vh); letter-spacing: -.045em; line-height: .97; margin: 2vh 0; background: linear-gradient(#dcdce0, #bdbdc3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .static .eb { font-size: 11px; letter-spacing: .2em; color: rgba(255,255,255,.38); }
+  .static .sub { color: rgba(255,255,255,.55); max-width: 640px; line-height: 1.5; }
+  .static .row { display: flex; gap: 24px; align-items: center; margin-top: 3vh; }
+  .static .pill { background: #e9e9ec; color: #111; border-radius: 6px; padding: 11px 18px; font-weight: 500; text-decoration: none; font-size: 14px; } .static .pill:hover { background: #36d67e; }
+  .static .rp { color: #fff; font-size: 14px; } .static .rp:hover { text-decoration: underline; }
+  .static .ft { position: absolute; bottom: 18px; left: 4.5%; right: 4.5%; display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.34); }
+  .static .defs { max-width: 640px; margin: 14vh auto; padding: 0 24px; } .static .defs p { color: rgba(255,255,255,.6); line-height: 1.72; } .static .defs b { color: #fff; }
+  .static .defs button { background: none; border: 0; color: #fff; font: 500 14px Inter; cursor: pointer; margin-bottom: 24px; padding: 0; } .static .defs button:hover { color: #b9abff; }
+  @media (max-width: 600px) { .static .blk { left: 16px; right: 16px; top: 16px; bottom: 16px; } .static nav .ln { display: none; } #defs .col { left: 8vw; width: 84vw; } #defs h2 { font-size: 5vw; } #defs p { font-size: 3.4vw; } #back { font-size: 3.4vw; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="layer" id="navLayer"></div>
+<div class="layer" id="panelLayer"></div>
+<div id="defs" aria-hidden="true"><div class="col"></div></div>
+<button id="back" type="button" tabindex="-1">← Back</button>
+<noscript><p style="padding:40px">Facet — Designed in glass. Author dispersion, transmission, and refraction in the browser.</p></noscript>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const COPY = {
+  eyebrow: 'REAL-TIME MATERIAL STUDIO',
+  h1: ['Designed', 'in glass.'],
+  sub: ['Author dispersion, transmission, and refraction in the browser. Live', 'previews, real materials.'],
+  defsTitle: 'Real-time glass, in five terms.',
+  defs: [
+    ['Iridescence', 'a thin film on the surface interferes with itself, so the color shifts from green to violet as the viewing angle changes.'],
+    ['Index of refraction', 'how strongly the material bends light entering it. Water sits near 1.33, window glass near 1.5, diamond near 2.4.'],
+    ['Dispersion', 'the index of refraction varies with wavelength, splitting white light into a faint spectrum along edges and bevels.'],
+    ['Transmission', 'the share of light that passes through the surface instead of reflecting, which is what lets glass look see-through rather than painted.'],
+    ['Roughness', 'microscopic irregularity of the surface. Low values give mirror-sharp reflections; higher values blur them into soft gradients.'],
+  ],
+};
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function webglOK() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
+if (reduced || !webglOK()) staticVersion(); else init();
+
+// ------------------------------------------------------------------ static
+function staticVersion() {
+  document.getElementById('gl').remove(); document.querySelectorAll('.layer,#defs,#back').forEach((e) => e.remove());
+  const s = document.createElement('div'); s.className = 'static';
+  const page = `<div class="blk"><nav class="slab"><span class="mk"><i></i>Facet</span><span class="ln"><a href="#">Studio</a><a href="#">Materials</a><a href="#">Pricing</a></span><a href="#">Sign in</a></nav>
+    <main class="slab"><div class="eb">${COPY.eyebrow}</div><h1>${COPY.h1.join('<br>')}</h1><p class="sub">${COPY.sub.join(' ')}</p>
+    <div class="row"><a class="pill" href="#">Open studio</a><a class="rp" href="#" id="rp">Read paper →</a></div>
+    <div class="ft"><span>© Facet Lab</span><span>KHR_materials_dispersion</span></div></main></div>`;
+  const defs = `<div class="defs"><button id="bk">← Back</button><h2>${COPY.defsTitle}</h2>${COPY.defs.map(([t, d]) => `<p><b>${t}</b> — ${d}</p>`).join('')}</div>`;
+  const show = (d) => { s.innerHTML = d ? defs : page; s.querySelector(d ? '#bk' : '#rp').addEventListener('click', (e) => { e.preventDefault(); show(!d); }); };
+  show(false); document.body.appendChild(s);
+}
+
+// -------------------------------------------------------------------- webgl
+async function init() {
+  await Promise.all([400, 500, 600, 650].map((w) => document.fonts.load(`${w} 20px Inter`))).catch(() => {});
+
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.setClearColor(0x050507, 1);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.42;
+  const key = new THREE.DirectionalLight(0xdfe8ff, 1.5); key.position.set(-1, 1.2, 1.4); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(30, 1, 1, 20000);
+
+  const slab = new THREE.Group(); scene.add(slab);
+  const glowU = { uPointer: { value: new THREE.Vector3(1e5, 1e5, 0) }, uGlow: { value: 0 }, uS: { value: 1 } };
+
+  function glassMaterial(glow = true, irid = 0.55) {
+    const m = new THREE.MeshPhysicalMaterial({ color: 0x17171b, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.12, specularIntensity: 0.7, iridescence: irid, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 650], envMapIntensity: 1 });
+    if (glow) m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, glowU);
+      sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform vec3 uPointer; uniform float uGlow; uniform float uS; varying vec3 vWPos;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\nfloat gd = distance(vWPos.xy, uPointer.xy) / (300.0 * uS);\ntotalEmissiveRadiance += vec3(.42,.37,.62) * .16 * exp(-1.6 * gd * gd) * uGlow;');
+    };
+    return m;
+  }
+
+  // ------------------------------------------------------------- layout
+  let W, H, S, L; // L = layout
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    const phone = W < 600;
+    const mx = phone ? 16 : W * 0.055, my = phone ? 16 : H * 0.085;
+    const bw = W - 2 * mx, bh = H - 2 * my;
+    S = bw / 1730;
+    const navH = bh * 0.108, gap = 14;
+    L = { bw, bh, navH, gap, left: -bw / 2, right: bw / 2, top: bh / 2, panelTop: bh / 2 - navH - gap, bottom: -bh / 2 };
+    L.pw = bw; L.ph = L.panelTop - L.bottom;
+    L.portrait = H > W;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.position.set(0, 0, (H / 2) / Math.tan(THREE.MathUtils.degToRad(15))); camera.updateProjectionMatrix();
+    glowU.uS.value = S;
+  }
+
+  // ------------------------------------------------------- cut pattern
+  const BASE = { tAB: [.22, 0], tBC: [.515, 0], tCE: [.84, 0], bAD: [.34, 1], bDE: [.865, 1], J0: [.385, .72], J1: [.48, .62], J2: [.716, .49] };
+  const CELLS = [['TL', 'tAB', 'J0', 'bAD', 'BL'], ['tAB', 'tBC', 'J1', 'J0'], ['tBC', 'tCE', 'J2', 'J1'], ['J0', 'J1', 'J2', 'bDE', 'bAD'], ['tCE', 'TR', 'BR', 'bDE', 'J2']];
+  const phase = Object.fromEntries(Object.keys(BASE).map((k, i) => [k, { px: i * 1.7, py: i * 2.3, tx: 10 + ((i * 3.7) % 10), ty: 11 + ((i * 5.3) % 9) }]));
+  let ptrN = { u: -9, v: -9 }; // pointer em coordenadas normalizadas do painel
+  function points(t) {
+    const P = { TL: [0, 0], TR: [1, 0], BL: [0, 1], BR: [1, 1] };
+    for (const [k, [x, y]] of Object.entries(BASE)) {
+      const ph = phase[k]; const junction = k[0] === 'J';
+      let nx = x + 0.03 * Math.sin((2 * Math.PI * t) / ph.tx + ph.px);
+      let ny = junction ? y + 0.05 * Math.sin((2 * Math.PI * t) / ph.ty + ph.py) : y;
+      const dx = nx - ptrN.u, dy = ny - ptrN.v, d = Math.hypot(dx, dy);
+      if (d < 0.6 && d > 1e-4) { const f = 0.05 * (1 - d / 0.6); nx += (dx / d) * f; if (junction) ny += (dy / d) * f; }
+      P[k] = [nx, ny];
+    }
+    return P;
+  }
+  const toWorld = ([u, v]) => { if (L.portrait) [u, v] = [v, u]; return new THREE.Vector2(L.left + u * L.pw, L.panelTop - v * L.ph); };
+
+  // polígono → shape arredondada, recuada em gap/2
+  function insetPoly(pts, d) {
+    const n = pts.length; const area = pts.reduce((a, p, i) => a + (p.x * pts[(i + 1) % n].y - pts[(i + 1) % n].x * p.y), 0);
+    const sgn = area > 0 ? 1 : -1; const lines = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n]; const e = b.clone().sub(a).normalize(); const nrm = new THREE.Vector2(-e.y, e.x).multiplyScalar(sgn * d);
+      lines.push([a.clone().add(nrm), e]);
+    }
+    return lines.map((l, i) => { const [p1, d1] = lines[(i - 1 + n) % n], [p2, d2] = l; const den = d1.x * d2.y - d1.y * d2.x; if (Math.abs(den) < 1e-6) return p2.clone(); const t = ((p2.x - p1.x) * d2.y - (p2.y - p1.y) * d2.x) / den; return p1.clone().add(d1.clone().multiplyScalar(t)); });
+  }
+  function roundedShape(pts, r, c) {
+    const s = new THREE.Shape(); const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i].clone().sub(c), a = pts[(i - 1 + n) % n].clone().sub(c), b = pts[(i + 1) % n].clone().sub(c);
+      const ra = Math.min(r, p.distanceTo(a) / 2.2), rb = Math.min(r, p.distanceTo(b) / 2.2);
+      const p1 = p.clone().add(a.clone().sub(p).normalize().multiplyScalar(ra)), p2 = p.clone().add(b.clone().sub(p).normalize().multiplyScalar(rb));
+      if (i === 0) s.moveTo(p1.x, p1.y); else s.lineTo(p1.x, p1.y);
+      s.quadraticCurveTo(p.x, p.y, p2.x, p2.y);
+    }
+    s.closePath(); return s;
+  }
+  const centroid = (pts) => pts.reduce((a, p) => a.add(p), new THREE.Vector2()).multiplyScalar(1 / pts.length);
+
+  // --------------------------------------------------------- page canvas
+  const panelTex = new THREE.CanvasTexture(document.createElement('canvas'));
+  const navTex = new THREE.CanvasTexture(document.createElement('canvas'));
+  [panelTex, navTex].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; });
+  const hover = { pill: false, paper: false, nav: '' };
+
+  function panelItems() {
+    const { pw, ph } = L; const x0 = pw * 0.045; const fs = Math.min(pw * 0.078, ph * 0.2);
+    const ey = ph * 0.135, h1a = ey + 34 * S + fs * 0.82, h1b = h1a + fs * 0.97;
+    const sf = Math.max(12, 19 * S), s1 = h1b + 54 * S + sf, s2 = s1 + sf * 1.5;
+    const by = s2 + 40 * S, bw = 116 * S, bh = 40 * S;
+    const f11 = Math.max(9, 11 * S);
+    return { x0, fs, ey, h1a, h1b, sf, s1, s2, by, bw, bh, f11 };
+  }
+  function drawPanel() {
+    const c = panelTex.image; const dpr = Math.max(1.5, devicePixelRatio);
+    c.width = Math.round(L.pw * dpr); c.height = Math.round(L.ph * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr); g.textBaseline = 'alphabetic';
+    const I = panelItems(); const { pw, ph } = L;
+    g.font = `500 ${I.f11}px Inter`; g.letterSpacing = `${I.f11 * 0.2}px`; g.fillStyle = 'rgba(255,255,255,.38)'; g.fillText(COPY.eyebrow, I.x0, I.ey);
+    const grad = g.createLinearGradient(0, I.h1a - I.fs * 0.8, 0, I.h1b); grad.addColorStop(0, '#dcdce0'); grad.addColorStop(1, '#bdbdc3');
+    g.font = `500 ${I.fs}px Inter`; g.letterSpacing = `${-0.045 * I.fs}px`; g.fillStyle = grad;
+    g.fillText(COPY.h1[0], I.x0, I.h1a); g.fillText(COPY.h1[1], I.x0, I.h1b);
+    g.font = `400 ${I.sf}px Inter`; g.letterSpacing = '0px'; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(COPY.sub[0], I.x0, I.s1); g.fillText(COPY.sub[1], I.x0, I.s2);
+    g.fillStyle = hover.pill ? '#36d67e' : '#e9e9ec'; g.beginPath(); g.roundRect(I.x0, I.by, I.bw, I.bh, 6 * S); g.fill();
+    g.font = `500 ${Math.max(10, 14 * S)}px Inter`; g.fillStyle = '#111'; g.textAlign = 'center'; g.fillText('Open studio', I.x0 + I.bw / 2, I.by + I.bh / 2 + 5 * S); g.textAlign = 'left';
+    const rx = I.x0 + I.bw + 26 * S, ry = I.by + I.bh / 2 + 5 * S; g.fillStyle = '#fff'; g.fillText('Read paper →', rx, ry);
+    if (hover.paper) { const w = g.measureText('Read paper →').width; g.fillRect(rx, ry + 4 * S, w, Math.max(1, 1.2 * S)); }
+    g.font = `400 ${I.f11}px Inter`; g.fillStyle = 'rgba(255,255,255,.34)'; g.fillText('© Facet Lab', I.x0, ph - 26 * S);
+    g.textAlign = 'right'; g.fillText('KHR_materials_dispersion', pw - I.x0, ph - 26 * S); g.textAlign = 'left';
+    panelTex.needsUpdate = true;
+  }
+  function navItems() {
+    const { bw, navH } = L; const f = Math.max(11, 15 * S); const cy = navH / 2 + f * 0.36;
+    return { f, cy, mark: [32 * S, navH / 2 - 7 * S, 14 * S], logoX: 32 * S + 24 * S, links: ['Studio', 'Materials', 'Pricing'], linksX: bw * 0.5, signX: bw - 32 * S };
+  }
+  function drawNav() {
+    const c = navTex.image; const dpr = Math.max(1.5, devicePixelRatio);
+    c.width = Math.round(L.bw * dpr); c.height = Math.round(L.navH * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr); const N = navItems();
+    g.fillStyle = '#e6e6ea'; g.fillRect(N.mark[0], N.mark[1], N.mark[2], N.mark[2]);
+    g.font = `600 ${N.f * 1.1}px Inter`; g.fillStyle = '#fff'; g.fillText('Facet', N.logoX, N.cy);
+    g.font = `400 ${N.f}px Inter`;
+    const widths = N.links.map((l) => g.measureText(l).width); const gap = 34 * S; const total = widths.reduce((a, b) => a + b, 0) + gap * 2;
+    let x = N.linksX - total / 2; N.linkPos = [];
+    N.links.forEach((l, i) => { g.fillStyle = hover.nav === l ? '#fff' : 'rgba(255,255,255,.6)'; g.fillText(l, x, N.cy); N.linkPos.push([x, widths[i]]); x += widths[i] + gap; });
+    g.textAlign = 'right'; g.fillStyle = hover.nav === 'Sign in' ? '#fff' : 'rgba(255,255,255,.85)'; g.fillText('Sign in', N.signX, N.cy); g.textAlign = 'left';
+    navTex.needsUpdate = true; return N;
+  }
+
+  // ------------------------------------------------------------- pieces
+  const pieces = []; // {mesh, overlay, isNav, base:Vector2, spring..., fly...}
+  const textMat = (tex) => new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false });
+  function makePiece(isNav) {
+    const mat = glassMaterial(true); const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+    const overlay = new THREE.Mesh(new THREE.BufferGeometry(), textMat(isNav ? navTex : panelTex)); overlay.raycast = () => {};
+    mesh.add(overlay); slab.add(mesh);
+    const p = { mesh, overlay, isNav, base: new THREE.Vector2(), z: 0, vz: 0, rx: 0, vrx: 0, ry: 0, vry: 0, h: 0, fly: null };
+    mesh.userData.piece = p; pieces.push(p); return p;
+  }
+  const nav = makePiece(true); const cells = CELLS.map(() => makePiece(false));
+
+  function setGeometry(p, worldPts, uvFn) {
+    const c = centroid(worldPts); const inset = insetPoly(worldPts, (14 * S) / 2);
+    const shape = roundedShape(inset, 20 * S, c);
+    const depth = 13 * S, bevel = 2.6 * S;
+    p.mesh.geometry.dispose();
+    p.mesh.geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 5 });
+    p.mesh.geometry.translate(0, 0, -depth / 2);
+    const top = new THREE.ShapeGeometry(shape, 5); const pos = top.attributes.position; const uv = top.attributes.uv;
+    for (let i = 0; i < pos.count; i++) { const [u, v] = uvFn(pos.getX(i) + c.x, pos.getY(i) + c.y); uv.setXY(i, u, v); }
+    top.translate(0, 0, depth / 2 + bevel + 0.4);
+    p.overlay.geometry.dispose(); p.overlay.geometry = top;
+    p.base.copy(c);
+  }
+  const panelUV = (x, y) => [(x - L.left) / L.pw, (y - L.bottom) / L.ph];
+  const navUV = (x, y) => [(x - L.left) / L.bw, (y - (L.top - L.navH)) / L.navH];
+  function rebuild(t) {
+    const P = points(t);
+    CELLS.forEach((ids, i) => setGeometry(cells[i], ids.map((k) => toWorld(P[k])), panelUV));
+  }
+  function rebuildNav() {
+    const { left, right, top, navH } = L;
+    setGeometry(nav, [new THREE.Vector2(left, top), new THREE.Vector2(left, top - navH), new THREE.Vector2(right, top - navH), new THREE.Vector2(right, top)].map((v, i, a) => a[i]), navUV);
+  }
+
+  // ---------------------------------------------------- back sliver shard
+  const sliver = new THREE.Mesh(new THREE.BufferGeometry(), glassMaterial(false, 0.35)); scene.add(sliver);
+  const sl = { s: 0, vs: 0, target: 0, rx: 0, ry: 0, hov: 0 };
+  function buildSliver() {
+    const k = W / 1918; const f = [[.147, .243], [.252, .169], [.287, .277], [.151, .258]].map(([x, y]) => new THREE.Vector2(x * W - W / 2, H / 2 - y * H));
+    const c = centroid(f); const shape = roundedShape(f, 7 * k, c);
+    sliver.geometry.dispose(); sliver.geometry = new THREE.ExtrudeGeometry(shape, { depth: 11 * k, bevelEnabled: true, bevelThickness: 2.2 * k, bevelSize: 2.2 * k, bevelSegments: 3, curveSegments: 5 });
+    sliver.geometry.translate(0, 0, -5.5 * k); sliver.position.set(c.x, c.y, 0);
+    const back = document.getElementById('back'); back.style.left = `${0.219 * W}px`; back.style.top = `${0.238 * H}px`;
+  }
+
+  // ------------------------------------------------------------- DOM text
+  const navLayer = document.getElementById('navLayer'), panelLayer = document.getElementById('panelLayer');
+  function span(parent, tag, text, x, base, fs, extra = {}) {
+    const e = document.createElement(tag); e.textContent = text; Object.assign(e.style, { left: `${x}px`, top: `${base - fs * 0.92}px`, fontSize: `${fs}px`, lineHeight: `${fs * 1.15}px` }, extra.style || {});
+    Object.entries(extra.attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); parent.appendChild(e); return e;
+  }
+  function buildDOM() {
+    const I = panelItems(); const N = drawNav();
+    panelLayer.innerHTML = ''; navLayer.innerHTML = '';
+    Object.assign(panelLayer.style, { width: `${L.pw}px`, height: `${L.ph}px` }); Object.assign(navLayer.style, { width: `${L.bw}px`, height: `${L.navH}px` });
+    span(panelLayer, 'p', COPY.eyebrow, I.x0, I.ey, I.f11, { style: { fontWeight: 500, letterSpacing: '.2em' } });
+    const h = span(panelLayer, 'h1', COPY.h1.join('\n'), I.x0, I.h1a, I.fs, { style: { fontWeight: 500, letterSpacing: '-.045em', lineHeight: `${I.fs * 0.97}px`, top: `${I.h1a - I.fs * 0.82}px` } });
+    h.style.top = `${I.h1a - I.fs * 0.86}px`;
+    span(panelLayer, 'p', COPY.sub.join('\n'), I.x0, I.s1, I.sf, { style: { lineHeight: `${I.sf * 1.5}px`, top: `${I.s1 - I.sf * 1.12}px` } });
+    const pill = span(panelLayer, 'a', 'Open studio', I.x0, 0, Math.max(10, 14 * S), { attrs: { href: '#' }, style: { top: `${I.by}px`, width: `${I.bw}px`, height: `${I.bh}px`, lineHeight: `${I.bh}px`, textAlign: 'center', fontWeight: 500 } });
+    const g = panelTex.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `500 ${Math.max(10, 14 * S)}px Inter`;
+    const rpw = g.measureText('Read paper →').width;
+    const rp = span(panelLayer, 'a', 'Read paper →', I.x0 + I.bw + 26 * S, I.by + I.bh / 2 + 5 * S, Math.max(10, 14 * S), { attrs: { href: '#paper' }, style: { fontWeight: 500, width: `${rpw + 2}px` } });
+    span(panelLayer, 'p', '© Facet Lab', I.x0, L.ph - 26 * S, I.f11);
+    const kx = g.measureText('KHR_materials_dispersion').width; g.font = `400 ${I.f11}px Inter`;
+    span(panelLayer, 'p', 'KHR_materials_dispersion', L.pw - I.x0 - g.measureText('KHR_materials_dispersion').width, L.ph - 26 * S, I.f11); void kx;
+    const hoverable = (el, keyName, val) => { el.addEventListener('pointerenter', () => { hover[keyName] = val; keyName === 'nav' ? drawNav() : drawPanel(); }); el.addEventListener('pointerleave', () => { hover[keyName] = keyName === 'nav' ? '' : false; keyName === 'nav' ? drawNav() : drawPanel(); }); };
+    hoverable(pill, 'pill', true); hoverable(rp, 'paper', true);
+    pill.addEventListener('click', (e) => e.preventDefault());
+    rp.addEventListener('click', (e) => { e.preventDefault(); shatter(); });
+    // nav
+    span(navLayer, 'a', 'Facet', N.logoX, N.cy, N.f * 1.1, { attrs: { href: '#' }, style: { fontWeight: 600 } }).addEventListener('click', (e) => e.preventDefault());
+    N.links.forEach((l, i) => { const a = span(navLayer, 'a', l, N.linkPos[i][0], N.cy, N.f, { attrs: { href: '#' } }); a.style.width = `${N.linkPos[i][1] + 1}px`; hoverable(a, 'nav', l); a.addEventListener('click', (e) => e.preventDefault()); });
+    const gc = navTex.image.getContext('2d'); gc.setTransform(1, 0, 0, 1, 0, 0); gc.font = `400 ${N.f}px Inter`;
+    const sw = gc.measureText('Sign in').width; const si = span(navLayer, 'a', 'Sign in', N.signX - sw, N.cy, N.f, { attrs: { href: '#' } }); hoverable(si, 'nav', 'Sign in'); si.addEventListener('click', (e) => e.preventDefault());
+  }
+
+  // homografia: retângulo (0,0,w,h) → quadrilátero projetado
+  function homography(w, h, q) {
+    const src = [[0, 0], [w, 0], [w, h], [0, h]]; const A = []; const b = [];
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = src[i], [X, Y] = q[i];
+      A.push([x, y, 1, 0, 0, 0, -X * x, -X * y]); b.push(X);
+      A.push([0, 0, 0, x, y, 1, -Y * x, -Y * y]); b.push(Y);
+    }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+      for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } }
+    const [a, bb, c, d, e, f, g, hh] = b.map((v, i) => v / A[i][i]);
+    return `matrix3d(${a},${d},0,${g},${bb},${e},0,${hh},0,0,1,0,${c},${f},0,1)`;
+  }
+  const v3 = new THREE.Vector3();
+  function project(x, y, z) { v3.set(x, y, z).applyMatrix4(slab.matrixWorld).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; }
+  function mapLayers() {
+    const zt = 13 * S / 2 + 2.6 * S;
+    const { left, right, top, panelTop, bottom, navH } = L;
+    panelLayer.style.transform = homography(L.pw, L.ph, [project(left, panelTop, zt), project(right, panelTop, zt), project(right, bottom, zt), project(left, bottom, zt)]);
+    navLayer.style.transform = homography(L.bw, navH, [project(left, top, zt), project(right, top, zt), project(right, top - navH, zt), project(left, top - navH, zt)]);
+  }
+
+  // ------------------------------------------------------------ interação
+  const ndc = new THREE.Vector2(9, 9); let ptrIn = false, ptrX = 0, ptrY = 0; const ray = new THREE.Raycaster();
+  addEventListener('pointermove', (e) => { ptrIn = true; ptrX = e.clientX; ptrY = e.clientY; ndc.set((e.clientX / W) * 2 - 1, -(e.clientY / H) * 2 + 1); });
+  document.addEventListener('pointerleave', () => { ptrIn = false; ndc.set(9, 9); });
+  addEventListener('blur', () => { ptrIn = false; ndc.set(9, 9); });
+  let tilt = { x: 0, y: 0 };
+
+  // ------------------------------------------------------------- shatter
+  let mode = 'in', modeT = 0; // in (entrada), idle, out (estilhaçado), back (voltando)
+  const defs = document.getElementById('defs'), defsCol = defs.querySelector('.col'), backBtn = document.getElementById('back');
+  defsCol.innerHTML = `<h2>${COPY.defsTitle}</h2>${COPY.defs.map(([t, d]) => `<p><b>${t}</b> — ${d}</p>`).join('')}`;
+  function layoutDefs() { const h2 = defsCol.querySelector('h2'); defsCol.style.top = `${0.359 * H - h2.offsetHeight * 0.8}px`; }
+  function seedFly() {
+    pieces.forEach((p) => {
+      const out = p.base.clone(); if (out.length() < 1) out.set(Math.random() - 0.5, Math.random() - 0.5); out.normalize();
+      const sp = (300 + Math.random() * 300) * S;
+      p.fly = { v: new THREE.Vector3(out.x * sp, out.y * sp - 160 * S, (420 + Math.random() * 380) * S), axis: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(), ang: (2 + Math.random() * 1.6) * (Math.random() < 0.5 ? -1 : 1) };
+    });
+  }
+  const order = () => [nav, ...cells];
+  function shatter() { if (mode !== 'idle') return; seedFly(); mode = 'out'; modeT = 0; panelLayer.style.visibility = navLayer.style.visibility = 'hidden'; }
+  backBtn.addEventListener('click', () => { if (mode !== 'out' || modeT < 0.9) return; mode = 'back'; modeT = 0; sl.target = 0; backBtn.style.pointerEvents = 'none'; backBtn.tabIndex = -1; defs.setAttribute('aria-hidden', 'true'); });
+  const easeInCubic = (x) => x * x * x;
+  const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  // e = 0 no lugar, 1 = longe
+  function flyAmount(i) {
+    const stag = mode === 'back' || mode === 'in' ? 0.03 : 0.025; const local = (modeT - i * stag) / 0.72;
+    const q = Math.min(1, Math.max(0, local));
+    if (mode === 'out') return easeInCubic(q);
+    if (mode === 'back' || mode === 'in') return 1 - easeOutBack(q);
+    return 0;
+  }
+
+  // -------------------------------------------------------------- loop
+  layout(); drawPanel(); rebuildNav(); rebuild(0); buildSliver(); buildDOM(); layoutDefs(); seedFly();
+  addEventListener('resize', () => { layout(); drawPanel(); rebuildNav(); rebuild(clock.elapsedTime); buildSliver(); buildDOM(); layoutDefs(); });
+  const clock = new THREE.Clock(); let lastBuild = 0; const tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler();
+
+  renderer.setAnimationLoop(() => {
+    const raw = clock.getDelta(); const dt = Math.min(raw, 1 / 30); const t = clock.elapsedTime; modeT += Math.min(raw, 0.1); // tempo real para as transições
+    // ponteiro em coordenadas do mundo (z=0) e do painel
+    const wx = ptrX - W / 2, wy = H / 2 - ptrY;
+    if (ptrIn) { let u = (wx - L.left) / L.pw, v = (L.panelTop - wy) / L.ph; if (L.portrait) [u, v] = [v, u]; ptrN = { u, v }; } else ptrN = { u: -9, v: -9 };
+    if (t - lastBuild > 1 / 45 && mode !== 'out') { rebuild(t); lastBuild = t; }
+    // inclinação global
+    const tx = ptrIn ? (ptrX / W) * 2 - 1 : 0, ty = ptrIn ? -((ptrY / H) * 2 - 1) : 0;
+    const a = 1 - Math.exp(-dt / 0.3); tilt.x += (tx - tilt.x) * a; tilt.y += (ty - tilt.y) * a;
+    slab.rotation.set(THREE.MathUtils.degToRad(-tilt.y * 5.5 + 0.8), THREE.MathUtils.degToRad(tilt.x * 7 - 1.2), 0);
+    slab.updateMatrixWorld();
+    glowU.uPointer.value.set(wx, wy, 0); glowU.uGlow.value += ((ptrIn && mode === 'idle' ? 1 : 0) - glowU.uGlow.value) * Math.min(1, dt * 5);
+    // hover
+    ray.setFromCamera(ndc, camera);
+    const hit = mode === 'idle' ? ray.intersectObjects(pieces.map((p) => p.mesh), false)[0] : null;
+    const hovered = hit?.object.userData.piece || null;
+    let local = null; if (hovered) local = hovered.mesh.worldToLocal(hit.point.clone());
+    order().forEach((p, i) => {
+      const on = p === hovered; const lift = on ? (p.isNav ? 32 : 50) * S : 0;
+      let trx = 0, try_ = 0;
+      if (on && local) { const box = (p.mesh.geometry.boundingBox || (p.mesh.geometry.computeBoundingBox(), p.mesh.geometry.boundingBox)); const hw = (box.max.x - box.min.x) / 2, hh = (box.max.y - box.min.y) / 2;
+        try_ = THREE.MathUtils.clamp(local.x / hw, -1, 1) * 0.24 * (p.isNav ? 0.35 : 1); trx = -THREE.MathUtils.clamp(local.y / hh, -1, 1) * 0.24; }
+      const spring = (x, v, target) => { const acc = 170 * (target - x) - 19 * v; v += acc * dt; x += v * dt; return [x, v]; };
+      [p.z, p.vz] = spring(p.z, p.vz, lift); [p.rx, p.vrx] = spring(p.rx, p.vrx, trx); [p.ry, p.vry] = spring(p.ry, p.vry, try_);
+      p.h += ((on ? 1 : 0) - p.h) * Math.min(1, dt * 8);
+      p.mesh.material.iridescence = 0.55 + 0.45 * p.h; p.mesh.material.envMapIntensity = 1 + 0.9 * p.h;
+      const e = flyAmount(i); const f = p.fly; const T = 1.0;
+      p.mesh.position.set(p.base.x + f.v.x * e * T, p.base.y + f.v.y * e * T - 900 * S * e * e, p.z + f.v.z * e * T);
+      tmpQ.setFromAxisAngle(f.axis, f.ang * e); p.mesh.quaternion.setFromEuler(tmpE.set(p.rx, p.ry, 0)).premultiply(tmpQ);
+      p.mesh.visible = !(mode === 'out' && e >= 0.999);
+    });
+    // transições de modo
+    if (mode === 'in' && modeT > 0.72 + 0.03 * 6) { mode = 'idle'; }
+    if (mode === 'out') {
+      const o = Math.min(1, Math.max(0, (modeT - 0.28) / 0.4)); defs.style.opacity = o;
+      if (modeT > 0.3 && sl.target === 0) { sl.target = 1; }
+      if (modeT > 0.7) { backBtn.style.pointerEvents = 'auto'; backBtn.tabIndex = 0; defs.removeAttribute('aria-hidden'); }
+    }
+    if (mode === 'back') {
+      defs.style.opacity = Math.max(0, 1 - modeT / 0.25);
+      if (modeT > 0.72 + 0.03 * 6) { mode = 'idle'; panelLayer.style.visibility = navLayer.style.visibility = 'visible'; }
+    }
+    // sliver
+    const acc = 170 * (sl.target - sl.s) - 22 * sl.vs; sl.vs += acc * dt; sl.s = Math.max(0, sl.s + sl.vs * dt);
+    sliver.visible = sl.s > 0.01; sliver.scale.setScalar(Math.max(0.001, sl.s));
+    let sh = 0; if (sliver.visible && mode === 'out') sh = ray.intersectObject(sliver, false).length ? 1 : 0;
+    sl.hov += (sh - sl.hov) * Math.min(1, dt * 8);
+    const pdx = THREE.MathUtils.clamp((wx - sliver.position.x) / 120, -1, 1), pdy = THREE.MathUtils.clamp((wy - sliver.position.y) / 80, -1, 1);
+    sliver.rotation.set(0.08 + 0.04 * Math.sin(t * 6.1) - pdy * 0.14 * sl.hov, -0.16 + 0.03 * Math.sin(t * 6.6 + 1) + pdx * 0.14 * sl.hov, 0);
+    backBtn.style.opacity = Math.min(1, sl.s); backBtn.classList.toggle('hot', sh > 0);
+    canvas.style.cursor = sh ? 'pointer' : '';
+    if (sh && !backBtn.matches(':hover')) backBtn.style.color = '#b9abff'; else if (!backBtn.matches(':hover')) backBtn.style.color = '';
+    renderer.render(scene, camera);
+    if (mode === 'idle' || mode === 'in') mapLayers();
+  });
+  canvas.addEventListener('click', () => { if (mode === 'out' && sliver.visible) { ray.setFromCamera(ndc, camera); if (ray.intersectObject(sliver, false).length) backBtn.click(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'out') backBtn.click(); });
+}
+</script>
+</body>
+</html>
