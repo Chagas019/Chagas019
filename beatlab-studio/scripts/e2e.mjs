@@ -123,7 +123,7 @@ try {
     await mp.waitForSelector('text=Stabs');
     await mp.screenshot({ path: `${OUT}/m-${name}-studio.png` });
     await mp.getByRole('button', { name: /Clipe Groove/ }).tap();
-    await openTab(mp, /Drum Machine/);
+    await openTab(mp, /Drum Machine|Bateria/);
     await mp.screenshot({ path: `${OUT}/m-${name}-drums.png` });
     const overflow = await mp.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     ok(!overflow, `${name}: sem rolagem horizontal da página`);

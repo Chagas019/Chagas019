@@ -9,10 +9,11 @@ import { Keyboard } from './Keyboard';
 import { InstrumentPanel } from './InstrumentPanel';
 import { Mixer } from './Mixer';
 import { Icon } from './Icon';
-import { isTyping, useTransport } from './hooks';
+import { isTyping, useCompact, useTransport } from './hooks';
 
 const ExportDialog = lazy(() => import('./ExportDialog').then((m) => ({ default: m.ExportDialog })));
 
+const ARRANGE = { id: null, label: 'Arranjo', icon: 'waveform' };
 const TABS: { id: Panel; label: string; icon: string }[] = [
   { id: 'piano', label: 'Piano Roll', icon: 'piano' },
   { id: 'drums', label: 'Drum Machine', icon: 'drum' },
@@ -31,6 +32,7 @@ export function Studio() {
   });
   const resize = useRef<{ y: number; h: number } | null>(null);
   const { audioState } = useTransport();
+  const compact = useCompact();
 
   const goHome = useCallback(async () => {
     engine.stop();
@@ -81,21 +83,28 @@ export function Studio() {
       )}
 
       <main className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-[90px] flex-1">
+        {/* no celular cada tela ocupa a área toda; a timeline continua montada para manter a rolagem */}
+        <div className={compact && panel ? 'hidden' : 'min-h-[90px] flex-1'}>
           <Timeline />
         </div>
         {panel && (
-          <section className="panel-in flex shrink-0 flex-col border-t border-line bg-bg2" style={{ height: Math.min(panelH, maxH()) }} aria-label={TABS.find((t) => t.id === panel)?.label}>
-            <div
-              className="flex h-3 shrink-0 cursor-ns-resize touch-none items-center justify-center"
-              onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); resize.current = { y: e.clientY, h: Math.min(panelH, maxH()) }; }}
-              onPointerMove={(e) => { if (resize.current) setPanelH(Math.max(110, Math.min(maxH(), resize.current.h + resize.current.y - e.clientY))); }}
-              onPointerUp={() => (resize.current = null)}
-              role="separator"
-              aria-label="Redimensionar painel"
-            >
-              <div className="h-1 w-10 rounded-full bg-white/20" />
-            </div>
+          <section
+            className={compact ? 'flex min-h-0 flex-1 flex-col bg-bg' : 'panel-in flex shrink-0 flex-col border-t border-line bg-bg2'}
+            style={compact ? undefined : { height: Math.min(panelH, maxH()) }}
+            aria-label={TABS.find((t) => t.id === panel)?.label}
+          >
+            {!compact && (
+              <div
+                className="flex h-3 shrink-0 cursor-ns-resize touch-none items-center justify-center"
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); resize.current = { y: e.clientY, h: Math.min(panelH, maxH()) }; }}
+                onPointerMove={(e) => { if (resize.current) setPanelH(Math.max(110, Math.min(maxH(), resize.current.h + resize.current.y - e.clientY))); }}
+                onPointerUp={() => (resize.current = null)}
+                role="separator"
+                aria-label="Redimensionar painel"
+              >
+                <div className="h-1 w-10 rounded-full bg-white/20" />
+              </div>
+            )}
             <div className="min-h-0 flex-1 bg-bg">
               {panel === 'piano' && <PianoRoll />}
               {panel === 'drums' && <DrumMachine />}
@@ -108,18 +117,21 @@ export function Studio() {
       </main>
 
       <nav className="flex shrink-0 border-t border-line bg-bg2 safe-b safe-x" aria-label="Painéis">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            aria-pressed={panel === t.id}
-            onClick={() => setPanel(panel === t.id ? null : t.id)}
-            className={`relative flex h-12 flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition sm:flex-row sm:gap-2 sm:text-xs [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:flex-row [@media(max-height:520px)]:gap-1.5 ${panel === t.id ? 'text-neon' : 'text-muted hover:text-white'}`}
-          >
-            {panel === t.id && <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-neon" />}
-            <Icon name={t.icon} size={18} />
-            <span className="truncate">{t.label}</span>
-          </button>
-        ))}
+        {(compact ? [ARRANGE, ...TABS] : TABS).map((t) => {
+          const active = panel === t.id;
+          return (
+            <button
+              key={t.label}
+              aria-pressed={active}
+              onClick={() => setPanel(compact ? t.id : active ? null : t.id)}
+              className={`relative flex h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition sm:flex-row sm:gap-2 sm:text-xs [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:flex-row [@media(max-height:520px)]:gap-1.5 ${active ? 'text-neon' : 'text-muted hover:text-white'}`}
+            >
+              {active && <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-neon" />}
+              <Icon name={t.icon} size={18} />
+              <span className="max-w-full truncate">{compact ? t.label.replace('Drum Machine', 'Bateria').replace('Instrumento', 'Som') : t.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
       {exporting && (

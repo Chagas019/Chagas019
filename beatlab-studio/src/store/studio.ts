@@ -113,7 +113,8 @@ export function openProject(p: Project) {
     future: [],
     selectedTrackId: firstTrack?.id ?? null,
     selectedClipId: firstTrack?.clips[0]?.id ?? null,
-    panel: firstTrack ? (firstTrack.kind === 'drums' ? 'drums' : 'piano') : null,
+    // no celular cada painel ocupa a tela inteira: começa pelo arranjo
+    panel: !firstTrack || (typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px), (max-height: 520px)').matches) ? null : firstTrack.kind === 'drums' ? 'drums' : 'piano',
     recording: false,
     saveState: 'saved',
     saveError: null,
@@ -261,3 +262,18 @@ export function keyboardTarget(p: Project | null, selectedTrackId: string | null
 useStudio.subscribe((s, prev) => {
   if (s.project !== prev.project) engine.sync();
 });
+
+/** Clipe que o editor deve abrir quando o selecionado é de outro tipo: o do playhead, ou o primeiro. */
+export function pickClip(p: Project, kind: TrackKind, selectedTrackId: string | null): { track: Track; clip: Clip } | null {
+  const tracks = [
+    ...p.tracks.filter((t) => t.id === selectedTrackId && t.kind === kind),
+    ...(kind === 'instrument' ? [keyboardTarget(p, selectedTrackId)].filter((t): t is Track => !!t) : []),
+    ...p.tracks.filter((t) => t.kind === kind),
+  ];
+  const pos = engine.position();
+  for (const t of tracks) {
+    const c = t.clips.find((c) => pos >= c.start && pos < c.start + c.length) ?? [...t.clips].sort((a, b) => a.start - b.start)[0];
+    if (c) return { track: t, clip: c };
+  }
+  return null;
+}

@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Clip, Note, Track } from '../core/types';
 import { uid } from '../core/factory';
 import { clamp, inScale, isBlackKey, noteName, NOTE_NAMES, SCALES, snap as snapTo, snapFloor } from '../core/music';
-import { useStudio, engine, update, checkpoint, findClip, addClip, keyboardTarget } from '../store/studio';
+import { useStudio, engine, update, checkpoint, findClip, addClip, keyboardTarget, pickClip } from '../store/studio';
 import { Icon } from './Icon';
-import { usePlayhead, isCoarsePointer } from './hooks';
+import { usePlayhead, isCoarsePointer, useCompact } from './hooks';
 
 const LO = 21; // A0
 const HI = 108; // C8
-const KEY_W = 56;
+const KEY_W_FULL = 56;
 const RULER_H = 22;
 const VEL_H = 64;
 
@@ -18,6 +18,7 @@ const GRID_OPTIONS = [
 ];
 
 type Drag =
+  | { kind: 'pan'; x0: number; y0: number; sl: number; st: number; moved: boolean; beat: number; pitch: number }
   | { kind: 'move'; anchorId: string; x0: number; y0: number; orig: Map<string, { start: number; pitch: number }>; moved: boolean; lastPitch: number }
   | { kind: 'resize'; x0: number; orig: Map<string, number> }
   | { kind: 'marquee'; b0: number; p0: number; b1: number; p1: number; add: boolean }
@@ -28,7 +29,11 @@ export function PianoRoll() {
   const selectedClipId = useStudio((s) => s.selectedClipId);
   const selectedTrackId = useStudio((s) => s.selectedTrackId);
   const found = findClip(project, selectedClipId);
-  const editable = found && found.track.kind === 'instrument' ? found : null;
+  const editable = found && found.track.kind === 'instrument' ? found : pickClip(project, 'instrument', selectedTrackId);
+  // o editor mostra um clipe de instrumento mesmo que a seleção seja de outro tipo
+  useEffect(() => {
+    if (editable && editable.clip.id !== selectedClipId) useStudio.setState({ selectedClipId: editable.clip.id, selectedTrackId: editable.track.id });
+  }, [editable?.clip.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!editable) {
     const target = keyboardTarget(project, selectedTrackId);
@@ -57,7 +62,8 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
   const [tool, setTool] = useState<'draw' | 'select'>('draw');
   const [grid, setGrid] = useState(0.25);
   const [ppb, setPpb] = useState(() => (window.innerWidth < 640 ? 48 : 72));
-  const [rowH, setRowH] = useState(() => (isCoarsePointer() ? 20 : 15));
+  const [rowH, setRowH] = useState(() => (isCoarsePointer() ? 24 : 15));
+  const compact = useCompact();
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [newVel, setNewVel] = useState(0.8);
   const [root, setRoot] = useState(0);
@@ -72,6 +78,7 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
   const live = useRef<number | null>(null);
 
   const rows = HI - LO + 1;
+  const KEY_W = compact ? 44 : KEY_W_FULL;
   const viewBeats = Math.max(clip.length + bpb, Math.ceil((Math.max(0, ...clip.notes.map((n) => n.start + n.length)) + bpb) / bpb) * bpb);
   const gridW = viewBeats * ppb;
   const g = grid || 0;
@@ -110,6 +117,12 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
     if (e.button === 2) return;
     gridRef.current!.setPointerCapture(e.pointerId);
     const { beat, pitch } = posFrom(e);
+    if (e.pointerType === 'touch' && tool === 'draw') {
+      // toque: arrastar rola a grade, tocar sem arrastar cria a nota
+      const el = scroller.current!;
+      drag.current = { kind: 'pan', x0: e.clientX, y0: e.clientY, sl: el.scrollLeft, st: el.scrollTop, moved: false, beat, pitch };
+      return;
+    }
     if (tool === 'select' || e.shiftKey) {
       drag.current = { kind: 'marquee', b0: beat, p0: pitch, b1: beat, p1: pitch, add: e.shiftKey };
       if (!e.shiftKey) setSel(new Set());
@@ -128,7 +141,7 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
     if (e.button === 2) return;
     gridRef.current!.setPointerCapture(e.pointerId);
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const edgeW = Math.min(14, Math.max(6, r.width * 0.3));
+    const edgeW = e.pointerType === 'touch' ? Math.min(22, Math.max(10, r.width * 0.35)) : Math.min(14, Math.max(6, r.width * 0.3));
     let s = sel;
     if (!sel.has(n.id)) {
       s = e.shiftKey ? new Set([...sel, n.id]) : new Set([n.id]);
@@ -152,6 +165,12 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
+    if (d.kind === 'pan') {
+      const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (!d.moved && Math.abs(dx) + Math.abs(dy) > 8) d.moved = true;
+      if (d.moved && scroller.current) { scroller.current.scrollLeft = d.sl - dx; scroller.current.scrollTop = d.st - dy; }
+      return;
+    }
     if (d.kind === 'marquee') {
       const { beat, pitch } = posFrom(e);
       d.b1 = beat;
@@ -205,6 +224,13 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
   const onUp = () => {
     const d = drag.current;
     drag.current = null;
+    if (d?.kind === 'pan' && !d.moved) {
+      const note: Note = { id: uid(), pitch: d.pitch, start: snapFloor(d.beat, g), length: lastLen.current, velocity: newVel };
+      edit((c) => { c.notes.push(note); });
+      setSel(new Set([note.id]));
+      preview(d.pitch, newVel);
+      return;
+    }
     if (d?.kind === 'marquee') {
       const b0 = Math.min(d.b0, d.b1), b1 = Math.max(d.b0, d.b1);
       const p0 = Math.min(d.p0, d.p1), p1 = Math.max(d.p0, d.p1);
@@ -446,7 +472,7 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
                     onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); deleteNotes(new Set([n.id])); }}
                   >
                     {rowH >= 14 && n.length * ppb > 28 && <span className="pl-1">{noteName(n.pitch)}</span>}
-                    <div className="absolute right-0 top-0 bottom-0 w-1.5 cursor-ew-resize bg-black/20" />
+                    <div className={`absolute right-0 top-0 bottom-0 cursor-ew-resize bg-black/25 ${compact ? 'w-2.5' : 'w-1.5'}`} />
                   </div>
                 );
               })}
@@ -479,7 +505,9 @@ function PianoRollEditor({ track, clip }: { track: Track; clip: Clip }) {
         </div>
       </div>
       <div className="flex shrink-0 justify-between gap-3 border-t border-line bg-bg2 px-3 py-1 text-[10px] text-muted">
-        <span className="truncate">{tool === 'draw' ? 'Toque na grade para criar · arraste para mover · borda direita redimensiona · duplo toque apaga' : 'Arraste para selecionar várias · Shift soma à seleção'}</span>
+        <span className="truncate">{tool === 'draw'
+          ? (compact ? 'Toque para criar · arraste o fundo para rolar · arraste a nota para mover · borda direita muda a duração' : 'Toque na grade para criar · arraste para mover · borda direita redimensiona · duplo toque apaga')
+          : 'Arraste para selecionar várias · Shift soma à seleção'}</span>
         <span className="shrink-0 font-mono">{clip.notes.length} notas · {sel.size} sel.</span>
       </div>
     </div>

@@ -10,7 +10,7 @@ import {
 import { TrackHeader } from './TrackHeader';
 import { Icon } from './Icon';
 import { Popover, MenuItem } from './Popover';
-import { usePlayhead, useTransport } from './hooks';
+import { usePlayhead, useTransport, useCompact } from './hooks';
 
 export const SNAP_OPTIONS = [
   { v: 0, label: 'Livre' },
@@ -52,6 +52,7 @@ function ClipPreview({ clip, track }: { clip: Clip; track: Track }) {
 }
 
 type Drag =
+  | { kind: 'touch'; track: Track; clip: Clip; x0: number; y0: number; sl: number; st: number; scrolling: boolean; timer: ReturnType<typeof setTimeout> }
   | { kind: 'move'; clipId: string; trackId: string; startX: number; startY: number; origStart: number; moved: boolean; offsetBeats: number }
   | { kind: 'resize'; clipId: string; startX: number; origLength: number; origStart: number }
   | { kind: 'seek' }
@@ -71,6 +72,7 @@ export function Timeline() {
   const zoomAnchor = useRef<{ beat: number; x: number } | null>(null);
   const lastTap = useRef<{ t: number; x: number; y: number }>({ t: 0, x: 0, y: 0 });
   const [addMenu, setAddMenu] = useState(false);
+  const [grabbed, setGrabbed] = useState<string | null>(null);
   const addBtn = useRef<HTMLButtonElement>(null);
   const isNarrow = () => window.innerWidth < 640 || window.innerHeight < 520;
   const [narrow, setNarrow] = useState(isNarrow);
@@ -81,7 +83,8 @@ export function Timeline() {
     return () => window.removeEventListener('resize', r);
   }, []);
 
-  const headerW = narrow ? 132 : 236;
+  const compact = useCompact();
+  const headerW = compact ? (window.innerWidth < 500 ? 112 : 150) : narrow ? 132 : 236;
   const rowH = narrow ? 58 : 72;
   const RULER_H = narrow ? 30 : 38;
   const bpb = project.beatsPerBar;
@@ -171,8 +174,32 @@ export function Timeline() {
     if (e.button === 2) return;
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     const s = useStudio.getState();
-    const switchEditor = s.panel === null || s.panel === 'piano' || s.panel === 'drums';
-    selectClip(track.id, clip.id, switchEditor);
+    const switchEditor = !compact && (s.panel === null || s.panel === 'piano' || s.panel === 'drums');
+    // toque duplo no clipe abre o editor
+    const now = performance.now();
+    const lt = lastTap.current;
+    const dbl = now - lt.t < 350 && Math.abs(e.clientX - lt.x) < 24 && Math.abs(e.clientY - lt.y) < 24;
+    lastTap.current = { t: dbl ? 0 : now, x: e.clientX, y: e.clientY };
+    selectClip(track.id, clip.id, switchEditor || dbl);
+    if (dbl) { drag.current = null; return; }
+    if (e.pointerType === 'touch' && !edge) {
+      // no toque: arrastar rola a tela; segurar ~0,3 s e arrastar move o clipe
+      const el = scroller.current!;
+      const d: Drag = {
+        kind: 'touch', track, clip, x0: e.clientX, y0: e.clientY, sl: el.scrollLeft, st: el.scrollTop, scrolling: false,
+        timer: setTimeout(() => {
+          if (drag.current !== d || d.kind !== 'touch' || d.scrolling) return;
+          navigator.vibrate?.(12);
+          setGrabbed(clip.id);
+          drag.current = {
+            kind: 'move', clipId: clip.id, trackId: track.id, startX: d.x0, startY: d.y0,
+            origStart: clip.start, moved: false, offsetBeats: beatFromClientX(d.x0) - clip.start,
+          };
+        }, 300),
+      };
+      drag.current = d;
+      return;
+    }
     if (edge) {
       checkpoint();
       drag.current = { kind: 'resize', clipId: clip.id, startX: e.clientX, origLength: clip.length, origStart: clip.start };
@@ -187,6 +214,15 @@ export function Timeline() {
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
+    if (d.kind === 'touch') {
+      const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+      if (!d.scrolling && Math.abs(dx) + Math.abs(dy) > 8) { d.scrolling = true; clearTimeout(d.timer); }
+      if (d.scrolling && scroller.current) {
+        scroller.current.scrollLeft = d.sl - dx;
+        scroller.current.scrollTop = d.st - dy;
+      }
+      return;
+    }
     if (d.kind === 'seek') { engine.seek(snapTo(beatFromClientX(e.clientX), snapBeats || 0)); return; }
     if (d.kind === 'loop') {
       const b = snapTo(beatFromClientX(e.clientX), snapBeats || 1);
@@ -225,7 +261,12 @@ export function Timeline() {
     }, { history: false });
   };
 
-  const onPointerUp = () => { drag.current = null; };
+  const onPointerUp = () => {
+    const d = drag.current;
+    if (d?.kind === 'touch') clearTimeout(d.timer);
+    drag.current = null;
+    setGrabbed(null);
+  };
 
   const onLaneDown = (e: React.PointerEvent, track: Track) => {
     selectTrack(track.id);
@@ -291,17 +332,19 @@ export function Timeline() {
             {SNAP_OPTIONS.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
           </select>
         </label>
+        {!compact && <>
         <button aria-label="Diminuir zoom" title="Diminuir zoom" onClick={() => zoomAt(1 / 1.3)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface hover:bg-surface2"><Icon name="zoomOut" size={16} /></button>
         <button aria-label="Aumentar zoom" title="Aumentar zoom (Ctrl + roda, pinça)" onClick={() => zoomAt(1.3)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface hover:bg-surface2"><Icon name="zoomIn" size={16} /></button>
+        </>}
         {selClip && (
           <div className="fade-in ml-auto flex shrink-0 items-center gap-1 rounded-lg border border-line bg-bg2 p-0.5">
-            <span className="max-w-28 truncate px-2 text-xs text-muted">{selClip.name}</span>
+            {!compact && <span className="max-w-28 truncate px-2 text-xs text-muted">{selClip.name}</span>}
             <button className="flex h-8 items-center gap-1 rounded-md px-2 text-xs hover:bg-white/10" onClick={() => {
               const t = project.tracks.find((x) => x.clips.some((c) => c.id === selClip.id));
               if (t) setPanel(t.kind === 'drums' ? 'drums' : 'piano');
             }}><Icon name="edit" size={14} /> Editar</button>
-            <button className="flex h-8 items-center gap-1 rounded-md px-2 text-xs hover:bg-white/10" onClick={() => duplicateClip(selClip.id)} title="Duplicar (Ctrl+D)"><Icon name="copy" size={14} /> Duplicar</button>
-            <button className="flex h-8 items-center gap-1 rounded-md px-2 text-xs text-red-400 hover:bg-white/10" onClick={() => deleteClip(selClip.id)} title="Excluir (Delete)"><Icon name="trash" size={14} /> Excluir</button>
+            <button className="flex h-8 items-center gap-1 rounded-md px-2 text-xs hover:bg-white/10" onClick={() => duplicateClip(selClip.id)} title="Duplicar (Ctrl+D)" aria-label="Duplicar clipe"><Icon name="copy" size={14} />{!compact && ' Duplicar'}</button>
+            <button className="flex h-8 items-center gap-1 rounded-md px-2 text-xs text-red-400 hover:bg-white/10" onClick={() => deleteClip(selClip.id)} title="Excluir (Delete)" aria-label="Excluir clipe"><Icon name="trash" size={14} />{!compact && ' Excluir'}</button>
           </div>
         )}
       </div>
@@ -351,7 +394,7 @@ export function Timeline() {
             {project.tracks.map((track, i) => (
               <div key={track.id} className="flex" style={{ height: rowH }}>
                 <div className="sticky left-0 z-10 shrink-0" style={{ width: headerW }}>
-                  <TrackHeader track={track} index={i} count={project.tracks.length} height={rowH} />
+                  <TrackHeader track={track} index={i} count={project.tracks.length} height={rowH} compact={compact} />
                 </div>
                 <div
                   className="relative shrink-0 border-b border-line"
@@ -368,7 +411,7 @@ export function Timeline() {
                         role="button"
                         tabIndex={0}
                         aria-label={`Clipe ${clip.name} na trilha ${track.name}`}
-                        className={`absolute top-1 bottom-1 touch-none overflow-hidden rounded-md cursor-grab active:cursor-grabbing ${sel ? 'ring-2 ring-white' : ''}`}
+                        className={`absolute top-1 bottom-1 touch-none overflow-hidden rounded-md cursor-grab active:cursor-grabbing transition-transform ${sel ? 'ring-2 ring-white' : ''} ${grabbed === clip.id ? 'z-[6] scale-y-[1.06] shadow-lg shadow-black/60' : ''}`}
                         style={{
                           left: clip.start * ppb,
                           width: Math.max(4, clip.length * ppb - 1),
@@ -383,7 +426,7 @@ export function Timeline() {
                         <div className="absolute inset-x-0 top-0 h-4 truncate px-1.5 text-[10px] font-semibold leading-4" style={{ background: `${track.color}55` }}>{clip.name}</div>
                         <ClipPreview clip={clip} track={track} />
                         <div
-                          className="absolute right-0 top-0 bottom-0 w-3 cursor-ew-resize touch-none bg-white/0 hover:bg-white/25 sm:w-2"
+                          className={`absolute right-0 top-0 bottom-0 cursor-ew-resize touch-none hover:bg-white/25 ${compact ? 'w-5 bg-white/10' : 'w-2 bg-white/0'}`}
                           onPointerDown={(e) => onClipDown(e, track, clip, true)}
                           aria-hidden="true"
                         />
@@ -399,7 +442,9 @@ export function Timeline() {
               </div>
             )}
             <div className="short-hide sticky left-0 px-3 py-3 text-[11px] text-muted" style={{ width: headerW + 400 }}>
-              Toque duas vezes numa trilha para criar um clipe · arraste para mover · borda direita para redimensionar
+              {compact
+                ? 'Toque duas vezes numa trilha para criar um clipe · toque duplo no clipe abre o editor · segure e arraste para mover · pinça para zoom'
+                : 'Toque duas vezes numa trilha para criar um clipe · arraste para mover · borda direita para redimensionar'}
             </div>
             {/* loop sobre as trilhas */}
             {loop.enabled && loop.end > loop.start && (

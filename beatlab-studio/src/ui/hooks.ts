@@ -29,3 +29,18 @@ export const isTyping = (e: KeyboardEvent) => {
 };
 
 export const isCoarsePointer = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+
+const COMPACT_Q = '(max-width: 767px), (max-height: 520px)';
+/** Celular (retrato ou paisagem): telas em tela cheia, controles enxutos. */
+export function useCompact() {
+  const get = () => typeof matchMedia !== 'undefined' && matchMedia(COMPACT_Q).matches;
+  return useSyncExternalStore(
+    (cb) => {
+      const m = matchMedia(COMPACT_Q);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    get,
+    () => false,
+  );
+}
