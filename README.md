@@ -1,12 +1,13 @@
 # Chagas019 — projetos
 
-Repositório com cinco projetos independentes. Cada pasta tem seu próprio README com detalhes.
+Repositório com seis projetos independentes. Cada pasta tem seu próprio README com detalhes.
 
 | Projeto | Pasta | O que é | Stack | Testes |
 |---|---|---|---|---|
 | **Comunica+Fé** | raiz (`site/`, `index.html`) | Site da Pastoral da Comunicação: liturgia do dia, escala das missas, agenda, frase do dia | HTML/JS estático, sem dependências | `node tests/e2e.js` (Playwright) |
 | **OFERTA AI** | [`oferta-ai/`](oferta-ai/README.md) | Multiagente que garimpa ofertas da Shopee e publica no WhatsApp/Telegram | Next.js 15 + Fastify + Prisma/PostgreSQL + Redis | `npm test` |
 | **SOCIAL AI** | [`social-ai/`](social-ai/README.md) | Agência autônoma para Instagram (perfil católico pronto) | TypeScript + SQLite + React (Vite) + ffmpeg | `npm test` |
+| **Marketing Office AI** | [`marketing-office-ai/`](marketing-office-ai/README.md) | Escritório pixel art interativo com 31 agentes de IA de marketing, projetos, chat e Central de Comando | Next.js 15 + SQLite nativo + Anthropic/AI Gateway/OpenAI | `npm test` + `npm run e2e` |
 | **Virtual Office AI** | [`virtual-office-ai/`](virtual-office-ai/README.md) | Agência de marketing com 31 funcionários de IA | Node 22 (SQLite nativo) + SDK Anthropic | `npm test` |
 | **Brabo Club** | `brabo-club/` | Site de barbearia com agendamento e painel do dono | HTML estático + funções serverless (Vercel) | workflow `conferir-brabo.yml` |
 
@@ -50,6 +51,17 @@ npm run typecheck && npm test && npm run build
 ```
 
 Deploy em um clique no Render (`render.yaml` na raiz). Guia: [`social-ai/docs/COLOCAR-NO-AR.md`](social-ai/docs/COLOCAR-NO-AR.md).
+
+## Marketing Office AI
+
+```bash
+cd marketing-office-ai
+npm install
+npm run dev                       # http://localhost:3000 (modo demonstração sem chave de IA)
+npm run typecheck && npm test && npm run build
+```
+
+Variáveis e hospedagem: [`marketing-office-ai/README.md`](marketing-office-ai/README.md).
 
 ## Virtual Office AI
 
