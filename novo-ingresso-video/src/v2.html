@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo Ingresso — v2 (linguagem da referência)</title>
+<style>
+  @font-face{font-family:M;font-weight:500;src:url(lib/fonts/montserrat-latin-500-normal.woff2)}
+  @font-face{font-family:M;font-weight:600;src:url(lib/fonts/montserrat-latin-600-normal.woff2)}
+  @font-face{font-family:M;font-weight:700;src:url(lib/fonts/montserrat-latin-700-normal.woff2)}
+  @font-face{font-family:M;font-weight:800;src:url(lib/fonts/montserrat-latin-800-normal.woff2)}
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from './lib/three.module.js';
+import { RoomEnvironment } from './lib/RoomEnvironment.js';
+
+const Q=new URLSearchParams(location.search);
+const W=+(Q.get('w')||1920), H=+(Q.get('h')||1080), V=H>W;
+const C=document.getElementById('c'); C.width=W; C.height=H;
+const ctx=C.getContext('2d');
+const F='M, sans-serif';
+
+// ---------------- utilidades ----------------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const inv=(a,b,x)=>clamp((x-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3), eOut5=t=>1-Math.pow(1-t,5), eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function rng(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+const font=(px,w=700)=>ctx.font=`${w} ${px}px ${F}`;
+function fit(lines,w,maxW,maxPx){font(100,w);let m=0;for(const l of lines)m=Math.max(m,ctx.measureText(l).width);return Math.min(maxPx,100*maxW/m);}
+function spaced(s,x,y,ls,align='left'){ // letter-spacing
+  const ch=[...s];const ws=ch.map(c=>ctx.measureText(c).width);const tot=ws.reduce((a,b)=>a+b,0)+ls*(ch.length-1);
+  let px= align==='left'?x: align==='right'? x-tot : x-tot/2; const a=ctx.textAlign; ctx.textAlign='left';
+  ch.forEach((c,i)=>{ctx.fillText(c,px,y);px+=ws[i]+ls;}); ctx.textAlign=a;
+}
+
+// ---------------- logotipo oficial (somente escala / posição) ----------------
+const IMG={};
+const loadImg=n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r();};i.src='../assets/'+n+'.png';});
+const LOCK={sym:[48,154,2,121],word:[173,409,23,111]};
+function lockupBox(w){const s=w/(LOCK.word[1]-LOCK.sym[0]);const top=Math.min(LOCK.sym[2],LOCK.word[2]),bot=Math.max(LOCK.sym[3],LOCK.word[3]);return{s,h:(bot-top)*s,top};}
+function drawLockup(c,x,y,w,alpha=1){ // centro (x,y)
+  const {s,h,top}=lockupBox(w); const ox=x-w/2-LOCK.sym[0]*s, oy=y-h/2-top*s;
+  c.save(); c.globalAlpha=alpha;
+  c.drawImage(IMG.sym_color, ox+LOCK.sym[0]*s, oy+LOCK.sym[2]*s, (LOCK.sym[1]-LOCK.sym[0])*s, (LOCK.sym[3]-LOCK.sym[2])*s);
+  c.drawImage(IMG.word_black, ox+LOCK.word[0]*s, oy+LOCK.word[2]*s, (LOCK.word[1]-LOCK.word[0])*s, (LOCK.word[3]-LOCK.word[2])*s);
+  c.restore();
+}
+function drawSym(c,x,y,h,alpha=1){const im=IMG.sym_color;const w=h*im.width/im.height;c.save();c.globalAlpha=alpha;c.drawImage(im,x-w/2,y-h/2,w,h);c.restore();}
+
+const OFF=document.createElement('canvas');OFF.width=W;OFF.height=H;const o=OFF.getContext('2d');
+
+// ---------------- objeto 3D de vidro (hexágono com o símbolo dentro) ----------------
+const GS = V? 900 : 820;
+const gl = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true, alpha:true, premultipliedAlpha:false});
+gl.setSize(GS,GS); gl.setPixelRatio(1); gl.toneMapping=THREE.ACESFilmicToneMapping; gl.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=null; gl.setClearColor(0x000000,0);
+const pmrem=new THREE.PMREMGenerator(gl); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.1,100); cam.position.set(0,0,9);
+const group=new THREE.Group(); scene.add(group);
+let glassReady=false;
+function buildGlass(){
+  const R=1.6, shape=new THREE.Shape();
+  for(let i=0;i<6;i++){const a=Math.PI/2+i*Math.PI/3; const x=Math.cos(a)*R,y=Math.sin(a)*R; i?shape.lineTo(x,y):shape.moveTo(x,y);} shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:1.1,bevelEnabled:true,bevelThickness:0.18,bevelSize:0.16,bevelSegments:6,curveSegments:1});
+  geo.center();
+  const mk=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side,
+    uniforms:{k:{value:side===THREE.BackSide?0.6:1.0}},
+    vertexShader:`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader:`uniform float k; varying vec3 vN; varying vec3 vV;
+      void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float f=pow(1.0-abs(dot(n,vV)),2.2);
+        // reflexo de um "softbox" (faixa de luz) + borda escura de refração
+        float spec=pow(max(dot(reflect(-vV,n),normalize(vec3(-0.4,0.75,0.55))),0.0),24.0);
+        float band=smoothstep(0.82,0.98,n.y*0.6+n.x*0.25+0.5);
+        vec3 dark=vec3(0.42,0.45,0.48); vec3 col=mix(vec3(0.93,0.95,0.97),dark,f*0.9);
+        float a=(0.05+0.7*f)*k; col=mix(col,vec3(1.0),clamp(spec*1.5+band*0.5,0.0,1.0)); a=max(a,(spec+band*0.35)*k*0.9);
+        gl_FragColor=vec4(col,a); }`});
+  const back=new THREE.Mesh(geo,mk(THREE.BackSide)); back.renderOrder=1;
+  const front=new THREE.Mesh(geo,mk(THREE.FrontSide)); front.renderOrder=3;
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),new THREE.LineBasicMaterial({color:0x8a9096,transparent:true,opacity:0.55}));
+  edges.renderOrder=4;
+  const tex=new THREE.CanvasTexture(IMG.sym_color); tex.colorSpace=THREE.SRGBColorSpace;
+  const ph=1.55, pw=ph*IMG.sym_color.width/IMG.sym_color.height;
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,toneMapped:false,opacity:0.85}));
+  plane.renderOrder=2;
+  group.add(back); group.add(plane); group.add(front); group.add(edges);
+
+  glassReady=true;
+}
+// desenha o objeto no canvas 2D: centro (x,y), tamanho px, rotações
+function glass(x,y,size,ry,rx,rz,alpha=1){
+  if(alpha<=0) return;
+  group.rotation.set(rx,ry,rz); gl.render(scene,cam);
+  // sombra suave no "chão"
+  const sh=ctx.createRadialGradient(x+size*0.05,y+size*0.42,0,x+size*0.05,y+size*0.42,size*0.42);
+  sh.addColorStop(0,`rgba(0,0,0,${0.22*alpha})`); sh.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.save(); ctx.translate(x+size*0.05,y+size*0.42); ctx.scale(1,0.28); ctx.translate(-(x+size*0.05),-(y+size*0.42));
+  ctx.fillStyle=sh; ctx.fillRect(x-size,y-size,size*2,size*2); ctx.restore();
+  ctx.save(); ctx.globalAlpha=alpha;
+  ctx.drawImage(gl.domElement,x-size/2,y-size/2,size,size); ctx.restore();
+}
+
+// ---------------- partículas / esfera (cinza, granulada) ----------------
+const PN=V?9000:11000; const PS=[];
+{const r=rng(5); for(let i=0;i<PN;i++){const y=1-(i/(PN-1))*2,rad=Math.sqrt(1-y*y),th=i*2.39996;
+  const j=0.93+r()*0.1, u=r()*6.283, v=Math.acos(2*r()-1); PS.push({sx:Math.sin(v)*Math.cos(u)*j,sy:Math.cos(v)*j,sz:Math.sin(v)*Math.sin(u)*j, a:r()*Math.PI*2, d:r(), s:r(), k:r()});}}
+function sphereScene(t,t0,t1,cxp,cyp,R){
+  // fundo cinza escuro (como na referência)
+  ctx.fillStyle='#141414'; ctx.fillRect(0,0,W,H);
+  const p=t-t0, form=eIO(inv(0,1.8,p)), collapse=eIO(inv(t1-t0-0.55,t1-t0-0.1,p));
+  const rot=t*0.18; const cr=Math.cos(rot), sr=Math.sin(rot);
+  ctx.fillStyle='#fff';
+  for(let i=0;i<PN;i++){const q=PS[i];
+    // posição na esfera
+    let X=q.sx*cr+q.sz*sr, Z=-q.sx*sr+q.sz*cr, Y=q.sy;
+    const tx=cxp+X*R, ty=cyp+Y*R*0.98; const depth=(Z+1)/2;
+    // posição de origem: redemoinho vindo da esquerda
+    const ang=q.a+p*0.6, rr=(0.2+q.d)*W*0.55;
+    const fx=-W*0.15+Math.cos(ang)*rr*0.9, fy=H*0.5+Math.sin(ang)*rr*0.35;
+    const k=clamp(form*1.25-q.s*0.25);
+    let x=lerp(fx,tx,eIO(k)), y=lerp(fy,ty,eIO(k));
+    // colapso para o centro
+    x=lerp(x,cxp,collapse*(0.7+0.3*q.k)); y=lerp(y,cyp,collapse*(0.7+0.3*q.k));
+    const al=Math.min(1,(0.35+0.65*depth)*k+(1-k)*0.4)*(0.6+0.4*Math.sin(t*3+q.a*5)**2);
+    const sz=(V?1.8:1.6)*(0.8+depth*0.9);
+    ctx.globalAlpha=al; ctx.fillRect(x,y,sz,sz);
+  }
+  ctx.globalAlpha=1;
+  // flash branco no final (esfera explode em luz)
+  const fl=inv(t1-t0-0.35,t1-t0,p);
+  if(fl>0){const g=ctx.createRadialGradient(cxp,cyp,0,cxp,cyp,Math.max(W,H)*lerp(0.15,1.1,eOut(fl)));
+    g.addColorStop(0,`rgba(255,255,255,${fl})`); g.addColorStop(0.55,`rgba(255,255,255,${fl*0.9})`); g.addColorStop(1,`rgba(170,170,170,${fl*0.6})`);
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);}
+}
+
+// ---------------- texto que sobe por máscara ----------------
+function riseLine(text,x,y,px,t,tin,tout,color='#000',align='left',w=700){
+  if(t<tin) return; const k=eOut5(inv(tin,tin+0.5,t)); const ko=tout? eIO(inv(tout,tout+0.35,t)):0;
+  font(px,w); ctx.textAlign=align; ctx.textBaseline='alphabetic';
+  const asc=px*0.95; ctx.save(); ctx.beginPath(); ctx.rect(0,y-asc,W,px*1.2); ctx.clip();
+  ctx.fillStyle=color; ctx.fillText(text,x,y+(1-k)*px*1.05 - ko*px*1.1); ctx.restore();
+}
+// bloco "escada" (SUA MARCA / MERECE UMA / ...)
+function stairs(lines,times,t,tout){
+  const maxW=V? W*0.9 : W*0.78; const px=fit(lines,700,V?W*0.82:W*0.62,(V?118:112)*(H/1080));
+  font(px,700); const ws=lines.map(l=>ctx.measureText(l).width);
+  const lh=px*1.02; const n=lines.length; const by=H*0.5-(n*lh)/2+px*0.82 + (V?-H*0.06:0);
+  const m=W*(V?0.05:0.035); const ind=W*(V?0.06:0.18);
+  const xs=[]; for(let i=0;i<n;i++){ if(i===0) xs.push(m); else if(i<n-1) xs.push(m+ind*Math.min(i,1)+ (V?ind*(i-1)*0.6:0)); else { const end=Math.max(...xs.map((x,j)=>x+ws[j])); xs.push(Math.max(m+ind,end-ws[i]-W*(V?0.02:0.01))); } }
+  lines.forEach((l,i)=>riseLine(l,xs[i],by+i*lh,px,t,times[i],tout));
+}
+function tagTL(dark=false){ // logotipo pequeno no canto (como "NEXO" pequeno)
+  const w=W*(V?0.2:0.085); drawLockup(ctx, W*(V?0.05:0.03)+w/2, H*(V?0.035:0.045), w);
+}
+
+// ---------------- palavra com glitch (faixas RGB verticais) ----------------
+function glitchWord(word,idx,t,t0,t1,caption){
+  if(t<t0||t>=t1) return;
+  const p=t-t0; const px=fit([word],700,V?W*0.88:W*0.72,(V?175:245)*(H/1080));
+  const x0=W*(V?0.06:0.05), y0=H*(V?0.5:0.5)+px*0.35;
+  o.clearRect(0,0,W,H); o.font=`700 ${px}px ${F}`; o.fillStyle='#fff'; o.textAlign='left'; o.fillText(word,x0,y0);
+  const tw=o.measureText(word).width;
+  // índice "01"
+  const ip=Math.max(11,px*0.07); ctx.save(); ctx.font=`600 ${ip}px ${F}`; ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.fillText(idx,x0+px*0.03,y0-px*0.95); ctx.restore();
+  const gin=1-inv(0,0.32,p);           // glitch de entrada
+  const gout=inv(t1-t0-0.16,t1-t0,p);  // saída
+  const g=Math.max(gin,gout); const f=Math.floor(t*30); const r=rng(f*13+idx.length);
+  if(g<=0.02){ ctx.drawImage(OFF,0,0); }
+  else{
+    // faixas verticais: cada faixa copia uma coluna esticada (pixel-stretch)
+    const sw=Math.max(3,Math.round(W/320)); const left=x0-px*0.3, right=x0+tw+px*0.3;
+    const sweep = gin>0? lerp(left,right,1-gin) : lerp(right,left,1-gout); // frente da varredura
+    for(let x=Math.floor(left);x<right;x+=sw){
+      const done = gin>0? x<sweep-px*0.6 : x<sweep;
+      if(done && r()>g*0.6){ ctx.drawImage(OFF,x,0,sw,H,x,0,sw,H); continue; }
+      if(r()<0.45*g+0.1){ const src=clamp(x+(r()-0.5)*px*1.6,left,right); ctx.drawImage(OFF,src,0,1,H,x,0,sw,H); }
+    }
+    // linhas finas coloridas (RGB) — assinatura visual da referência
+    const cols=['255,40,60','40,255,120','60,120,255','255,255,255','255,200,40'];
+    const nl= Math.floor(30*g); const band=[Math.max(0,sweep-px*1.4),Math.min(W,sweep+px*0.9)];
+    for(let i=0;i<nl;i++){ const x=lerp(band[0],band[1],r()); ctx.fillStyle=`rgba(${cols[Math.floor(r()*cols.length)]},${0.35+0.5*r()})`;
+      ctx.fillRect(x,y0-px*1.05,Math.max(1,sw*0.35),px*1.35); }
+  }
+  if(caption){ const k=eOut5(inv(0.25,0.7,p))*(1-gout); const cp=px*0.16; ctx.save(); ctx.font=`600 ${cp}px ${F}`; ctx.fillStyle=`rgba(255,255,255,${0.8*k})`; spaced(caption,x0+px*0.03,y0+cp*2.1,cp*0.18); ctx.restore(); }
+}
+
+// ---------------- glitch do logotipo (pequeno → grande) ----------------
+function logoScramble(t,t0,t1,bigW){
+  const p=inv(t0,t1,t); const f=Math.floor(t*30); const r=rng(f*7+1);
+  const smallH=H*0.045;
+  o.clearRect(0,0,W,H);
+  // alterna entre símbolo pequeno distorcido e o lockup em fatias
+  const useBig=r()<p*1.3;
+  if(useBig) drawLockup(o,W/2,H/2,bigW*lerp(0.5,1,r()));
+  else drawSym(o,W/2,H/2,smallH*lerp(1,4,p*r()));
+  const sl=14; for(let i=0;i<sl;i++){ const y=H/2-bigW*0.25+i*(bigW*0.5/sl), h=bigW*0.5/sl;
+    const dx=(r()-0.5)*bigW*0.35*(1-p*0.6), sx=1+(r()-0.5)*0.8*(1-p);
+    ctx.save(); ctx.translate(W/2+dx,0); ctx.scale(sx,1); ctx.drawImage(OFF,0,y,W,h,-W/2,y,W,h); ctx.restore(); }
+}
+
+// ================== TIMELINE v2 ==================
+const T={
+  stair1:[['ORGANIZAÇÃO,',6.4],['PLANEJAMENTO',7.5],['E AS FERRAMENTAS',8.6],['CERTAS.',9.4]],
+  words:[['CONGRESSOS.',11.1,12.1],['RETIROS.',12.1,13.0],['ENCONTROS.',13.0,13.9],['COMUNIDADES.',13.9,14.9],['INSTITUIÇÕES.',14.9,16.0],
+         ['INSCRIÇÕES.',16.0,16.9],['PAGAMENTOS.',16.9,17.8],['DETALHES.',17.8,18.9],['TECNOLOGIA.',19.3,21.35]],
+  stair2:[['PRÉ-INSCRIÇÕES',32.0],['CHECK-IN POR QR CODE',33.0],['BILHETERIA INTELIGENTE',34.4],['PAGAMENTOS INTEGRADOS',36.0]],
+  stair3:[['GESTÃO DE PARTICIPANTES',38.6],['SUBCONTAS E REPASSES',40.0],['RELATÓRIOS FINANCEIROS',41.5],['MAIS TRANSPARÊNCIA.',42.9]],
+  stats:[['+30.500','EVENTOS REALIZADOS',44.8,47.3],['+650.000','PARTICIPANTES',47.3,49.8],['R$105 MILHÕES','MOVIMENTADOS',49.8,52.4]],
+  stair4:[['QUANDO TUDO ESTÁ',62.3],['ORGANIZADO, VOCÊ',63.4],['PODE FOCAR NO QUE',64.6],['REALMENTE IMPORTA.',65.6]],
+};
+const white=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);};
+const black=()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);};
+const BIGW = V? W*0.74 : W*0.4;
+
+function glassInStairs(t,t0){ // objeto no canto inferior direito, girando devagar
+  const k=eOut(inv(t0,t0+0.9,t)); const sz=V? W*0.62 : H*0.5;
+  const x= V? lerp(W*1.3,W*0.78,k) : lerp(W*1.2,W*0.9,k), y= V? H*0.83 : H*0.84;
+  glass(x,y,sz, 0.5+t*0.35, 0.35+Math.sin(t*0.7)*0.12, -0.25, 1);
+}
+function footer(t,t0){
+  const k=eOut5(inv(t0,t0+0.6,t)); const fp=Math.max(10,H*(V?0.0105:0.0115)); ctx.save(); ctx.font=`600 ${fp}px ${F}`; ctx.fillStyle=`rgba(60,60,60,${k})`;
+  ctx.textBaseline='alphabetic';
+  if(V){ spaced('INSCRIÇÕES · PAGAMENTOS · CHECK-IN · RELATÓRIOS',W/2,H*0.94,fp*0.12,'center'); spaced('NOVOINGRESSO.COM.BR',W/2,H*0.955,fp*0.12,'center'); }
+  else { spaced('INSCRIÇÕES · PAGAMENTOS · CHECK-IN · RELATÓRIOS',W*0.03,H*0.955,fp*0.12,'left'); spaced('NOVOINGRESSO.COM.BR',W*0.97,H*0.955,fp*0.12,'right'); }
+  ctx.restore();
+}
+function tagline(t,t0,y){
+  const k=eOut5(inv(t0,t0+0.6,t)); const tp=fit(['GESTÃO COMPLETA PARA EVENTOS E INSTITUIÇÕES.'],600,V?W*0.8:W*0.36,40*(H/1080));
+  ctx.save(); ctx.font=`600 ${tp}px ${F}`; ctx.fillStyle=`rgba(20,20,20,${k})`; ctx.textAlign='left';
+  ctx.beginPath(); ctx.rect(0,y-tp*1.1,W,tp*1.6); ctx.clip();
+  spaced('GESTÃO COMPLETA PARA EVENTOS E INSTITUIÇÕES.',W/2,y+(1-k)*tp*1.3,tp*0.08,'center'); ctx.restore();
+}
+
+window.render=function(t){
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; ctx.filter='none';
+  if(t<6.2){ // ---- abertura: símbolo pequeno → glitch → logotipo + vidro ----
+    white();
+    if(t<2.5) drawSym(ctx,W/2,H/2,H*0.045,inv(0.15,0.4,t));
+    else if(t<3.15) logoScramble(t,2.5,3.15,BIGW);
+    else {
+      const p=t-3.15;
+      drawLockup(ctx,W/2,H/2,BIGW*(1+p*0.012));
+      // objeto de vidro sobe e para na frente do logotipo, balançando
+      const k=eOut(inv(3.4,4.6,t)); const sz=V? W*0.62 : H*0.42;
+      const gx= W/2 + (V?0:W*0.015), gy=lerp(H*1.25,H*0.56,k) + Math.sin(t*1.6)*H*0.006;
+      if(t>3.4) glass(gx,gy,sz, 2.4*(1-k)+0.5+Math.sin(t*0.9)*0.35, 0.5*(1-k)+0.28, (1-k)*0.6-0.12, 1);
+    }
+  }
+  else if(t<10.9){ // ---- escada 1 ----
+    white(); tagTL(); glassInStairs(t,6.2);
+    // transição: logotipo encolhe para o canto
+    const k=eIO(inv(6.2,6.6,t)); if(k<1){ ctx.save(); ctx.globalAlpha=1-k; drawLockup(ctx,lerp(W/2,W*0.075,k),lerp(H/2,H*0.045,k),lerp(BIGW,W*0.085,k)); ctx.restore(); }
+    stairs(T.stair1.map(a=>a[0]),T.stair1.map(a=>a[1]),t,10.45);
+  }
+  else if(t<21.5){ // ---- palavras com glitch ----
+    black(); T.words.forEach(([w,a,b],i)=>glitchWord(w,String(i+1).padStart(2,'0'),t,a,b));
+  }
+  else if(t<31.6){ // ---- esfera de partículas + frases ----
+    const cxp=V?W*0.5:W*0.68, cyp=V?H*0.6:H*0.46, R=V?W*0.42:H*0.42;
+    sphereScene(t,21.5,31.6,cxp,cyp,R);
+    const px=fit(['EM UM ÚNICO LUGAR.'],700,V?W*0.86:W*0.44,(V?96:92)*(H/1080)); const lx=V?W/2:W*0.31, ly=V?H*0.3:H*0.47;
+    const two=(a,b,tin,tout)=>{ riseLine(a,lx,ly,px,t,tin,tout,'#fff','center'); riseLine(b,lx,ly+px*1.08,px,t,tin+0.25,tout,'#fff','center'); };
+    if(t<27.0) two('TODA A GESTÃO','EM UM ÚNICO LUGAR.',22.1,26.55);
+    else if(t<29.6) two('MAIS CONTROLE.','MAIS PRATICIDADE.',27.2,29.25);
+    else two('TUDO','CONECTADO.',29.65,30.85);
+  }
+  else if(t<38.4){ // ---- escada 2: funcionalidades ----
+    white(); tagTL(); glassInStairs(t,31.6);
+    const fl=1-inv(31.6,31.9,t); if(fl>0){ctx.fillStyle=`rgba(255,255,255,${fl})`;ctx.fillRect(0,0,W,H);}
+    stairs(T.stair2.map(a=>a[0]),T.stair2.map(a=>a[1]),t,38.0);
+  }
+  else if(t<44.6){ // ---- escada 3 ----
+    white(); tagTL(); glassInStairs(t,37.4);
+    stairs(T.stair3.map(a=>a[0]),T.stair3.map(a=>a[1]),t,44.2);
+  }
+  else if(t<52.4){ // ---- números ----
+    black(); T.stats.forEach(([n,c,a,b],i)=>glitchWord(n,String(i+1).padStart(2,'0'),t,a,b,c));
+  }
+  else if(t<56.0){ // ---- esfera 2 ----
+    const cxp=V?W*0.5:W*0.68, cyp=V?H*0.6:H*0.46, R=V?W*0.42:H*0.42;
+    sphereScene(t,52.4,56.0,cxp,cyp,R);
+    const px=fit(['CONECTANDO PESSOAS'],700,V?W*0.86:W*0.46,(V?96:92)*(H/1080)); const lx=V?W/2:W*0.31, ly=V?H*0.3:H*0.47;
+    riseLine('CONECTANDO PESSOAS',lx,ly,px,t,52.7,55.2,'#fff','center'); riseLine('E EXPERIÊNCIAS.',lx,ly+px*1.08,px,t,52.95,55.2,'#fff','center');
+  }
+  else if(t<62.0){ // ---- logotipo final (como "NEXO") ----
+    white(); const p=t-56; drawLockup(ctx,W/2,H/2,BIGW*(0.97+p*0.006),inv(56.0,56.35,t));
+    const fl=1-inv(56.0,56.5,t); if(fl>0){ctx.fillStyle=`rgba(255,255,255,${fl})`;ctx.fillRect(0,0,W,H);}
+    tagline(t,58.5,H/2+lockupBox(BIGW).h*0.5+H*(V?0.05:0.085));
+    footer(t,57.0);
+  }
+  else if(t<67.0){ // ---- escada 4 ----
+    white(); tagTL(); glassInStairs(t,62.0);
+    stairs(T.stair4.map(a=>a[0]),T.stair4.map(a=>a[1]),t,66.6);
+  }
+  else if(t<67.25){ black(); }
+  else if(t<71.3){ // ---- cartela final ----
+    white(); drawLockup(ctx,W/2,H/2,BIGW*0.97,inv(67.25,67.5,t));
+    tagline(t,67.6,H/2+lockupBox(BIGW).h*0.5+H*(V?0.05:0.085)); footer(t,67.9);
+  }
+  else if(t<71.55){ black(); }
+  else { white(); drawSym(ctx,W/2,H/2,H*0.045); }
+  // fade de entrada
+  if(t<0.15){ctx.fillStyle=`rgba(0,0,0,${1-t/0.15})`;ctx.fillRect(0,0,W,H);}
+};
+window.ready=(async()=>{
+  await Promise.all([700,600,800].map(w=>document.fonts.load(`${w} 50px M`)));
+  await Promise.all(['sym_color','word_black'].map(loadImg));
+  buildGlass(); gl.compile(scene,cam); render(+(Q.get('t')||0)); return true;
+})();
+</script>
+</body>
+</html>

@@ -5,10 +5,10 @@ const path = require('path'); const fs = require('fs');
 (async () => {
   const [w, h, out, extra] = process.argv.slice(2);
   const TL = JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json')));
-  const b = await chromium.launch({ args: ['--disable-web-security', '--allow-file-access-from-files'] });
+  const b = await chromium.launch({ args: ['--disable-web-security', '--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 });
   p.on('console', m => console.log('page:', m.text())); p.on('pageerror', e => console.log('ERR', e.message));
-  await p.goto('file://' + path.join(__dirname, `index.html?w=${w}&h=${h}`));
+  await p.goto('file://' + path.join(__dirname, (process.env.PAGE || 'index.html')) + `?w=${w}&h=${h}`);
   await p.evaluate(() => window.ready);
   if (out === '--stills') {
     fs.mkdirSync(extra, { recursive: true });
@@ -19,7 +19,7 @@ const path = require('path'); const fs = require('fs');
   }
   const fps = TL.fps, N = Math.round(TL.duration * fps);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let f = 0; f < N; f++) {
     await p.evaluate(t => render(t), f / fps);
