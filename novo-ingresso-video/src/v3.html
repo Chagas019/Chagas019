@@ -12,7 +12,7 @@ const Q=new URLSearchParams(location.search);
 const W=+(Q.get('w')||1920), H=+(Q.get('h')||1080), V=H>W;
 const C=document.getElementById('c'); C.width=W; C.height=H; const ctx=C.getContext('2d');
 const U=Math.min(W,H)/1080;            // unidade
-const TS=V? W/1920*1.55 : 1;           // escala do texto no vertical
+const TS=V? 1080/1920*1.55 : 1;           // escala do texto no vertical
 const F='"Inter", sans-serif';
 const BLUE='#6fb6ff', BLUE2='#2f8cff';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, inv=(a,b,x)=>clamp((x-a)/(b-a));
