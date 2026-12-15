@@ -17,7 +17,7 @@ const path = require('path'); const fs = require('fs');
     for (const t of ts) { await p.evaluate(t => render(t), t); await p.screenshot({ path: `${extra}/f_${String(t).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 85 }); }
     await b.close(); return;
   }
-  const fps = TL.fps, N = Math.round(TL.duration * fps);
+  const fps = TL.fps, N = Math.round((+process.env.DUR || TL.duration) * fps);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();

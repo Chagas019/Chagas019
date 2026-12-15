@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo Ingresso — v3 (motion SaaS)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search);
+const W=+(Q.get('w')||1920), H=+(Q.get('h')||1080), V=H>W;
+const C=document.getElementById('c'); C.width=W; C.height=H; const ctx=C.getContext('2d');
+const U=Math.min(W,H)/1080;            // unidade
+const TS=V? W/1920*1.55 : 1;           // escala do texto no vertical
+const F='"Inter", sans-serif';
+const BLUE='#6fb6ff', BLUE2='#2f8cff';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, inv=(a,b,x)=>clamp((x-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3), eOut5=t=>1-Math.pow(1-t,5), eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function rng(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+const font=(px,w=500)=>ctx.font=`${w} ${px}px ${F}`;
+
+// ---------- logotipo oficial (só escala/posição) ----------
+const IMG={}; const loadImg=(n,src)=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r();};i.src=src;});
+const LOCK={sym:[48,154,2,121],word:[173,409,23,111]};
+// desenha o lockup (símbolo colorido + nome em branco) com altura h, a partir da esquerda (x) e centro vertical y
+// wordReveal: 0..1 revela o nome em "degraus" (efeito digitação)
+function lockup(x,y,h,alpha=1,wordReveal=1,symGlow=0){
+  const s=h/(LOCK.sym[3]-LOCK.sym[2]); const top=LOCK.sym[2];
+  const ox=x-LOCK.sym[0]*s, oy=y-h/2-top*s;
+  ctx.save(); ctx.globalAlpha=alpha;
+  const sx=ox+LOCK.sym[0]*s, sy=oy+LOCK.sym[2]*s, sw=(LOCK.sym[1]-LOCK.sym[0])*s, sh=(LOCK.sym[3]-LOCK.sym[2])*s;
+  if(symGlow>0){ const g=ctx.createRadialGradient(sx+sw/2,sy+sh/2,0,sx+sw/2,sy+sh/2,sh*2.2); g.addColorStop(0,`rgba(80,160,255,${0.55*symGlow})`); g.addColorStop(1,'rgba(80,160,255,0)'); ctx.fillStyle=g; ctx.fillRect(sx-sh*3,sy-sh*3,sh*7,sh*7); }
+  ctx.drawImage(IMG.sym, sx, sy, sw, sh);
+  if(wordReveal>0){ const ww=(LOCK.word[1]-LOCK.word[0])*s, wh=(LOCK.word[3]-LOCK.word[2])*s, wx=ox+LOCK.word[0]*s, wy=oy+LOCK.word[2]*s;
+    ctx.save(); ctx.beginPath(); ctx.rect(wx-2,wy-wh,ww*wordReveal+2,wh*3); ctx.clip(); ctx.drawImage(IMG.word,wx,wy,ww,wh); ctx.restore(); }
+  ctx.restore();
+  return (LOCK.word[1]-LOCK.sym[0])*s; // largura total
+}
+const lockW=h=>h/(LOCK.sym[3]-LOCK.sym[2])*(LOCK.word[1]-LOCK.sym[0]);
+const symCenter=(x,h)=>{const s=h/(LOCK.sym[3]-LOCK.sym[2]); return x+(LOCK.sym[1]-LOCK.sym[0])*s/2;};
+
+// ---------- fundo (azul escuro com luz suave, como o teal da referência) ----------
+function bg(t){
+  ctx.fillStyle='#070d17'; ctx.fillRect(0,0,W,H);
+  const gx=W*(0.5+0.08*Math.sin(t*0.25)), gy=H*(0.95+0.04*Math.cos(t*0.3));
+  let g=ctx.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*0.85);
+  g.addColorStop(0,'rgba(28,78,128,0.95)'); g.addColorStop(0.5,'rgba(16,44,78,0.55)'); g.addColorStop(1,'rgba(7,13,23,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  g=ctx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(0,0,0,0.35)'); g.addColorStop(0.5,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.45)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+}
+// vinheta escura pixelada (o "pulso" depois do clique na referência)
+const PIX=document.createElement('canvas'); const px=PIX.getContext('2d');
+function pixelPulse(k){
+  if(k<=0) return; const b=Math.max(8,Math.round(48*U*k)); const w=Math.ceil(W/b), h=Math.ceil(H/b);
+  PIX.width=w; PIX.height=h; px.imageSmoothingEnabled=true; px.drawImage(C,0,0,w,h);
+  // anel escuro
+  const g=px.createRadialGradient(w/2,h/2,Math.min(w,h)*0.15,w/2,h/2,Math.max(w,h)*0.55);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(0.5,`rgba(0,0,0,${0.55*k})`); g.addColorStop(1,`rgba(60,110,150,${0.25*k})`);
+  px.fillStyle=g; px.fillRect(0,0,w,h);
+  ctx.save(); ctx.imageSmoothingEnabled=false;
+  // só as bordas ficam pixeladas: máscara radial
+  ctx.globalAlpha=k; ctx.drawImage(PIX,0,0,W,H); ctx.restore();
+}
+
+// ---------- cursor (mão) ----------
+const HAND=new Image(); HAND.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36"><path d="M11 2.5c1.4 0 2.5 1.1 2.5 2.5v9.2l.9-.2c1.2-.3 2.3.3 2.7 1.3l.1.3.8-.2c1.2-.3 2.4.4 2.8 1.5l.8-.1c1.3-.1 2.4.8 2.6 2.1l.6 5.4c.3 2.8-.6 5.5-2.5 7.5l-1 1H11.5l-5.6-7.3c-.8-1-.7-2.4.2-3.3.9-.8 2.3-.8 3.2 0l.2.2V5c0-1.4 1.1-2.5 2.5-2.5z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 16v6M18 17v5M21.8 18.6v4" stroke="#000" stroke-width="1.3" stroke-linecap="round"/></svg>`);
+function cursor(x,y,press=0,alpha=1){ if(alpha<=0) return; const s=42*U*(V?1.4:1)*(1-0.12*press); ctx.save(); ctx.globalAlpha=alpha; ctx.shadowColor='rgba(0,0,0,0.4)'; ctx.shadowBlur=8*U; ctx.drawImage(HAND,x-s*0.33,y-s*0.06,s,s*36/32); ctx.restore(); }
+function clickRing(x,y,k){ if(k<=0||k>=1) return; ctx.save(); ctx.strokeStyle=`rgba(111,182,255,${1-k})`; ctx.lineWidth=3*U; ctx.beginPath(); ctx.arc(x,y,lerp(10,70,eOut(k))*U,0,7); ctx.stroke(); ctx.restore(); }
+
+// ---------- ícones (traço simples) ----------
+function icon(name,x,y,s,color='#fff',lw=2.2){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s/24,s/24); ctx.translate(-12,-12); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
+  const P=d=>ctx.stroke(new Path2D(d));
+  if(name==='ticket'){ P('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z'); P('M13 5v2M13 11v2M13 17v2'); }
+  if(name==='card'){ P('M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z'); P('M3 10h18M7 15h4'); }
+  if(name==='qr'){ P('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z'); P('M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2M16 16v2'); }
+  if(name==='chart'){ P('M4 20V4M4 20h16'); P('M8 16v-4M12 16V8M16 16v-6'); }
+  if(name==='users'){ P('M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0'); P('M16 4.5a3.5 3.5 0 0 1 0 6.5M18.5 20a6.5 6.5 0 0 0-3-5.5'); }
+  if(name==='store'){ P('M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6'); }
+  if(name==='split'){ P('M12 20v-8M12 12L6 6M12 12l6-6M6 6H4V4M18 6h2V4'); }
+  ctx.restore();
+}
+
+// ---------- textos ----------
+function textW(s,px,w=500){font(px,w);return ctx.measureText(s).width;}
+function caret(x,y,px,t,on=true){ if(!on) return; if(Math.floor(t*2.2)%2===1) return; ctx.fillStyle='#fff'; ctx.fillRect(x+px*0.06,y-px*0.78,Math.max(2,px*0.07),px*0.98); }
+
+// layout da linha "Você precisa do [logo]" (tamanho pequeno final)
+function lineLayout(){
+  const px=88*U*TS; const a='Você precisa do'; const gap=px*0.35; const lh=px*1.45;
+  const aw=textW(a,px,500); const total=aw+gap+lockW(lh); const x0=W/2-total/2; const y=H/2;
+  return {px,a,aw,gap,lh,x0,y,lx:x0+aw+gap,total};
+}
+function drawLine(L,alpha=1,reveal=1,glow=0,hideA=0){
+  ctx.save(); ctx.globalAlpha=alpha*(1-hideA); font(L.px,500); ctx.fillStyle='#fff'; ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  ctx.fillText(L.a,L.x0,L.y+L.px*0.36); ctx.restore();
+  lockup(L.lx,L.y,L.lh,alpha,reveal,glow);
+}
+
+// painel de funcionalidades (ilustrativo, com as funcionalidades reais do briefing)
+function panel(ox,oy,s,alpha,focus=0){
+  // ox,oy = canto sup. esquerdo em px de tela; s = escala; focus: 0..1 apaga tudo menos o botão central
+  ctx.save(); ctx.translate(ox,oy); ctx.scale(s,s); ctx.globalAlpha=alpha;
+  const PW=900, r=22;
+  const rr=(x,y,w,h,rad,fill,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,rad); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();}};
+  const fa=1-focus;
+  ctx.save(); ctx.globalAlpha=alpha*fa;
+  // cabeçalho com logotipo
+  lockup(10,-40,44,1,1);
+  rr(0,0,PW,640,r,'rgba(255,255,255,0.055)','rgba(255,255,255,0.16)');
+  const tiles=[['ticket','Inscrições'],['card','Pagamentos'],['qr','Check-in'],['chart','Relatórios']];
+  tiles.forEach(([ic,lab],i)=>{ const x=28+i*215, y=28; rr(x,y,195,150,16,'rgba(111,182,255,0.12)','rgba(111,182,255,0.35)'); icon(ic,x+97,y+62,54,'#cfe6ff',2); font(22,500); ctx.fillStyle='#e6f1ff'; ctx.textAlign='center'; ctx.fillText(lab,x+97,y+128); });
+  font(22,500); ctx.textAlign='left'; ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.fillText('Funcionalidades',30,226);
+  ['users','store','split'].forEach((ic,i)=>icon(ic,220+i*40,218,26,'rgba(255,255,255,0.8)',2));
+  rr(28,250,PW-56,120,16,'rgba(255,255,255,0.05)','rgba(255,255,255,0.18)');
+  icon('users',90,310,58,'#fff',2); font(34,600); ctx.fillStyle='#fff'; ctx.fillText('Gestão de participantes',150,302);
+  font(17,600); [['Subcontas',150],['Repasses',268]].forEach(([s_,x])=>{rr(x,320,font(17,600)&&ctx.measureText(s_).width+22,30,6,'rgba(255,255,255,0.18)'); ctx.fillStyle='#fff'; ctx.fillText(s_,x+11,341);});
+  rr(28,392,PW-56,120,16,'rgba(255,255,255,0.05)','rgba(255,255,255,0.18)');
+  icon('store',90,452,58,'#fff',2); font(34,600); ctx.fillStyle='#fff'; ctx.fillText('Bilheteria inteligente',150,444);
+  font(17,600); [['Presencial',150]].forEach(([s_,x])=>{rr(x,462,ctx.measureText(s_).width+22,30,6,'rgba(255,255,255,0.18)'); ctx.fillStyle='#fff'; ctx.fillText(s_,x+11,483);});
+  // barra inferior
+  ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.moveTo(0,540); ctx.lineTo(PW,540); ctx.stroke();
+  [['card','Pagamentos',PW*0.17],['chart','Relatórios',PW*0.83]].forEach(([ic,lab,x])=>{ icon(ic,x,575,30,'#fff',2); font(18,500); ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.fillText(lab,x,615); });
+  ctx.restore();
+  // botão central (fica sozinho no zoom)
+  ctx.globalAlpha=alpha; icon('ticket',PW/2,575,30,'#fff',2); font(18,500); ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.fillText('Inscrições',PW/2,615);
+  ctx.restore();
+}
+
+// ================= render =================
+window.render=function(t){
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.filter='none'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  bg(t);
+  const L=lineLayout(); const sc=symCenter(L.lx,L.lh);
+
+  if(t<1.0){ // ---- 1. "Você precisa do [logo]" + clique ----
+    drawLine(L,1,1, t>0.8? 1-inv(0.8,1.0,t):0);
+    const k=eIO(inv(0.1,0.55,t)); const cx=lerp(W*0.53,sc,k), cy=lerp(H*0.86,L.y+L.lh*0.1,k);
+    cursor(cx,cy, t>0.78&&t<0.9?1:0, 1-inv(0.9,1.0,t)); clickRing(sc,L.y,inv(0.8,1.15,t));
+    pixelPulse(inv(0.85,1.0,t)*0.9);
+  }
+  else if(t<2.4){ // ---- 2. frase com palavras "dançando" ----
+    const words=['Pare','de','organizar','eventos','do','jeito','errado']; const sizes=[1.08,0.92,1.04,1.1,0.9,1.0,1.06];
+    let base=64*U*TS; {font(base,500); const ww=ctx.measureText('Pare de organizar eventos do jeito errado').width*1.12; if(ww>W*0.9) base*=W*0.9/ww;} const gap=base*0.32; let tw=0; const ws=words.map((w,i)=>{const v=textW(w,base*sizes[i],500); tw+=v; return v;}); tw+=gap*(words.length-1);
+    let x=W/2-tw/2; const rot=-0.012+0.02*Math.sin(t*1.3);
+    ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(rot); ctx.translate(-W/2,-H/2);
+    words.forEach((w,i)=>{ const ti=1.0+i*0.075; const k=eOut5(inv(ti,ti+0.18,t)); if(k>0){
+      const yo=Math.sin(i*1.7+t*3.2)*base*0.28 + (1-k)*base*0.6; font(base*sizes[i],500); ctx.globalAlpha=k; ctx.fillStyle=i===6||i===5?'#cfe6ff':'#fff'; ctx.fillText(w,x,H/2+base*0.35+yo);} x+=ws[i]+gap; });
+    ctx.restore(); ctx.globalAlpha=1;
+    pixelPulse((1-inv(1.0,1.7,t))*0.9);
+  }
+  else if(t<3.75){ // ---- 3. zoom: "Você precisa" gigante -> linha pequena + logo digitando ----
+    const z=eOut5(inv(2.55,3.25,t)); const S=lerp(V?6.5:5.2,1,z);
+    // ponto de foco: centro de "Você precisa"
+    const fx=lerp(L.x0+L.aw*0.42, W/2, 0), fy=L.y;
+    const tx=lerp(W/2 - (L.x0+L.aw*0.42-W/2)*0 ,W/2,z);
+    ctx.save(); ctx.translate(W/2,H/2); ctx.scale(S,S); ctx.translate(-(lerp(L.x0+L.aw*0.42,W/2,z)), -L.y);
+    font(L.px,500); ctx.textAlign='left';
+    const pw=textW('Você ',L.px,500), pw2=textW('Você precisa ',L.px,500);
+    ctx.fillStyle='#fff'; if(t>=2.4) ctx.fillText('Você',L.x0,L.y+L.px*0.36);
+    ctx.fillStyle=t<3.1? '#8cc6ff':'#fff'; if(t>=2.5) ctx.fillText('precisa',L.x0+pw,L.y+L.px*0.36);
+    ctx.fillStyle='#fff'; if(t>=2.62) ctx.fillText('do',L.x0+pw2,L.y+L.px*0.36);
+    if(t>=2.72){ const g=1-inv(2.9,3.4,t); const steps=12; const rv=Math.floor(inv(3.05,3.7,t)*steps)/steps;
+      lockup(L.lx,L.y,L.lh,inv(2.72,2.85,t),rv,g*1.5); }
+    ctx.restore();
+  }
+  else if(t<5.75){ // ---- 4. segura + segundo clique ----
+    drawLine(L,1,1, t>4.85? 1-inv(4.85,5.3,t):0);
+    const k=eIO(inv(4.3,4.75,t)); const cx=lerp(W*0.56,sc,k), cy=lerp(H*0.95,L.y+L.lh*0.1,k);
+    cursor(cx,cy, t>4.86&&t<4.98?1:0, inv(4.25,4.35,t)*(1-inv(5.45,5.6,t))); clickRing(sc,L.y,inv(4.88,5.25,t));
+    pixelPulse(Math.sin(Math.PI*inv(5.0,5.6,t))*0.75);
+  }
+  else if(t<8.65){ // ---- 5. painel sobe, câmera desce até o botão ----
+    const p=t;
+    // texto "Você precisa do" some com blur; o logotipo vai para o topo do painel
+    const fade=inv(5.75,5.95,p); if(fade<1){ ctx.save(); ctx.filter=`blur(${fade*8*U}px)`; ctx.globalAlpha=1-fade; font(L.px,500); ctx.fillStyle='#fff'; ctx.fillText(L.a,L.x0-fade*40*U,L.y+L.px*0.36); ctx.restore(); ctx.filter='none'; }
+    // câmera: keyframes (escala e posição do canto do painel)
+    const PS0 = V? (W*0.94)/900 : (W*0.8)/900;
+    const kf=[
+      [5.75, PS0*0.9, W/2-450*PS0*0.9, H*0.72],
+      [6.9 , PS0,     W/2-450*PS0,     H*0.12],
+      [7.75, PS0*1.08,W/2-450*PS0*1.08,H*0.78-590*PS0*1.08],
+      [8.65, PS0*2.4, W/2-450*PS0*2.4, H/2-590*PS0*2.4]];
+    let i=0; while(i<kf.length-2 && p>kf[i+1][0]) i++;
+    const a=kf[i], b=kf[i+1], k=eIO(inv(a[0],b[0],p));
+    const s=lerp(a[1],b[1],k), ox=lerp(a[2],b[2],k), oy=lerp(a[3],b[3],k);
+    const rise=eOut(inv(5.8,6.6,p));
+    // inclinação 3D no começo (perspectiva simples: escala vertical)
+    ctx.save(); const tilt=lerp(0.82,1,rise); ctx.translate(W/2,oy); ctx.scale(1,tilt); ctx.translate(-W/2,-oy);
+    panel(ox,oy+(1-rise)*H*0.35,s,inv(5.8,6.1,p),inv(8.1,8.6,p));
+    ctx.restore();
+    // logotipo voa até o cabeçalho
+    if(p<6.5){ const m=eIO(inv(5.8,6.45,p)); const hx=lerp(L.lx,ox+10*s,m), hy=lerp(L.y,oy+(1-rise)*H*0.35-40*s,m), hh=lerp(L.lh,44*s,m); ctx.save(); lockup(hx,hy,hh,1-inv(6.35,6.5,p)); ctx.restore(); }
+  }
+  else if(t<9.75){ // ---- 6. botão "Inscrições" sozinho + clique ----
+    const sF=(V?(W*0.94)/900:(W*0.8)/900)*2.4; const press=(t>9.12&&t<9.3)?1:0; const pk=1-0.05*press;
+    const bx=W/2, by=H/2-15*sF, sz=30*sF*pk;
+    icon('ticket',bx,by,sz,'#fff',2); font(18*sF*pk,500); ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.fillText('Inscrições',bx,H/2+25*sF*pk);
+    const k=eIO(inv(8.85,9.1,t)); cursor(lerp(bx+W*0.08,bx+sz*0.1,k),lerp(H*0.95,by+sz*0.15,k),press,inv(8.8,8.9,t)); clickRing(bx,by,inv(9.12,9.5,t));
+  }
+  else if(t<10.25){ // ---- 7. clique dispara setas ----
+    const p=inv(9.75,10.25,t); const sF=(V?(W*0.94)/900:(W*0.8)/900)*2.4; const bx=W/2, by=H/2-15*sF, sz=30*sF;
+    ctx.save(); ctx.filter=`blur(${p*14*U}px)`; ctx.globalAlpha=1-p*0.6; icon('ticket',bx,by,sz,'#fff',2); font(18*sF,500); ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.fillText('Inscrições',bx,H/2+25*sF); ctx.restore(); ctx.filter='none';
+    for(let i=0;i<6;i++){ const ti=i*0.06; const k=inv(ti,ti+0.25,p*0.5+p*0.5); if(k<=0) continue;
+      const x=bx+sz*0.6+i*(W*0.11)*(1+i*0.15) - (p>0.8? (p-0.8)*W*2:0); const s=(40+i*i*28)*U*TS*(V?0.7:1);
+      const g=ctx.createLinearGradient(x-s,0,x+s,0); g.addColorStop(0,'rgba(111,182,255,0.55)'); g.addColorStop(1,'rgba(190,225,255,0.95)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x-s*0.6,by-s); ctx.lineTo(x+s,by); ctx.lineTo(x-s*0.6,by+s); ctx.closePath(); ctx.fill(); }
+  }
+  else if(t<13.85){ // ---- 8. digitação gigante ----
+    const str='Gestão completa para eventos'; const n=clamp(Math.floor((t-10.2)/0.1)+1,0,str.length); const typed=str.slice(0,n);
+    const px=V? W*0.42 : H*0.52; font(px,500); const tw=ctx.measureText(typed).width;
+    const startX=W*(V?0.45:0.55), maxCaret=W*(V?0.7:0.76);
+    // câmera acompanha o cursor de texto (suave)
+    const want=Math.min(0,maxCaret-(startX+tw)); const scroll=want; // sem atraso perceptível
+    const y=H/2+px*0.34;
+    // triângulo saindo pela esquerda no começo
+    const tk=inv(10.2,10.5,t); if(tk<1){ const s=200*U*(1-tk*0.3); const x=lerp(W*0.25,-W*0.1,eIO(tk)); ctx.fillStyle='rgba(140,200,255,0.9)'; ctx.beginPath(); ctx.moveTo(x-s*0.6,H/2-s); ctx.lineTo(x+s,H/2); ctx.lineTo(x-s*0.6,H/2+s); ctx.fill(); }
+    ctx.fillStyle='#fff'; ctx.textAlign='left'; ctx.fillText(typed,startX+scroll,y);
+    caret(startX+scroll+tw,y,px,t, true);
+  }
+  else if(t<14.8){ // ---- 9. frase completa pequena ----
+    const z=lerp(1.06,1,eOut(inv(13.85,14.7,t))); let px=74*U*TS*z; {const ww=textW('Gestão completa para eventos',px,500); if(ww>W*0.88) px*=W*0.88/ww;} const s='Gestão completa para eventos'; const w=textW(s,px,500);
+    font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,W/2-w/2,H/2+px*0.35); caret(W/2+w/2,H/2+px*0.35,px,t,t<14.55);
+  }
+  else if(t<15.9){ // ---- 10. digitação rápida ----
+    const s='Check-in por QR Code'; const n=clamp(Math.floor((t-14.8)/0.035)+1,0,s.length); const px=80*U*TS; const typed=s.slice(0,n);
+    const w=textW(typed,px,500); font(px,500); ctx.fillStyle='#fff'; ctx.fillText(typed,W/2-w/2,H/2+px*0.35); caret(W/2+w/2,H/2+px*0.35,px,t,true);
+  }
+  else if(t<16.85){ // ---- 11 ----
+    const k=eOut5(inv(15.9,16.3,t)); const px=88*U*TS*lerp(1.06,1,k); const s='Pagamentos integrados'; const w=textW(s,px,500);
+    ctx.globalAlpha=k; font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,W/2-w/2,H/2+px*0.35+(1-k)*20*U - inv(15.9,16.85,t)*8*U); ctx.globalAlpha=1;
+  }
+  else if(t<17.4){ // ---- 12 ----
+    const k=eOut5(inv(16.85,17.1,t)); const px=74*U*TS; const s='Para congressos'; const w=textW(s,px,500);
+    ctx.globalAlpha=k; font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,W/2-w/2,H/2+px*0.35-(t-16.85)*14*U); ctx.globalAlpha=1;
+  }
+  else if(t<18.5){ // ---- 13. palavras com rastro vertical ----
+    const list=[['Retiros',17.4,17.8],['Encontros',17.8,18.0],['Comunidades',18.0,18.3],['Instituições',18.3,18.5]];
+    for(const [s,a,b] of list){ if(t<a||t>=b) continue; const px=72*U*TS; const w=textW(s,px,500); const r=rng(Math.floor(t*30));
+      const y=H/2+px*0.35+(r()-0.5)*6*U; const x=W/2-w/2;
+      // rastro: cópias esticadas verticalmente
+      for(let i=1;i<=9;i++){ ctx.save(); ctx.globalAlpha=0.14*(1-i/10); ctx.translate(x,y); ctx.scale(1,1+i*0.07); font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,0,-i*2*U); ctx.restore(); }
+      ctx.save(); ctx.translate(x,y); ctx.scale(1,1-0.18*(1-inv(a,a+0.08,t))); font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,0,0); ctx.restore(); }
+  }
+  else if(t<19.1){ /* pausa */ }
+  else { // ---- 15. logotipo final pequeno ----
+    const k=eOut5(inv(19.1,19.5,t)); const h=64*U*TS*lerp(1.08,1,k); const w=lockW(h);
+    lockup(W/2-w/2,H/2,h,k,1);
+  }
+};
+window.ready=(async()=>{ await document.fonts.load('500 40px Inter'); await document.fonts.load('600 40px Inter');
+  await Promise.all([loadImg('sym','../assets/sym_color.png'),loadImg('word','../assets/word_white.png'),new Promise(r=>HAND.complete?r():HAND.onload=r)]);
+  render(+(Q.get('t')||0)); return true; })();
+</script>
+</body>
+</html>
