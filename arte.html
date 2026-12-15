@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:600px;height:750px;overflow:hidden}
+.art{position:relative;width:600px;height:750px;background:url(base.jpg) 0 0/600px 750px;font-family:Anton,sans-serif;text-transform:uppercase}
+.cover{position:absolute;background:#FF0188}
+.win{position:absolute;left:68px;top:104px;width:434px;height:136px;border:3px solid #fff;border-radius:14px}
+.win .bar{position:absolute;right:12px;top:7px;display:flex;gap:7px;align-items:center}
+.win .bar i{display:block;background:#fff}
+.h{position:absolute;left:12px;top:20px;color:#fff;font-size:42px;line-height:52px;letter-spacing:-.3px}
+.h span{background:#fff;color:#000;padding:1px 4px 0 3px;margin-left:-3px}
+.scr{position:absolute;left:278px;top:302px;width:162px;height:148px;
+ clip-path:polygon(4px 15px,158px 4px,159px 138px,6px 144px);
+ background:radial-gradient(ellipse at 50% 45%,#ff5cb4 0%,#ff2b9c 55%,#e0006f 100%)}
+.scr:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+.scr .t{position:absolute;left:12px;top:30px;transform:rotate(-3.5deg);color:#fff;font-size:29px;line-height:30px;filter:blur(.3px);text-shadow:1px 0 rgba(255,255,255,.5)}
+.scr .t div:nth-child(2){transform:skewX(-10deg);margin-left:4px}
+.scr .t div:nth-child(3){transform:scaleX(.96);margin-left:2px}
+.cta{position:absolute;left:50px;top:652px;width:500px;height:74px;border:3px solid #fff;border-radius:14px;color:#fff;text-align:center}
+.cta p{font-size:22px;line-height:26px;margin-top:10px}
+.cta p b{font-weight:400;background:#FFC23A;color:#000;padding:0 5px}
+.cta small{position:absolute;left:12px;top:-14px;background:#FF0188;padding:0 6px;font-size:14px;letter-spacing:1px}
+</style></head><body>
+<div class="art">
+ <div class="cover" style="left:0;top:92px;width:600px;height:160px"></div>
+ <div class="win">
+  <div class="bar"><i style="width:12px;height:3px"></i><i style="width:10px;height:10px;border-radius:50%"></i><i style="width:11px;height:11px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></i></div>
+  <div class="h"><span>QUER APRENDER</span> DESIGN<br>E SER MAIS CRIATIVO?</div>
+ </div>
+ <div class="scr"><div class="t"><div>CRIATIVO</div><div>CRIATIVO</div><div>CRIATIVO</div></div></div>
+ <div class="cta"><small>LINK ABAIXO ↓</small><p>APRENDA O <b>PROCESSO CRIATIVO</b><br>DO ZERO — ACESSE O LINK 👇</p></div>
+</div></body></html>
