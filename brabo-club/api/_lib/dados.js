@@ -7,16 +7,24 @@ export const TZ = 'America/Sao_Paulo';
 export const DIAS_AFRENTE = 14;
 
 export const SERVICOS_PADRAO = [
-  { id: 'corte',       nome: 'Corte',             desc: 'Máquina e tesoura, com lavagem', min: 40,  preco: 40 },
-  { id: 'barba',       nome: 'Barba',             desc: 'Modelagem e acabamento',         min: 30,  preco: 30 },
-  { id: 'combo',       nome: 'Corte + barba',     desc: 'O combo completo',               min: 60,  preco: 60 },
-  { id: 'navalha',     nome: 'Barba na navalha',  desc: 'Com toalha quente',              min: 40,  preco: 40 },
-  { id: 'pezinho',     nome: 'Pezinho',           desc: 'Acabamento do contorno',         min: 15,  preco: 15 },
-  { id: 'sobrancelha', nome: 'Sobrancelha',       desc: 'Na navalha ou na pinça',         min: 15,  preco: 15 },
-  { id: 'pigmentacao', nome: 'Pigmentação',       desc: 'Barba ou cabelo',                min: 30,  preco: 30 },
-  { id: 'platinado',   nome: 'Platinado / luzes', desc: 'Descoloração completa',          min: 120, preco: 120 }
+  { id: 'corte', nome: 'Corte', desc: 'Máquina e tesoura, com lavagem', min: 40, preco: 40 },
+  { id: 'barba', nome: 'Barba', desc: 'Modelagem e acabamento', min: 30, preco: 30 },
+  { id: 'pezinho', nome: 'Pezinho', desc: 'Acabamento do contorno', min: 15, preco: 15 },
+  { id: 'luzes', nome: 'Luzes', desc: 'Mechas descoloridas', min: 120, preco: 120 },
+  { id: 'nevou', nome: 'Nevou', desc: 'Descoloração completa', min: 120, preco: 120 },
+  { id: 'progressiva', nome: 'Progressiva', desc: 'Alisamento', min: 60, preco: 80 },
+  { id: 'pigmentacao', nome: 'Pigmentação', desc: 'Barba ou cabelo', min: 30, preco: 30 },
+  { id: 'pastinha', nome: 'Pastinha americana', desc: 'Corte com franja para frente', min: 40, preco: 50 },
+  { id: 'corte_sobrancelha', nome: 'Corte + sobrancelha', desc: 'Combo', min: 50, preco: 50 },
+  { id: 'combo', nome: 'Corte + barba', desc: 'O combo completo', min: 60, preco: 60 },
+  { id: 'corte_luzes', nome: 'Corte + luzes', desc: 'Combo', min: 150, preco: 150 },
+  { id: 'corte_nevou', nome: 'Corte + nevou', desc: 'Combo', min: 150, preco: 150 },
+  { id: 'corte_pigmentacao', nome: 'Corte + pigmentação', desc: 'Combo', min: 60, preco: 60 },
+  { id: 'corte_progressiva', nome: 'Corte + progressiva', desc: 'Combo', min: 90, preco: 110 },
+  { id: 'corte_penteado', nome: 'Corte + penteado', desc: 'Combo', min: 50, preco: 50 },
+  { id: 'corte_pastinha', nome: 'Corte + pastinha americana', desc: 'Combo', min: 60, preco: 80 }
 ];
-export const BASE_IDS = ['corte', 'barba', 'combo', 'navalha'];
+export const BASE_IDS = ['corte', 'barba', 'corte_sobrancelha', 'combo', 'corte_luzes', 'corte_nevou', 'corte_pigmentacao', 'corte_progressiva', 'corte_penteado', 'corte_pastinha'];
 
 const HORAS_A = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 const HORAS_B = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
