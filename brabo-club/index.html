@@ -827,9 +827,9 @@
           <div class="sig-foot"><span class="price" data-preco="combo">R$ 60</span><a class="btn solid" href="#agendar" data-open="agendar" data-servico="combo">Agendar</a></div></div>
       </article>
       <article class="sig rv zoom" style="--d:.25s">
-        <div class="art-box"><div class="art" style="--c1:#6b4a1e; --c2:#18120d"><span class="art-tag" data-dur="navalha">40 min</span><svg><use href="#i-razor"/></svg></div></div>
-        <div class="sig-body"><h3 data-nome="navalha">Barba na navalha</h3><p>Com toalha quente, do jeito antigo. A especialidade da casa.</p>
-          <div class="sig-foot"><span class="price" data-preco="navalha">R$ 40</span><a class="btn solid" href="#agendar" data-open="agendar" data-servico="navalha">Agendar</a></div></div>
+        <div class="art-box"><div class="art" style="--c1:#6b4a1e; --c2:#18120d"><span class="art-tag" data-dur="luzes">2 h</span><svg><use href="#i-spark"/></svg></div></div>
+        <div class="sig-body"><h3 data-nome="luzes">Luzes</h3><p>Mechas descoloridas para dar destaque ao corte.</p>
+          <div class="sig-foot"><span class="price" data-preco="luzes">R$ 120</span><a class="btn solid" href="#agendar" data-open="agendar" data-servico="luzes">Agendar</a></div></div>
       </article>
     </div>
     <div class="sig-more rv"><a class="link" href="#precos" data-open="precos">Ver tabela completa de valores →</a></div>
@@ -899,7 +899,7 @@
     <div class="stats">
       <div class="stat rv"><span class="k">01</span><span class="n" data-to="3">0</span><b>Barbeiros</b><p>Vitinho, Maicon e Rian na cadeira, cada um com sua especialidade.</p></div>
       <div class="stat rv" style="--d:.08s"><span class="k">02</span><span class="n" data-to="7">0</span><b>Dias por semana</b><p>Tem barbeiro atendendo de segunda a domingo.</p></div>
-      <div class="stat rv" style="--d:.16s"><span class="k">03</span><span class="n" data-to="8">0</span><b>Serviços</b><p>Do pezinho ao platinado, com preço na tabela.</p></div>
+      <div class="stat rv" style="--d:.16s"><span class="k">03</span><span class="n" data-to="16">0</span><b>Serviços</b><p>Do pezinho ao nevou, com preço na tabela.</p></div>
       <div class="stat rv" style="--d:.24s"><span class="k">04</span><span class="n" data-to="14">0</span><b>Dias de agenda</b><p>Horários abertos para as próximas duas semanas.</p></div>
     </div>
   </div>
@@ -921,8 +921,8 @@
     <h2 class="mid gl" data-text="Cada detalhe. Sem pressa.">Cada detalhe. <em>Sem pressa.</em></h2>
   </div>
   <div class="m-row" aria-hidden="true"><div class="m-track">
-    <span>Degradê</span><span>Navalhado</span><span>Barba modelada</span><span>Toalha quente</span><span>Pezinho</span><span>Sobrancelha</span><span>Pigmentação</span><span>Platinado</span>
-    <span>Degradê</span><span>Navalhado</span><span>Barba modelada</span><span>Toalha quente</span><span>Pezinho</span><span>Sobrancelha</span><span>Pigmentação</span><span>Platinado</span>
+    <span>Degradê</span><span>Navalhado</span><span>Barba modelada</span><span>Toalha quente</span><span>Pezinho</span><span>Luzes</span><span>Nevou</span><span>Progressiva</span><span>Pigmentação</span><span>Pastinha americana</span>
+    <span>Degradê</span><span>Navalhado</span><span>Barba modelada</span><span>Toalha quente</span><span>Pezinho</span><span>Luzes</span><span>Nevou</span><span>Progressiva</span><span>Pigmentação</span><span>Pastinha americana</span>
   </div></div>
   <div class="m-row rev" aria-hidden="true"><div class="m-track">
     <span>Vitinho</span><span>Maicon</span><span>Rian</span><span>R. Moscou, 240</span><span>Parque São Quirino</span><span>Campinas - SP</span><span>Seg a Dom</span>
@@ -1155,14 +1155,22 @@
     var WHATSAPP = ''; // número da barbearia com DDI e DDD, só dígitos (ex.: 5511999999999)
 
     var SERVICOS = [
-      {id:'corte',    nome:'Corte',                        desc:'Máquina e tesoura, com lavagem',      min:40, preco:40},
-      {id:'barba',    nome:'Barba',                        desc:'Modelagem e acabamento',              min:30, preco:30},
-      {id:'combo',    nome:'Corte + barba',                desc:'O combo completo',                    min:60, preco:60},
-      {id:'navalha',  nome:'Barba na navalha',             desc:'Com toalha quente',                   min:40, preco:40},
-      {id:'pezinho',  nome:'Pezinho',                      desc:'Acabamento do contorno',              min:15, preco:15},
-      {id:'sobrancelha', nome:'Sobrancelha',               desc:'Na navalha ou na pinça',              min:15, preco:15},
-      {id:'pigmentacao', nome:'Pigmentação',               desc:'Barba ou cabelo',                     min:30, preco:30},
-      {id:'platinado',nome:'Platinado / luzes',            desc:'Descoloração completa',               min:120, preco:120}
+      {id:'corte', nome:'Corte', desc:'Máquina e tesoura, com lavagem', min:40, preco:40},
+      {id:'barba', nome:'Barba', desc:'Modelagem e acabamento', min:30, preco:30},
+      {id:'pezinho', nome:'Pezinho', desc:'Acabamento do contorno', min:15, preco:15},
+      {id:'luzes', nome:'Luzes', desc:'Mechas descoloridas', min:120, preco:120},
+      {id:'nevou', nome:'Nevou', desc:'Descoloração completa', min:120, preco:120},
+      {id:'progressiva', nome:'Progressiva', desc:'Alisamento', min:60, preco:80},
+      {id:'pigmentacao', nome:'Pigmentação', desc:'Barba ou cabelo', min:30, preco:30},
+      {id:'pastinha', nome:'Pastinha americana', desc:'Corte com franja para frente', min:40, preco:50},
+      {id:'corte_sobrancelha', nome:'Corte + sobrancelha', desc:'Combo', min:50, preco:50},
+      {id:'combo', nome:'Corte + barba', desc:'O combo completo', min:60, preco:60},
+      {id:'corte_luzes', nome:'Corte + luzes', desc:'Combo', min:150, preco:150},
+      {id:'corte_nevou', nome:'Corte + nevou', desc:'Combo', min:150, preco:150},
+      {id:'corte_pigmentacao', nome:'Corte + pigmentação', desc:'Combo', min:60, preco:60},
+      {id:'corte_progressiva', nome:'Corte + progressiva', desc:'Combo', min:90, preco:110},
+      {id:'corte_penteado', nome:'Corte + penteado', desc:'Combo', min:50, preco:50},
+      {id:'corte_pastinha', nome:'Corte + pastinha americana', desc:'Combo', min:60, preco:80}
     ];
     var HORAS_A = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
     var HORAS_B = ['10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00','19:00'];
@@ -1242,7 +1250,7 @@
     });
 
     // ---- Agendamento ----
-    var BASE_IDS = ['corte','barba','combo','navalha'];
+    var BASE_IDS = ['corte', 'barba', 'corte_sobrancelha', 'combo', 'corte_luzes', 'corte_nevou', 'corte_pigmentacao', 'corte_progressiva', 'corte_penteado', 'corte_pastinha'];
     var st = {barbeiro:null, servico:'corte', extras:[], data:null, hora:null};
     var apiMode = false;
     var taken = {}, mine = null, all = [];
@@ -1879,13 +1887,12 @@
     // ---- 02. Monte seu corte ----
     var BASES = [
       {id:'corte',   ico:'i-scissors', c1:'#8a3a12', c2:'#1d1310'},
-      {id:'barba',   ico:'i-brush',    c1:'#6b2a3a', c2:'#1a1012'},
-      {id:'combo',   ico:'i-pole',     c1:'#7a1e2d', c2:'#1d1012'},
-      {id:'navalha', ico:'i-razor',    c1:'#6b4a1e', c2:'#18120d'}
+      {id:'barba',   ico:'i-brush',    c1:'#6b2a3a', c2:'#1a1012'}
     ];
     var EXTRAS = [
-      {id:'pezinho', ico:'i-comb'}, {id:'sobrancelha', ico:'i-brow'},
-      {id:'pigmentacao', ico:'i-drop'}, {id:'platinado', ico:'i-spark'}
+      {id:'pezinho', ico:'i-comb'}, {id:'luzes', ico:'i-spark'},
+      {id:'nevou', ico:'i-spark'}, {id:'progressiva', ico:'i-brush'},
+      {id:'pigmentacao', ico:'i-drop'}, {id:'pastinha', ico:'i-comb'}
     ];
     var build = {base:'corte', extras:[], barbeiro:'vitinho'};
     function svc(id){ return B.byId(B.SERVICOS, id); }
