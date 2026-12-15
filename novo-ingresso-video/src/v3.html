@@ -245,8 +245,8 @@ window.render=function(t){
       ctx.save(); ctx.translate(x,y); ctx.scale(1,1-0.18*(1-inv(a,a+0.08,t))); font(px,500); ctx.fillStyle='#fff'; ctx.fillText(s,0,0); ctx.restore(); }
   }
   else if(t<19.1){ /* pausa */ }
-  else { // ---- 15. logotipo final pequeno ----
-    const k=eOut5(inv(19.1,19.5,t)); const h=64*U*TS*lerp(1.08,1,k); const w=lockW(h);
+  else { // ---- 15. logotipo final ----
+    const k=eOut5(inv(19.1,19.5,t)); const h=(V?165:128)*U*TS*lerp(1.08,1,k); const w=lockW(h);
     lockup(W/2-w/2,H/2,h,k,1);
   }
 };
