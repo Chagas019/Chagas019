@@ -23,7 +23,7 @@ const HORAS_B = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', 
 // Vitinho: das 06:30 às 23:00, de 30 em 30 minutos
 const HORAS_V = Array.from({ length: 34 }, (_, i) => { const m = 390 + i * 30; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); });
 export const BARBEIROS = {
-  vitinho: { nome: 'Vitinho', dias: [2, 3, 4, 5, 6], horas: HORAS_V },
+  vitinho: { nome: 'Vitinho', dias: [2, 3, 4, 5, 6], horas: HORAS_V, ate: '2026-12-31' }, // agenda aberta até o fim de dezembro
   mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5], horas: HORAS_B },
   rian:    { nome: 'Rian',    dias: [3, 4, 5, 6, 0], horas: HORAS_A }
 };
@@ -244,7 +244,8 @@ export function validarPedido(p, precos) {
   const data = String(p.data || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return { erro: 'Escolha o dia.' };
   const agora = agoraSP();
-  if (data < agora.data || data > somaDias(agora.data, DIAS_AFRENTE - 1)) return { erro: 'Esse dia não está na agenda.' };
+  const limite = b.ate && b.ate > somaDias(agora.data, DIAS_AFRENTE - 1) ? b.ate : somaDias(agora.data, DIAS_AFRENTE - 1);
+  if (data < agora.data || data > limite) return { erro: 'Esse dia não está na agenda.' };
   if (!b.dias.includes(diaSemana(data))) return { erro: `${b.nome} não atende nesse dia.` };
   const hora = String(p.hora || '');
   if (!b.horas.includes(hora)) return { erro: 'Escolha um horário da lista.' };
