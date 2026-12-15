@@ -1,0 +1,15 @@
+L=[
+("s1a","Grandes experiências começam muito antes de um evento acontecer."),
+("s1b","Começam com organização, planejamento... e as ferramentas certas."),
+("s2a","Organizar pessoas, administrar inscrições, acompanhar pagamentos e cuidar de cada detalhe exige mais do que improviso."),
+("s2b","Exige tecnologia."),
+("s3a","Com o Novo Ingresso, você centraliza a gestão dos seus eventos em um único lugar."),
+("s3b","Mais controle, mais praticidade, e tudo conectado."),
+("s4a","Da pré-inscrição ao check-in."),
+("s4b","Da bilheteria presencial aos pagamentos integrados."),
+("s4c","Tudo pensado para simplificar sua operação e trazer mais transparência à gestão."),
+("s5a","Uma tecnologia que já faz parte da história de milhares de eventos, conectando pessoas, instituições e experiências."),
+("s6a","Novo Ingresso."),
+("s6b","Gestão completa para eventos e instituições."),
+("s6c","Porque quando tudo está organizado, você pode focar no que realmente importa."),
+]
