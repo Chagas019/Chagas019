@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Antes do Fogo — Diagnóstico, conceito criativo e plano de retorno · Novo Ingresso Acampamentos</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0e1420}
+body{font-family:Outfit,sans-serif;color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F5F7FB;margin:0 auto 40px;page-break-after:always;break-after:page;padding:110px 130px 100px}
+@media print{.pg{margin:0}}
+.pg.dark{background:var(--noite);color:#fff}
+.pg.blue{background:var(--azul);color:#fff}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.cond{font-family:Bricolage;font-variation-settings:"wdth" 75,"wght" 800;letter-spacing:-.03em;line-height:.86}
+.mono{font-family:"Space Mono";font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:16px}
+.serif{font-family:"Instrument Serif";font-style:italic;font-weight:400}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--azul);margin-bottom:26px}
+.dark .eyebrow,.blue .eyebrow{color:var(--fogo)}
+.eyebrow:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--fogo);box-shadow:0 0 0 5px rgba(255,208,52,.3)}
+h2{font-family:Bricolage;font-variation-settings:"wdth" 75,"wght" 800;letter-spacing:-.03em;line-height:.9;font-size:96px;text-transform:lowercase}
+h2 em{font-style:normal;color:var(--azul)}
+.dark h2 em,.blue h2 em{color:var(--fogo)}
+h3{font:700 30px/1.15 Outfit;letter-spacing:-.01em}
+p,li{font:400 23px/1.45 Outfit;color:var(--cinza)}
+.dark p,.dark li{color:#B8C7DD}
+.blue p,.blue li{color:#D6E6F8}
+b{color:var(--tinta);font-weight:600}
+.dark b,.blue b{color:#fff}
+.foot{position:absolute;left:130px;right:130px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font:500 15px "Space Mono";letter-spacing:.12em;color:#8a97ab;text-transform:uppercase}
+.dark .foot,.blue .foot{color:#7f93b3}
+.grid{display:grid;gap:28px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.box{background:#fff;border:1.5px solid #E1E8F2;border-radius:28px;padding:34px}
+.dark .box{background:#13294A;border-color:#1F3B63}
+.box .n{font-family:Bricolage;font-variation-settings:"wdth" 75,"wght" 800;font-size:96px;line-height:.85;letter-spacing:-.04em;color:var(--azul)}
+.dark .box .n{color:var(--fogo)}
+.tagx{display:inline-block;font:700 14px "Space Mono";letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:30px}
+.alta{background:#FFE6DF;color:#B4361C}.media{background:#FFF3C8;color:#7a5a00}.baixa{background:#E4F3EC;color:#277357}
+table{width:100%;border-collapse:collapse}
+td,th{font:400 21px/1.3 Outfit;padding:14px 16px;border-bottom:1.5px solid #E1E8F2;text-align:left;vertical-align:top;color:var(--cinza)}
+th{font:700 14px "Space Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+td b{color:var(--tinta)}
+.dark td{border-color:#1F3B63;color:#B8C7DD}.dark th{color:var(--fogo)}
+ul.clean{list-style:none}
+ul.clean li{padding-left:34px;position:relative;margin-bottom:12px}
+ul.clean li:before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--fogo)}
+.swatch{border-radius:24px;height:220px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;font:600 22px Outfit}
+.swatch span{font:400 16px "Space Mono";letter-spacing:.06em;opacity:.8}
+img.logoW{filter:brightness(0) invert(1)}
+.bar{height:16px;border-radius:10px;background:var(--azul)}
+.tilebg{position:absolute;inset:0;z-index:0}
+.z{position:relative;z-index:2}
+.lc{color:var(--tinta)!important}.lc p,.lc li{color:var(--cinza)!important}.lc b,.lc h3{color:var(--tinta)!important}.lc .mono{color:var(--azul)}
+.dc b{color:#fff!important}
+.pg.center{display:flex;flex-direction:column;justify-content:center;padding-bottom:130px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="tiles" width="216" height="216" patternUnits="userSpaceOnUse" x="-60" y="-40"><rect x="14" y="14" width="188" height="188" rx="34" fill="#0E72CC"/></pattern>
+</defs></svg>
+
+<!-- 01 CAPA -->
+<section class="pg blue" style="padding:0">
+  <svg class="tilebg" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#0657A3"/><rect width="1920" height="1080" fill="url(#tiles)"/>
+  <path d="M -200 860 C 300 620, 700 1180, 1180 860 S 1700 260, 2200 420" stroke="#0B1E3B" stroke-width="300" fill="none" stroke-linecap="round"/></svg>
+  <div class="z" style="position:absolute;left:130px;top:110px;display:flex;align-items:center;gap:30px">
+    <img class="logoW" src="assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png" style="height:58px"><span style="width:2px;height:70px;background:#fff;opacity:.8"></span>
+    <span class="mono" style="color:#fff;font-size:17px">Proposta criativa · Acampamentos</span>
+  </div>
+  <div class="z" style="position:absolute;left:130px;top:250px;width:1200px">
+    <div class="serif" style="font-size:72px;color:var(--fogo)">Diagnóstico, conceito e retorno</div>
+    <div class="cond" style="font-size:300px;margin-top:10px;text-transform:lowercase">antes do<br>fogo.</div>
+  </div>
+  <div class="z lc" style="position:absolute;right:130px;top:300px;width:470px;background:var(--card);color:var(--tinta);border-radius:34px;padding:40px">
+    <div class="mono" style="color:var(--azul)">Neste documento</div>
+    <ol style="margin-top:22px;padding-left:28px;font:500 23px/1.75 Outfit">
+      <li>Mapeamento do site e da marca</li><li>Forças, lacunas e oportunidades</li><li>Mercado e público</li><li>Conceito criativo “Antes do Fogo”</li><li>Sistema visual + peças prontas</li><li>Plano de conteúdo e lançamento</li><li>Cenários de retorno (ROI)</li><li>Investimento e próximos passos</li>
+    </ol>
+  </div>
+  <div class="foot z" style="color:#d6e6f8"><span>Dezembro · 2026</span><span>Documento confidencial · Uso exclusivo Novo Ingresso</span></div>
+  <svg class="grain" width="1920" height="1080"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 02 RESUMO -->
+<section class="pg center">
+  <div class="mono eyebrow">01 · Resumo executivo</div>
+  <h2 style="max-width:1400px">o produto está pronto pra crescer. <em>a comunicação ainda não acompanha.</em></h2>
+  <div class="grid c3" style="margin-top:56px">
+    <div class="box"><div class="mono" style="color:var(--azul)">O que vimos</div><h3 style="margin:16px 0 12px">Um produto de nível Apple, falando como SaaS.</h3><p>A página /paraacampamentos tem demos interativas excelentes (tribos com IA, etiquetas, fichas), mas fala de “ambiente”, “operação” e “recursos” — e quase nada da <b>cultura viva do acampamento</b>: servos, tribos, fogo, louvor, madrugada.</p></div>
+    <div class="box"><div class="mono" style="color:var(--azul)">O que propomos</div><h3 style="margin:16px 0 12px">“Antes do Fogo”: a marca dos bastidores.</h3><p>Um conceito que transforma a dor do servo (planilha, PIX, WhatsApp às 2h) em conteúdo que gera <b>identificação, compartilhamento e lead</b> — e prepara o lançamento do “próximo capítulo”.</p></div>
+    <div class="box"><div class="mono" style="color:var(--azul)">O que retorna</div><h3 style="margin:16px 0 12px">13 comunidades pagam o projeto do ano.</h3><p>Com premissas conservadoras (150 campistas, R$ 380, 2 edições/ano, 8% de taxa média), cada comunidade nova vale ~<b>R$ 9,1 mil/ano</b> em receita recorrente. O cenário-base projeta <b>20 comunidades e R$ 182 mil/ano</b>.</p></div>
+  </div>
+  <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
+    <span class="tagx alta">Janela crítica: inscrições de Carnaval e férias (dez–fev)</span>
+    <span class="tagx media">Página de acampamentos está com noindex</span>
+    <span class="tagx baixa">Prova social forte e subutilizada</span>
+  </div>
+  <div class="foot"><span>Antes do Fogo · Novo Ingresso</span><span>02</span></div>
+</section>
+
+<!-- 03 QUEM É -->
+<section class="pg dark">
+  <div class="mono eyebrow">02 · Mapeamento · A empresa</div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:70px">
+    <div>
+      <h2>quem é o <em>novo ingresso</em></h2>
+      <p style="margin-top:30px;max-width:760px">Plataforma de gestão para eventos e instituições religiosas, do <b>Grupo SG</b> (comercial com DDD 41 · Paraná). Posicionamento declarado: <b>“Gestão completa para eventos e instituições que precisam de controle de verdade.”</b> Foco assumido em quem tem operação real — não em “todos os eventos”.</p>
+      <table style="margin-top:34px">
+        <tr><th>Frente</th><th>O que entrega</th></tr>
+        <tr><td><b>Bilheteria</b></td><td>Maquininha POS: PIX, cartão, dinheiro, ingresso com QR</td></tr>
+        <tr><td><b>Acampamentos</b></td><td>Pré-inscrição, pagamento 12x, ficha do campista, check-in, financeiro</td></tr>
+        <tr><td><b>Produtos</b></td><td>Terços, livros, camisetas junto ao ingresso, na mesma compra</td></tr>
+        <tr><td><b>Instituições</b></td><td>Subcontas, repasses, prestação de contas matriz/filial</td></tr>
+        <tr><td><b>Blog</b></td><td>~15 artigos sobre acampamentos, retiros e festas paroquiais</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="grid c2">
+        <div class="box"><div class="n">+30,5 mil</div><p style="margin-top:10px">eventos realizados</p></div>
+        <div class="box"><div class="n">+650 mil</div><p style="margin-top:10px">participantes</p></div>
+        <div class="box"><div class="n">R$ 105 mi</div><p style="margin-top:10px">movimentados na plataforma</p></div>
+        <div class="box"><div class="n">7% · 9%</div><p style="margin-top:10px">taxa à vista · parcelado, sem mensalidade</p></div>
+      </div>
+      <div class="box" style="margin-top:28px">
+        <div class="mono" style="color:var(--fogo)">Comunidades que já usam</div>
+        <p style="margin-top:14px;color:#fff;font-size:24px;line-height:1.6">Canção Nova · Colo de Deus · Ninguém Como Deus · Luz do Mundo · Divina Misericórdia · ASPEL Profeta Elias · Acampamento Sênior/Juvenil de Jacarezinho</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Fonte: novoingresso.com.br (home, /acampamentos, /produtos, /bilheteria), acesso em 16/12/2026</span><span>03</span></div>
+</section>
+
+<!-- 04 MAPA DA PÁGINA -->
+<section class="pg">
+  <div class="mono eyebrow">03 · Mapeamento · novoingresso.com.br/paraacampamentos</div>
+  <div class="grid" style="grid-template-columns:380px 1fr;gap:70px">
+    <div style="height:800px;border-radius:24px;overflow:hidden;border:1.5px solid #E1E8F2;box-shadow:0 20px 40px rgba(11,30,59,.1);position:relative">
+      <img src="assets/site/full-thumb.png" style="width:100%;display:block">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,#F5F7FB)"></div>
+    </div>
+    <div>
+      <h2 style="font-size:84px">uma página de <em>14 telas</em> no desktop. <em>24</em> no celular.</h2>
+      <table style="margin-top:30px">
+        <tr><th>#</th><th>Bloco</th><th>Mensagem</th><th>Status</th></tr>
+        <tr><td>01</td><td><b>Hero</b></td><td>“Grandes encontros. Começam nos detalhes.”</td><td>Hoje + em breve</td></tr>
+        <tr><td>02</td><td><b>Prova social</b></td><td>Órbita com 7 comunidades</td><td>Disponível</td></tr>
+        <tr><td>03</td><td><b>Hoje</b></td><td>Pré-inscrição · Pagamentos · Formulários</td><td>Disponível</td></tr>
+        <tr><td>04</td><td><b>Próximo capítulo</b></td><td>Pessoas, tribos, etiquetas, fichas</td><td>Em breve</td></tr>
+        <tr><td>05</td><td><b>Demos interativas</b></td><td>Tribos com IA · Etiquetas · Ficha condicional</td><td>Em breve</td></tr>
+        <tr><td>06</td><td><b>Mais recursos</b></td><td>9 cards: equipes, camisetas, check-in, exportação…</td><td>Em breve</td></tr>
+        <tr><td>07</td><td><b>Roadmap</b></td><td>Agora → Em breve → Planejado (busca de acampamentos, formações, avaliações)</td><td>Planejado</td></tr>
+        <tr><td>08</td><td><b>FAQ + CTA</b></td><td>“Cuide da organização. Viva o acampamento.”</td><td>—</td></tr>
+      </table>
+      <p style="margin-top:22px;font-size:20px">Stack: React (SPA) com Google Tag Manager; fontes Outfit + Inter; paleta azul-noite #102747, azul #0967B8 e amarelo #FFD034 em botões de destaque.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Capturas feitas em 1440px e 390px de largura</span><span>04</span></div>
+</section>
+
+<!-- 05 FORÇAS -->
+<section class="pg">
+  <div class="mono eyebrow">04 · Diagnóstico · O que já funciona</div>
+  <h2>o que <em>proteger</em> e amplificar</h2>
+  <div class="grid c3" style="margin-top:50px">
+    <div class="box"><h3>Demonstrações que vendem sozinhas</h3><p style="margin-top:12px">“Distribuir exemplo” com 30 campistas e IA organizando tribos é o melhor ativo da página. É conteúdo de Reels pronto.</p></div>
+    <div class="box"><h3>Prova social de peso</h3><p style="margin-top:12px">Canção Nova e Colo de Deus são marcas que o público católico reconhece instantaneamente — autoridade emprestada.</p></div>
+    <div class="box"><h3>Vocabulário nativo</h3><p style="margin-top:12px">“Tribos”, “campistas”, “servos”, “ficha” — o produto entende a cultura. Falta a comunicação assumir isso com emoção.</p></div>
+    <div class="box"><h3>Preço transparente</h3><p style="margin-top:12px">7% à vista e a partir de 9% parcelado, sem mensalidade, contra 10% + 2–2,5% de processamento na Sympla.</p></div>
+    <div class="box"><h3>Design limpo e confiável</h3><p style="margin-top:12px">Estética premium, acessível (botão “pausar movimento”), consistente. Transmite seriedade financeira.</p></div>
+    <div class="box"><h3>Blog com SEO de nicho</h3><p style="margin-top:12px">Pautas certeiras (camisetas, ficha do campista, prestação de contas) que podem virar carrosséis em série.</p></div>
+  </div>
+  <div class="foot"><span>Antes do Fogo · Novo Ingresso</span><span>05</span></div>
+</section>
+
+<!-- 06 LACUNAS -->
+<section class="pg">
+  <div class="mono eyebrow">05 · Diagnóstico · Onde está perdendo</div>
+  <h2>8 pontos de <em>atrito</em></h2>
+  <table style="margin-top:34px">
+    <tr><th style="width:90px">Prior.</th><th style="width:480px">Achado</th><th>Impacto</th><th style="width:520px">Recomendação</th></tr>
+    <tr><td><span class="tagx alta">Alta</span></td><td><b>/paraacampamentos está com <code>noindex, nofollow</code></b></td><td>A página não aparece no Google — todo o esforço não gera tráfego orgânico.</td><td>Confirmar se é intencional (pré-lançamento). Se não, liberar indexação.</td></tr>
+    <tr><td><span class="tagx alta">Alta</span></td><td><b>Muito “em breve”, nenhuma data</b></td><td>Promessa sem prazo gera curiosidade, mas não captura o lead.</td><td>Criar <b>lista de espera</b> com contagem regressiva e benefício (acesso antecipado).</td></tr>
+    <tr><td><span class="tagx alta">Alta</span></td><td><b>4 CTAs diferentes</b> (“Organizar meu acampamento”, “Conversar sobre as novidades”, “Falar sobre meu acampamento”, WhatsApp)</td><td>Dispersão de decisão; difícil medir o que converte.</td><td>Um CTA principal + um secundário, com UTMs distintas.</td></tr>
+    <tr><td><span class="tagx media">Média</span></td><td><b>Zero depoimento em voz real</b></td><td>As 7 comunidades aparecem só como logos.</td><td>Captar 3 cases em vídeo (coordenador + número de campistas).</td></tr>
+    <tr><td><span class="tagx media">Média</span></td><td><b>Nenhuma foto de acampamento real</b></td><td>Só interfaces. Falta o “calor” — fogo, tribo, abraço.</td><td>Ensaios em 2 acampamentos parceiros + banco de imagens próprio.</td></tr>
+    <tr><td><span class="tagx media">Média</span></td><td><b>Página longa demais no celular</b> (~20 mil px)</td><td>Quem chega pelo Instagram (celular) desiste antes do CTA.</td><td>Versão mobile enxuta, com CTA fixo no rodapé.</td></tr>
+    <tr><td><span class="tagx baixa">Baixa</span></td><td><b>Links do rodapé “Sobre nós / Contato / Blog” apontam para “#”</b></td><td>Quebra de confiança e de navegação.</td><td>Corrigir links.</td></tr>
+    <tr><td><span class="tagx baixa">Baixa</span></td><td><b>Blog com ~15 artigos publicados no mesmo dia</b></td><td>Sinal de lote; baixa cadência percebida.</td><td>Cadência semanal integrada ao calendário social.</td></tr>
+  </table>
+  <div class="foot"><span>Auditoria feita em 16/12/2026 · O perfil de Instagram não pôde ser auditado sem login</span><span>06</span></div>
+</section>
+
+<!-- 07 MERCADO -->
+<section class="pg center dark">
+  <div class="mono eyebrow">06 · Mercado e concorrência</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:70px">
+    <div>
+      <h2>o maior concorrente <em>não é a sympla.</em> é o google forms.</h2>
+      <p style="margin-top:30px">Pesquisando inscrições de acampamentos e retiros católicos, o padrão dominante é <b>formulário genérico (Jotform, Google Forms, Tally) + PIX manual + comprovante no WhatsApp</b>. Há relato documentado de comunidade que recusou a Sympla pela taxa de 10%.</p>
+      <p style="margin-top:20px">Ou seja: a comunicação precisa <b>vender o fim do improviso</b>, não apenas comparar taxas.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Alternativa</th><th>Custo para a comunidade</th><th>Lacuna</th></tr>
+        <tr><td><b>Forms + PIX + WhatsApp</b></td><td>“Grátis”</td><td>Horas de conferência, erro, zero LGPD</td></tr>
+        <tr><td><b>Sympla</b></td><td>10% serviço + 2–2,5% processamento</td><td>Genérica, sem tribos/ficha</td></tr>
+        <tr><td><b>Novo Ingresso</b></td><td>7% à vista · 9%+ parcelado</td><td>Notoriedade fora do PR</td></tr>
+      </table>
+      <div class="grid c2" style="margin-top:34px">
+        <div class="box"><div class="n">12.618</div><p style="margin-top:10px">paróquias no Brasil (PUC-SP, 2025) — cada uma, um potencial acampamento</p></div>
+        <div class="box"><div class="n">55,3%</div><p style="margin-top:10px">dos jovens não participam por falta de grupo adequado (CNBB, 2025)</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: Central de ajuda Sympla; BBC/O Povo (Altemeyer Jr., PUC-SP); Pesquisa Evangelização da Juventude CNBB 2025</span><span>07</span></div>
+</section>
+
+<!-- 08 PERSONAS -->
+<section class="pg center">
+  <div class="mono eyebrow">07 · Público</div>
+  <h2>quem decide, quem paga, <em>quem vive</em></h2>
+  <div class="grid c3" style="margin-top:50px">
+    <div class="box"><div class="mono" style="color:var(--azul)">Decisora</div><h3 style="margin:14px 0">Coordenadora do acampamento · 28–45</h3><p>Voluntária, serve há anos, organiza tudo no celular à noite depois do trabalho. <b>Dor:</b> “Eu queria rezar no acampamento, mas passo ele inteiro resolvendo planilha.” <b>Gatilho:</b> alívio, cuidado, tempo de volta.</p></div>
+    <div class="box"><div class="mono" style="color:var(--azul)">Aprovador</div><h3 style="margin:14px 0">Padre / tesoureiro / conselho · 35–65</h3><p>Precisa prestar contas e evitar exposição. <b>Dor:</b> dinheiro solto, falta de comprovante, LGPD. <b>Gatilho:</b> transparência, segurança, referência (Canção Nova usa).</p></div>
+    <div class="box"><div class="mono" style="color:var(--azul)">Influenciador</div><h3 style="margin:14px 0">Campista e servo · 16–30</h3><p>Vive no Instagram, compartilha memes de acampamento, pede para “a comunidade usar aquele app”. <b>Gatilho:</b> humor, pertencimento, 12x sem juros.</p></div>
+  </div>
+  <div class="box dc" style="margin-top:28px;background:var(--noite);border:none"><p style="color:#fff;font-size:28px">Insight central → <span class="serif" style="color:var(--fogo);font-size:40px">“Quem serve merece paz para servir.”</span> &nbsp;A marca deve falar <b>com o servo</b>, não com o “gestor de eventos”.</p></div>
+  <div class="foot"><span>Personas proto (hipóteses a validar com 5 entrevistas)</span><span>08</span></div>
+</section>
+
+<!-- 09 CONCEITO -->
+<section class="pg blue" style="padding:0">
+  <svg class="tilebg" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#0657A3"/><rect width="1920" height="1080" fill="url(#tiles)"/><path d="M -200 200 C 400 -40, 800 520, 1300 300 S 1900 700, 2200 560" stroke="#0B1E3B" stroke-width="300" fill="none" stroke-linecap="round"/></svg>
+  <div class="z" style="position:absolute;left:130px;top:110px;right:130px">
+    <div class="mono eyebrow">08 · Conceito criativo</div>
+  </div>
+  <div class="z lc" style="position:absolute;left:130px;top:330px;width:1000px;background:var(--card);color:var(--tinta);border-radius:40px;padding:60px 64px">
+    <div class="serif" style="font-size:52px;color:var(--azul)">Big idea</div>
+    <div class="cond" style="font-size:170px;text-transform:lowercase">antes do fogo.</div>
+    <p style="margin-top:26px;font-size:26px">Todo acampamento tem um momento de <b>fogo</b> — a fogueira, o louvor, a efusão. Mas ele só acontece porque, semanas antes, alguém organizou fichas, pagamentos, tribos e cuidados. <b>O Novo Ingresso é a marca desses bastidores.</b></p>
+  </div>
+  <div class="z" style="position:absolute;right:130px;top:330px;width:560px">
+    <div class="box" style="background:var(--noite);border:none;margin-bottom:22px"><div class="mono" style="color:var(--fogo)">Assinatura</div><p style="color:#fff;font-size:30px;margin-top:10px">“Cuide da organização. <b>Viva o acampamento.</b>”</p><p style="font-size:18px;margin-top:8px">(mantida do site — já é forte)</p></div>
+    <div class="box" style="background:var(--noite);border:none;margin-bottom:22px"><div class="mono" style="color:var(--fogo)">Hashtag proprietária</div><p style="color:#fff;font-size:30px;margin-top:10px">#AntesDoFogo</p></div>
+    <div class="box" style="background:var(--noite);border:none"><div class="mono" style="color:var(--fogo)">Mecânica</div><p style="color:#fff;font-size:24px;margin-top:10px">Comenta “FOGO” 🔥 → automação de DM leva à lista de espera / especialista.</p></div>
+  </div>
+  <svg class="grain" width="1920" height="1080"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 10 SISTEMA VISUAL -->
+<section class="pg">
+  <div class="mono eyebrow">09 · Sistema visual</div>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:70px">
+    <div>
+      <h2 style="font-size:84px">a identidade atual, <em>com temperatura.</em></h2>
+      <p style="margin-top:22px">Não mexemos no logo nem nas cores institucionais. Adicionamos uma <b>camada editorial para redes</b>: o feed como “post dentro do post”, blocos de azulejo, a fita azul-noite que atravessa o carrossel inteiro e o amarelo como fogo.</p>
+      <div class="grid c4" style="margin-top:34px;gap:16px">
+        <div class="swatch" style="background:#0967B8;color:#fff">Azul Ingresso<span>#0967B8</span></div>
+        <div class="swatch" style="background:#0B1E3B;color:#fff">Noite<span>#0B1E3B</span></div>
+        <div class="swatch" style="background:#FFD034;color:#0B1E3B">Fogo<span>#FFD034</span></div>
+        <div class="swatch" style="background:#F5F7FB;color:#0B1E3B;border:1.5px solid #E1E8F2">Papel<span>#F5F7FB</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="box">
+        <div class="mono" style="color:var(--azul)">Tipografia</div>
+        <div class="cond" style="font-size:110px;margin-top:14px">bricolage condensada</div>
+        <p style="margin-top:6px">Títulos de impacto · minúsculas · ink traps (ecoa a referência)</p>
+        <div style="font:400 46px Outfit;margin-top:22px;color:var(--tinta)">Outfit — a fonte da marca</div>
+        <p>Textos e apoio · já usada no site</p>
+        <div class="mono" style="margin-top:22px;color:var(--tinta);font-size:20px">Space Mono · etiquetas</div>
+        <div class="serif" style="font-size:46px;margin-top:14px;color:var(--azul)">Instrument Serif — o toque humano</div>
+      </div>
+      <div class="box" style="margin-top:22px"><div class="mono" style="color:var(--azul)">Tom de voz</div>
+        <p style="margin-top:10px"><b>Sim:</b> “Quem tem alergia a amendoim mesmo?” · humor de bastidor · servo como herói.<br><b>Não:</b> “Otimize sua operação de eventos” · jargão corporativo · ironia com a fé.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes livres (OFL) — sem custo de licença</span><span>10</span></div>
+</section>
+
+<!-- 11 CARROSSEL -->
+<section class="pg center dark">
+  <div class="mono eyebrow">10 · Peça-piloto · Carrossel “Antes do Fogo”</div>
+  <h2 style="font-size:78px">7 slides. <em>um panorama contínuo.</em> uma pergunta que todo servo já se fez.</h2>
+  <div style="display:flex;gap:14px;margin-top:44px">
+    <img src="carrossel/s1.png" style="width:224px;border-radius:12px"><img src="carrossel/s2.png" style="width:224px;border-radius:12px"><img src="carrossel/s3.png" style="width:224px;border-radius:12px"><img src="carrossel/s4.png" style="width:224px;border-radius:12px"><img src="carrossel/s5.png" style="width:224px;border-radius:12px"><img src="carrossel/s6.png" style="width:224px;border-radius:12px"><img src="carrossel/s7.png" style="width:224px;border-radius:12px">
+  </div>
+  <div class="grid c4" style="margin-top:36px;gap:22px">
+    <p><b>01 Gancho</b> — pergunta-provocação no formato da referência.</p>
+    <p><b>02–03 Dor</b> — bastidor às 2h + dados (73% usam planilha).</p>
+    <p><b>04–06 Solução</b> — o que existe hoje e o que vem (tribos IA, etiquetas).</p>
+    <p><b>07 Ação</b> — “Comenta FOGO” → DM automática = lead mensurável.</p>
+  </div>
+  <div class="foot"><span>Arquivos em 1080×1350 (feed 4:5) · /carrossel/s1–s7.png</span><span>11</span></div>
+</section>
+
+<!-- 12 EXTRAS -->
+<section class="pg">
+  <div class="mono eyebrow">11 · Peças complementares</div>
+  <div class="grid" style="grid-template-columns:auto auto 1fr;gap:50px;align-items:start">
+    <img src="carrossel/manifesto.png" style="height:760px;border-radius:18px;box-shadow:0 20px 40px rgba(11,30,59,.18)">
+    <img src="carrossel/story.png" style="height:760px;border-radius:18px;box-shadow:0 20px 40px rgba(11,30,59,.18)">
+    <div>
+      <h2 style="font-size:78px">manifesto + <em>lista de espera</em></h2>
+      <p style="margin-top:24px"><b>Manifesto (feed):</b> fixado no topo do perfil. Define a marca em uma frase: “o acampamento começa muito antes do fogo”.</p>
+      <p style="margin-top:18px"><b>Story de lista de espera:</b> transforma o “em breve” do site em captação real de leads para o lançamento do ambiente exclusivo.</p>
+      <p style="margin-top:18px"><b>Desdobramentos previstos:</b> Reels com a demo de tribos (tela gravada + narração de servo), série “Bastidores do Servo”, kit de co-branding para comunidades divulgarem suas inscrições.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Antes do Fogo · Novo Ingresso</span><span>12</span></div>
+</section>
+
+<!-- 13 PILARES & CALENDÁRIO -->
+<section class="pg center">
+  <div class="mono eyebrow">12 · Linha editorial</div>
+  <h2 style="font-size:84px">5 pilares, <em>30 dias</em> de largada</h2>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:18px;margin-top:36px">
+    <div class="box" style="padding:24px"><div class="mono" style="color:var(--azul)">30%</div><h3 style="font-size:25px;margin:8px 0">Bastidores do Servo</h3><p style="font-size:19px">Humor e identificação. Memes, “POV: você é da secretaria”.</p></div>
+    <div class="box" style="padding:24px"><div class="mono" style="color:var(--azul)">25%</div><h3 style="font-size:25px;margin:8px 0">Guias Práticos</h3><p style="font-size:19px">Carrosséis salváveis: ficha, camisetas, tribos, prestação de contas.</p></div>
+    <div class="box" style="padding:24px"><div class="mono" style="color:var(--azul)">20%</div><h3 style="font-size:25px;margin:8px 0">Histórias Reais</h3><p style="font-size:19px">Cases das 7 comunidades. Números + rosto.</p></div>
+    <div class="box" style="padding:24px"><div class="mono" style="color:var(--azul)">15%</div><h3 style="font-size:25px;margin:8px 0">Produto</h3><p style="font-size:19px">Demos do próximo capítulo, lançamentos, tutoriais.</p></div>
+    <div class="box" style="padding:24px"><div class="mono" style="color:var(--azul)">10%</div><h3 style="font-size:25px;margin:8px 0">Fé & Calendário</h3><p style="font-size:19px">Datas litúrgicas, Carnaval com Deus, Pentecostes.</p></div>
+  </div>
+  <table style="margin-top:30px">
+    <tr><th>Semana</th><th>Seg</th><th>Qua</th><th>Sex</th><th>Stories</th></tr>
+    <tr><td><b>1 · Abertura</b></td><td>Manifesto (fixado)</td><td>Carrossel “Antes do Fogo”</td><td>Reels: 2h da manhã do servo</td><td>Enquete “sua planilha tem nome de quê?”</td></tr>
+    <tr><td><b>2 · Dor</b></td><td>Guia: ficha do campista</td><td>Meme bastidor</td><td>Case Canção Nova / Colo de Deus</td><td>Caixinha de perguntas</td></tr>
+    <tr><td><b>3 · Solução</b></td><td>Pré-inscrição: aprove antes de cobrar</td><td>Reels demo tribos IA</td><td>Comparativo “Forms vs Novo Ingresso”</td><td>Lista de espera (link)</td></tr>
+    <tr><td><b>4 · Conversão</b></td><td>Guia: camisetas sem erro</td><td>Depoimento coordenadora</td><td>Live/Reels “Carnaval sem caos”</td><td>Contagem regressiva</td></tr>
+  </table>
+  <div class="foot"><span>Frequência sugerida: 3 posts feed + 5 stories por semana</span><span>13</span></div>
+</section>
+
+<!-- 14 LANÇAMENTO -->
+<section class="pg center dark">
+  <div class="mono eyebrow">13 · Plano de lançamento do “próximo capítulo”</div>
+  <h2>do “em breve” ao <em>esgotado</em></h2>
+  <div class="grid c4" style="margin-top:50px;gap:24px">
+    <div class="box"><div class="mono" style="color:var(--fogo)">Fase 1 · Sem 1–3</div><h3 style="color:#fff;margin:14px 0">Aquecer</h3><p>Conteúdo de dor + manifesto. Meta: comunidade se reconhecer. Construir audiência de servos.</p></div>
+    <div class="box"><div class="mono" style="color:var(--fogo)">Fase 2 · Sem 4–6</div><h3 style="color:#fff;margin:14px 0">Lista de espera</h3><p>Demos em Reels, “Comenta FOGO”, landing curta com formulário. Meta: <b>500 inscritos qualificados</b>.</p></div>
+    <div class="box"><div class="mono" style="color:var(--fogo)">Fase 3 · Sem 7–8</div><h3 style="color:#fff;margin:14px 0">Abrir as portas</h3><p>Acesso antecipado por ondas, condição de fundador (ex.: taxa reduzida na 1ª edição). Lives com comunidades parceiras.</p></div>
+    <div class="box"><div class="mono" style="color:var(--fogo)">Fase 4 · Contínuo</div><h3 style="color:#fff;margin:14px 0">Prova</h3><p>Cada acampamento que usa vira case. Kit de co-branding: “Inscrições pelo Novo Ingresso”.</p></div>
+  </div>
+  <div class="box" style="margin-top:30px;background:var(--fogo);border:none"><p style="color:var(--noite);font-size:26px"><b style="color:var(--noite)">Janela de oportunidade:</b> as inscrições para retiros de <b style="color:var(--noite)">Carnaval 2027 (6–9/fev)</b> e acampamentos de férias estão abertas agora. Cada semana sem comunicação é uma edição que vai para o Google Forms.</p></div>
+  <div class="foot"><span>Antes do Fogo · Novo Ingresso</span><span>14</span></div>
+</section>
+
+<!-- 15 ROI -->
+<section class="pg">
+  <div class="mono eyebrow">14 · Cenários de retorno</div>
+  <div class="grid" style="grid-template-columns:1fr 1.15fr;gap:70px">
+    <div>
+      <h2 style="font-size:84px">quanto vale <em>uma comunidade</em> nova?</h2>
+      <table style="margin-top:30px">
+        <tr><th>Premissa (conservadora)</th><th>Valor</th></tr>
+        <tr><td>Campistas por edição</td><td><b>150</b></td></tr>
+        <tr><td>Ticket médio da inscrição</td><td><b>R$ 380</b></td></tr>
+        <tr><td>Volume por edição (GMV)</td><td><b>R$ 57.000</b></td></tr>
+        <tr><td>Taxa média (mix 7% / 9%+)</td><td><b>8%</b></td></tr>
+        <tr><td>Receita por edição</td><td><b>R$ 4.560</b></td></tr>
+        <tr><td>Edições por ano</td><td><b>2</b></td></tr>
+        <tr><td><b>Receita anual por comunidade</b></td><td><b style="color:var(--azul);font-size:28px">R$ 9.120</b></td></tr>
+      </table>
+      <p style="margin-top:18px;font-size:18px">Não inclui inscrições de servos, produtos (terços, camisetas) nem bilheteria — todos são upside.</p>
+    </div>
+    <div>
+      <div class="grid c3" style="gap:18px">
+        <div class="box" style="padding:26px"><div class="mono" style="color:var(--cinza)">Conservador</div><div class="n" style="font-size:80px;margin-top:10px">8</div><p style="font-size:18px">novas comunidades/ano</p><h3 style="margin-top:14px">R$ 73 mil</h3><p style="font-size:18px">receita/ano · GMV R$ 0,9 mi</p></div>
+        <div class="box" style="padding:26px;background:var(--noite);border:none"><div class="mono" style="color:var(--fogo)">Base</div><div class="n" style="font-size:80px;margin-top:10px;color:var(--fogo)">20</div><p style="font-size:18px;color:#B8C7DD">novas comunidades/ano</p><h3 style="margin-top:14px;color:#fff">R$ 182 mil</h3><p style="font-size:18px;color:#B8C7DD">receita/ano · GMV R$ 2,3 mi</p></div>
+        <div class="box" style="padding:26px"><div class="mono" style="color:var(--cinza)">Otimista</div><div class="n" style="font-size:80px;margin-top:10px">40</div><p style="font-size:18px">novas comunidades/ano</p><h3 style="margin-top:14px">R$ 365 mil</h3><p style="font-size:18px">receita/ano · GMV R$ 4,6 mi</p></div>
+      </div>
+      <div class="box" style="margin-top:22px">
+        <div class="mono" style="color:var(--azul)">Receita anual × investimento (plano Fogo + mídia = R$ 114 mil/ano)</div>
+        <div style="margin-top:22px;display:grid;grid-template-columns:150px 1fr 130px;gap:14px 18px;align-items:center;font:500 20px Outfit">
+          <span>Investimento</span><div class="bar" style="width:31%;background:#C9D3E2"></div><span>R$ 114 mil</span>
+          <span>Conservador</span><div class="bar" style="width:20%"></div><span>R$ 73 mil</span>
+          <span>Base</span><div class="bar" style="width:50%"></div><span>R$ 182 mil</span>
+          <span>Otimista</span><div class="bar" style="width:100%;background:var(--fogo)"></div><span>R$ 365 mil</span>
+        </div>
+        <p style="margin-top:20px;font-size:20px"><b>Ponto de equilíbrio: 13 comunidades no ano.</b> Com retenção de 80%/ano, o cenário-base gera ~R$ 445 mil em 3 anos (<b>3,9× o investimento</b>).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Projeções ilustrativas baseadas em premissas declaradas; não constituem garantia de resultado</span><span>15</span></div>
+</section>
+
+<!-- 16 KPIs -->
+<section class="pg center">
+  <div class="mono eyebrow">15 · Como vamos medir</div>
+  <h2>métricas que <em>viram receita</em></h2>
+  <table style="margin-top:40px">
+    <tr><th>Etapa do funil</th><th>KPI</th><th>Meta 90 dias</th><th>Ferramenta</th></tr>
+    <tr><td><b>Alcance</b></td><td>Contas alcançadas / compartilhamentos por post</td><td>+150% vs. base atual · 3% de shares</td><td>Instagram Insights</td></tr>
+    <tr><td><b>Engajamento</b></td><td>Salvamentos em guias · comentários “FOGO”</td><td>5% saves · 300 comentários-gatilho</td><td>Insights + automação de DM</td></tr>
+    <tr><td><b>Lead</b></td><td>Inscritos na lista de espera · conversas no WhatsApp com UTM</td><td>500 leads · 120 conversas</td><td>GTM (já instalado) + UTMs</td></tr>
+    <tr><td><b>Oportunidade</b></td><td>Reuniões com coordenações</td><td>40 reuniões</td><td>CRM comercial</td></tr>
+    <tr><td><b>Receita</b></td><td>Comunidades ativadas · GMV atribuído</td><td>6–8 comunidades no trimestre</td><td>Painel Novo Ingresso</td></tr>
+  </table>
+  <p style="margin-top:28px">Relatório mensal com leitura de funil completo — do post ao acampamento ativado — para decidir onde investir mais.</p>
+  <div class="foot"><span>Antes do Fogo · Novo Ingresso</span><span>16</span></div>
+</section>
+
+<!-- 17 INVESTIMENTO -->
+<section class="pg center">
+  <div class="mono eyebrow">16 · Investimento</div>
+  <h2>três intensidades de <em>fogo</em></h2>
+  <div class="grid c3" style="margin-top:44px;gap:26px">
+    <div class="box"><div class="mono" style="color:var(--azul)">Chama</div><div class="n" style="font-size:72px;margin:14px 0">R$ 3.900<span style="font-size:28px">/mês</span></div>
+      <ul class="clean"><li>12 posts/mês (8 carrosséis + 4 estáticos)</li><li>12 stories planejados</li><li>Linha editorial e calendário</li><li>Relatório mensal</li></ul></div>
+    <div class="box" style="background:var(--noite);border:none;color:#fff;transform:translateY(-14px)"><div class="mono" style="color:var(--fogo)">Fogo · recomendado</div><div class="n" style="font-size:72px;margin:14px 0;color:var(--fogo)">R$ 6.500<span style="font-size:28px">/mês</span></div>
+      <ul class="clean"><li style="color:#D6E6F8">Tudo do Chama</li><li style="color:#D6E6F8">4 Reels roteirizados e editados/mês</li><li style="color:#D6E6F8">Campanha de lançamento do próximo capítulo</li><li style="color:#D6E6F8">Automação “Comenta FOGO”</li><li style="color:#D6E6F8">Kit de co-branding para comunidades</li></ul></div>
+    <div class="box"><div class="mono" style="color:var(--azul)">Fogueira</div><div class="n" style="font-size:72px;margin:14px 0">R$ 9.800<span style="font-size:28px">/mês</span></div>
+      <ul class="clean"><li>Tudo do Fogo</li><li>Gestão de tráfego pago (verba à parte)</li><li>1 case em vídeo por mês</li><li>Otimização da landing de acampamentos</li></ul></div>
+  </div>
+  <p style="margin-top:30px"><b>Projeto pontual:</b> Brandbook “Acampamentos” + templates editáveis + kit de lançamento — <b>R$ 7.500</b> (pagamento único). Contrato mínimo sugerido: 6 meses. Verba de mídia recomendada: a partir de R$ 3.000/mês.</p>
+  <div class="foot"><span>Valores de referência · Proposta válida por 30 dias</span><span>17</span></div>
+</section>
+
+<!-- 18 PRÓXIMOS PASSOS -->
+<section class="pg blue" style="padding:0">
+  <svg class="tilebg" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#0657A3"/><rect width="1920" height="1080" fill="url(#tiles)"/><path d="M -200 900 C 400 700, 900 1200, 1400 900 S 2000 500, 2200 600" stroke="#0B1E3B" stroke-width="300" fill="none" stroke-linecap="round"/></svg>
+  <div class="z" style="position:absolute;left:130px;top:110px;right:130px">
+    <div class="mono eyebrow">17 · Próximos passos</div>
+    <div class="cond" style="font-size:180px;text-transform:lowercase">vamos acender<br>esse fogo?</div>
+  </div>
+  <div class="z grid c4" style="position:absolute;left:130px;right:130px;top:600px;gap:22px">
+    <div class="box lc" style="background:var(--card);border:none"><div class="mono" style="color:var(--azul)">Semana 1</div><h3 style="margin-top:10px">Reunião de 30 min</h3><p style="font-size:19px">Validar conceito e prioridades do lançamento.</p></div>
+    <div class="box lc" style="background:var(--card);border:none"><div class="mono" style="color:var(--azul)">Semana 1</div><h3 style="margin-top:10px">Acesso e dados</h3><p style="font-size:19px">Instagram, GTM, datas do próximo capítulo.</p></div>
+    <div class="box lc" style="background:var(--card);border:none"><div class="mono" style="color:var(--azul)">Semana 2</div><h3 style="margin-top:10px">Piloto no ar</h3><p style="font-size:19px">Manifesto + carrossel “Antes do Fogo”.</p></div>
+    <div class="box lc" style="background:var(--card);border:none"><div class="mono" style="color:var(--azul)">Semana 3+</div><h3 style="margin-top:10px">Janela de Carnaval</h3><p style="font-size:19px">Campanha “Carnaval sem caos” e lista de espera.</p></div>
+  </div>
+  <div class="foot z" style="color:#d6e6f8"><span>Obrigado.</span><span>Peças ilustrativas criadas como proposta — não publicadas</span></div>
+  <svg class="grain" width="1920" height="1080"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+</body>
+</html>
