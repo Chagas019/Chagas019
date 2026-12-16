@@ -18,3 +18,8 @@ pela biblioteca do Instagram.
 - Só funções documentadas no kit: inscrições, pré-inscrição com seleção, pagamento, dados da ficha, lista de participantes e check-in. Não há telas do sistema: os cartões são ilustrativos.
 
 Renderizar: `DUR=33 node gravar.js . <pasta> 60` (horizontal: `HZ=1`), depois ffmpeg com `audio/trilha.py narracao.wav mix.wav` (`com-musica` para incluir a trilha sintetizada).
+
+### Versão com a música do teaser do Novo Ingresso
+`motion-apple-em-pe-musica-teaser.mp4` / `motion-apple-deitado-musica-teaser.mp4`: música do teaser oficial
+(`NovoIngresso_teaser_16x9.mp4`, enviado pela parceria), estendida até 33 s por `audio/mix_teaser.py`
+(repete um compasso do meio com cruzamento curto; o fade original do teaser fecha o vídeo no logo), com a música mais baixa sob a voz.
