@@ -1,6 +1,5 @@
 // Dados e regras compartilhados pelas funções da API do Brabo Club.
 // Tudo fica num Blob privado da Vercel: config/precos.json e uma reserva por arquivo em reservas/.
-import { get, put, list, head, del } from '@vercel/blob';
 import crypto from 'node:crypto';
 
 export const TZ = 'America/Sao_Paulo';
@@ -81,12 +80,20 @@ export function quem(request) {
 }
 export function autorizado(request) { const q = quem(request); return !!q && q.papel === 'dono'; }
 
-// ---- blob ----
-async function lerJSON(pathname) {
-  const r = await get(pathname, { access: 'private', useCache: false });
-  if (!r || r.statusCode !== 200) { console.warn('blob get', pathname, r && r.statusCode); return null; }
-  return JSON.parse(await new Response(r.stream).text());
+// ---- banco (Supabase): o servidor fala com funções protegidas por um segredo ----
+async function rpc(fn, args) {
+  const url = process.env.SUPABASE_URL, chave = process.env.SUPABASE_KEY, segredo = process.env.BRABO_DB_SECRET;
+  if (!url || !chave || !segredo) throw new Error('Banco não configurado.');
+  const r = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ s: segredo, ...args }),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!r.ok) throw new Error(`banco ${fn} ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
 }
+async function lerJSON(caminho) { return rpc('doc_get', { p: caminho }); }
 
 // Cada serviço tem um preço por barbeiro (precos.vitinho, precos.mycon, precos.rian).
 // "preco" é o menor deles, usado no site como "a partir de".
@@ -161,23 +168,16 @@ export function validarPrecosBarbeiro(entrada, atuais, barbeiro) {
 }
 
 export async function salvarPrecos(servicos) {
-  await put(PRECOS_PATH, JSON.stringify({ servicos, atualizado: new Date().toISOString() }), {
-    access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 60
-  });
+  await rpc('doc_put', { p: PRECOS_PATH, d: { servicos, atualizado: new Date().toISOString() }, sobrescrever: true });
 }
 
-async function listarReservas() {
+async function listarReservas(comDados = false) {
   const out = [];
-  let cursor;
-  do {
-    const r = await list({ prefix: 'reservas/', cursor, limit: 1000 });
-    for (const b of r.blobs) {
-      const id = b.pathname.replace(/^reservas\//, '').replace(/\.json$/, '');
-      const m = RESERVA_RE.exec(id);
-      if (m) out.push({ id, data: m[2], pathname: b.pathname });
-    }
-    cursor = r.hasMore ? r.cursor : undefined;
-  } while (cursor);
+  for (const b of await rpc('doc_list', { prefixo: 'reservas/', com_dados: comDados })) {
+    const id = b.caminho.replace(/^reservas\//, '').replace(/\.json$/, '');
+    const m = RESERVA_RE.exec(id);
+    if (m) out.push({ id, data: m[2], dados: b.dados });
+  }
   return out;
 }
 
@@ -188,29 +188,15 @@ export async function idsOcupados() {
 
 export async function reservasFuturas() {
   const hoje = agoraSP().data;
-  const lista = (await listarReservas()).filter(r => r.data >= hoje);
-  const docs = await Promise.all(lista.map(async r => {
-    const d = await lerJSON(r.pathname).catch(e => { console.error('ler reserva', r.pathname, e && e.message); return null; });
-    if (!d) return null;
-    const { chaveHash, ...resto } = d;
-    return { id: r.id, ...resto };
-  }));
-  return docs.filter(Boolean).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  return (await listarReservas(true))
+    .filter(r => r.data >= hoje && r.dados)
+    .map(r => { const { chaveHash, ...resto } = r.dados; return { id: r.id, ...resto }; })
+    .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
 }
 
 // Grava a reserva só se o arquivo ainda não existir: dois clientes não ficam com o mesmo horário
 export async function criarReserva(id, dados) {
-  const pathname = `reservas/${id}.json`;
-  try {
-    await put(pathname, JSON.stringify(dados), {
-      access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json'
-    });
-    return 'ok';
-  } catch (e) {
-    const existe = await head(pathname).then(() => true, () => false);
-    if (existe) return 'ocupado';
-    throw e;
-  }
+  return (await rpc('doc_put', { p: `reservas/${id}.json`, d: dados, sobrescrever: false })) ? 'ok' : 'ocupado';
 }
 
 // ---- o cliente vê e desmarca só as reservas que ele mesmo fez (código guardado no aparelho dele) ----
@@ -231,8 +217,7 @@ export async function reservaDoCliente(id, codigo) {
 
 export async function apagarReserva(id) {
   if (!RESERVA_RE.test(id)) return false;
-  await del(`reservas/${id}.json`);
-  return true;
+  return rpc('doc_del', { p: `reservas/${id}.json` });
 }
 
 // ---- validação do pedido de agendamento ----
