@@ -25,13 +25,13 @@ body{font-family:Outfit,sans-serif;-webkit-font-smoothing:antialiased}
 svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* cartões */
 .card{position:absolute;border-radius:56px;overflow:hidden}
-.branco-card{background:#fff;box-shadow:0 30px 80px rgba(9,45,137,.16),0 0 0 2px #eef1f6}
-.tile{position:absolute;border-radius:40px;background:linear-gradient(145deg,#1f9bf0 0%,#007FC6 40%,#092D89 100%);box-shadow:0 24px 50px rgba(0,90,200,.35),inset 0 4px 0 rgba(255,255,255,.35),inset 0 -10px 20px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#fff}
+.branco-card{background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.07),0 0 0 1.5px #ececf1}
+.tile{position:absolute;border-radius:36px;background:#007FC6;box-shadow:0 10px 26px rgba(0,0,0,.10);display:flex;align-items:center;justify-content:center;color:#fff}
 .tile svg{width:58%;height:58%}
-.chk{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 30%,#3fb0ff,#007FC6 50%,#092D89);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 18px 40px rgba(0,110,220,.35)}
+.chk{position:absolute;border-radius:50%;background:#007FC6;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.10)}
 .chk svg{width:60%;height:60%;stroke-width:2.6}
-.tog{position:absolute;width:190px;height:96px;border-radius:48px;background:#e3e7ee;box-shadow:inset 0 2px 6px rgba(0,0,0,.08)}
-.tog b{position:absolute;top:8px;left:8px;width:80px;height:80px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.tog{position:absolute;width:190px;height:96px;border-radius:48px;background:#e6e6eb}
+.tog b{position:absolute;top:8px;left:8px;width:80px;height:80px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
 .bal{position:absolute;padding:24px 36px;border-radius:44px;font-size:44px;white-space:nowrap;letter-spacing:-.5px}
 .bal.cinza{background:#e9ebf0;color:#000;border-bottom-left-radius:12px}
 .bal.azul{background:var(--c);color:#fff;border-bottom-right-radius:12px}
@@ -77,7 +77,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
 
 <!-- 3. Novo Ingresso para Acampamentos (preto) -->
 <div class="s" id="S3"><div class="c0">
-  <div class="ab" id="g3" style="width:1100px;height:1100px;left:-550px;top:-550px;border-radius:50%;background:radial-gradient(circle,rgba(0,127,198,.45),rgba(9,45,137,.15) 45%,rgba(0,0,0,0) 70%)"></div>
+  <div class="ab" id="g3" style="width:1100px;height:1100px;left:-550px;top:-550px;border-radius:50%;background:radial-gradient(circle,rgba(0,127,198,.22),rgba(9,45,137,.07) 45%,rgba(0,0,0,0) 70%)"></div>
   <div class="ln branco" id="L3" style="top:-250px;font-size:80px"></div>
   <img class="ab" id="tenda" src="assets/02-organica-para-acampamentos-branco.svg" style="width:900px;left:-450px;top:-60px">
 </div></div>
@@ -105,7 +105,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
 <div class="s" id="S6"><div class="c0">
   <div class="ln" id="L6" style="top:-60px;font-size:84px"></div>
   <div id="eco6"></div>
-  <div class="ab" id="selo" style="left:-260px;top:-70px;width:520px;height:140px;border-radius:70px;background:var(--g);color:#fff;font-weight:700;font-size:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.3)">tranquila</div>
+  <div class="ab" id="selo" style="left:-260px;top:-70px;width:520px;height:140px;border-radius:70px;background:#007FC6;color:#fff;font-weight:700;font-size:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)">tranquila</div>
 </div></div>
 
 <!-- 7. E o melhor / conversa da equipe -->
@@ -157,7 +157,7 @@ const back=x=>x<=0?0:x>=1?1:1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
 const B=(el,px)=>{el.style.filter=px>.4?`blur(${px.toFixed(1)}px)`:'none'};
 const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
 const HZ=location.search.includes('h');
-window.DUR=33;
+window.DUR=38.5;
 // palavra a palavra: cada palavra abre espaço (a linha se recentraliza) e entra com desfoque
 function monta(el,words){el.innerHTML=words.map(w=>`<span class="w"><i>${w}</i></span>`).join('');el._w=[...el.children];
   el._w.forEach(s=>{s._wd=s.firstChild.getBoundingClientRect().width;});}
@@ -186,18 +186,18 @@ monta($('L7'),['E ','o ','melhor']);
 monta($('L10'),['Tecnologia ','para ','quem ','acolhe']);
 $('eco1').innerHTML=[0,1,2,3,4].map(i=>`<div class="ln preto" id="e1${i}" style="font-size:120px;top:${-330+i*120}px">inscrição</div>`).join('');
 $('eco6').innerHTML=[0,1,2,3,4].map(i=>`<div class="ln branco" id="e6${i}" style="font-size:130px;top:${-380+i*130}px">tranquila</div>`).join('');
-$('voa1').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="tile" id="v1${i}" style="width:110px;height:110px;left:-55px;top:-55px;border-radius:30px">${ic(['ficha','sel','pag','ficha','cam','sel'][i])}</div>`).join('');
-const CAR=[['Inscrições','ficha','linear-gradient(160deg,#1f9bf0,#007FC6 50%,#092D89)','#fff'],['Pré-inscrição com seleção','sel','#fff','#092D89'],['Pagamento','pag','linear-gradient(160deg,#0d3aa8,#092D89 60%,#051c5c)','#fff']];
+$('voa1').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="tile" id="v1${i}" style="width:120px;height:120px;left:-60px;top:-60px;border-radius:50%;background:#f0f0f4;color:#007FC6;box-shadow:none">${ic(['ficha','sel','pag','ficha','cam','sel'][i])}</div>`).join('');
+const CAR=[['Inscrições','ficha','#007FC6','#fff'],['Pré-inscrição com seleção','sel','#fff','#092D89'],['Pagamento','pag','#092D89','#fff']];
 $('car').innerHTML=CAR.map((c,i)=>`<div class="ab" id="k${i}" style="left:-300px;top:-520px;width:600px">
   <div style="text-align:center;font-size:${i==1?60:72}px;font-weight:700;letter-spacing:-2px;height:110px;line-height:110px;white-space:nowrap">${c[0]}</div>
-  <div class="card" style="position:relative;width:600px;height:860px;background:${c[2]};box-shadow:0 40px 90px rgba(9,45,137,.25),0 0 0 2px #eef1f6;color:${c[3]}">
+  <div class="card" style="position:relative;width:600px;height:860px;background:${c[2]};box-shadow:0 16px 44px rgba(0,0,0,.08),0 0 0 1.5px #ececf1;color:${c[3]}">
    <div style="position:absolute;left:150px;top:170px;width:300px;height:300px;color:${c[3]}">${ic(c[1])}</div>
    <div style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:44px;opacity:.85">${['ficha recebida','a equipe escolhe quem segue','depois da seleção'][i]}</div>
    <div style="position:absolute;left:250px;top:700px;width:100px;height:14px;border-radius:7px;background:currentColor;opacity:.25"></div>
   </div></div>`).join('');
 CAR.forEach((c,i)=>{const s=$('k'+i).querySelector('svg');s.style.cssText='width:100%;height:100%;stroke-width:1.4';});
 $('togs').innerHTML=[[-430,-330],[240,-330],[-430,230],[240,230],[-95,-500]].map((p,i)=>`<div class="tog" id="tg${i}" style="left:${p[0]}px;top:${p[1]}px"><b></b></div>`).join('');
-$('lista').innerHTML=[0,1,2,3,4].map(i=>`<div class="ab" id="li${i}" style="left:-330px;top:${-230+i*92}px;width:660px;height:70px;border-radius:35px;background:#f1f3f7;display:flex;align-items:center;gap:22px;padding-left:16px"><span style="width:46px;height:46px;border-radius:50%;background:var(--g)"></span><span style="height:16px;border-radius:8px;background:#d7dce6;width:${[330,260,380,300,220][i]}px"></span></div>`).join('');
+$('lista').innerHTML=[0,1,2,3,4].map(i=>`<div class="ab" id="li${i}" style="left:-330px;top:${-230+i*92}px;width:660px;height:70px;border-radius:35px;background:#f1f3f7;display:flex;align-items:center;gap:22px;padding-left:16px"><span style="width:46px;height:46px;border-radius:50%;background:#007FC6"></span><span style="height:16px;border-radius:8px;background:#d7dce6;width:${[330,260,380,300,220][i]}px"></span></div>`).join('');
 // ---------- cenas ----------
 function cenas(t){SC.forEach(([id,a,b])=>{const on=t>=a&&t<b;$(id).style.display=on?'block':'none';
   const k=Math.min(R(t,a,a+.12),1-R(t,b-.14,b));$(id).style.opacity=k;});}
@@ -279,7 +279,7 @@ window.render=function(t){cenas(t);
   $('shb').style.left=lerp(-300,900,eio(R(t,28.55,29.15)))+'px';}
 };
 // tempo do vídeo (narração nova, mais lenta e sem o trecho do direct) -> tempo da animação base
-const WARP=[[0, 0], [0.22, 0.16], [0.8, 0.74], [0.94, 0.88], [2.88, 2.64], [3.88, 3.46], [4.28, 3.78], [4.7, 4.12], [5.08, 4.46], [5.26, 4.64], [5.5, 4.88], [6.66, 5.7], [6.92, 5.94], [7.36, 6.36], [7.62, 6.62], [9.2, 7.82], [9.8, 8.56], [10.76, 9.18], [11.46, 9.84], [12.56, 10.74], [12.84, 10.9], [13.12, 11.1], [13.32, 11.28], [14.22, 12.18], [14.56, 12.38], [14.98, 12.76], [15.64, 13.32], [16.02, 13.68], [16.94, 14.5], [17.62, 15.08], [17.78, 15.22], [18.18, 15.54], [18.38, 15.7], [18.54, 15.84], [18.94, 16.18], [19.14, 16.34], [19.52, 16.64], [20.76, 17.5], [21.0, 17.64], [21.9, 18.42], [22.8, 19.24], [24.2, 20.46], [25.36, 21.16], [26.28, 22.02], [27.1, 22.66], [28.3, 23.55], [28.301, 26.02], [28.56, 26.14], [29.2, 26.66], [29.52, 26.92], [29.78, 27.18], [33.0, 29.5]];
+const WARP=[[0, 0], [0.221, 0.16], [0.812, 0.74], [0.955, 0.88], [2.93, 2.64], [4.322, 3.46], [4.899, 3.78], [5.329, 4.12], [5.718, 4.46], [5.902, 4.64], [6.148, 4.88], [7.872, 5.7], [8.142, 5.94], [8.599, 6.36], [8.869, 6.62], [11.057, 7.82], [11.687, 8.56], [12.647, 9.18], [13.347, 9.84], [14.887, 10.74], [15.332, 10.9], [15.622, 11.1], [15.829, 11.28], [16.76, 12.18], [17.112, 12.38], [17.547, 12.76], [18.23, 13.32], [18.623, 13.68], [19.575, 14.5], [20.422, 15.08], [20.634, 15.22], [21.043, 15.54], [21.247, 15.7], [21.41, 15.84], [21.819, 16.18], [22.023, 16.34], [22.412, 16.64], [24.192, 17.5], [24.508, 17.64], [25.414, 18.42], [26.32, 19.24], [27.729, 20.46], [29.444, 21.16], [30.377, 22.02], [31.209, 22.66], [32.818, 23.55], [32.82, 26.02], [33.28, 26.14], [33.953, 26.66], [34.289, 26.92], [34.562, 27.18], [38.5, 29.5]];
 const W=t=>{for(let i=1;i<WARP.length;i++){const[a0,b0]=WARP[i-1],[a1,b1]=WARP[i];if(t<=a1)return b0+(b1-b0)*(t-a0)/(a1-a0);}return WARP[WARP.length-1][1];};
 const render0=window.render;window.render=t=>render0(W(Math.max(0,t)));
 if(HZ){document.getElementById('tela').style.cssText='width:1920px;height:1080px';document.querySelectorAll('.c0').forEach(c=>{c.style.zoom=.62;c.style.left=(960/.62)+'px';c.style.top=(540/.62)+'px';});}

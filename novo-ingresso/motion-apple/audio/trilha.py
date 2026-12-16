@@ -5,7 +5,7 @@ Por padrão sai só voz + efeitos (sem música).
 import sys, wave, subprocess, numpy as np
 
 SR = 48000
-DUR = 33.0
+DUR = 38.5
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 

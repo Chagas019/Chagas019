@@ -3,7 +3,7 @@ Uso: python mix_teaser.py teaser.wav voz_processada.wav saida.wav
 A música (98,7 BPM) é estendida repetindo o compasso 3,00–5,47 s com cruzamento curto; o final do teaser (fade) fecha o vídeo.
 """
 import sys, wave, numpy as np
-SR = 48000; DUR = 33.0; N = int(SR * DUR)
+SR = 48000; DUR = float(sys.argv[4]) if len(sys.argv) > 4 else 33.0; N = int(SR * DUR)
 def ler(f):
     w = wave.open(f); assert w.getframerate() == SR
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(float) / 32768

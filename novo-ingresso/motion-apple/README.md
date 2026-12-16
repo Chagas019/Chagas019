@@ -23,3 +23,9 @@ Renderizar: `DUR=33 node gravar.js . <pasta> 60` (horizontal: `HZ=1`), depois ff
 `motion-apple-em-pe-musica-teaser.mp4` / `motion-apple-deitado-musica-teaser.mp4`: música do teaser oficial
 (`NovoIngresso_teaser_16x9.mp4`, enviado pela parceria), estendida até 33 s por `audio/mix_teaser.py`
 (repete um compasso do meio com cruzamento curto; o fade original do teaser fecha o vídeo no logo), com a música mais baixa sob a voz.
+
+### Versão 3 (atual)
+- Elementos mais limpos, no padrão "de sistema" da referência: cores chapadas, sombras leves, sem degradês e brilhos 3D.
+- Mais lento: 38,5 s, com pausas maiores entre as frases (`audio/warp.json` mapeia o tempo do vídeo para a animação).
+- Áudio: narração + música do teaser do Novo Ingresso (`audio/mix_teaser.py ... 38.5`). Os arquivos são só
+  `motion-apple-em-pe.mp4` e `motion-apple-deitado.mp4`.
