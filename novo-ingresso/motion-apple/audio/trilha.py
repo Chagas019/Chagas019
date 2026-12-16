@@ -5,7 +5,7 @@ Por padrão sai só voz + efeitos (sem música).
 import sys, wave, subprocess, numpy as np
 
 SR = 48000
-DUR = 38.5
+DUR = 40.5
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 
@@ -212,6 +212,7 @@ duck = 1 - .6 * np.clip(envv / (envv.max() * .25), 0, 1)
 SEM = not (len(sys.argv) > 3 and sys.argv[3] == 'com-musica')
 SO_VOZ = len(sys.argv) > 3 and sys.argv[3] == 'so-voz'
 mix = (0 if SEM else 1) * mus * duck * .5 + (0 if SO_VOZ else 1) * fx * .55 + np.vstack([voz, voz]) * .9
+if len(sys.argv) > 3 and sys.argv[3] == 'so-fx': mix = fx * .55 + 1e-9
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix /= np.max(np.abs(mix)) / .95
 with wave.open(sys.argv[2], 'wb') as w:

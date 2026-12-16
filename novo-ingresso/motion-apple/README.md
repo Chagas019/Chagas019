@@ -29,3 +29,11 @@ Renderizar: `DUR=33 node gravar.js . <pasta> 60` (horizontal: `HZ=1`), depois ff
 - Mais lento: 38,5 s, com pausas maiores entre as frases (`audio/warp.json` mapeia o tempo do vídeo para a animação).
 - Áudio: narração + música do teaser do Novo Ingresso (`audio/mix_teaser.py ... 38.5`). Os arquivos são só
   `motion-apple-em-pe.mp4` e `motion-apple-deitado.mp4`.
+
+### Versão 4 (atual, 40,5 s)
+- 3D: perspectiva real nas cenas, carrossel em coverflow, palavras virando em 3D ao entrar, ícones e selos com espessura,
+  objetos flutuando, câmera em aproximação contínua e transições em chicote com desfoque de movimento.
+- Voz nova: Parler-TTS mini multilingual v1.1 (licença Apache 2.0), voz feminina descrita por texto, sem clonar ninguém.
+  Várias tomadas por frase; fica a que a transcrição automática confirma palavra por palavra (`audio/narracao_parler.py`).
+- Áudio: narração + música do teaser (música segura mais baixa durante as frases) + efeitos discretos nas viradas:
+  `mix_teaser.py teaser.wav voz.wav saida.wav 40.5 efeitos.wav .2`.
