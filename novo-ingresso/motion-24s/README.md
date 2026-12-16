@@ -1,22 +1,23 @@
-# Motion design — Novo Ingresso para Acampamentos (24 s)
+# Motion design — Novo Ingresso para Acampamentos (26 s, com narração)
 
-Mesma estrutura, ritmo e linguagem do motion de referência (SaaS em 3D, cenas claras/escuras, pílulas inclinadas, órbita, linha do tempo, "tudo isso", tablet, pontos → check, pílula final), nas cores, fonte e textos do kit Novo Ingresso. Vertical 1080×1920, 60 fps, sem trilha (faixa muda).
+Recriação fiel da estrutura, dos movimentos e da tipografia do motion de referência, com a identidade do kit (azuis #092D89/#007FC6, fonte Outfit em 200–700, logos Novo Ingresso). Vertical 1080×1920, 60 fps, com desfoque de movimento.
 
-| Tempo | Cena |
-|---|---|
-| 0–1,2 s | Logo Novo Ingresso abre e sobe com desfoque |
-| 1,2–5,6 s | Pílulas 3D digitando: inscrições, seleção, pagamentos, camisetas, check-in |
-| 5,6–7,4 s | Órbita: símbolo Novo Ingresso no centro, módulos girando |
-| 7,4–9,6 s | "Mais controle": quadro Ficha → Seleção → Pagamento → Check-in |
-| 9,6–11,2 s | Cartão em destaque: "Da ficha à chegada · 4 etapas" |
-| 11,2–13 s | Linha do tempo 1–4: Pré-inscrição, Seleção, Pagamento, Check-in |
-| 13–14,4 s | Vidro "Situação das inscrições · exemplo" (números fictícios) |
-| 14,4–16,2 s | "tudo isso" com rabisco e ícones flutuando |
-| 16,2–18,4 s | Tablet 3D: Novo Ingresso para Acampamentos |
-| 18,4–19,6 s | Logo com traço |
-| 19,6–21,6 s | Pontos ligados → ícone → check |
-| 21,6–24 s | Pílula "Mande VÍDEO no direct" + logo |
+**Narração (voz sintética, original):** segue os mesmos tempos e a mesma construção da narração da referência.
+1. "Novo Ingresso para Acampamentos: inscrições, seleção, pagamentos, camisetas e check-in, numa só plataforma."
+2. "Tenha mais controle: veja quem foi selecionado, quem já pagou e quem chegou ao acampamento."
+3. "Tudo isso na mesma ficha, da pré-inscrição até a chegada."
+4. "Novo Ingresso. Sua ficha conectada, sua equipe conferindo cada etapa."
+5. "Publicidade. Mande VÍDEO no direct e veja a demonstração."
 
-Escolhas para seguir o kit: selo "Publicidade | Parceria com o Novo Ingresso" do início ao fim; nenhuma promessa de economia/resultado (no lugar do "35%" da referência entram as "4 etapas"); números marcados como exemplo; no fim, a chamada "Mande VÍDEO no direct" em vez de endereço do site (o kit pede para não usar os endereços públicos como link de atribuição).
+**Trilha:** música original a 123 BPM + efeitos (whooshes, pops, cliques de digitação, sino no check, impacto no logo), tudo sintetizado em `audio/trilha.py`. Nada da voz ou da música do vídeo de referência foi usado.
 
-Regerar: `DUR=24 node gravar.js . quadros 60` e `ffmpeg -framerate 60 -i quadros/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 motion-novo-ingresso-24s.mp4`.
+Arquivos:
+- `motion-novo-ingresso.mp4` — vídeo final (−14 LUFS, pronto para Reels).
+- `index.html` — animação (cenas escritas no tempo da referência e esticadas para caber a narração).
+- `audio/narracao.py` (voz Piper pt-BR "cadu"), `audio/narracao/c0–c4.wav`, `audio/trilha.py`, `audio/trilha-mix.wav`.
+- `fontes/` — Outfit 200–700 (OFL).
+
+Regerar: `DUR=26 node gravar.js . quadros 60`; `python audio/trilha.py audio/narracao mix.wav`;
+`ffmpeg -framerate 60 -i quadros/f%04d.png -i mix.wav -vf "tmix=frames=2" -af loudnorm=I=-14:TP=-1 -c:v libx264 -pix_fmt yuv420p -crf 17 -c:a aac -shortest motion-novo-ingresso.mp4`.
+
+Diferenças obrigatórias pelo kit: sem promessa de economia (no lugar do "35%" entra "Quem foi selecionado · 84 de 120", números marcados como exemplo); no fim, "Mande VÍDEO no direct" em vez de endereço de site; aviso de publicidade na tela o tempo todo e na fala.
