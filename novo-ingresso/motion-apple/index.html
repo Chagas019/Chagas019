@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo Ingresso para Acampamentos — Tecnologia para quem acolhe</title>
+<style>
+@font-face{font-family:Outfit;src:url(assets/Outfit-Regular.ttf);font-weight:400}
+@font-face{font-family:Outfit;src:url(assets/Outfit-Bold.ttf);font-weight:700}
+:root{--e:#092D89;--c:#007FC6;--g:linear-gradient(135deg,#092D89 0%,#007FC6 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Outfit,sans-serif;-webkit-font-smoothing:antialiased}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#fundo{position:absolute;inset:0;background:#fff}
+.s{position:absolute;inset:0;display:none}
+.c0{position:absolute;left:540px;top:960px;width:0;height:0}
+.ab{position:absolute}
+.pub{position:absolute;top:118px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#000;font-weight:700;font-size:24px;padding:11px 22px;border-radius:999px;white-space:nowrap;z-index:99;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+/* linha de palavras centralizada */
+.ln{position:absolute;left:-1000px;width:2000px;text-align:center;white-space:nowrap;font-weight:700;letter-spacing:-2.5px;line-height:1.1}
+.w{display:inline-block;overflow:visible;vertical-align:top;white-space:pre}
+.w i{display:inline-block;font-style:normal}
+.preto{color:#000}.branco{color:#fff}
+.reg{font-weight:400}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* cartões */
+.card{position:absolute;border-radius:56px;overflow:hidden}
+.branco-card{background:#fff;box-shadow:0 30px 80px rgba(9,45,137,.16),0 0 0 2px #eef1f6}
+.tile{position:absolute;border-radius:40px;background:linear-gradient(145deg,#1f9bf0 0%,#007FC6 40%,#092D89 100%);box-shadow:0 24px 50px rgba(0,90,200,.35),inset 0 4px 0 rgba(255,255,255,.35),inset 0 -10px 20px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#fff}
+.tile svg{width:58%;height:58%}
+.chk{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 30%,#3fb0ff,#007FC6 50%,#092D89);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 18px 40px rgba(0,110,220,.35)}
+.chk svg{width:60%;height:60%;stroke-width:2.6}
+.tog{position:absolute;width:190px;height:96px;border-radius:48px;background:#e3e7ee;box-shadow:inset 0 2px 6px rgba(0,0,0,.08)}
+.tog b{position:absolute;top:8px;left:8px;width:80px;height:80px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.bal{position:absolute;padding:24px 36px;border-radius:44px;font-size:44px;white-space:nowrap;letter-spacing:-.5px}
+.bal.cinza{background:#e9ebf0;color:#000;border-bottom-left-radius:12px}
+.bal.azul{background:var(--c);color:#fff;border-bottom-right-radius:12px}
+.botao{position:absolute;height:150px;border-radius:75px;background:var(--c);color:#fff;font-weight:700;font-size:64px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 20px 40px rgba(0,127,198,.35),inset 0 3px 0 rgba(255,255,255,.3)}
+.anel{position:absolute;border-radius:50%;border:6px solid var(--c)}
+</style>
+</head>
+<body>
+<div id="tela">
+<div id="fundo"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-ficha" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v2.5H9zM8.5 10.5h7M8.5 14h7M8.5 17.5h4"/></symbol>
+ <symbol id="i-sel" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.4 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5 1"/><path d="m14.5 17.5 2.2 2.2 4.3-4.6"/></symbol>
+ <symbol id="i-pag" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.2 0 3 5.8 1.6 5.8 4.5 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.7M12 6v1.6M12 16.5V18"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M8.5 4 4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4c-.5 1.3-1.9 2.2-3.5 2.2S9 5.3 8.5 4z"/></symbol>
+ <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.3"/><circle cx="4.8" cy="12" r="1.3"/><circle cx="4.8" cy="17.5" r="1.3"/></symbol>
+ <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+ <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V5.6z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></symbol>
+ <symbol id="i-cel" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></symbol>
+</defs></svg>
+<span class="pub" id="pub">Publicidade | Parceria com o Novo Ingresso</span>
+
+<!-- 1. Tá organizando um acampamento / inscrição -->
+<div class="s" id="S1"><div class="c0">
+  <div class="ln preto" id="L1" style="top:-60px;font-size:96px"></div>
+  <div id="eco1"></div>
+  <div class="card branco-card" id="c1card" style="width:420px;height:520px;left:-210px;top:-260px">
+    <div class="tile" style="width:200px;height:200px;left:110px;top:90px"><svg class="ic"><use href="#i-ficha"/></svg></div>
+    <div class="ab" style="left:0;width:420px;top:330px;text-align:center;font-size:46px;font-weight:700;letter-spacing:-1px">Inscrição</div>
+    <div class="ab" id="c1sub" style="left:0;width:420px;top:396px;text-align:center;font-size:32px;color:var(--c)">recebida</div>
+  </div>
+  <div class="chk" id="c1chk" style="width:120px;height:120px;left:-60px;top:-360px"><svg class="ic"><use href="#i-ok"/></svg></div>
+  <div id="voa1"></div>
+</div></div>
+
+<!-- 2. Então você chegou no / lugar certo (preto) -->
+<div class="s" id="S2"><div class="c0">
+  <div class="ln preto" id="L2" style="top:-60px;font-size:96px"></div>
+  <div class="ln branco" id="L2b" style="top:-60px;font-size:120px"></div>
+  <svg class="ab" style="left:-360px;top:60px;overflow:visible" width="720" height="160"><path id="arco" d="M20 40C180 150 520 150 700 20" fill="none" stroke="#007FC6" stroke-width="10" stroke-linecap="round"/></svg>
+</div></div>
+
+<!-- 3. Novo Ingresso para Acampamentos (preto) -->
+<div class="s" id="S3"><div class="c0">
+  <div class="ab" id="g3" style="width:1100px;height:1100px;left:-550px;top:-550px;border-radius:50%;background:radial-gradient(circle,rgba(0,127,198,.45),rgba(9,45,137,.15) 45%,rgba(0,0,0,0) 70%)"></div>
+  <div class="ln branco" id="L3" style="top:-250px;font-size:80px"></div>
+  <img class="ab" id="tenda" src="assets/02-organica-para-acampamentos-branco.svg" style="width:900px;left:-450px;top:-60px">
+</div></div>
+
+<!-- 4. Carrossel: Inscrições / Pré-inscrição com seleção / Pagamento -->
+<div class="s" id="S4"><div class="c0" id="car"></div></div>
+
+<!-- 5. Tudo numa só plataforma / ficha / lista / check-in -->
+<div class="s" id="S5"><div class="c0">
+  <div class="ln preto" id="L5" style="top:-60px;font-size:96px"></div>
+  <div id="togs"></div>
+  <div class="card branco-card" id="ficha" style="width:640px;height:400px;left:-320px;top:-200px;padding:50px">
+    <div class="tile" style="width:150px;height:150px;left:50px;top:50px"><svg class="ic"><use href="#i-cam"/></svg></div>
+    <div class="ab" style="left:240px;top:58px;font-size:30px;color:#6b7590">Dados da ficha</div>
+    <div class="ab" style="left:240px;top:100px;font-size:64px;font-weight:700;letter-spacing:-2px">Camiseta M</div>
+    <div class="ab" style="left:50px;right:50px;top:250px;height:18px;border-radius:9px;background:#eef1f6"></div>
+    <div class="ab" style="left:50px;width:340px;top:300px;height:18px;border-radius:9px;background:#eef1f6"></div>
+  </div>
+  <div id="lista"></div>
+  <div class="chk" id="c5chk" style="width:300px;height:300px;left:-150px;top:-150px"><svg class="ic"><use href="#i-ok"/></svg></div>
+  <div class="ln preto" id="L5b" style="top:200px;font-size:72px"></div>
+</div></div>
+
+<!-- 6. Pra deixar a sua equipe ainda mais tranquila -->
+<div class="s" id="S6"><div class="c0">
+  <div class="ln" id="L6" style="top:-60px;font-size:84px"></div>
+  <div id="eco6"></div>
+  <div class="ab" id="selo" style="left:-260px;top:-70px;width:520px;height:140px;border-radius:70px;background:var(--g);color:#fff;font-weight:700;font-size:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.3)">tranquila</div>
+</div></div>
+
+<!-- 7. E o melhor / conversa da equipe -->
+<div class="s" id="S7"><div class="c0">
+  <div class="ln preto" id="L7" style="top:-60px;font-size:96px"></div>
+  <div class="ab" id="cab7" style="left:-500px;width:1000px;top:-470px;text-align:center"><div style="font-size:40px;font-weight:700">Equipe do acampamento</div><div style="font-size:30px;color:#8a93a8;margin-top:6px">Hoje 19:30</div></div>
+  <div class="bal cinza" id="b1" style="left:-440px;top:-280px">Quem foi selecionado?</div>
+  <div class="bal azul" id="b2" style="right:-440px;top:-130px">Tá tudo na lista</div>
+  <div class="bal cinza" id="b3" style="left:-440px;top:20px">E quem já pagou?</div>
+  <div class="bal azul" id="b4" style="right:-440px;top:170px;display:flex;align-items:center;gap:20px"><span>Confere aqui</span><span class="chk" style="position:relative;width:56px;height:56px;background:#fff;color:var(--c)"><svg class="ic"><use href="#i-ok"/></svg></span></div>
+</div></div>
+
+<!-- 8. Organização, praticidade e confiança -->
+<div class="s" id="S8"><div class="c0">
+  <div class="ln preto" id="L8a" style="top:-60px;font-size:110px">Organização</div>
+  <div class="ln preto" id="L8b" style="top:-60px;font-size:110px">Praticidade</div>
+  <div class="ln preto" id="L8c" style="top:-60px;font-size:110px">Confiança</div>
+  <div class="tile" id="i8a" style="width:170px;height:170px;left:330px;top:-330px"><svg class="ic"><use href="#i-lista"/></svg></div>
+  <div class="tile" id="i8b" style="width:170px;height:170px;left:-500px;top:120px"><svg class="ic"><use href="#i-raio"/></svg></div>
+  <div class="tile" id="i8c" style="width:170px;height:170px;left:320px;top:-330px"><svg class="ic"><use href="#i-escudo"/></svg></div>
+</div></div>
+
+<!-- 9. Mande VÍDEO / veja como funciona -->
+<div class="s" id="S9"><div class="c0">
+  <div class="botao" id="bt" style="left:-330px;width:660px;top:-75px">Mande VÍDEO</div>
+  <div class="anel" id="toque" style="width:120px;height:120px;left:-60px;top:-60px;background:rgba(0,0,0,.18);border:0"></div>
+  <div class="ab" id="cel" style="left:-430px;top:-210px;width:240px;height:420px;border-radius:44px;border:8px solid #d9dde5;background:#fff"><div style="position:absolute;left:80px;top:18px;width:64px;height:14px;border-radius:7px;background:#d9dde5"></div></div>
+  <div class="ab" id="t9" style="left:-130px;top:-110px;width:620px;font-size:70px;font-weight:700;letter-spacing:-2px;line-height:1.05">e veja como funciona</div>
+  <svg class="ab" style="left:-160px;top:90px;overflow:visible" width="520" height="140"><path id="seta" d="M480 20C430 110 260 130 60 70M60 70l40-40M60 70l52 18" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></div>
+
+<!-- 10. Tecnologia para quem acolhe -->
+<div class="s" id="S10"><div class="c0">
+  <div class="ln preto" id="L10" style="top:-60px;font-size:96px"></div>
+</div></div>
+
+<!-- 11. Logo -->
+<div class="s" id="S11"><div class="c0">
+  <img class="ab" id="logo" src="assets/logo-novo-ingresso.svg" style="width:760px;left:-380px;top:-127px">
+  <div class="ab" id="shim" style="left:-400px;top:-150px;width:800px;height:300px;overflow:hidden;mix-blend-mode:screen;pointer-events:none"><div id="shb" style="position:absolute;top:-60px;width:180px;height:420px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(190,235,255,.95),rgba(255,255,255,0));transform:rotate(18deg)"></div></div>
+</div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),R=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,4),ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>x<=0?0:x>=1?1:1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const B=(el,px)=>{el.style.filter=px>.4?`blur(${px.toFixed(1)}px)`:'none'};
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const HZ=location.search.includes('h');
+window.DUR=29.5;
+// palavra a palavra: cada palavra abre espaço (a linha se recentraliza) e entra com desfoque
+function monta(el,words){el.innerHTML=words.map(w=>`<span class="w"><i>${w}</i></span>`).join('');el._w=[...el.children];
+  el._w.forEach(s=>{s._wd=s.firstChild.getBoundingClientRect().width;});}
+function mede(el){if(el._ok)return;el._w.forEach(s=>{s.style.width='';});const W=el._w.reduce((a,s)=>a+s.firstChild.offsetWidth,0),M=+(el.dataset.max||940);
+  if(W>M){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*M/W)+'px';}
+  el._w.forEach(s=>{s._wd=s.firstChild.offsetWidth;});el._ok=1;}
+function revela(el,t,times,dur=.32){if(!el.offsetParent)return;mede(el);el._w.forEach((s,i)=>{const k=eo(R(t,times[i],times[i]+dur));s.style.width=(s._wd*k)+'px';
+  const ch=s.firstChild;ch.style.opacity=k;ch.style.transform=`translateX(${(1-k)*(i?40:-60)}px)`;B(ch,(1-k)*14);});}
+// tempos das palavras (narração)
+const T={Ta:0.0,org:.16,um:.74,acamp:.88,e1:1.5,insc:2.64,Entao:3.46,voce:3.78,chegou:4.12,no:4.46,lugar:4.64,certo:4.88,Novo:5.7,Ingr:5.94,para:6.36,acamps:6.62,
+ Inscr:7.82,pre:8.56,sel:9.18,pag:9.84,Tudo:10.74,numa:10.9,so:11.1,plat:11.28,com:12.18,dados:12.38,ficha:12.76,lista:13.32,partic:13.68,check:14.5,
+ Pra:15.08,deixar:15.22,a:15.54,sua:15.7,equipe:15.84,ainda:16.18,mais:16.34,tranq:16.64,Eo:17.5,melhor:17.64,confere:18.42,sel2:19.24,pagou:20.46,
+ Org:21.16,Prat:22.02,Conf:22.66,Manda:23.66,video:23.78,direct:24.26,veja:24.88,func:25.24,Tec:26.14,para2:26.66,quem:26.92,acolhe:27.18};
+const SC=[['S1',0,3.42],['S2',3.38,5.62],['S3',5.6,7.72],['S4',7.7,10.68],['S5',10.66,15.04],['S6',15.0,17.42],['S7',17.4,21.06],['S8',21.04,23.58],['S9',23.56,26.04],['S10',26.02,27.92],['S11',27.9,29.6]];
+const FUNDO=t=>{ // preto nos trechos escuros, como na referência
+  if(t>=4.6&&t<7.72) return t<4.72?R(t,4.6,4.72):1;
+  if(t>=15.6&&t<17.42) return eio(R(t,15.6,16.5));
+  return 0;};
+// ---------- montagem ----------
+monta($('L1'),['Tá ','organizando ','um ','acampamento']);
+monta($('L2'),['Então ','você ','chegou ','no']);monta($('L2b'),['lugar ','certo']);
+monta($('L3'),['Novo ','Ingresso']);
+monta($('L5'),['Tudo ','numa ','só ','plataforma']);monta($('L5b'),['e ','check-in']);
+monta($('L6'),['Pra ','deixar ','a ','sua ','equipe ','ainda ','mais...']);
+monta($('L7'),['E ','o ','melhor']);
+monta($('L10'),['Tecnologia ','para ','quem ','acolhe']);
+$('eco1').innerHTML=[0,1,2,3,4].map(i=>`<div class="ln preto" id="e1${i}" style="font-size:120px;top:${-330+i*120}px">inscrição</div>`).join('');
+$('eco6').innerHTML=[0,1,2,3,4].map(i=>`<div class="ln branco" id="e6${i}" style="font-size:130px;top:${-380+i*130}px">tranquila</div>`).join('');
+$('voa1').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="tile" id="v1${i}" style="width:110px;height:110px;left:-55px;top:-55px;border-radius:30px">${ic(['ficha','sel','pag','ficha','cam','sel'][i])}</div>`).join('');
+const CAR=[['Inscrições','ficha','linear-gradient(160deg,#1f9bf0,#007FC6 50%,#092D89)','#fff'],['Pré-inscrição com seleção','sel','#fff','#092D89'],['Pagamento','pag','linear-gradient(160deg,#0d3aa8,#092D89 60%,#051c5c)','#fff']];
+$('car').innerHTML=CAR.map((c,i)=>`<div class="ab" id="k${i}" style="left:-300px;top:-520px;width:600px">
+  <div style="text-align:center;font-size:${i==1?60:72}px;font-weight:700;letter-spacing:-2px;height:110px;line-height:110px;white-space:nowrap">${c[0]}</div>
+  <div class="card" style="position:relative;width:600px;height:860px;background:${c[2]};box-shadow:0 40px 90px rgba(9,45,137,.25),0 0 0 2px #eef1f6;color:${c[3]}">
+   <div style="position:absolute;left:150px;top:170px;width:300px;height:300px;color:${c[3]}">${ic(c[1])}</div>
+   <div style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:44px;opacity:.85">${['ficha recebida','a equipe escolhe quem segue','depois da seleção'][i]}</div>
+   <div style="position:absolute;left:250px;top:700px;width:100px;height:14px;border-radius:7px;background:currentColor;opacity:.25"></div>
+  </div></div>`).join('');
+CAR.forEach((c,i)=>{const s=$('k'+i).querySelector('svg');s.style.cssText='width:100%;height:100%;stroke-width:1.4';});
+$('togs').innerHTML=[[-430,-330],[240,-330],[-430,230],[240,230],[-95,-500]].map((p,i)=>`<div class="tog" id="tg${i}" style="left:${p[0]}px;top:${p[1]}px"><b></b></div>`).join('');
+$('lista').innerHTML=[0,1,2,3,4].map(i=>`<div class="ab" id="li${i}" style="left:-330px;top:${-230+i*92}px;width:660px;height:70px;border-radius:35px;background:#f1f3f7;display:flex;align-items:center;gap:22px;padding-left:16px"><span style="width:46px;height:46px;border-radius:50%;background:var(--g)"></span><span style="height:16px;border-radius:8px;background:#d7dce6;width:${[330,260,380,300,220][i]}px"></span></div>`).join('');
+// ---------- cenas ----------
+function cenas(t){SC.forEach(([id,a,b])=>{const on=t>=a&&t<b;$(id).style.display=on?'block':'none';
+  const k=Math.min(R(t,a,a+.12),1-R(t,b-.14,b));$(id).style.opacity=k;});}
+const pos=(el,x,y,s=1,r=0)=>{el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;};
+window.render=function(t){cenas(t);
+ const f=FUNDO(t);$('fundo').style.background=`rgb(${255*(1-f)},${255*(1-f)},${255*(1-f)})`;
+ // S1
+ {revela($('L1'),t,[T.Ta,T.org,T.um,T.acamp]);const o=ei(R(t,1.42,1.62));const L=$('L1');L.style.opacity=1-o;B(L,o*20);
+  L.style.transform=`scale(${1+o*.15})`;
+  const c=$('c1card'),k=back(R(t,1.55,1.95));c.style.opacity=R(t,1.55,1.7);pos(c,0,0,k*lerp(1,1.04,R(t,1.9,3.3)));
+  [0,1,2,3,4].forEach(i=>{const e=$('e1'+i),kk=eo(R(t,1.6+i*.05,2.0+i*.05));e.style.opacity=kk*[.06,.12,.0,.12,.06][i]*(i==2?0:1);
+   e.style.transform=`translateY(${(i-2)*(1-kk)*-40}px)`;});
+  const rc=R(t,T.insc,T.insc+.3);$('c1sub').style.opacity=rc;const ch=$('c1chk');ch.style.opacity=rc>0?1:0;pos(ch,0,0,back(rc));
+  [0,1,2,3,4,5].forEach(i=>{const e=$('v1'+i),a=i/6*Math.PI*2+.4,k2=eo(R(t,2.2+i*.06,2.9+i*.06));
+   const r=lerp(120,[430,520,460,540,470,500][i],k2);pos(e,Math.cos(a)*r,Math.sin(a)*r*1.25,lerp(.3,1,k2),(i%2?12:-12)*k2);e.style.opacity=k2*(1-R(t,3.15,3.4));B(e,(1-k2)*8);});
+  const out=ei(R(t,3.2,3.42));B($('S1').firstElementChild,out*20);}
+ // S2
+ {revela($('L2'),t,[T.Entao,T.voce,T.chegou,T.no]);$('L2').style.opacity=1-R(t,4.55,4.66);
+  revela($('L2b'),t,[T.lugar,T.certo]);
+  const a=$('arco');a.style.strokeDasharray=900;a.style.strokeDashoffset=900*(1-eio(R(t,4.95,5.4)));a.parentNode.style.opacity=t>4.9?1:0;
+  B($('S2').firstElementChild,ei(R(t,5.45,5.62))*24);}
+ // S3
+ {revela($('L3'),t,[T.Novo,T.Ingr]);const k=eo(R(t,T.para-.05,T.para+.55)),td=$('tenda');
+  td.style.opacity=k;pos(td,0,(1-k)*60,lerp(1.25,1,k)+R(t,6.4,7.7)*.05);B(td,(1-k)*24);
+  $('g3').style.opacity=k*(.8+.2*Math.sin(t*4));$('g3').style.transform=`scale(${lerp(.6,1,k)})`;
+  B($('S3').firstElementChild,ei(R(t,7.5,7.72))*30);}
+ // S4 carrossel (os cartões passam da direita para a esquerda)
+ {const ts=[T.Inscr-.2,T.pre-.15,T.pag-.2];
+  let pos4=0;ts.forEach((x,i)=>{pos4+=eio(R(t,x,x+.45))*(i?1:0);});
+  const ent=eo(R(t,7.62,8.0));
+  CAR.forEach((c,i)=>{const e=$('k'+i),d=i-pos4,x=d*700+(1-ent)*900*(i==0?1:0),s=lerp(1,.78,cl(Math.abs(d)));
+   e.style.transform=`translateX(${x}px) scale(${s})`;e.style.opacity=cl(1.4-Math.abs(d))*(i==0?ent:1);B(e,cl(Math.abs(d)-.15)*6);
+   const sv=e.querySelector('svg');sv.parentNode.style.transform=`scale(${back(R(t,ts[i]+.1,ts[i]+.5))})`;});
+  B($('car'),ei(R(t,10.5,10.68))*24);}
+ // S5
+ {revela($('L5'),t,[T.Tudo,T.numa,T.so,T.plat]);const up=eo(R(t,11.7,12.1)),out=ei(R(t,T.com-.05,T.com+.12));
+  $('L5').style.transform=`translateY(0px) scale(${1-up*.12})`;$('L5').style.opacity=1-out;B($('L5'),out*16);
+  [0,1,2,3,4].forEach(i=>{const g=$("tg"+i),k=eo(R(t,11.3+i*.07,11.65+i*.07)),on=eo(R(t,11.6+i*.08,11.8+i*.08));
+   g.style.opacity=k*(1-out);g.style.transform=`scale(${lerp(.4,1,k)})`;g.style.background=on>.5?'#007FC6':'#e3e7ee';g.firstChild.style.left=(8+on*94)+'px';});
+  const fk=back(R(t,T.dados-.1,T.dados+.3)),fo=ei(R(t,T.lista-.1,T.lista+.08)),fi=$('ficha');fi.style.opacity=t>T.dados-.1?(1-fo):0;pos(fi,0,(1-fo)*0,fk*(1+fo*.1));B(fi,fo*16);
+  [0,1,2,3,4].forEach(i=>{const e=$('li'+i),k=eo(R(t,T.lista+i*.06,T.lista+.3+i*.06)),o=ei(R(t,T.check-.25,T.check-.05));
+   e.style.opacity=k*(1-o);e.style.transform=`translateX(${(1-k)*(i%2?120:-120)}px) scaleX(${lerp(.6,1,k)})`;B(e,o*10);});
+  const ck=$('c5chk'),cc=back(R(t,T.check-.1,T.check+.25));ck.style.opacity=cc>0?1:0;pos(ck,0,-60,cc);
+  revela($('L5b'),t,[T.check-.25,T.check-.1]);
+  B($('S5').firstElementChild,ei(R(t,14.86,15.04))*24);}
+ // S6 (escurece)
+ {const L=$('L6');revela(L,t,[T.Pra,T.deixar,T.a,T.sua,T.equipe,T.ainda,T.mais]);
+  const c=Math.round(255*f);L.style.color=`rgb(${c},${c},${c})`;
+  const o=ei(R(t,T.tranq-.1,T.tranq+.08));L.style.opacity=1-o;B(L,o*20);
+  [0,1,2,3,4].forEach(i=>{const e=$('e6'+i),k=eo(R(t,T.tranq-.05+Math.abs(i-2)*.05,T.tranq+.35+Math.abs(i-2)*.05));
+   e.style.opacity=k*[.12,.3,1,.3,.12][i];e.style.transform=`translateY(${(i-2)*(1-k)*-50}px) scale(${lerp(1.2,1,k)})`;B(e,(1-k)*12+(i==2?0:2));
+   if(i==2)e.style.opacity=k*(1-R(t,T.tranq+.35,T.tranq+.5));});
+  const s=$('selo'),sk=eo(R(t,T.tranq+.3,T.tranq+.65));s.style.opacity=sk;
+  s.style.transform=`translateY(${lerp(-500,60,sk)}px) rotate(${lerp(-25,-7,sk)}deg) perspective(800px) rotateX(${lerp(40,10,sk)}deg) scale(${lerp(1.2,1,sk)})`;
+  B($('S6').firstElementChild,ei(R(t,17.25,17.42))*24);}
+ // S7
+ {revela($('L7'),t,[T.Eo,T.Eo+.08,T.melhor]);const up=eo(R(t,18.05,18.4)),L=$('L7');L.style.opacity=1-up;B(L,up*16);L.style.transform=`translateY(${-up*200}px)`;
+  const ch=eo(R(t,18.15,18.45));$('cab7').style.opacity=ch;$('cab7').style.transform=`translateY(${(1-ch)*30}px)`;
+  [['b1',T.confere-.1,1],['b2',T.sel2+.1,-1],['b3',T.pagou-.45,1],['b4',T.pagou+.25,-1]].forEach(([id,ts,sd])=>{const e=$(id),k=back(R(t,ts,ts+.32));
+   e.style.opacity=R(t,ts,ts+.08);e.style.transformOrigin=sd>0?'0% 100%':'100% 100%';e.style.transform=`scale(${k})`;});
+  B($('S7').firstElementChild,ei(R(t,20.88,21.06))*24);}
+ // S8
+ {[['L8a','i8a',T.Org,T.Prat],['L8b','i8b',T.Prat,T.Conf],['L8c','i8c',T.Conf,23.58]].forEach(([l,ii,a,b])=>{
+   const k=eo(R(t,a-.08,a+.25)),o=ei(R(t,b-.16,b-.02)),L=$(l);L.style.opacity=k*(1-o);B(L,(1-k)*16+o*16);L.style.transform=`scale(${lerp(1.15,1,k)-o*.05}) translateY(${(1-k)*20}px)`;
+   const I=$(ii),ik=back(R(t,a+.05,a+.4));I.style.opacity=(ik>0?1:0)*(1-o);I.style.transform=`rotate(${lerp(-25,-8,ik)+Math.sin(t*3)*3}deg) scale(${ik})`;});}
+ // S9
+ {const b=$('bt'),k=back(R(t,T.Manda-.12,T.Manda+.25)),pr=R(t,T.direct-.05,T.direct+.12),rl=R(t,T.direct+.12,T.direct+.3);
+  const sc=k*(1-.08*Math.sin(Math.PI*cl(pr+rl*0)));b.style.transform=`scale(${sc})`;b.style.opacity=k>0?1:0;
+  const tq=$('toque'),tk=R(t,T.direct-.2,T.direct+.35);tq.style.opacity=(tk>0&&tk<1)?Math.sin(tk*Math.PI)*.9:0;pos(tq,60,40,lerp(.6,1.3,tk));
+  const sh=eio(R(t,T.veja-.35,T.veja-.05));b.style.opacity=(k>0?1:0)*(1-sh);B(b,sh*20);
+  const ce=$('cel'),ck=eo(R(t,T.veja-.25,T.veja+.15));ce.style.opacity=ck;ce.style.transform=`translateX(${(1-ck)*-80}px) rotate(${(1-ck)*-10}deg)`;
+  const tx=$('t9'),txk=eo(R(t,T.veja-.1,T.veja+.3));tx.style.opacity=txk;B(tx,(1-txk)*14);tx.style.transform=`translateX(${(1-txk)*40}px)`;
+  const s=$('seta');s.style.strokeDasharray=700;s.style.strokeDashoffset=700*(1-eio(R(t,T.func,T.func+.45)));
+  B($('S9').firstElementChild,ei(R(t,25.86,26.04))*24);}
+ // S10
+ {revela($('L10'),t,[T.Tec,T.para2,T.quem,T.acolhe]);const o=ei(R(t,27.72,27.92));B($('L10'),o*24);$('L10').style.opacity=1-o;}
+ // S11 logo
+ {const k=back(R(t,27.92,28.4)),l=$('logo');l.style.opacity=R(t,27.92,28.05);l.style.transform=`scale(${lerp(.6,1,k)+R(t,28.4,29.5)*.03})`;B(l,(1-eo(R(t,27.92,28.3)))*20);
+  $('shb').style.left=lerp(-300,900,eio(R(t,28.55,29.15)))+'px';}
+ $('pub').style.background=f>.5?'rgba(255,255,255,.95)':'rgba(240,242,246,.98)';
+};
+if(HZ){document.getElementById('tela').style.cssText='width:1920px;height:1080px';document.querySelectorAll('.c0').forEach(c=>{c.style.zoom=.62;c.style.left=(960/.62)+'px';c.style.top=(540/.62)+'px';});$('pub').style.top='34px';}
+if(!location.search.includes('gravar')){const s=performance.now();(function lp(){render(((performance.now()-s)/1000)%DUR);requestAnimationFrame(lp)})();}
+else render(0);
+</script>
+</body>
+</html>
