@@ -24,7 +24,7 @@ const HORAS_B = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', 
 const HORAS_V = Array.from({ length: 34 }, (_, i) => { const m = 390 + i * 30; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); });
 export const BARBEIROS = {
   vitinho: { nome: 'Vitinho', dias: [1, 2, 3, 4, 5, 6], horas: HORAS_V, ate: '2026-12-30' }, // agenda aberta até 30/12
-  mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5], horas: HORAS_V },
+  mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5, 6], horas: HORAS_V },
   rian:    { nome: 'Rian',    dias: [3, 4, 5, 6, 0], horas: HORAS_A }
 };
 
