@@ -210,7 +210,8 @@ voz /= np.max(np.abs(voz))
 envv = lp_fast(np.abs(voz), 8)
 duck = 1 - .6 * np.clip(envv / (envv.max() * .25), 0, 1)
 SEM = not (len(sys.argv) > 3 and sys.argv[3] == 'com-musica')
-mix = (0 if SEM else 1) * mus * duck * .5 + fx * .55 + np.vstack([voz, voz]) * .9
+SO_VOZ = len(sys.argv) > 3 and sys.argv[3] == 'so-voz'
+mix = (0 if SEM else 1) * mus * duck * .5 + (0 if SO_VOZ else 1) * fx * .55 + np.vstack([voz, voz]) * .9
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix /= np.max(np.abs(mix)) / .95
 with wave.open(sys.argv[2], 'wb') as w:
