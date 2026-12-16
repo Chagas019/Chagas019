@@ -1,0 +1,107 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-16T00:29:57Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Novo Ingresso — Projeto de Branding",
+ "order": [
+  "cover",
+  "intro",
+  "contexto",
+  "diagnostico",
+  "problemas",
+  "oportunidade",
+  "posicionamento",
+  "proposito",
+  "personalidade",
+  "publico",
+  "jornada",
+  "conceito",
+  "manifesto",
+  "moodboard",
+  "direcao",
+  "paleta",
+  "paleta-uso",
+  "tipografia",
+  "logo",
+  "logo-versoes",
+  "logo-regras",
+  "sistema",
+  "fotografia",
+  "verbal",
+  "verbal-2",
+  "estrategia",
+  "pilares",
+  "campanha",
+  "carrossel",
+  "posts-1",
+  "posts-2",
+  "papelaria",
+  "evento",
+  "digital",
+  "produto",
+  "video-1",
+  "video-2",
+  "video-3",
+  "cronograma",
+  "final"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Abertura e contexto da marca.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Diagnóstico, problemas e oportunidade.",
+   "start": "diagnostico"
+  },
+  "s3": {
+   "description": "Estratégia: posicionamento, propósito, personalidade e público.",
+   "start": "posicionamento"
+  },
+  "s4": {
+   "description": "Conceito criativo e manifesto.",
+   "start": "conceito"
+  },
+  "s5": {
+   "description": "Identidade visual: moodboard, cor, tipo, logotipo e sistema.",
+   "start": "moodboard"
+  },
+  "s6": {
+   "description": "Identidade verbal.",
+   "start": "verbal"
+  },
+  "s7": {
+   "description": "Comunicação, pilares e campanha de lançamento.",
+   "start": "estrategia"
+  },
+  "s8": {
+   "description": "Aplicações da marca.",
+   "start": "papelaria"
+  },
+  "s9": {
+   "description": "Roteiros, cronograma e próximos passos.",
+   "start": "video-1"
+  }
+ },
+ "faces": {
+  "manrope": {
+   "family": "Manrope",
+   "href": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
