@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel “Papel rasgado” · Novo Ingresso Acampamentos (conceito)</title>
+<style>
+@font-face{font-family:"Bowlby";src:url("../fonts/bowlby-one-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"AntonT";src:url("../fonts/anton-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"SMono";src:url("../fonts/space-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"SMono";src:url("../fonts/space-mono-latin-700-italic.woff2") format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"SMono";src:url("../fonts/space-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+:root{--or:#E8782A;--tx:#DF6F22;--sh:#E7C8A4;--paper:#F2EADF;--brown:#7A3A13}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1d1d;display:flex;flex-wrap:wrap;gap:50px;padding:50px;justify-content:center}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;flex:none;font-family:SMono;color:var(--tx)}
+.s.story{height:1920px}
+.abs{position:absolute}
+.top{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:62px;font-size:31px;line-height:1.12;letter-spacing:-.01em;z-index:5}
+.top .l{text-align:right}.top .r{text-align:left}
+.top b{font-weight:700;font-style:normal;display:block}.top i{font-weight:700;font-style:italic;display:block}
+.vert{position:absolute;z-index:5;font:400 17px SMono;letter-spacing:.32em;white-space:nowrap;transform-origin:left top}
+.ticket{position:absolute;z-index:5}
+.tk-body{position:absolute;left:0;top:0;bottom:0;padding:34px 0 0 44px}
+.tk-h{font:700 33px SMono;letter-spacing:-.01em;transform:scaleY(1.12);transform-origin:left top;text-align:center;width:366px;margin-bottom:22px}
+.tk-l{font:400 21px/1.45 SMono}.tk-l b{font-weight:700}
+.foot{position:absolute;z-index:5;display:flex;align-items:center;gap:34px}
+.foot .t{font:400 20px/1.2 SMono;letter-spacing:.01em;text-transform:uppercase}
+.logo{height:56px;filter:url(#toOr)}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:40;mix-blend-mode:multiply;opacity:.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="toOr"><feFlood flood-color="#DF6F22"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+ <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .34  0 0 0 -1.5 1.2"/></filter>
+ <filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+ <filter id="brush" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.09" numOctaves="4" seed="2"/><feDisplacementMap in="SourceGraphic" scale="70"/></filter>
+ <filter id="dry"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.2"/><feComposite in="SourceGraphic" operator="in"/></filter>
+ <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .52  0 0 0 0 .42  0 0 0 -2.2 1.0"/></filter>
+ <filter id="pshadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3a1a06" flood-opacity=".45"/></filter>
+ <pattern id="fleck" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+   <path d="M6 8l7-2 3 4-6 3z M27 5l9 1-2 5-8-1z M17 24l6-3 4 5-7 2z M35 26l8 2-3 5-6-2z M5 33l7 1-1 6-7-2z M24 38l6-1 2 5-7 1z" fill="#EDC8A0"/></pattern>
+ <pattern id="fleckDark" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+   <path d="M5 6l6-1 2 4-6 2z M22 4l7 2-2 4-6-1z M14 20l5-2 3 4-6 2z M29 22l6 1-2 5-5-2z M6 30l6 1-1 5-6-2z" fill="#5E2A0C"/></pattern>
+ <pattern id="fleckPaper" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+   <path d="M5 6l5-1 2 3-5 2z M20 4l6 1-2 4-5-1z M12 18l5-2 2 3-5 2z M26 20l5 1-2 4-4-1z M4 27l5 1-1 4-5-2z" fill="#E6D8C5"/></pattern>
+</defs></svg>
+<div id="deck"></div>
+<script>
+function rnd(seed){let s=seed;return()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s))}
+// ---------- background: brush strokes ----------
+function bg(h,seed){
+  const r=rnd(seed);
+  const stroke=(d,c,w,op=1,f='brush')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="square" opacity="${op}" filter="url(#${f})"/>`;
+  return `<svg class="abs" style="inset:0" width="1080" height="${h}" viewBox="0 0 1080 ${h}">
+   <rect width="1080" height="${h}" fill="#E8782A"/>
+   ${stroke(`M-100 ${h*.08} L1200 ${h*.02}`,'#7A3A13',260,.95)}
+   ${stroke(`M-80 ${h*.5} L300 ${h*.42} L-60 ${h*.75}`,'#7A3A13',230,.9)}
+   ${stroke(`M820 ${h*.3} L1200 ${h*.62}`,'#8A4216',260,.92)}
+   ${stroke(`M-100 ${h*.96} L1200 ${h*.9}`,'#7A3A13',300,.95)}
+   ${stroke(`M700 ${-50} L1150 ${h*.25}`,'#EF8838',200,.9)}
+   <rect width="1080" height="${h}" fill="url(#fleck)" filter="url(#dry)" opacity=".85"/>
+   <rect width="1080" height="${h}" fill="url(#fleckDark)" filter="url(#dry)" opacity=".55"/>
+  </svg>`;
+}
+// ---------- torn paper ----------
+function torn(x,y,w,h,seed,amp=7){
+  const r=rnd(seed);const pts=[];const step=9;
+  const edge=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1),n=Math.round(L/step);
+    for(let i=0;i<n;i++){const t=i/n;let j=(r()-.5)*amp*2;if(r()<.05)j+=(r()-.5)*amp*5;
+      const nx=-(y2-y1)/L,ny=(x2-x1)/L;pts.push([x1+(x2-x1)*t+nx*j,y1+(y2-y1)*t+ny*j]);}};
+  edge(x,y,x+w,y+10);edge(x+w,y+10,x+w-14,y+h);edge(x+w-14,y+h,x-8,y+h-24);edge(x-8,y+h-24,x,y);
+  return pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+}
+function paper(x,y,w,h,seed){
+  const H=y+h+80;
+  return `<svg class="abs" style="left:0;top:0" width="1080" height="${H}" viewBox="0 0 1080 ${H}">
+   <g filter="url(#pshadow)"><polygon points="${torn(x-6,y-6,w+12,h+12,seed+1,9)}" fill="#FBF6EE"/></g>
+   <polygon points="${torn(x,y,w,h,seed,6)}" fill="#F2EADF"/>
+   <clipPath id="pc${seed}"><polygon points="${torn(x,y,w,h,seed,6)}"/></clipPath>
+   <g clip-path="url(#pc${seed})">
+     <rect x="0" y="0" width="1080" height="${H}" fill="url(#fleckPaper)" filter="url(#dry)" opacity=".9"/>
+     <rect x="0" y="0" width="1080" height="${H}" filter="url(#fiber)" opacity=".5"/>
+   </g></svg>`;
+}
+// ---------- cut-paper title in a circle ----------
+const FLAME=`<g>
+ <path d="M0,-1 C0.28,-0.72 0.62,-0.5 0.6,-0.02 C0.6,0.42 0.32,0.62 0,0.62 C-0.36,0.62 -0.62,0.38 -0.6,0.02 C-0.58,-0.3 -0.36,-0.4 -0.3,-0.68 C-0.16,-0.5 -0.1,-0.4 -0.06,-0.3 C0.02,-0.55 0.06,-0.76 0,-1 Z" fill="#E8CBA8"/>
+ <g fill="none" stroke="#D3A777" stroke-width=".035" stroke-linecap="round">
+  <path d="M-0.38,0.4 C-0.5,0.1 -0.3,-0.12 -0.24,-0.36"/><path d="M-0.2,0.5 C-0.3,0.2 -0.12,0 -0.06,-0.16"/>
+  <path d="M0.02,0.55 C-0.08,0.28 0.1,0.05 0.06,-0.3"/><path d="M0.22,0.48 C0.12,0.25 0.3,0.06 0.22,-0.2"/>
+  <path d="M0.4,0.34 C0.36,0.14 0.48,-0.02 0.4,-0.24"/><path d="M0.12,-0.42 C0.2,-0.3 0.3,-0.2 0.36,-0.08"/>
+  <path d="M-0.1,0.6 C-0.04,0.4 0.12,0.38 0.14,0.6"/></g>
+ <path d="M0,-1 C0.28,-0.72 0.62,-0.5 0.6,-0.02 C0.6,0.42 0.32,0.62 0,0.62 C-0.36,0.62 -0.62,0.38 -0.6,0.02 C-0.58,-0.3 -0.36,-0.4 -0.3,-0.68 C-0.16,-0.5 -0.1,-0.4 -0.06,-0.3 C0.02,-0.55 0.06,-0.76 0,-1 Z" fill="none" stroke="#D3A777" stroke-width=".03"/></g>`;
+const cv=document.createElement('canvas').getContext('2d');
+function title(rows,{cx,cy,R,gap=22,F=200,seed=3}){
+  const r=rnd(seed);cv.font=`${F}px AntonT`;
+  const capH=cv.measureText('H').actualBoundingBoxAscent;
+  let fg='',sh='';
+  rows.forEach((word,ri)=>{
+    const ch=[...word];const ws=ch.map(c=>c===' '?F*.28:(c==='*'?cv.measureText('O').width:cv.measureText(c).width));
+    const sp=F*.02;const tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
+    const target=2*Math.sqrt(R*R-(gap*1.6)**2)*(ri===0?.94:.96);const sx=Math.min(target/tot,2.6);
+    let x=cx-tot*sx/2;
+    ch.forEach((c,i)=>{
+      const w=ws[i]*sx;const mx=x+w/2;x+=w+sp*sx;if(c===' ')return;
+      const dx=Math.abs(mx-cx);const Hc=Math.max(Math.sqrt(Math.max(R*R-dx*dx,0))-gap/2,R*.35);
+      const sy=Hc/capH;const rot=(r()-.5)*7;const by=ri===0?cy-gap/2:cy+gap/2;
+      if(c==='*'){const fh=Hc*1.1;const fw=Math.max(w,Hc*.62);const fy=ri===0?by-fh*.4:by+fh*.64;
+        fg+=`<g transform="translate(${mx},${fy}) scale(${fw*.85},${fh*.62}) rotate(${rot*.3})">${FLAME}</g>`;return;}
+      const tr=ri===0?`translate(${mx},${by}) rotate(${rot}) scale(${sx},${sy})`:`translate(${mx},${by}) rotate(${rot}) scale(${sx},${sy}) translate(0,${capH})`;
+      const t=`<text x="${-ws[i]/2}" y="0" font-family="AntonT" font-size="${F}">${c}</text>`;
+      sh+=`<g transform="translate(-13,11) ${tr}" fill="#E7C8A4">${t}</g>`;
+      fg+=`<g transform="${tr}" fill="#E8782A">${t}</g>`;
+    });
+  });
+  return `<svg class="abs" style="left:0;top:0;z-index:4" width="1080" height="1920"><g filter="url(#cut)">${sh}${fg}</g></svg>`;
+}
+const vert=(txt,x,y)=>`<div class="vert" style="left:${x}px;top:${y}px;transform:rotate(-90deg)">${txt}</div>`;
+function ticket(x,y,head,lines,stub='bar'){
+  const w=560,h=220,sx=416;const r=rnd(x+y);
+  let bars='';let bx=0;while(bx<140){const bw=[2,3,4,6][Math.floor(r()*4)];bars+=`<rect x="${bx}" y="0" width="${bw}" height="58" fill="#B98A5E"/>`;bx+=bw+[2,3,4][Math.floor(r()*3)];}
+  const stubHtml=stub==='bar'?`<g transform="translate(${sx+52},${h/2+70}) rotate(-90)">${bars}<text x="0" y="78" font-family="SMono" font-size="15" fill="#B98A5E" letter-spacing="2">NOVO INGRESSO</text></g>`
+   :`<rect x="${sx+8}" y="${h/2-72}" width="128" height="128" fill="#fff" rx="6"/><image href="qr-whatsapp.png" x="${sx+12}" y="${h/2-68}" width="120" height="120"/><text x="${sx+72}" y="${h/2+76}" font-family="SMono" font-weight="700" font-size="13" fill="#B98A5E" text-anchor="middle">APONTE A</text><text x="${sx+72}" y="${h/2+92}" font-family="SMono" font-weight="700" font-size="13" fill="#B98A5E" text-anchor="middle">CÂMERA</text>`;
+  return `<div class="ticket" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+   <svg class="abs" width="${w}" height="${h}" style="left:0;top:0;overflow:visible">
+    <defs><mask id="tm${x}${y}"><rect width="${w}" height="${h}" rx="6" fill="#fff"/><circle cx="${sx}" cy="0" r="11" fill="#000"/><circle cx="${sx}" cy="${h}" r="11" fill="#000"/></mask></defs>
+    <g mask="url(#tm${x}${y})" style="filter:drop-shadow(2px 4px 4px rgba(90,50,20,.18))"><rect width="${w}" height="${h}" fill="#E9D8C2"/><rect width="${w}" height="${h}" filter="url(#fiber)" opacity=".4"/></g>
+    <line x1="${sx}" y1="16" x2="${sx}" y2="${h-16}" stroke="#CDB497" stroke-width="2.5" stroke-dasharray="3 7"/>
+    ${stubHtml}</svg>
+   <div class="tk-body"><div class="tk-h">${head}</div><div class="tk-l">${lines.join('<br>')}</div></div></div>`;
+}
+const foot=(y,txt)=>`<div class="foot" style="left:318px;top:${y}px"><img class="logo" src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png"><div class="t">${txt}</div></div>`;
+const topo=(y,l1,l2,r1,r2)=>`<div class="top" style="top:${y}px"><div class="l"><b>${l1}</b><i>${l2}</i></div><div class="r"><b>${r1}</b><i>${r2}</i></div></div>`;
+const VERSO='1 CORÍNTIOS 14:40';
+const WA='<b>WHATSAPP:</b> (41) 99102-5507';
+
+const S=[
+ {top:['CUIDE DA','ORGANIZAÇÃO','VIVA O','ACAMPAMENTO'],rows:['ACAMPA','MENT*'],
+  tk:['FALE CONOSCO',[WA,'<b>SITE:</b> novoingresso.com.br']],ft:'Inscrição, pagamento<br>e ficha do campista'},
+ {top:['INSCRIÇÃO','E PAGAMENTO','FICHA E','CHECK-IN'],rows:['TUDO','JUNTO'],
+  tk:['NUM SÓ LUGAR',['<b>PRÉ-INSCRIÇÃO</b> com seleção','<b>FICHA</b> com saúde e cuidados']],ft:'Menos planilha,<br>mais acampamento'},
+ {top:['QUEM JÁ','CAMINHA','COM A GENTE','NOS ENCONTROS'],rows:['QUEM','CONFIA'],
+  tk:['COMUNIDADES',['Canção Nova · Colo de Deus','Luz do Mundo','Ninguém Como Deus']],ft:'Feito junto com<br>quem serve'},
+ {top:['SUA PRÓXIMA','EDIÇÃO','COMEÇA','COM UMA CONVERSA'],rows:['CHAMA','A GENTE'],
+  tk:['FALE CONOSCO',[WA,'<b>OU COMENTA:</b> "QUERO"'],'qr'],ft:'Atendimento de quem<br>entende de acampamento'},
+];
+const deck=document.getElementById('deck');
+Promise.all([document.fonts.load("200px AntonT"),document.fonts.load("700 20px SMono"),document.fonts.load("italic 700 20px SMono")]).then(()=>{
+ S.forEach((s,i)=>{const el=document.createElement('section');el.className='s';el.id='rasgado'+(i+1);
+  el.innerHTML=bg(1350,i+2)+paper(138,78,860,1200,11+i)
+   +topo(178,...s.top)
+   +title(s.rows,{cx:554,cy:585,R:300,gap:26,seed:i+5})
+   +vert(VERSO,196,770)+vert(VERSO,912,770)
+   +ticket(260,900,s.tk[0],s.tk[1],s.tk[2]||'bar')
+   +foot(1150,s.ft)
+   +`<div class="vert" style="left:1000px;top:370px;transform:rotate(-90deg);font-size:12px;letter-spacing:.2em;opacity:.8">◆ ${i+1}/4 · novoingresso.com.br</div>`
+   +`<svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>`;
+  deck.appendChild(el);});
+ // story
+ const st=document.createElement('section');st.className='s story';st.id='rasgado-story';
+ st.innerHTML=bg(1920,9)+paper(110,190,880,1540,41)
+  +topo(330,'CUIDE DA','ORGANIZAÇÃO','VIVA O','ACAMPAMENTO')
+  +title(['ACAMPA','MENT*'],{cx:552,cy:820,R:345,gap:28,seed:5})
+  +vert(VERSO,160,1010)+vert(VERSO,945,1010)
+  +ticket(260,1260,'FALE CONOSCO',[WA,'<b>OU TOCA NO LINK</b> ↑'],'qr')
+  +foot(1560,'Inscrição, pagamento<br>e ficha do campista')
+  +`<svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>`;
+ deck.appendChild(st);
+ document.body.dataset.ready=1;
+});
+</script>
+</body></html>

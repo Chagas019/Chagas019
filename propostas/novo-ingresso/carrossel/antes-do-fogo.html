@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel “Antes do Fogo” — Novo Ingresso Acampamentos (conceito)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1b1f27;display:flex;flex-direction:column;align-items:center;gap:60px;padding:60px 0;font-family:Outfit,sans-serif}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--gap);color:#fff;flex:none}
+  .bg{position:absolute;inset:0}
+  .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+  .vignette{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(3,20,50,.35));pointer-events:none}
+  /* header */
+  .head{position:absolute;top:92px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:34px;z-index:5}
+  .head img{height:62px;filter:brightness(0) invert(1)}
+  .head .bar{width:2px;height:84px;background:rgba(255,255,255,.85)}
+  .head .q{font:400 25px/1.1 Outfit;letter-spacing:.02em;text-transform:uppercase}
+  .head .q b{font:400 27px Anton;letter-spacing:.04em;color:var(--fogo)}
+  /* card */
+  .tab{position:absolute;left:262px;width:556px;top:1040px;height:100px;border-radius:26px 26px 0 0;background:var(--noite);z-index:2}
+  .card{position:absolute;left:181px;top:250px;width:718px;height:850px;border-radius:38px;background:var(--card);color:var(--tinta);z-index:3;overflow:hidden;box-shadow:0 30px 60px rgba(4,25,60,.28)}
+  .card .swirl{position:absolute;inset:0;pointer-events:none}
+  .card .multi{position:absolute;right:52px;top:46px;width:52px;height:52px}
+  .card .multi i{position:absolute;width:40px;height:40px;border-radius:7px;background:var(--noite)}
+  .card .multi i:first-child{right:0;bottom:0;opacity:1}
+  .card .multi i:last-child{left:0;top:0;background:var(--noite);outline:4px solid var(--card)}
+  .inner{position:absolute;inset:0;padding:96px 56px 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .t-light{font:400 82px/0.98 Outfit;letter-spacing:-.01em}
+  .t-cond{font-family:Bricolage;font-weight:800;font-variation-settings:"wdth" 75,"wght" 800;letter-spacing:-.035em;line-height:.84;text-transform:lowercase}
+  .t-mid{font:400 66px/1.0 Outfit;letter-spacing:-.01em}
+  .t-acc{font-family:Bricolage;font-weight:800;font-variation-settings:"wdth" 88,"wght" 800;color:var(--azul);letter-spacing:-.02em}
+  .mark{background:linear-gradient(transparent 62%,var(--fogo) 62%,var(--fogo) 92%,transparent 92%);padding:0 6px}
+  .small{font:400 27px/1.35 Outfit;color:var(--cinza)}
+  .kicker{font:700 17px Space Mono;letter-spacing:.22em;text-transform:uppercase;color:var(--azul);margin-bottom:26px;display:inline-flex;align-items:center;gap:12px}
+  .kicker:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--fogo);box-shadow:0 0 0 4px rgba(255,208,52,.35)}
+  /* bubble */
+  .bubble{position:absolute;z-index:6;background:var(--fogo);color:var(--noite);font:500 25px/1.18 Outfit;padding:18px 24px 20px;border-radius:26px 26px 26px 26px;max-width:300px;box-shadow:0 14px 30px rgba(4,25,60,.25)}
+  .bubble:after{content:"";position:absolute;bottom:-16px;width:36px;height:36px;background:var(--fogo);clip-path:polygon(0 0,100% 0,100% 100%)}
+  .bubble.l:after{right:26px}
+  .bubble.r:after{left:26px;clip-path:polygon(0 0,100% 0,0 100%)}
+  /* actions */
+  .actions{position:absolute;left:218px;right:218px;top:1150px;height:60px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+  .actions .ico{display:flex;gap:34px}
+  .actions svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .dots{display:flex;gap:11px;position:absolute;left:50%;transform:translateX(-50%)}
+  .dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55)}
+  .dots i.on{background:var(--fogo);box-shadow:0 0 0 4px rgba(255,208,52,.3)}
+  .pill{position:absolute;left:218px;right:218px;top:1238px;height:72px;border:2.5px solid #fff;border-radius:40px;display:flex;align-items:center;justify-content:center;font:700 19px Space Mono;letter-spacing:.34em;text-transform:uppercase;z-index:5}
+  .pill.solid{background:var(--fogo);border-color:var(--fogo);color:var(--noite)}
+  /* mini UI */
+  .chat{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:26px}
+  .msg{align-self:flex-start;background:#fff;border:1.5px solid #dfe6f0;border-radius:6px 22px 22px 22px;padding:12px 18px;font:500 23px Outfit;text-align:left;display:flex;gap:12px;align-items:center;box-shadow:0 6px 14px rgba(11,30,59,.06)}
+  .msg.me{align-self:flex-end;background:#DDF0FF;border-color:#c4e1fb;border-radius:22px 6px 22px 22px}
+  .msg small{font:400 18px Space Mono;color:#8a97ab}
+  .badge{min-width:44px;height:44px;border-radius:22px;background:#E2463D;color:#fff;font:700 22px Outfit;display:grid;place-items:center;padding:0 10px}
+  .form{width:100%;background:#fff;border-radius:26px;padding:24px;margin-top:24px;text-align:left;box-shadow:0 12px 26px rgba(11,30,59,.08);border:1.5px solid #e2e8f1}
+  .form label{display:block;font:500 19px Outfit;color:var(--cinza);margin:0 0 8px}
+  .form .f{height:58px;border-radius:14px;background:var(--nevoa);margin-bottom:18px;display:flex;align-items:center;padding:0 18px;font:400 23px Outfit;color:#20304d}
+  .form .btn{height:64px;border-radius:16px;background:var(--azul);color:#fff;font:600 24px Outfit;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .status{display:flex;gap:10px;margin-top:16px}
+  .status span{font:600 19px Outfit;padding:8px 14px;border-radius:30px;background:#E4F3EC;color:#277357}
+  .status span.w{background:#FFF4CC;color:#7a5a00}
+  .tribes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;margin-top:34px}
+  .tribe{background:#fff;border:1.5px solid #e1e8f2;border-radius:16px;padding:12px 10px;text-align:left}
+  .tribe b{display:block;font:600 16px Outfit;color:var(--cinza);margin-bottom:8px}
+  .tribe .p{display:flex;flex-wrap:wrap;gap:4px}
+  .tribe .p i{width:16px;height:16px;border-radius:50%}
+  .tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .tag{display:inline-flex;align-items:center;gap:12px;padding:11px 18px;border-radius:40px;font:600 22px Outfit}
+  .tag i{width:14px;height:14px;border-radius:50%}
+  .person{width:100%;margin-top:30px;background:#fff;border-radius:24px;border:1.5px solid #e1e8f2;padding:20px 24px;display:flex;align-items:center;gap:18px;text-align:left}
+  .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7fb6ee,var(--azul));display:grid;place-items:center;font:700 24px Outfit;color:#fff;flex:none}
+  .person b{font:600 27px Outfit;display:block}
+  .person span{font:400 20px Outfit;color:var(--cinza)}
+  .cta{margin-top:28px;background:var(--noite);color:#fff;border-radius:22px;height:84px;padding:0 34px;display:flex;align-items:center;gap:22px;font:600 29px Outfit}
+  .cta em{font-style:normal;width:46px;height:46px;border-radius:50%;background:var(--fogo);color:var(--noite);display:grid;place-items:center;font-size:26px}
+  .bignum{font-family:Bricolage;font-weight:800;font-variation-settings:"wdth" 75,"wght" 800;line-height:.8;letter-spacing:-.05em;color:var(--tinta)}
+  .row{display:flex;gap:26px;width:100%;margin-top:12px}
+  .stat{flex:1;background:#fff;border:1.5px solid #e1e8f2;border-radius:24px;padding:24px;text-align:left}
+  .stat .n{font-family:Bricolage;font-weight:800;font-variation-settings:"wdth" 75,"wght" 800;font-size:84px;line-height:.85;letter-spacing:-.04em;color:var(--azul)}
+  .stat p{font:500 23px/1.25 Outfit;color:var(--tinta);margin-top:10px}
+  .src{font:400 15px Space Mono;color:#8a97ab;margin-top:20px;letter-spacing:.05em}
+  .tent{position:absolute;width:120px;opacity:.9}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="tiles" width="216" height="216" patternUnits="userSpaceOnUse" x="-60" y="-40">
+      <rect x="14" y="14" width="188" height="188" rx="34" fill="#0E72CC"/>
+      <rect x="14" y="14" width="188" height="188" rx="34" fill="url(#tileShade)"/>
+    </pattern>
+    <linearGradient id="tileShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8be0" stop-opacity=".35"/><stop offset="1" stop-color="#0a5fb0" stop-opacity=".2"/></linearGradient>
+  </defs>
+</svg>
+
+<script>
+const TOTAL = 7;
+const ICONS = `
+<svg viewBox="0 0 48 48"><path d="M24 40s-15-9.2-15-20.3C9 14 13 10 18 10c3 0 4.9 1.6 6 3.6C25.1 11.6 27 10 30 10c5 0 9 4 9 9.7C39 30.8 24 40 24 40z"/></svg>
+<svg viewBox="0 0 48 48"><path d="M24 9c8.8 0 15 6.4 15 14.2S32.8 37.5 24 37.5c-1.8 0-3.6-.3-5.2-.8L10 39.5l2.4-7.3C10.3 29.8 9 26.6 9 23.2 9 15.4 15.2 9 24 9z"/></svg>
+<svg viewBox="0 0 48 48"><path d="M41 8 7 21l13 5 5 13z M20 26l21-18"/></svg>`;
+const BOOK = `<svg viewBox="0 0 48 48"><path d="M13 8h22v32l-11-8-11 8z"/></svg>`;
+// one long snake path across the whole carousel => seamless panorama
+const SNAKE = "M -300 260 C 250 40, 700 760, 1180 560 S 1900 1420, 2380 980 S 3000 120, 3560 360 S 4300 1300, 4760 1060 S 5500 160, 5980 470 S 6700 1380, 7100 1020 S 7700 420, 8000 600";
+const SWIRL = [
+ "M -40 250 C 120 120, 300 160, 250 300 S 60 420, 120 520",
+ "M 760 140 C 620 260, 700 420, 600 500 S 520 720, 760 760",
+ "M -30 700 C 140 600, 220 820, 380 760 S 560 650, 760 720",
+ "M 720 80 C 560 40, 560 260, 700 300",
+ "M -20 120 C 160 40, 260 240, 120 330 S 20 520, 210 600",
+ "M 760 520 C 600 470, 560 720, 690 860",
+ "M -40 420 C 140 300, 300 520, 180 640 S 120 860, 380 880"
+];
+
+const slides = [
+ { q:`acampamento começa <b>antes do fogo</b>`, bubble:{t:"Quem pagou? Qual tribo? Quem tem alergia?",x:58,y:1000,side:"l"},
+   html:`<div class="t-light">Afinal,</div>
+   <div class="t-cond" style="font-size:124px;margin:6px 0 14px">acampamento<br>se organiza</div>
+   <div class="t-mid">no WhatsApp e</div>
+   <div class="t-acc" style="font-size:96px;line-height:1"><span class="mark">na planilha</span>?</div>`, pill:"Arrasta para o lado" },
+ { q:`o que <b>ninguém vê</b> no acampamento`, bubble:{t:"É amor. Mas não precisa ser caos.",x:752,y:1000,side:"r"},
+   html:`<div class="kicker">Bastidores do servo</div>
+   <div class="t-cond" style="font-size:96px">2h da manhã,<br>véspera do<br>encontro.</div>
+   <div class="chat">
+     <div class="msg"><span class="badge">347</span> mensagens não lidas <small>02:07</small></div>
+     <div class="msg me">Alguém tem o comprovante do PIX da Ana? <small>02:09</small></div>
+     <div class="msg">Camiseta é G ou GG?? 😅 <small>02:11</small></div>
+     <div class="msg me">Quem era alérgico a amendoim mesmo? <small>02:14</small></div>
+   </div>`, pill:"Arrasta para o lado" },
+ { q:`o custo <b>invisível</b> do improviso`, bubble:{t:"Esse tempo era pra estar na capela.",x:58,y:1000,side:"l"},
+   html:`<div class="kicker">Em números</div>
+   <div class="bignum" style="font-size:250px">73%</div>
+   <div class="t-mid" style="font-size:44px;margin:8px 0 24px">dos organizadores ainda<br>dependem de <span class="t-acc">planilhas</span>.</div>
+   <div class="row">
+     <div class="stat"><div class="n">4h+</div><p>perdidas só conferindo pagamentos</p></div>
+     <div class="stat"><div class="n">0</div><p>planilhas necessárias com o Novo Ingresso</p></div>
+   </div>
+   <div class="src">FONTE: NOVO INGRESSO · NOVOINGRESSO.COM.BR</div>`, pill:"Arrasta para o lado" },
+ { q:`passo 01 · <b>pré-inscrição</b>`, bubble:{t:"Adeus, estorno de quem não foi selecionado.",x:752,y:1000,side:"r"},
+   html:`<div class="kicker">Disponível hoje</div>
+   <div class="t-cond" style="font-size:108px">aprove<br>antes de cobrar.</div>
+   <div class="small" style="margin-top:14px;max-width:560px;font-size:23px">Mais gente querendo ir do que vagas? Organize a fila, selecione com critério e só cobre quem foi aprovado.</div>
+   <div class="form">
+     <label>Nome completo</label><div class="f">Ana Beatriz Souza</div>
+     <div class="btn">Quero participar <span>→</span></div>
+     <div class="status"><span>✓ Aprovada</span><span class="w">Pagamento liberado · até 12x</span></div>
+   </div>`, pill:"Arrasta para o lado" },
+ { q:`em breve · <b>tribos com IA</b>`, bubble:{t:"Esperança, Alegria, União… todas equilibradas.",x:58,y:1000,side:"l"},
+   html:`<div class="kicker">O próximo capítulo</div>
+   <div class="t-cond" style="font-size:106px">120 campistas.<br>15 tribos.</div>
+   <div class="t-mid" style="font-size:40px;margin-top:12px">A IA distribui. <span class="t-acc">Você ajusta.</span></div>
+   <div class="tribes" id="tribes"></div>
+   `, pill:"Arrasta para o lado" },
+ { q:`cada pessoa, <b>um cuidado</b>`, bubble:{t:"Ninguém esquecido na hora do almoço.",x:752,y:1000,side:"r"},
+   html:`<div class="kicker">Etiquetas personalizadas</div>
+   <div class="t-cond" style="font-size:98px">o cuidado certo,<br>à vista de<br>quem serve.</div>
+   <div class="tags">
+     <span class="tag" style="background:#FFE9E3;color:#B4361C"><i style="background:#E4572E"></i>Alergia a amendoim</span>
+     <span class="tag" style="background:#E4F3EC;color:#277357"><i style="background:#2F9E6B"></i>Restrição alimentar</span>
+     <span class="tag" style="background:#E6EDFF;color:#3B5F9F"><i style="background:#4A7BE0"></i>Atenção da equipe</span>
+   </div>
+   <div class="person"><div class="avatar">MC</div><div><b>Mariana Costa</b><span>Campista · Tribo Esperança · ficha completa</span></div></div>`, pill:"Arrasta para o lado" },
+ { q:`cuide da organização. <b>viva o acampamento</b>`, bubble:{t:"Comenta “FOGO” 🔥 que a gente te chama no direct.",x:58,y:1000,side:"l"},
+   html:`<div class="kicker">Para quem serve</div>
+   <div class="t-light" style="font-size:62px">Menos planilha.</div>
+   <div class="t-cond" style="font-size:118px;margin:4px 0 10px">mais<br>acampamento.</div>
+   <div class="small" style="max-width:560px">Pré-inscrição, pagamentos em até <b style="color:var(--tinta)">12x sem juros</b> pro campista e ficha completa. Sem mensalidade.</div>
+   <div class="cta">Falar sobre meu acampamento <em>→</em></div>`, pill:"Comenta FOGO 🔥", solid:true },
+];
+
+const deck = document.getElementById('deck');
+slides.forEach((s,i)=>{
+  const off = i*1080;
+  const dots = Array.from({length:TOTAL},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+  const el = document.createElement('section');
+  el.className='slide'; el.id='s'+(i+1);
+  el.innerHTML = `
+  <svg class="bg" viewBox="${off} 0 1080 1350" preserveAspectRatio="none">
+    <rect x="${off}" y="0" width="1080" height="1350" fill="#0657A3"/>
+    <rect x="${off}" y="0" width="1080" height="1350" fill="url(#tiles)"/>
+    <path d="${SNAKE}" stroke="#0B1E3B" stroke-width="290" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="vignette"></div>
+  <div class="head"><img src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png" alt="Novo Ingresso"><span class="bar"></span><span class="q">${s.q}</span></div>
+  <div class="card">
+    <svg class="swirl" viewBox="0 0 718 850"><path d="${SWIRL[i]}" stroke="#BBD7F7" stroke-width="30" fill="none" stroke-linecap="round"/></svg>
+    <div class="multi"><i></i><i></i></div>
+    <div class="inner">${s.html}</div>
+  </div>
+  <div class="tab"></div>
+  <div class="bubble ${s.bubble.side}" style="${s.bubble.side==='l'?'left':'left'}:${s.bubble.x}px;top:${s.bubble.y}px">${s.bubble.t}</div>
+  <div class="actions"><div class="ico">${ICONS}</div><div class="dots">${dots}</div>${BOOK}</div>
+  <div class="pill ${s.solid?'solid':''}">${s.pill}</div>
+  <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>`;
+  deck.appendChild(el);
+});
+// tribes mini grid
+const colors=['#4A7BE0','#E4572E','#2F9E6B','#FFB020','#8E6CE0','#16A3B8'];
+const names=['Esperança','Alegria','União','Fé','Caridade','Paz','Luz','Graça','Vida','Amor'];
+const tg=document.getElementById('tribes');
+names.forEach((n,k)=>{let p='';for(let j=0;j<8;j++)p+=`<i style="background:${colors[(k+j)%colors.length]};opacity:${j<6+(k%3)?1:.18}"></i>`;tg.innerHTML+=`<div class="tribe"><b>${n}</b><div class="p">${p}</div></div>`});
+</script>
+</body>
+</html>

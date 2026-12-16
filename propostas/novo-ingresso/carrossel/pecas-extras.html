@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Peças extras — Antes do Fogo (conceito)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1f27;display:flex;gap:60px;padding:60px;align-items:flex-start;font-family:Outfit}
+.p{position:relative;overflow:hidden;color:#fff;flex:none}
+.cond{font-family:Bricolage;font-variation-settings:"wdth" 75,"wght" 800;letter-spacing:-.035em;line-height:.84;text-transform:lowercase}
+.mono{font:700 18px "Space Mono";letter-spacing:.3em;text-transform:uppercase}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+img.logo{filter:brightness(0) invert(1)}
+/* manifesto */
+#manifesto{width:1080px;height:1350px;background:var(--noite)}
+#manifesto .fire{position:absolute;left:50%;top:96%;width:1500px;height:1100px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,208,52,.75),rgba(255,122,47,.38) 30%,transparent 62%);filter:blur(10px)}
+#manifesto .txt{position:absolute;left:90px;right:90px;top:240px}
+#manifesto .serif{font:italic 400 64px/1.05 "Instrument Serif";color:var(--fogo)}
+#manifesto .lines{font:400 34px/1.45 Outfit;color:#C9D6EA;margin-top:40px;max-width:780px}
+#manifesto .lines b{color:#fff;font-weight:600}
+#manifesto .foot{position:absolute;left:90px;right:90px;bottom:90px;display:flex;justify-content:space-between;align-items:center}
+/* story */
+#story{width:1080px;height:1920px;background:var(--azul)}
+#story .tiles{position:absolute;inset:0}
+#story .panel{position:absolute;left:90px;right:90px;top:420px;bottom:420px;background:var(--card);border-radius:44px;color:var(--tinta);padding:80px 70px;display:flex;flex-direction:column}
+#story .chip{align-self:flex-start;background:var(--fogo);color:var(--noite);border-radius:40px;padding:12px 24px}
+#story .cnt{display:flex;gap:18px;margin-top:auto}
+#story .cnt div{flex:1;background:var(--noite);color:#fff;border-radius:24px;padding:24px 0;text-align:center}
+#story .cnt b{display:block;font-family:Bricolage;font-variation-settings:"wdth" 75,"wght" 800;font-size:96px;line-height:.9}
+#story .cnt span{font:500 22px Outfit;color:#9fb6d6}
+#story .link{position:absolute;left:50%;transform:translateX(-50%);bottom:250px;background:#fff;color:var(--noite);border-radius:60px;padding:28px 46px;font:600 34px Outfit;display:flex;gap:18px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="tiles" width="216" height="216" patternUnits="userSpaceOnUse" x="-60" y="-40"><rect x="14" y="14" width="188" height="188" rx="34" fill="#0E72CC"/></pattern>
+</defs></svg>
+
+<section class="p" id="manifesto">
+  <div class="fire"></div>
+  <img src="../assets/brand-ref/camp-tent-organic.svg" style="position:absolute;right:90px;top:96px;width:120px;filter:brightness(0) invert(1);opacity:.85">
+  <img class="logo" src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png" style="position:absolute;left:90px;top:100px;height:60px">
+  <div class="txt">
+    <div class="serif">Manifesto</div>
+    <div class="cond" style="font-size:156px;margin-top:20px">o acampamento<br>começa muito<br>antes do fogo.</div>
+    <div class="lines">Começa na <b>ficha</b> preenchida com cuidado. No <b>PIX</b> que caiu certinho. Na <b>tribo</b> pensada com carinho. Na alergia que <b>ninguém esqueceu</b>.<br>A gente cuida dos bastidores. <b>Você vive o encontro.</b></div>
+  </div>
+  <div class="foot"><span class="mono" style="color:var(--fogo)">#AntesDoFogo</span><span class="mono" style="color:#9fb6d6">novoingresso.com.br</span></div>
+  <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<section class="p" id="story">
+  <svg class="tiles" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#0657A3"/><rect width="1080" height="1920" fill="url(#tiles)"/>
+  <path d="M -200 300 C 300 80, 700 520, 1300 260 M -200 1700 C 300 1500, 700 1980, 1300 1640" stroke="#0B1E3B" stroke-width="260" fill="none" stroke-linecap="round"/></svg>
+  <img class="logo" src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png" style="position:absolute;left:50%;transform:translateX(-50%);top:150px;height:70px">
+  <div class="panel">
+    <span class="chip mono" style="font-size:17px">Em breve · Lista de espera</span>
+    <div class="cond" style="font-size:150px;margin-top:40px">um espaço<br>só do seu<br>acampamento.</div>
+    <p style="font:400 32px/1.35 Outfit;color:var(--cinza);margin-top:30px">Tribos com IA, etiquetas de cuidado, equipes e check-in. Seja dos primeiros a usar.</p>
+    <div class="cnt"><div><b>15</b><span>tribos em minutos</span></div><div><b>120</b><span>fichas organizadas</span></div><div><b>0</b><span>planilhas</span></div></div>
+  </div>
+  <div class="link">🔗 Entrar na lista de espera</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+</body></html>

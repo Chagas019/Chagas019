@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Post de captação · Novo Ingresso Acampamentos (conceito)</title>
+<style>
+@font-face{font-family:"Anton";src:url("../fonts/anton-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"League";src:url("../fonts/league-gothic-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Familjen";src:url("../fonts/familjen-grotesk-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Familjen";src:url("../fonts/familjen-grotesk-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"ArchivoW";src:url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--bg:#0A66C2;--gap:#06519C;--noite:#0B1E3B;--card:#F3F5F8;--azul:#0967B8;--fogo:#FFD034;--doodle:#C7DCF6;--tinta:#0B0F18}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#15181f;display:flex;flex-wrap:wrap;gap:50px;padding:50px;justify-content:center}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;flex:none;background:var(--gap)}
+.bg{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;pointer-events:none;z-index:20}
+.wide{font-family:ArchivoW;font-variation-settings:"wdth" 125,"wght" 900}
+/* header */
+.hd{position:absolute;top:88px;left:0;right:0;height:80px;display:flex;align-items:center;justify-content:center;gap:28px;z-index:5}
+.hd img{height:56px;filter:brightness(0) invert(1)}
+.hd .bar{width:2px;height:80px;background:#fff}
+.hd .q{font:400 23px Familjen;letter-spacing:.01em;text-transform:uppercase}
+.hd .q b{font-family:ArchivoW;font-variation-settings:"wdth" 125,"wght" 900;font-size:20px;letter-spacing:.02em}
+/* card */
+.card{position:absolute;left:181px;top:250px;width:718px;height:850px;border-radius:40px;background:var(--card);color:var(--tinta);z-index:3;overflow:hidden}
+.card .doodle{position:absolute;inset:0}
+.multi{position:absolute;right:52px;top:48px;width:52px;height:52px;z-index:2}
+.multi i{position:absolute;width:40px;height:40px;border-radius:7px;background:var(--tinta)}
+.multi i:first-child{right:0;bottom:0}.multi i:last-child{left:0;top:0;outline:4px solid var(--card)}
+.in{position:absolute;inset:0;padding:96px 50px 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.lt{font:400 80px/1 Familjen;letter-spacing:-.015em}
+.big{font:400 186px/.84 League;text-transform:lowercase;letter-spacing:.002em;-webkit-text-stroke:3px currentColor}
+.ac{font-family:ArchivoW;font-variation-settings:"wdth" 118,"wght" 850;color:var(--azul);font-size:74px;line-height:.98;letter-spacing:-.01em}
+.ac .q{font-family:Familjen;font-weight:400;color:var(--tinta)}
+.tab{position:absolute;left:262px;width:558px;top:1060px;height:80px;border-radius:24px 24px 0 0;background:var(--noite);z-index:2}
+/* bubble */
+.bb{position:absolute;z-index:6;background:var(--fogo);color:var(--noite);font:500 26px/1.08 Familjen;padding:18px 22px 20px;border-radius:24px;width:226px}
+.bb:after{content:"";position:absolute;bottom:-14px;right:-6px;width:34px;height:30px;background:var(--fogo);clip-path:polygon(0 0,100% 100%,30% 0)}
+.bb.r:after{right:auto;left:-6px;clip-path:polygon(100% 0,0 100%,70% 0)}
+/* footer */
+.ic{position:absolute;top:1150px;left:220px;right:220px;height:54px;display:flex;align-items:center;z-index:5}
+.ic svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;margin-right:26px}
+.ic .bm{margin:0 0 0 auto}
+.dots{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+.dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.6)}
+.dots i.on{background:var(--fogo)}
+.pill{position:absolute;left:218px;right:218px;top:1217px;height:73px;border:2px solid #fff;border-radius:40px;display:flex;align-items:center;justify-content:center;font-family:ArchivoW;font-variation-settings:"wdth" 125,"wght" 800;font-size:15px;letter-spacing:.32em;text-transform:uppercase;z-index:5}
+.pill.solid{background:var(--fogo);border-color:var(--fogo);color:var(--noite)}
+/* slide 2 list */
+.lst{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.it{display:flex;align-items:center;gap:20px;background:#fff;border-radius:20px;padding:16px 22px;text-align:left;border:1.5px solid #e2e7ef}
+.it .n{font:400 52px League;color:var(--azul);width:54px}
+.it b{display:block;font:500 28px/1.1 Familjen}
+.it span{font:400 21px Familjen;color:#5b6677}
+.wa{margin-top:30px;display:inline-flex;align-items:center;gap:16px;background:var(--noite);color:#fff;border-radius:60px;padding:18px 30px 18px 20px;font:500 32px Familjen}
+.wa i{width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.names{font:500 25px/1.5 Familjen;color:#3c4658;margin-top:22px;max-width:560px}
+.chips{display:flex;gap:12px;margin-top:26px}
+.chips span{background:#fff;border:1.5px solid #e2e7ef;border-radius:30px;padding:10px 18px;font:500 22px Familjen}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <pattern id="tiles" width="254" height="254" patternUnits="userSpaceOnUse" x="-75" y="-28"><rect x="10" y="10" width="234" height="234" rx="26" fill="#0A66C2"/></pattern>
+ <radialGradient id="glow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#2a8be6" stop-opacity=".45"/><stop offset="1" stop-color="#2a8be6" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div id="deck"></div>
+<script>
+const N=4;
+const SNAKE="M -200 -40 C 200 -30, 420 150, 560 200 C 900 330, 1130 360, 1250 640 C 1360 900, 1150 1200, 1500 1260 C 1800 1310, 2000 900, 2250 820 C 2600 700, 2850 1000, 3000 1300 C 3150 1500, 3500 1200, 3700 900 C 3900 600, 4200 700, 4500 500";
+const DOOD=["M 120 -20 C 40 120, 260 200, 160 330 C 90 420, -30 340, 30 270 C 80 220, 200 260, 160 400","M 690 420 C 560 470, 560 650, 650 720 C 720 780, 640 900, 560 860","M 40 600 C 140 520, 260 640, 170 720 C 100 780, 40 700, 120 660","M 650 120 C 560 200, 700 300, 620 380 C 560 440, 680 520, 760 470"];
+const S=[
+ {q:'preciso <b>mesmo</b> de um sistema?',bb:{t:'Menos trabalho? Pagamento em dia?',x:84,y:930},
+  h:`<div class="lt">Afinal,</div>
+     <div class="big" style="font-size:168px;margin:14px 0 14px">gerenciar meu<br>acampamento</div>
+     <div class="lt" style="font-size:68px">com um sistema</div>
+     <div class="ac" style="margin-top:8px">muda em quê<span class="q">?</span></div>`,pill:'Arrasta para o lado'},
+ {q:'o que <b>muda</b> na prática',bb:{t:'E sem mensalidade nenhuma.',x:766,y:910,r:1},
+  h:`<div class="lt" style="font-size:62px">Muda</div>
+     <div class="big" style="font-size:150px;margin-top:8px">tudo isso aqui:</div>
+     <div class="lst">
+      <div class="it"><span class="n">01</span><div><b>Pré-inscrição com seleção</b><span>Aprove antes de cobrar</span></div></div>
+      <div class="it"><span class="n">02</span><div><b>Pagamento em até 12x</b><span>Sem juros pro campista</span></div></div>
+      <div class="it"><span class="n">03</span><div><b>Ficha do campista</b><span>Saúde, alergias e autorizações</span></div></div>
+      <div class="it"><span class="n">04</span><div><b>Check-in e prestação de contas</b><span>Tudo num painel só</span></div></div>
+     </div>`,pill:'Arrasta para o lado'},
+ {q:'quem <b>já caminha</b> com a gente',bb:{t:'Não é promessa. Já acontece.',x:84,y:990},
+  h:`<div class="lt" style="font-size:62px">Mais de</div>
+     <div class="big" style="font-size:250px;margin:6px 0 18px">30,5 mil</div>
+     <div class="ac" style="font-size:60px">eventos organizados</div>
+     <div class="chips"><span>+650 mil participantes</span><span>R$ 105 mi</span></div>
+     <div class="names">Canção Nova · Colo de Deus · Ninguém Como Deus · Luz do Mundo · Divina Misericórdia · ASPEL Profeta Elias</div>`,pill:'Arrasta para o lado'},
+ {q:'vamos <b>conversar?</b>',bb:{t:'Comenta “QUERO” que a gente te chama',x:766,y:880,r:1},
+  h:`<div class="lt" style="font-size:66px">Bora organizar</div>
+     <div class="big" style="font-size:176px;margin:12px 0 10px">seu próximo<br>acampamento</div>
+     <div class="lt" style="font-size:60px">sem dor de</div>
+     <div class="ac">cabeça<span class="q">?</span></div>
+     <div class="wa"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.3z"/></svg></i>(41) 99102-5507</div>`,pill:'Fale com um especialista',solid:1},
+];
+const ICON=`<svg viewBox="0 0 48 48"><path d="M24 40s-15-9.2-15-20.3C9 14 13 10 18 10c3 0 4.9 1.6 6 3.6C25.1 11.6 27 10 30 10c5 0 9 4 9 9.7C39 30.8 24 40 24 40z"/></svg><svg viewBox="0 0 48 48"><path d="M24 9c8.8 0 15 6.4 15 14.2S32.8 37.5 24 37.5c-1.8 0-3.6-.3-5.2-.8L10 39.5l2.4-7.3C10.3 29.8 9 26.6 9 23.2 9 15.4 15.2 9 24 9z"/></svg><svg viewBox="0 0 48 48"><path d="M41 8 7 21l13 5 5 13z M20 26l21-18"/></svg>`;
+S.forEach((s,i)=>{
+ const o=i*1080, el=document.createElement('section');el.className='s';el.id='post'+(i+1);
+ const dots=Array.from({length:N},(_,k)=>`<i class="${k==i?'on':''}"></i>`).join('');
+ el.innerHTML=`<svg class="bg" viewBox="${o} 0 1080 1350"><rect x="${o}" width="1080" height="1350" fill="#06519C"/><rect x="${o}" width="1080" height="1350" fill="url(#tiles)"/><rect x="${o}" width="1080" height="1350" fill="url(#glow)"/><path d="${SNAKE}" stroke="#0B1E3B" stroke-width="270" fill="none" stroke-linecap="round"/></svg>
+ <div class="hd"><img src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png"><span class="bar"></span><span class="q">${s.q}</span></div>
+ <div class="card"><svg class="doodle" viewBox="0 0 718 850"><path d="${DOOD[i]}" stroke="#C7DCF6" stroke-width="26" fill="none" stroke-linecap="round"/></svg><div class="multi"><i></i><i></i></div><div class="in">${s.h}</div></div>
+ <div class="tab"></div>
+ <div class="bb ${s.bb.r?'r':''}" style="left:${s.bb.x}px;top:${s.bb.y}px">${s.bb.t}</div>
+ <div class="ic">${ICON}<div class="dots">${dots}</div><svg class="bm" viewBox="0 0 48 48"><path d="M13 8h22v32l-11-8-11 8z"/></svg></div>
+ <div class="pill ${s.solid?'solid':''}">${s.pill}</div>
+ <svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#noise)"/></svg>`;
+ document.getElementById('deck').appendChild(el);
+});
+</script>
+</body></html>

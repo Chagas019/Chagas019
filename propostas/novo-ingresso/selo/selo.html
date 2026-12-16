@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel “Acampa sem caos” — estilo selo · Novo Ingresso (conceito)</title>
+<style>
+@font-face{font-family:"Jersey";src:url("../fonts/jersey-15-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Arch";src:url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--y:#F4D272;--o:#EE6A22;--o2:#F58A3A;--paper:#F6F2EA;--b:#8A3714;--b2:#6E2A0E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;display:flex;flex-wrap:wrap;gap:50px;padding:50px;justify-content:center;font-family:Arch}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;flex:none;background:var(--y);color:var(--b)}
+.s.story{height:1920px}
+.layer{position:absolute;inset:0}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;z-index:30}
+.stamp{position:absolute;z-index:2}
+.ct{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lab{font-variation-settings:"wdth" 100,"wght" 700;font-size:33px;letter-spacing:.055em;text-transform:uppercase}
+.verse{font-variation-settings:"wdth" 100,"wght" 450;font-size:21px;letter-spacing:.04em;text-transform:uppercase;margin-top:12px}
+.wt{display:flex;justify-content:center;align-items:center;font-family:Jersey;color:var(--b);line-height:1;white-space:pre}
+.wt span{display:inline-block}
+.bot{position:absolute;z-index:5;display:flex;justify-content:space-between;align-items:flex-start}
+.bl{text-align:center;line-height:.95}
+.bl b{display:block;font-variation-settings:"wdth" 100,"wght" 800;font-size:50px;letter-spacing:.01em}
+.bl i{display:block;font-style:normal;font-variation-settings:"wdth" 100,"wght" 400;font-size:40px;letter-spacing:.01em;margin-top:2px}
+.br{text-align:right;line-height:1.15;max-width:430px}
+.br b{display:block;font-variation-settings:"wdth" 100,"wght" 800;font-size:28px;letter-spacing:.02em;margin-bottom:4px}
+.br p{font-variation-settings:"wdth" 100,"wght" 400;font-size:22px;letter-spacing:.01em}
+.br p strong{font-variation-settings:"wdth" 100,"wght" 800;font-weight:normal}
+.logo{height:62px;filter:url(#toBrown)}
+.foot{position:absolute;z-index:5;left:0;right:0;text-align:center;font-variation-settings:"wdth" 100,"wght" 400;font-size:19px;letter-spacing:.04em;line-height:1.35;text-transform:uppercase}
+.side{position:absolute;z-index:5;right:58px;top:50%;transform:rotate(90deg) translateX(-50%);transform-origin:right top;font-variation-settings:"wdth" 100,"wght" 400;font-size:13px;letter-spacing:.12em;opacity:.7;color:var(--b)}
+/* content blocks */
+.x{display:flex;flex-direction:column;gap:14px;text-align:left}
+.x div{display:flex;gap:16px;align-items:center;font-variation-settings:"wdth" 100,"wght" 600;font-size:26px;line-height:1.1}
+.x div em{font-style:normal;font-family:Jersey;font-size:40px;color:var(--o);width:30px;flex:none;text-align:center}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:780px}
+.st{border:3px dashed var(--b);border-radius:16px;padding:16px 18px;text-align:left;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.35)}
+.st .n{font-family:Jersey;font-size:64px;line-height:.8;color:var(--o)}
+.st b{display:block;font-variation-settings:"wdth" 100,"wght" 800;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.st span{font-variation-settings:"wdth" 100,"wght" 400;font-size:19px;line-height:1.2;display:block;margin-top:3px}
+.tk{position:relative;width:370px;border:3px solid var(--b);border-radius:18px;padding:22px 20px 20px;text-align:center;background:rgba(255,255,255,.4)}
+.tk:before,.tk:after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:var(--paper);border:3px solid var(--b);transform:translateY(-50%)}
+.tk:before{left:-19px;clip-path:inset(0 0 0 50%)}.tk:after{right:-19px;clip-path:inset(0 50% 0 0)}
+.tk .big{font-family:Jersey;font-size:150px;line-height:.8;color:var(--b)}
+.tk .k{font-variation-settings:"wdth" 100,"wght" 800;font-size:24px;text-transform:uppercase;letter-spacing:.04em}
+.tk .d{font-variation-settings:"wdth" 100,"wght" 400;font-size:19px;margin-top:6px;line-height:1.25}
+.nos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.nos span{border:2.5px solid var(--b);border-radius:40px;padding:7px 14px;font-variation-settings:"wdth" 100,"wght" 700;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+.num{display:flex;gap:26px}
+.num div{width:250px;text-align:center}
+.num b{display:block;font-family:Jersey;font-size:84px;line-height:.82;transform:scaleY(1.6);margin-bottom:22px;color:var(--b)}
+.num span{font-variation-settings:"wdth" 100,"wght" 700;font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.txt{font-variation-settings:"wdth" 100,"wght" 400;font-size:24px;line-height:1.3}
+.txt strong{font-variation-settings:"wdth" 100,"wght" 800;font-weight:normal}
+.pillb{display:inline-block;background:var(--b);color:var(--paper);border-radius:40px;padding:12px 26px;font-variation-settings:"wdth" 100,"wght" 800;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.orange{color:var(--o)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 -1.6 1.25"/></filter>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="7" cy="7" r="5.2" fill="#EE6A22"/></pattern>
+ <pattern id="dots2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><circle cx="5" cy="5" r="2.4" fill="#E35D17"/></pattern>
+ <filter id="toBrown"><feFlood flood-color="#8A3714"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter>
+</defs></svg>
+<div id="deck"></div>
+<script>
+const W=1080;
+// ---------- helpers ----------
+function rnd(seed){let s=seed;return()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s))}
+function warp(word,{size=200,base=1.9,pinch=.34,arch=0,archUp=0,spacing=-2}){
+  const ch=[...word];const n=ch.length;
+  return `<div class="wt" style="font-size:${size}px;letter-spacing:${spacing}px">`+ch.map((c,i)=>{
+    const t=(i+.5)/n, k=Math.sin(Math.PI*t);
+    const sy=base*(1-pinch*k) + archUp*k; const ty=-arch*k;
+    return c===' '?`<span style="width:${size*.18}px"></span>`:`<span style="transform:translateY(${ty}px) scaleY(${sy.toFixed(3)})">${c}</span>`;
+  }).join('')+`</div>`;
+}
+// stamp with perforated edge
+function stamp(x,y,w,h,r=33,gap=102){
+  const holes=[];const nx=Math.round(w/gap),ny=Math.round(h/gap);
+  for(let i=0;i<=nx;i++){const cx=x+i*w/nx;holes.push([cx,y],[cx,y+h]);}
+  for(let j=0;j<=ny;j++){const cy=y+j*h/ny;holes.push([x,cy],[x+w,cy]);}
+  const id='m'+Math.random().toString(36).slice(2,7);
+  return `<svg class="stamp" width="${W}" height="100%" style="left:0;top:0;height:100%"><defs><mask id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>${holes.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#000"/>`).join('')}</mask></defs>
+  <rect x="0" y="0" width="${W}" height="2000" fill="#F6F2EA" mask="url(#${id})" style="filter:drop-shadow(0 6px 10px rgba(120,60,0,.18))"/></svg>`;
+}
+// jagged sticker clip
+function jag(w,h,seed,amp=16,n=46){
+  const r=rnd(seed);const pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rx=w/2-amp,ry=h/2-amp;
+    const e=Math.pow(Math.abs(Math.cos(a)),.55)*Math.sign(Math.cos(a)), f=Math.pow(Math.abs(Math.sin(a)),.55)*Math.sign(Math.sin(a));
+    const j=(r()-.5)*2*amp*(Math.sin(a)<0?1.4:.6);
+    pts.push([(w/2+e*(rx+j)).toFixed(1),(h/2+f*(ry+j)).toFixed(1)]);}
+  return pts.map(p=>p.join(',')).join(' ');
+}
+function sticker(src,w,h,seed,extra=''){
+  const id='c'+seed;const p=jag(w,h,seed);
+  return `<svg width="${w}" height="${h}" viewBox="-8 -8 ${w+16} ${h+16}" style="overflow:visible;${extra}"><defs><clipPath id="${id}"><polygon points="${p}"/></clipPath></defs>
+  <polygon points="${p}" fill="#fff" stroke="#8A3714" stroke-width="5" stroke-linejoin="round"/>
+  <image href="${src}" x="10" y="10" width="${w-20}" height="${h-20}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+  <polygon points="${p}" fill="none" stroke="#8A3714" stroke-width="5" stroke-linejoin="round"/></svg>`;
+}
+function bg(h,seed){
+  const r=rnd(seed);const words=['acampamento','inscrição','tribo','campista','retiro','fogo','encontro','ficha','servo','louvor','partilha','comunhão'];
+  let txt='';for(let i=0;i<9;i++){const x=(i%2?820:40)+r()*200,y=r()*h*.5,rot=(r()>.5?90:-90)+(r()-.5)*20,sz=30+r()*34;txt+=`<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="Georgia,serif" font-size="${sz}" fill="#E9601C" opacity=".55">${words[(i+seed)%words.length]}</text>`}
+  const blob=(cx,cy,rx,ry,fill,op)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${op}" filter="url(#rough)"/>`;
+  const b=blob(1060,h*.62,120,300,'url(#dots)',1)+blob(10,h*.55,110,260,'url(#dots)',1)+blob(860,h*1.02,360,120,'#EE6A22',.85)+blob(200,h*1.0,380,110,'url(#dots)',1)+blob(1040,40,160,110,'#EE6A22',.7)+blob(30,h*.85,90,140,'#F58A3A',.85)+blob(1050,h*.3,80,90,'url(#dots2)',1);
+  return `<svg class="layer" viewBox="0 0 1080 ${h}" preserveAspectRatio="none"><rect width="1080" height="${h}" fill="#F4D272"/>${b}${txt}</svg>`;
+}
+const bottom=(l1,l2,rt,rlines)=>`<div class="bot" style="left:150px;right:150px;top:1046px">
+  <div class="bl"><b>${l1}</b><i>${l2}</i></div>
+  <div class="br"><b>${rt}</b>${rlines.map(x=>`<p>${x}</p>`).join('')}</div></div>
+  <div class="ct" style="left:0;right:0;top:1150px"><img class="logo" src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png"></div>`;
+const foot=(a,b,y=1218)=>`<div class="foot" style="top:${y}px">${a}<br>${b}</div>`;
+const WA='<strong>WHATSAPP</strong> (41) 99102-5507';
+
+const S=[
+ // 1 CAPA
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Para quem organiza acampamentos</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('ACAMPA',{size:120,base:1.75,pinch:-.1,arch:40,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('SEM CAOS',{size:168,base:2.3,pinch:.42,spacing:0})}</div>
+  <div class="ct" style="left:0;right:0;top:612px"><div class="verse" style="margin-top:22px">“Tudo seja feito com decência e ordem” · 1 Coríntios 14:40</div></div>
+  <div class="ct" style="left:0;right:0;top:668px">${sticker('ilustras/barraca.png',560,380,7)}</div>
+  ${bottom('12X','SEM JUROS','FALE CONOSCO!',[WA,'<strong>SITE</strong> novoingresso.com.br'])}
+  ${foot('Novo Ingresso · gestão de acampamentos e retiros','Arrasta pro lado e entenda como funciona →')}`,
+ // 2 DOR
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Bastidores que ninguém vê</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('SE VOCÊ',{size:116,base:1.75,pinch:-.1,arch:38,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('ORGANIZA',{size:159,base:2.3,pinch:.42})}</div>
+  <div class="ct" style="left:0;right:0;top:604px"><div class="verse" style="margin-top:22px">…você já passou por pelo menos um desses:</div></div>
+  <div class="ct" style="left:150px;top:662px">${sticker('ilustras/caos.png',360,370,11)}</div>
+  <div class="ct" style="left:545px;top:690px;align-items:flex-start"><div class="x">
+    <div><em>✕</em>PIX sem comprovante</div><div><em>✕</em>300 mensagens no WhatsApp</div><div><em>✕</em>Planilha “FINAL_v7”</div><div><em>✕</em>Alergia anotada no papel</div><div><em>✕</em>Camiseta no tamanho errado</div></div></div>
+  ${bottom('4H+','POR CONFERÊNCIA','E ISSO TEM SOLUÇÃO.',['73% dos organizadores ainda','dependem de planilha*'])}
+  ${foot('*Dados: Novo Ingresso · novoingresso.com.br','Arrasta pro lado →')}`,
+ // 3 SOLUÇÃO
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Toda a jornada do campista</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('DO CLIQUE',{size:110,base:1.75,pinch:-.1,arch:36,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('AO CHECK-IN',{size:144,base:2.3,pinch:.42})}</div>
+  <div class="ct" style="left:0;right:0;top:600px"><div class="verse" style="margin-top:22px">Em uma única plataforma. Sem mensalidade.</div></div>
+  <div class="ct" style="left:150px;right:150px;top:660px"><div class="steps">
+   <div class="st"><span class="n">01</span><div><b>Pré-inscrição</b><span>Seleção e controle de vagas. Aprove antes de cobrar.</span></div></div>
+   <div class="st"><span class="n">02</span><div><b>Pagamento</b><span>Até 12x sem juros e confirmação automática.</span></div></div>
+   <div class="st"><span class="n">03</span><div><b>Ficha do campista</b><span>Saúde, autorizações e anexos. LGPD.</span></div></div>
+   <div class="st"><span class="n">04</span><div><b>Check-in</b><span>Entrada rápida e organizada.</span></div></div>
+   <div class="st"><span class="n">05</span><div><b>No acampamento</b><span>Equipe com todas as informações em mãos.</span></div></div>
+   <div class="st"><span class="n">06</span><div><b>Financeiro</b><span>Prestação de contas e fechamento da edição.</span></div></div>
+  </div></div>
+  ${bottom('0','PLANILHAS','MAIS TEMPO PRA',['cuidar da experiência e','da espiritualidade do encontro'])}
+  ${foot('Novo Ingresso · gestão de acampamentos e retiros','Arrasta pro lado →')}`,
+ // 4 NOVIDADE
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Em breve · o próximo capítulo</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('NOVIDADE',{size:112,base:1.75,pinch:-.1,arch:36,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('TRIBOS',{size:172,base:2.3,pinch:.42,spacing:4})}</div>
+  <div class="ct" style="left:0;right:0;top:604px"><div class="verse" style="margin-top:22px">organizadas com inteligência artificial</div></div>
+  <div class="ct" style="left:150px;top:662px">${sticker('ilustras/fogueira.png',380,370,23)}</div>
+  <div class="ct" style="left:560px;top:670px;width:380px;align-items:flex-start;text-align:left">
+    <div class="txt"><strong>120 campistas, 15 tribos.</strong> A IA distribui por idade, sexo, altura e peso. Você revisa e ajusta arrastando.</div>
+    <div class="x" style="margin-top:18px"><div><em>✦</em>Etiquetas de cuidado</div><div><em>✦</em>Equipes e coordenadores</div><div><em>✦</em>Camisetas na inscrição</div></div></div>
+  ${bottom('LISTA','DE ESPERA','QUERO SER AVISADO!',[WA,'Mande “TRIBOS” no WhatsApp'])}
+  ${foot('Prévia de recursos em desenvolvimento','Arrasta pro lado →')}`,
+ // 5 PREÇO
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Sem letra miúda</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('QUANTO',{size:120,base:1.75,pinch:-.1,arch:38,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('CUSTA?',{size:172,base:2.3,pinch:.42,spacing:4})}</div>
+  <div class="ct" style="left:0;right:0;top:604px"><div class="verse" style="margin-top:22px">Você só paga quando vende.</div></div>
+  <div class="ct" style="left:150px;right:150px;top:665px;flex-direction:row;justify-content:space-between">
+   <div class="tk"><div class="k">À vista</div><div class="big">7%</div><div class="d">por inscrição<br>PIX e cartão de débito</div></div>
+   <div class="tk"><div class="k">Parcelado</div><div class="big">9%</div><div class="d">a partir de · até 12x<br>sem juros pro campista</div></div>
+  </div>
+  <div class="ct" style="left:0;right:0;top:960px"><div class="nos"><span>Sem mensalidade</span><span>Sem adesão</span><span>Sem implantação</span><span>Sem taxa de suporte</span></div></div>
+  ${bottom('ANTECIPAÇÃO','SOB CONSULTA','PRECISA RECEBER ANTES?',['Fale com o time e veja','as condições do seu acampamento'])}
+  ${foot('Taxas conforme novoingresso.com.br/acampamentos','Arrasta pro lado →')}`,
+ // 6 CONFIANÇA
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Quem já caminha com a gente</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('QUEM JÁ',{size:118,base:1.75,pinch:-.1,arch:38,spacing:2})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('CONFIA',{size:172,base:2.3,pinch:.42,spacing:4})}</div>
+  <div class="ct" style="left:0;right:0;top:604px"><div class="verse" style="margin-top:22px">Números da plataforma Novo Ingresso</div></div>
+  <div class="ct" style="left:0;right:0;top:668px"><div class="num">
+    <div><b>+30,5MIL</b><span>eventos</span></div><div><b>+650MIL</b><span>participantes</span></div><div><b>R$105MI</b><span>movimentados</span></div></div></div>
+  <div class="ct" style="left:150px;right:150px;top:840px"><div class="lab" style="font-size:22px;margin-bottom:16px">Comunidades que já usam</div><div class="nos">
+    <span>Canção Nova</span><span>Colo de Deus</span><span>Ninguém Como Deus</span><span>Luz do Mundo</span><span>Divina Misericórdia</span><span>ASPEL Profeta Elias</span><span>Acamp. Jacarezinho</span></div></div>
+  ${bottom('PENSADO','PARA CATÓLICOS','FEITO JUNTO COM',['paróquias, dioceses','e comunidades'])}
+  ${foot('Fonte: novoingresso.com.br','Arrasta pro lado →')}`,
+ // 7 CTA
+ ()=>`<div class="ct" style="left:0;right:0;top:112px"><div class="lab">Sua próxima edição começa aqui</div></div>
+  <div class="ct" style="left:0;right:0;top:238px">${warp('BORA',{size:124,base:1.75,pinch:-.1,arch:36,spacing:4})}</div>
+  <div class="ct" style="left:0;right:0;top:394px">${warp('CONVERSAR?',{size:146,base:2.3,pinch:.42})}</div>
+  <div class="ct" style="left:0;right:0;top:604px"><div class="verse" style="margin-top:22px">Aponte a câmera e fale com um especialista</div></div>
+  <div class="ct" style="left:150px;top:660px">
+    <svg width="380" height="380" viewBox="-8 -8 396 396" style="overflow:visible"><polygon points="${jag(380,380,31,12)}" fill="#fff" stroke="#8A3714" stroke-width="5" stroke-linejoin="round"/><image href="ilustras/qr-whatsapp.png" x="62" y="62" width="256" height="256"/></svg></div>
+  <div class="ct" style="left:560px;top:690px;width:380px;align-items:flex-start;text-align:left">
+    <div class="txt">A conversa já abre com a mensagem pronta. É só preencher:</div>
+    <div class="x" style="margin-top:16px"><div><em>1</em>Nome do acampamento</div><div><em>2</em>Cidade</div><div><em>3</em>Nº de campistas</div></div>
+    <div class="pillb" style="margin-top:22px">Atendimento humano</div></div>
+  ${bottom('FALE COM','UM ESPECIALISTA','INSCREVA SEU ACAMPA!',[WA,'<strong>SITE</strong> novoingresso.com.br'])}
+  ${foot('Ou comenta “QUERO” que a gente te chama','Novo Ingresso · gestão de acampamentos e retiros')}`,
+];
+const deck=document.getElementById('deck');
+S.forEach((f,i)=>{const el=document.createElement('section');el.className='s';el.id='selo'+(i+1);
+ el.innerHTML=bg(1350,i*7+3)+stamp(84,48,912,1254)+f()+`<div class="side">${i+1}/7 · novoingresso.com.br</div><svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>`;
+ deck.appendChild(el);});
+// STORY
+const st=document.createElement('section');st.className='s story';st.id='selo-story';
+st.innerHTML=bg(1920,99)+stamp(84,90,912,1740)+`
+ <div class="ct" style="left:0;right:0;top:168px"><div class="lab">Organiza acampamento ou retiro?</div></div>
+ <div class="ct" style="left:0;right:0;top:280px">${warp('ACAMPA',{size:130,base:1.75,pinch:-.1,arch:40,spacing:2})}</div>
+ <div class="ct" style="left:0;right:0;top:450px">${warp('SEM CAOS',{size:168,base:2.3,pinch:.42})}</div>
+ <div class="ct" style="left:0;right:0;top:690px"><div class="verse" style="margin-top:22px">Pré-inscrição · pagamento 12x · ficha · check-in</div></div>
+ <div class="ct" style="left:0;right:0;top:760px">${sticker('ilustras/barraca.png',620,420,7)}</div>
+ <div class="ct" style="left:0;right:0;top:1230px">
+   <svg width="330" height="330" viewBox="-8 -8 346 346" style="overflow:visible"><polygon points="${jag(330,330,31,11)}" fill="#fff" stroke="#8A3714" stroke-width="5"/><image href="ilustras/qr-whatsapp.png" x="52" y="52" width="226" height="226"/></svg>
+   <div class="lab" style="margin-top:22px;font-size:30px">Aponte a câmera ou toque no link</div>
+   <div class="pillb" style="margin-top:18px;font-size:26px">WhatsApp (41) 99102-5507</div></div>
+ <div class="ct" style="left:0;right:0;top:1720px"><img class="logo" src="../assets/brand-ref/logo-novo-ingresso-BWlXjvhg.png"></div>
+ <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>`;
+deck.appendChild(st);
+</script>
+</body></html>
