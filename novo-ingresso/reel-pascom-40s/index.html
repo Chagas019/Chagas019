@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel — A Pascom publicou. E agora? (40 s)</title>
+<style>
+@font-face{font-family:Outfit;src:url(../video-30s/assets/Outfit-Regular.ttf);font-weight:400}
+@font-face{font-family:Outfit;src:url(../video-30s/assets/Outfit-Bold.ttf);font-weight:700}
+:root{--escuro:#092D89;--claro:#007FC6;--ok:#1f9d55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Outfit,sans-serif;color:#fff}
+#tela{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(1200px 900px at 80% 10%,#0d4fb0 0%,transparent 60%),linear-gradient(160deg,#0a2f8f 0%,#071f5e 100%)}
+.pub{position:absolute;top:150px;left:64px;background:#fff;color:#000;font-weight:700;font-size:28px;padding:14px 26px;border-radius:999px;white-space:nowrap;z-index:40}
+.demo{position:absolute;top:150px;right:64px;background:var(--claro);font-weight:700;font-size:26px;letter-spacing:3px;padding:14px 22px;border-radius:12px;z-index:40;opacity:0}
+.tenda{position:absolute;top:240px;left:64px;height:60px;z-index:40;opacity:0}
+.cena{position:absolute;inset:0;opacity:0}
+.centro{position:absolute;left:0;right:0;top:330px;height:1020px;display:flex;justify-content:center;align-items:center}
+/* cartões de fala (trechos de câmera) */
+.fala{position:absolute;left:80px;right:80px;top:520px}
+.fala h1{font-size:104px;line-height:1.02;font-weight:700;letter-spacing:-1px}
+.fala h1 em{font-style:normal;color:#5cc0ff}
+.fala p{font-size:46px;line-height:1.3;margin-top:44px;color:rgba(255,255,255,.88)}
+.chip{display:inline-block;background:#fff;color:var(--escuro);font-weight:700;border-radius:22px;padding:6px 30px}
+/* celular */
+.cel{zoom:.9;width:540px;height:1020px;border-radius:70px;background:#111;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);position:relative}
+.vidro{width:100%;height:100%;border-radius:52px;background:#f4f7fc;color:#111;overflow:hidden;position:relative}
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:150px;height:36px;border-radius:20px;background:#111;z-index:3}
+.arte{position:absolute;inset:0;background:linear-gradient(170deg,#1d5d3a,#0f3d26);color:#fff;padding:120px 40px 40px;display:flex;flex-direction:column}
+.arte small{font-size:22px;letter-spacing:4px;opacity:.8}
+.arte b{font-size:64px;line-height:1;margin:18px 0}
+.arte .datas{font-size:28px;opacity:.9}
+.arte .fogo{flex:1;display:flex;align-items:center;justify-content:center;font-size:170px}
+.arte .link{background:#fff;color:#0f3d26;border-radius:16px;padding:20px;font-size:26px;font-weight:700;text-align:center}
+.pagina{position:absolute;inset:0;background:#f4f7fc}
+.cab{background:var(--escuro);color:#fff;padding:78px 34px 28px}
+.cab small{display:block;font-size:20px;opacity:.75;letter-spacing:1px}
+.cab b{font-size:32px;line-height:1.15}
+.form{padding:24px 34px}
+.rot{font-size:20px;color:#55607a;margin:16px 0 8px}
+.campo{background:#fff;border:2px solid #d7deeb;border-radius:14px;padding:16px 18px;font-size:26px}
+.etiq{display:inline-block;font-size:21px;font-weight:700;background:#fff4dc;color:#8a5a00;border-radius:10px;padding:8px 14px;margin-top:14px}
+.etiq.foco{box-shadow:0 0 0 6px #ffcf4a}
+.btn{display:block;text-align:center;font-weight:700;font-size:27px;border-radius:16px;padding:20px 0;margin-top:30px;background:var(--escuro);color:#fff}
+.btn.press{transform:scale(.96);filter:brightness(1.25)}
+.toast{position:absolute;left:30px;right:30px;bottom:40px;background:var(--ok);color:#fff;border-radius:18px;padding:22px;font-size:24px;font-weight:700;text-align:center;opacity:0}
+.pergunta{position:absolute;background:#fff;color:var(--escuro);font-weight:700;font-size:36px;border-radius:26px;padding:22px 30px;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;z-index:5}
+/* painel */
+.painel{width:940px;height:900px;border-radius:36px;background:#f4f7fc;color:#111;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);position:relative}
+.barra{background:#fff;border-bottom:2px solid #e3e8f2;padding:28px 36px;display:flex;justify-content:space-between;align-items:center}
+.barra b{font-size:30px;color:var(--escuro)}
+.barra i{font-style:normal;font-size:20px;background:#fff4dc;color:#8a5a00;border-radius:8px;padding:6px 12px;font-weight:700}
+.painel h3{font-size:24px;color:#55607a;font-weight:400;padding:26px 36px 10px}
+.linha{margin:0 36px 12px;background:#fff;border:2px solid #e3e8f2;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;font-size:26px}
+.linha.foco{border-color:var(--claro);box-shadow:0 0 0 6px rgba(0,127,198,.18)}
+.sub{font-size:20px;color:#6b7590}
+.selo{font-size:20px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.s-analise{background:#eef1f7;color:#55607a}.s-sel{background:#dff0fb;color:#005f95}.s-pag{background:#fff4dc;color:#8a5a00}
+.ficha{margin:18px 36px 0;background:#fff;border:2px solid #e3e8f2;border-radius:20px;padding:24px 28px}
+.kv{display:flex;justify-content:space-between;font-size:25px;padding:12px 0;border-bottom:1px solid #eef1f7}
+.kv span{color:#6b7590}
+.acoes{display:flex;gap:16px;margin-top:20px}
+.acoes .btn{flex:1;margin:0;font-size:25px;padding:18px 0}
+.btn.sec{background:#fff;color:var(--escuro);border:2px solid var(--escuro)}
+.passos{position:absolute;left:36px;right:36px;bottom:36px;display:flex;gap:12px}
+.passos div{flex:1;text-align:center;font-size:22px;font-weight:700;border-radius:14px;padding:16px 0;background:#e9eef7;color:#8a93a8}
+.passos div.on{background:var(--escuro);color:#fff}
+.mascara{display:inline-block;background:#dfe4ee;border-radius:6px;width:180px;height:22px}
+.toque{position:absolute;width:86px;height:86px;border-radius:50%;background:rgba(0,127,198,.35);border:4px solid rgba(255,255,255,.9);opacity:0;z-index:6}
+/* legenda (fica acima da área coberta pelo Instagram) */
+.legenda{position:absolute;left:64px;right:150px;bottom:380px;background:rgba(0,0,0,.6);border-radius:24px;padding:24px 32px;z-index:40}
+.legenda p{font-size:38px;line-height:1.28}
+.logo{position:absolute;left:50%;bottom:560px;transform:translateX(-50%);width:520px;opacity:0;z-index:40}
+</style>
+</head>
+<body>
+<div id="tela">
+  <span class="pub">Publicidade | Parceria com o Novo Ingresso</span>
+  <span class="demo" id="demo">DEMONSTRAÇÃO</span>
+  <img class="tenda" id="tenda" src="../video-30s/assets/02-organica-para-acampamentos-branco.svg" alt="">
+
+  <!-- 00–08 s: câmera -->
+  <div class="cena" id="c1"><div class="fala">
+    <h1 id="h1a">Você divulga o <em>acampamento?</em></h1>
+    <p id="p1a">Esta é uma publicidade do Novo Ingresso.<br>Posso receber comissão pela indicação.</p>
+  </div></div>
+
+  <!-- 08–17 s: celular na mão -->
+  <div class="cena" id="c2"><div class="centro">
+    <div class="cel"><div class="vidro">
+      <div class="notch"></div>
+      <div class="arte" id="arte">
+        <small>PASCOM · EXEMPLO</small><b>Acampamento de Teste 2027</b>
+        <div class="datas">Inscrições abertas</div>
+        <div class="fogo">⛺</div>
+        <div class="link" id="link">Toque para se inscrever</div>
+      </div>
+      <div class="pagina" id="pag2" style="opacity:0">
+        <div class="cab"><small>ACAMPAMENTO DE TESTE 2027</small><b>Inscrição</b></div>
+        <div class="form">
+          <span class="etiq" id="etiq">Pré-inscrição · sujeita a seleção</span>
+          <div class="rot">Nome</div><div class="campo">&nbsp;</div>
+          <div class="rot">Idade</div><div class="campo">&nbsp;</div>
+          <div class="rot">Tamanho da camiseta</div><div class="campo">&nbsp;</div>
+          <div class="btn">Enviar</div>
+        </div>
+      </div>
+      <div class="toque" id="t2"></div>
+    </div></div>
+    <div class="pergunta" id="q1" style="left:70px;top:330px">Inscrição direta?</div>
+    <div class="pergunta" id="q2" style="right:70px;top:520px">Ou passa por seleção?</div>
+  </div></div>
+
+  <!-- 17–31 s: ficha de teste e painel -->
+  <div class="cena" id="c3"><div class="centro">
+    <div class="cel" id="cel3" style="position:absolute"><div class="vidro">
+      <div class="notch"></div>
+      <div class="cab"><small>PRÉ-INSCRIÇÃO · DEMONSTRAÇÃO</small><b>Acampamento de Teste 2027</b></div>
+      <div class="form">
+        <div class="rot">Nome</div><div class="campo">Campista Teste</div>
+        <div class="rot">Idade</div><div class="campo">19</div>
+        <div class="rot">Tamanho da camiseta</div><div class="campo">M</div>
+        <div class="btn" id="b3">Enviar pré-inscrição</div>
+      </div>
+      <div class="toast" id="toast3">Pré-inscrição enviada ✓</div>
+      <div class="toque" id="t3"></div>
+    </div></div>
+    <div class="painel" id="pn3" style="position:absolute;opacity:0">
+      <div class="barra"><b>Secretaria · Inscrições</b><i>CONTA DE TESTE</i></div>
+      <h3>Pré-inscrições recebidas</h3>
+      <div class="linha foco"><div>Campista Teste<div class="sub">19 anos · camiseta M</div></div><span class="selo s-analise" id="st3">Em análise</span></div>
+      <div class="linha"><div>Participante Exemplo 2<div class="sub">22 anos · camiseta G</div></div><span class="selo s-analise">Em análise</span></div>
+      <div class="ficha">
+        <div class="kv"><span>Nome</span><b>Campista Teste</b></div>
+        <div class="kv"><span>Contato</span><span class="mascara"></span></div>
+        <div class="acoes" id="ac1"><div class="btn sec">Manter em análise</div><div class="btn" id="bSel">Selecionar</div></div>
+        <div class="acoes" id="ac2" style="display:none"><div class="btn" id="bPag">Enviar pedido de pagamento</div></div>
+      </div>
+      <div class="passos"><div id="ps1">Ficha chegou</div><div id="ps2">Equipe escolheu</div><div id="ps3">Pagamento</div></div>
+      <div class="toque" id="t3b"></div>
+    </div>
+  </div></div>
+
+  <!-- 31–40 s: câmera -->
+  <div class="cena" id="c4"><div class="fala">
+    <h1>Você organiza um <em>acampamento?</em></h1>
+    <p>Me manda <span class="chip" id="chip">VÍDEO</span> no direct<br>pra ver como funciona.</p>
+  </div></div>
+  <img class="logo" id="logo" src="../video-30s/assets/logo-novo-ingresso-n.svg" alt="Novo Ingresso">
+
+  <div class="legenda"><p id="leg"></p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ramp=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+// legendas curtas, sincronizadas com a fala sugerida no guia
+const LEG=[
+ [0,2.6,'Você divulga o acampamento?'],
+ [2.6,8,'Esta é uma publicidade do Novo Ingresso. Posso receber comissão pela indicação.'],
+ [8,11.5,'Antes de postar a arte, abre o link no seu celular.'],
+ [11.5,17,'Dá pra entender se é uma inscrição direta ou se a pessoa ainda vai passar por uma seleção?'],
+ [17,21,'Olha aqui no Novo Ingresso para Acampamentos.'],
+ [21,26,'Nesse exemplo, a ficha chega à secretaria, a equipe escolhe quem segue…'],
+ [26,31,'…e só depois pede o pagamento.'],
+ [31,40,'Você organiza um acampamento? Me manda VÍDEO no direct pra ver como funciona.'],
+];
+let T=0;
+function cena(id,a,b){const i=ease(ramp(T,a,a+.4)),o=b>=40?1:1-ease(ramp(T,b-.3,b));const v=Math.min(i,o),e=$(id);
+  e.style.opacity=v;e.style.transform=`translateY(${(1-i)*50}px)`;}
+function toque(id,x,y,ts){const e=$(id),k=ramp(T,ts-.25,ts+.35);e.style.left=x+'px';e.style.top=y+'px';
+  e.style.opacity=(k>0&&k<1)?Math.sin(k*Math.PI):0;e.style.transform=`scale(${.7+.5*k})`;}
+function surge(id,a){const k=ease(ramp(T,a,a+.4));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*30}px)`;}
+window.render=function(t){T=t;
+  $('leg').textContent=(LEG.find(l=>t>=l[0]&&t<l[1])||LEG[7])[2];
+  cena('c1',0,8);cena('c2',8,17);cena('c3',17,31);cena('c4',31,40);
+  // c1
+  surge('h1a',0.1); surge('p1a',2.6);
+  // c2: arte → toque no link → página
+  toque('t2',220,820,11);
+  const k2=ramp(t,11.2,11.6); $('arte').style.opacity=1-k2; $('pag2').style.opacity=k2;
+  $('etiq').className='etiq'+(t>13.5&&t<17?' foco':'');
+  surge('q1',12.2); surge('q2',13.4);
+  if(t<12.2){$('q1').style.opacity=0} if(t<13.4){$('q2').style.opacity=0}
+  // c3
+  $('demo').style.opacity=t>=17&&t<31?1:0;
+  $('tenda').style.opacity=ramp(t,17.6,18.1)*(1-ramp(t,30.6,31));
+  toque('t3',230,560,19);
+  $('b3').className='btn'+(t>=19&&t<19.3?' press':'');
+  $('toast3').style.opacity=ramp(t,19.2,19.5);
+  const kc=ease(ramp(t,20.6,21.2));
+  $('cel3').style.opacity=1-kc; $('cel3').style.transform=`translateX(${-kc*300}px) scale(${1-.1*kc})`;
+  $('pn3').style.opacity=kc; $('pn3').style.transform=`translateX(${(1-kc)*300}px)`;
+  toque('t3b',700,560,24.2);
+  $('bSel').className='btn'+(t>=24.2&&t<24.5?' press':'');
+  const sel=t>=24.4; $('st3').textContent=t>=28.6?'Aguardando pagamento':sel?'Selecionado':'Em análise';
+  $('st3').className='selo '+(t>=28.6?'s-pag':sel?'s-sel':'s-analise');
+  $('ac1').style.display=t<26.6?'flex':'none'; $('ac2').style.display=t>=26.6?'flex':'none';
+  toque('t3b',470,560,t<26?24.2:28.4); $('bPag').className='btn'+(t>=28.4&&t<28.7?' press':'');
+  $('ps1').className=t>=21?'on':''; $('ps2').className=sel?'on':''; $('ps3').className=t>=28.6?'on':'';
+  // c4
+  const pulso=t>=33?1+.06*Math.sin((t-33)*6):1; $('chip').style.transform=`scale(${pulso})`;$('chip').style.display='inline-block';
+  $('logo').style.opacity=ease(ramp(t,36.5,37.2));
+};
+if(!location.search.includes('gravar')){const s=performance.now();(function l(){render(((performance.now()-s)/1000)%40);requestAnimationFrame(l)})();}
+else render(0);
+if(location.search.includes('capa')){render(9.5);$('leg').parentNode.style.display='none';const h=document.createElement('div');h.className='fala';h.style.top='300px';h.innerHTML='<h1 style="font-size:92px">Antes de divulgar o acampamento, <em>teste o link.</em></h1>';$('tela').appendChild(h);$('c2').style.top='300px';}
+</script>
+</body>
+</html>
