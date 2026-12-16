@@ -1,10 +1,11 @@
 // Dono vê e cancela todos os agendamentos; cada barbeiro só os dele
-import { json, quem, reservasFuturas, apagarReserva } from '../_lib/dados.js';
+import { json, quem, reservasFuturas, apagarReserva, trazerDadosAntigos } from '../_lib/dados.js';
 
 export async function GET(request) {
   const q = quem(request);
   if (!q) return json({ erro: 'Chave inválida.' }, 401);
   try {
+    await trazerDadosAntigos().catch(e => console.error('dados antigos', e && e.message));
     let reservas = await reservasFuturas();
     if (q.papel === 'barbeiro') reservas = reservas.filter(r => r.barbeiro === q.barbeiro);
     return json({ reservas });

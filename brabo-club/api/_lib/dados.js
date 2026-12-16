@@ -1,6 +1,5 @@
 // Dados e regras compartilhados pelas funções da API do Brabo Club.
 // Tudo fica num Blob privado da Vercel: config/precos.json e uma reserva por arquivo em reservas/.
-import { get, put, list, head, del } from '@vercel/blob';
 import crypto from 'node:crypto';
 
 export const TZ = 'America/Sao_Paulo';
@@ -23,8 +22,8 @@ const HORAS_B = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', 
 // Vitinho: das 06:30 às 23:00, de 30 em 30 minutos
 const HORAS_V = Array.from({ length: 34 }, (_, i) => { const m = 390 + i * 30; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); });
 export const BARBEIROS = {
-  vitinho: { nome: 'Vitinho', dias: [2, 3, 4, 5, 6], horas: HORAS_V, ate: '2026-12-30' }, // agenda aberta até 30/12
-  mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5], horas: HORAS_B },
+  vitinho: { nome: 'Vitinho', dias: [1, 2, 3, 4, 5, 6], horas: HORAS_V, ate: '2026-12-30' }, // agenda aberta até 30/12
+  mycon:   { nome: 'Maicon',   dias: [1, 2, 3, 4, 5, 6], horas: HORAS_V },
   rian:    { nome: 'Rian',    dias: [3, 4, 5, 6, 0], horas: HORAS_A }
 };
 
@@ -81,12 +80,20 @@ export function quem(request) {
 }
 export function autorizado(request) { const q = quem(request); return !!q && q.papel === 'dono'; }
 
-// ---- blob ----
-async function lerJSON(pathname) {
-  const r = await get(pathname, { access: 'private', useCache: false });
-  if (!r || r.statusCode !== 200) return null;
-  return JSON.parse(await new Response(r.stream).text());
+// ---- banco (Supabase): o servidor fala com funções protegidas por um segredo ----
+async function rpc(fn, args) {
+  const url = process.env.SUPABASE_URL, chave = process.env.SUPABASE_KEY, segredo = process.env.BRABO_DB_SECRET;
+  if (!url || !chave || !segredo) throw new Error('Banco não configurado.');
+  const r = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ s: segredo, ...args }),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!r.ok) throw new Error(`banco ${fn} ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.json();
 }
+async function lerJSON(caminho) { return rpc('doc_get', { p: caminho }); }
 
 // Cada serviço tem um preço por barbeiro (precos.vitinho, precos.mycon, precos.rian).
 // "preco" é o menor deles, usado no site como "a partir de".
@@ -161,23 +168,16 @@ export function validarPrecosBarbeiro(entrada, atuais, barbeiro) {
 }
 
 export async function salvarPrecos(servicos) {
-  await put(PRECOS_PATH, JSON.stringify({ servicos, atualizado: new Date().toISOString() }), {
-    access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 60
-  });
+  await rpc('doc_put', { p: PRECOS_PATH, d: { servicos, atualizado: new Date().toISOString() }, sobrescrever: true });
 }
 
-async function listarReservas() {
+async function listarReservas(comDados = false) {
   const out = [];
-  let cursor;
-  do {
-    const r = await list({ prefix: 'reservas/', cursor, limit: 1000 });
-    for (const b of r.blobs) {
-      const id = b.pathname.replace(/^reservas\//, '').replace(/\.json$/, '');
-      const m = RESERVA_RE.exec(id);
-      if (m) out.push({ id, data: m[2], pathname: b.pathname });
-    }
-    cursor = r.hasMore ? r.cursor : undefined;
-  } while (cursor);
+  for (const b of await rpc('doc_list', { prefixo: 'reservas/', com_dados: comDados })) {
+    const id = b.caminho.replace(/^reservas\//, '').replace(/\.json$/, '');
+    const m = RESERVA_RE.exec(id);
+    if (m) out.push({ id, data: m[2], dados: b.dados });
+  }
   return out;
 }
 
@@ -188,29 +188,15 @@ export async function idsOcupados() {
 
 export async function reservasFuturas() {
   const hoje = agoraSP().data;
-  const lista = (await listarReservas()).filter(r => r.data >= hoje);
-  const docs = await Promise.all(lista.map(async r => {
-    const d = await lerJSON(r.pathname).catch(() => null);
-    if (!d) return null;
-    const { chaveHash, ...resto } = d;
-    return { id: r.id, ...resto };
-  }));
-  return docs.filter(Boolean).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  return (await listarReservas(true))
+    .filter(r => r.data >= hoje && r.dados)
+    .map(r => { const { chaveHash, ...resto } = r.dados; return { id: r.id, ...resto }; })
+    .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
 }
 
 // Grava a reserva só se o arquivo ainda não existir: dois clientes não ficam com o mesmo horário
 export async function criarReserva(id, dados) {
-  const pathname = `reservas/${id}.json`;
-  try {
-    await put(pathname, JSON.stringify(dados), {
-      access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json'
-    });
-    return 'ok';
-  } catch (e) {
-    const existe = await head(pathname).then(() => true, () => false);
-    if (existe) return 'ocupado';
-    throw e;
-  }
+  return (await rpc('doc_put', { p: `reservas/${id}.json`, d: dados, sobrescrever: false })) ? 'ok' : 'ocupado';
 }
 
 // ---- o cliente vê e desmarca só as reservas que ele mesmo fez (código guardado no aparelho dele) ----
@@ -229,10 +215,60 @@ export async function reservaDoCliente(id, codigo) {
   return { id, ...resto };
 }
 
+// Reservas copiadas na troca de armazenamento ficaram sem nome e telefone ("antiga").
+// Quando o cliente volta ao site, o aparelho dele manda o código da reserva e o nome e o WhatsApp
+// que ele usou; a reserva recupera esses dados e o código passa a valer para desmarcar.
+export async function recuperarAntiga(id, codigo, cliente) {
+  if (!RESERVA_RE.test(String(id)) || !codigo || typeof codigo !== 'string' || codigo.length < 16) return false;
+  const d = await lerJSON(`reservas/${id}.json`);
+  if (!d || !d.antiga || d.chaveHash) return false;
+  const nome = String((cliente && cliente.nome) || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+  const telefone = String((cliente && cliente.telefone) || '').trim().slice(0, 20);
+  const dig = telefone.replace(/\D/g, '');
+  const { antiga, ...resto } = d;
+  const novo = { ...resto, chaveHash: hashCodigo(codigo) };
+  if (nome.length >= 2) novo.nome = nome;
+  if (dig.length >= 10 && dig.length <= 13) novo.telefone = telefone;
+  await rpc('doc_put', { p: `reservas/${id}.json`, d: novo, sobrescrever: true });
+  return true;
+}
+
+// ---- volta automática dos dados antigos ----
+// Os dados de antes (nome, WhatsApp, serviço e preços) ficaram no armazenamento da Vercel, que está suspenso.
+// No máximo a cada 6 horas, quando alguém abre um painel, o site tenta ler de lá; no dia em que a Vercel
+// liberar, tudo é copiado para cá e as reservas voltam a aparecer completas, sem ninguém fazer nada.
+async function lerBlob(caminho) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN, loja = token.split('_')[3];
+  const r = await fetch(`https://${loja}.private.blob.vercel-storage.com/${caminho}?cache=0`, {
+    headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000)
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`armazenamento antigo respondeu ${r.status}`);
+  return r.json();
+}
+export async function trazerDadosAntigos() {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return;
+  const marca = await lerJSON('config/volta-antigos.json').catch(() => null);
+  if (marca && (marca.feito || Date.now() - Date.parse(marca.tentativa) < 6 * 3600e3)) return;
+  const antigas = (await listarReservas(true)).filter(r => r.dados && r.dados.antiga);
+  await rpc('doc_put', { p: 'config/volta-antigos.json', d: { tentativa: new Date().toISOString(), feito: false }, sobrescrever: true });
+  // um teste só: se a Vercel ainda bloqueia, para aqui e tenta de novo daqui a 6 horas
+  const primeiro = antigas[0] ? `reservas/${antigas[0].id}.json` : PRECOS_PATH;
+  try { await lerBlob(primeiro); } catch (e) { console.warn("dados antigos ainda bloqueados", e && e.message); return; }
+  const precosAntigos = await lerBlob(PRECOS_PATH).catch(() => null);
+  if (precosAntigos && !(await lerJSON(PRECOS_PATH).catch(() => null))) await rpc('doc_put', { p: PRECOS_PATH, d: precosAntigos, sobrescrever: false });
+  for (let i = 0; i < antigas.length; i += 10) {
+    await Promise.all(antigas.slice(i, i + 10).map(async r => {
+      const d = await lerBlob(`reservas/${r.id}.json`).catch(() => null);
+      if (d) await rpc('doc_put', { p: `reservas/${r.id}.json`, d, sobrescrever: true });
+    }));
+  }
+  await rpc('doc_put', { p: 'config/volta-antigos.json', d: { tentativa: new Date().toISOString(), feito: true }, sobrescrever: true });
+}
+
 export async function apagarReserva(id) {
   if (!RESERVA_RE.test(id)) return false;
-  await del(`reservas/${id}.json`);
-  return true;
+  return rpc('doc_del', { p: `reservas/${id}.json` });
 }
 
 // ---- validação do pedido de agendamento ----
