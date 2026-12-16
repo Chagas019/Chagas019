@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo Ingresso — Acampamento em Ordem (motion)</title>
+<style>
+@font-face{font-family:Jersey;src:url(lib/fonts/jersey-10-latin-400-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:400;src:url(lib/fonts/archivo-latin-400-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:700;src:url(lib/fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(lib/fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Serif;font-style:italic;src:url(lib/fonts/instrument-serif-latin-400-italic.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const Q=new URLSearchParams(location.search);
+const W=+(Q.get('w')||1080), H=+(Q.get('h')||1920), V=H>W;
+const C=document.getElementById('c'); C.width=W; C.height=H; const ctx=C.getContext('2d');
+const S=Math.min(W,H)/1080;
+const PAPER='#ede5d8', INK='#7a3418', DARK='#5c240f', OR='#e8702a', OR2='#f29a42', MUS='#ecc25e', SAND='#f4e6c9', LEO='#d4531c';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, inv=(a,b,x)=>clamp((x-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3), eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eBack=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+const step=(k,n)=>Math.floor(k*n)/n; // movimento "pixelado", em degraus
+function rng(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+const font=(px,fam='Archivo',w=800,st='normal')=>ctx.font=`${st} ${w} ${px}px ${fam}`;
+const PIXF=px=>font(px,'Jersey',400);
+function tw(s,px,fam='Archivo',w=800,ls=0){font(px,fam,w);return ctx.measureText(s).width+ls*px*(s.length-1);}
+function spaced(s,x,y,px,ls,align='center'){ // texto com espaçamento entre letras
+  const w=ctx.measureText(s).width+ls*px*(s.length-1); let cx=align==='center'?x-w/2:x;
+  ctx.textAlign='left'; for(const ch of s){ ctx.fillText(ch,cx,y); cx+=ctx.measureText(ch).width+ls*px; } return w; }
+
+// ---------- selo (papel com bordas picotadas) ----------
+const M=V?{x:W*0.083,y:H*0.036}:{x:W*0.12,y:H*0.065};
+const SX0=M.x,SY0=M.y,SX1=W-M.x,SY1=H-M.y, CX=W/2, CY=H/2, SW=SX1-SX0, SH=SY1-SY0;
+const R=27*S, GAP=R*2.55;
+const STAMP=document.createElement('canvas'); STAMP.width=W; STAMP.height=H;
+(function(){ const g=STAMP.getContext('2d'); g.fillStyle=PAPER; g.fillRect(SX0,SY0,SW,SH);
+  const r=rng(3); for(let i=0;i<W*H/260;i++){ g.fillStyle=r()<0.5?'rgba(120,80,40,0.07)':'rgba(255,255,255,0.12)'; g.fillRect(SX0+r()*SW,SY0+r()*SH,1.2*S,1.2*S); }
+  g.globalCompositeOperation='destination-out';
+  const nx=Math.round(SW/GAP), ny=Math.round(SH/GAP), gx=SW/nx, gy=SH/ny;
+  for(let i=0;i<=nx;i++){ for(const y of [SY0,SY1]){ g.beginPath(); g.arc(SX0+i*gx,y,R,0,7); g.fill(); } }
+  for(let j=0;j<=ny;j++){ for(const x of [SX0,SX1]){ g.beginPath(); g.arc(x,SY0+j*gy,R,0,7); g.fill(); } }
+})();
+
+// ---------- fundo: mostarda + manchas laranja com textura "onça" ----------
+const LEOP=document.createElement('canvas'); LEOP.width=LEOP.height=512;
+(function(){ const g=LEOP.getContext('2d'); g.fillStyle=OR2; g.fillRect(0,0,512,512); const r=rng(9);
+  for(let i=0;i<900;i++){ const x=r()*512,y=r()*512,a=r()*6.28,l=4+r()*10; g.fillStyle=r()<0.75?LEO:'#f6c66a'; g.beginPath(); g.ellipse(x,y,l,l*0.45,a,0,7); g.fill(); } })();
+function blobPath(g,cx,cy,rad,seed,t){ const r=rng(seed); const n=14, ph=[...Array(n)].map(()=>r()*6.28), am=[...Array(n)].map(()=>0.12+r()*0.22);
+  g.beginPath(); for(let i=0;i<=72;i++){ const a=i/72*6.283; let d=1; for(let k=0;k<3;k++) d+=am[k]*0.5*Math.sin(a*(k+2)+ph[k]+t*0.15*(k+1)); const x=cx+Math.cos(a)*rad*d, y=cy+Math.sin(a)*rad*d; i?g.lineTo(x,y):g.moveTo(x,y);} g.closePath(); }
+const BLOBS=V? [[-0.05,0.38,0.32,1,'leo'],[0.02,0.86,0.36,2,'or'],[1.05,0.06,0.3,3,'or'],[1.02,0.42,0.22,4,'leo'],[0.9,1.02,0.35,5,'or'],[0.35,1.03,0.25,6,'leo']]
+             : [[-0.02,0.6,0.42,1,'leo'],[0.05,0.0,0.3,2,'or'],[1.02,0.08,0.35,3,'or'],[1.0,0.62,0.32,4,'leo'],[0.75,1.05,0.4,5,'or'],[0.3,1.05,0.3,6,'leo']];
+function bg(t){
+  ctx.fillStyle=MUS; ctx.fillRect(0,0,W,H);
+  for(const [bx,by,br,sd,kind] of BLOBS){ const rad=br*Math.min(W,H)*(V?1.15:1); blobPath(ctx,bx*W,by*H,rad,sd,t);
+    if(kind==='or'){ ctx.fillStyle=OR; ctx.fill(); } else { ctx.save(); ctx.clip(); ctx.translate(Math.sin(t*0.1+sd)*10*S,0); ctx.fillStyle=ctx.createPattern(LEOP,'repeat'); ctx.fillRect(-50,-50,W+100,H+100); ctx.restore(); } }
+  // palavras em serifa nas margens (como no post)
+  ctx.save(); ctx.fillStyle='rgba(232,112,42,0.55)'; font(64*S,'Serif',400,'italic');
+  ctx.translate(SX0-34*S,SY0+SH*0.12); ctx.rotate(Math.PI/2); ctx.fillText('campista',0,0); ctx.fillText('ficha',95*S,-48*S); ctx.restore();
+  ctx.save(); ctx.fillStyle='rgba(232,112,42,0.55)'; font(56*S,'Serif',400,'italic'); ctx.translate(SX1+22*S,SY0+SH*0.14); ctx.rotate(Math.PI/2); ctx.fillText('partilha',0,0); ctx.restore();
+  ctx.save(); ctx.fillStyle='rgba(122,52,24,0.55)'; font(15*S,'Archivo',400); ctx.translate(SX1+40*S,SY0+SH*0.38); ctx.rotate(Math.PI/2); spaced('NOVOINGRESSO.COM.BR',0,0,15*S,0.12,'left'); ctx.restore();
+}
+// grão de filme
+const GR=[0,1,2].map(i=>{ const c=document.createElement('canvas'); c.width=Math.ceil(W/2); c.height=Math.ceil(H/2); const g=c.getContext('2d'); const d=g.createImageData(c.width,c.height); const r=rng(50+i);
+  for(let k=0;k<d.data.length;k+=4){ const v=r()*255; d.data[k]=d.data[k+1]=d.data[k+2]=v; d.data[k+3]=22; } g.putImageData(d,0,0); return c; });
+function grain(t){ ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.imageSmoothingEnabled=false; ctx.drawImage(GR[Math.floor(t*12)%3],0,0,W,H); ctx.restore(); }
+
+// ---------- logotipo (versão marrom, como no post) ----------
+const IMG={}; const loadImg=(n,src)=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r();};i.src=src;});
+const LOCK={sym:[48,154,2,121],word:[173,409,23,111]};
+const lockW=h=>h/(LOCK.sym[3]-LOCK.sym[2])*(LOCK.word[1]-LOCK.sym[0]);
+function lockup(x,y,h){ const s=h/(LOCK.sym[3]-LOCK.sym[2]); const ox=x-LOCK.sym[0]*s, oy=y-h/2-LOCK.sym[2]*s;
+  ctx.drawImage(IMG.sym,ox+LOCK.sym[0]*s,oy+LOCK.sym[2]*s,(LOCK.sym[1]-LOCK.sym[0])*s,(LOCK.sym[3]-LOCK.sym[2])*s);
+  ctx.drawImage(IMG.word,ox+LOCK.word[0]*s,oy+LOCK.word[2]*s,(LOCK.word[1]-LOCK.word[0])*s,(LOCK.word[3]-LOCK.word[2])*s); }
+
+// ---------- ilustração do acampamento ----------
+function star4(x,y,r){ ctx.beginPath(); ctx.moveTo(x,y-r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.quadraticCurveTo(x,y,x,y+r); ctx.quadraticCurveTo(x,y,x-r,y); ctx.quadraticCurveTo(x,y,x,y-r); ctx.fill(); }
+function tree(x,y,h,k){ if(k<=0) return; ctx.save(); ctx.translate(x,y); ctx.scale(1,step(eBack(k),8)); ctx.fillStyle=DARK;
+  ctx.fillRect(-h*0.04,-h*0.12,h*0.08,h*0.14);
+  for(let i=0;i<3;i++){ const w=h*(0.42-i*0.08), yb=-h*(0.1+i*0.27), yt=yb-h*0.42; ctx.beginPath(); ctx.moveTo(-w,yb); ctx.lineTo(0,yt); ctx.lineTo(w,yb); ctx.closePath(); ctx.fill(); }
+  ctx.restore(); }
+function illustration(cx,cy,s,t,t0){ // t0 = início da construção
+  const ph=(a,d=0.6)=>inv(t0+a,t0+a+d,t);
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(s,s); ctx.lineJoin='round'; ctx.lineCap='round';
+  // moldura de papel rasgado
+  const fr=[[-300,-150],[-250,-190],[-150,-178],[-120,-215],[-20,-190],[60,-212],[170,-180],[250,-196],[300,-120],[285,-20],[312,60],[280,150],[200,170],[90,160],[-40,172],[-150,160],[-260,166],[-300,90],[-282,0],[-310,-70]];
+  const k0=eOut(ph(0,0.7)); ctx.save(); ctx.globalAlpha=k0; ctx.scale(lerp(0.9,1,k0),lerp(0.9,1,k0));
+  ctx.beginPath(); fr.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.closePath(); ctx.fillStyle=SAND; ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=7; ctx.stroke(); ctx.restore();
+  // sol em retícula
+  const ks=ph(0.4,0.9); if(ks>0){ ctx.save(); ctx.beginPath(); ctx.arc(150,-70,88,0,7); ctx.clip(); ctx.fillStyle=OR;
+    for(let x=60;x<=240;x+=13) for(let y=-160;y<=20;y+=13){ const d=Math.hypot(x-150,y+70)/88; const rr=5.2*clamp(ks*1.6-d*0.6); if(rr>0){ctx.beginPath();ctx.arc(x+((y/13)%2?6.5:0),y,rr,0,7);ctx.fill();} } ctx.restore(); }
+  // morros + chão
+  const kh=eOut(ph(0.7,0.7)); if(kh>0){ ctx.save(); ctx.globalAlpha=kh; ctx.translate(0,(1-kh)*40);
+    ctx.fillStyle=MUS; ctx.beginPath(); ctx.moveTo(-270,95); ctx.quadraticCurveTo(-140,20,-10,70); ctx.quadraticCurveTo(120,10,270,80); ctx.lineTo(270,130); ctx.lineTo(-270,130); ctx.fill();
+    ctx.fillStyle=OR2; ctx.beginPath(); ctx.moveTo(-290,135); ctx.quadraticCurveTo(-60,95,250,110); ctx.quadraticCurveTo(300,140,250,160); ctx.quadraticCurveTo(0,175,-260,165); ctx.closePath(); ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=5; ctx.stroke(); ctx.restore(); }
+  // árvores
+  tree(-225,140,250,ph(1.0,0.7)); tree(-165,150,190,ph(1.15,0.7)); tree(225,140,270,ph(1.25,0.7)); tree(175,150,200,ph(1.4,0.7));
+  // barraca
+  const kt=ph(1.5,0.8); if(kt>0){ const e=step(eBack(kt),10); ctx.save(); ctx.translate(-20,140); ctx.scale(1,e);
+    ctx.fillStyle=OR; ctx.strokeStyle=INK; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(-125,0); ctx.lineTo(0,-205); ctx.lineTo(125,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=DARK; ctx.beginPath(); ctx.moveTo(-38,0); ctx.lineTo(0,-150); ctx.lineTo(38,0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(0,-205); ctx.lineTo(0,-250); ctx.stroke();
+    const wv=Math.sin(t*5)*6; ctx.fillStyle=MUS; ctx.beginPath(); ctx.moveTo(0,-250); ctx.quadraticCurveTo(30,-246+wv,58,-238+wv*0.6); ctx.lineTo(0,-224); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore(); }
+  // fogueira
+  const kf=ph(2.1,0.5); if(kf>0){ ctx.save(); ctx.translate(120,148); ctx.scale(kf,kf);
+    ctx.strokeStyle=DARK; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(-34,0); ctx.lineTo(30,-12); ctx.moveTo(-30,-12); ctx.lineTo(34,0); ctx.stroke();
+    const fl=(sc,col,ph_)=>{ const f=1+0.12*Math.sin(t*13+ph_)+0.06*Math.sin(t*23+ph_); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(-22*sc,-6); ctx.quadraticCurveTo(-26*sc,-40*sc*f,0,-70*sc*f); ctx.quadraticCurveTo(26*sc,-40*sc*f,22*sc,-6); ctx.closePath(); ctx.fill(); };
+    fl(1,OR,0); fl(0.62,MUS,1.7); ctx.restore(); }
+  // brilhos
+  ctx.fillStyle=INK; [[-200,-120,16,2.3],[-130,-150,11,2.45],[40,-150,9,2.6]].forEach(([x,y,r,a])=>{ const k=ph(a,0.3); if(k>0) star4(x,y,r*k*(0.85+0.15*Math.sin(t*4+x))); });
+  ctx.restore();
+}
+
+// ---------- ícones simples (traço) para a jornada ----------
+function icon(n,x,y,s){ ctx.save(); ctx.translate(x,y); ctx.scale(s/24,s/24); ctx.translate(-12,-12); ctx.strokeStyle=INK; ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; const P=d=>ctx.stroke(new Path2D(d));
+  if(n==='edit'){P('M4 20h4L19 9l-4-4L4 16z');P('M13.5 6.5l4 4');}
+  if(n==='card'){P('M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z');P('M3 10h18M7 15h4');}
+  if(n==='form'){P('M8 4h8v3H8z');P('M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2');P('M8.5 11h7M8.5 14.5h7M8.5 18h4');}
+  if(n==='qr'){P('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z');P('M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2M16 16v2');}
+  if(n==='tent'){P('M12 4L3 20h18L12 4z');P('M12 4l-3.5 16M12 4l3.5 16');}
+  if(n==='chart'){P('M4 20V4M4 20h16');P('M8 16v-4M12 16V8M16 16v-6');}
+  ctx.restore(); }
+
+// visibilidade de cena: entra de baixo, sai para cima
+function scene(t,a,b,fn){ if(t<a||t>b) return; const kin=eOut(inv(a,a+0.7,t)), kout=eIO(inv(b-0.6,b,t));
+  ctx.save(); ctx.globalAlpha=kin*(1-kout); ctx.translate(0,(1-kin)*50*S-kout*70*S); fn(t-a); ctx.restore(); }
+function pixWord(s,x,y,px,t,t0,per,arc=0){ // texto pixelado entrando letra por letra, com leve arco
+  PIXF(px); const w=ctx.measureText(s).width; let cx=x-w/2; const n=s.length, mid=(n-1)/2;
+  for(let i=0;i<n;i++){ const ch=s[i], cw=ctx.measureText(ch).width; const k=step(inv(t0+i*per,t0+i*per+0.25,t),5);
+    if(k>0){ const sy=1+arc*Math.pow(Math.abs(i-mid)/mid,2); ctx.save(); ctx.translate(cx+cw/2,y); ctx.scale(1,sy*lerp(0.4,1,k)); ctx.globalAlpha*=k; ctx.textAlign='center'; ctx.fillText(ch,0,-(1-k)*px*0.25); ctx.restore(); }
+    cx+=cw; } return w; }
+const fitPx=(s,px,maxW,fam,w)=>{ const ww=tw(s,px,fam,w); return ww>maxW? px*maxW/ww : px; };
+const CW=SW*0.84; // largura útil do conteúdo
+
+// ================= render =================
+const DUR=33;
+window.render=function(t){
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  bg(t);
+  // selo "carimbado" na entrada
+  const ks=eBack(inv(0.15,1.0,t)); ctx.save(); ctx.globalAlpha=inv(0.15,0.4,t); ctx.translate(CX,CY); ctx.rotate((1-ks)*-0.06); ctx.scale(lerp(1.12,1,ks),lerp(1.12,1,ks)); ctx.translate(-CX,-CY);
+  ctx.shadowColor='rgba(90,40,10,0.25)'; ctx.shadowBlur=30*S; ctx.shadowOffsetY=10*S; ctx.drawImage(STAMP,0,0); ctx.restore();
+  ctx.fillStyle=INK;
+
+  // 1. título (1.2 – 8.2)
+  scene(t,1.2,8.2,()=>{
+    const hp=fitPx('PARA QUEM ORGANIZA ACAMPAMENTOS',36*S,CW,'Archivo',800); font(hp,'Archivo',800); ctx.fillStyle=INK;
+    const hs='PARA QUEM ORGANIZA ACAMPAMENTOS'; const n=Math.floor(inv(1.4,2.7,t)*hs.length); const full=tw(hs,hp,'Archivo',800,0.06);
+    font(hp,'Archivo',800); spaced(hs.slice(0,n),CX-full/2,CY-(V?390:300)*S,hp,0.06,'left');
+    const ap=fitPx('ACAMPAMENTO',(V?230:200)*S,CW,'Jersey',400); ctx.fillStyle=INK; pixWord('ACAMPAMENTO',CX,CY-(V?110:80)*S,ap,t,3.0,0.09,0.22);
+    const k=inv(4.4,4.9,t); if(k>0){ const op=fitPx('EM ORDEM',(V?380:330)*S,CW,'Jersey',400); const sc=lerp(1.35,1,step(eOut(k),6)); PIXF(op);
+      ctx.save(); ctx.translate(CX,CY+(V?250:225)*S); ctx.scale(sc,sc); ctx.globalAlpha*=step(k,4); ctx.textAlign='center'; ctx.fillText('EM ORDEM',0,0); ctx.restore(); }
+  });
+  // 2. versículo (8.2 – 12.6)
+  scene(t,8.2,12.6,()=>{
+    const L=V? ['“Tudo seja feito','com decência','e ordem”'] : ['“Tudo seja feito com','decência e ordem”'];
+    let px=(V?104:96)*S; for(const l of L) px=Math.min(px,fitPx(l,px,CW,'Serif',400)); font(px,'Serif',400,'italic');
+    const y0=CY-(L.length-1)/2*px*1.05-40*S; let wi=0;
+    L.forEach((l,i)=>{ const words=l.split(' '); let x=CX-ctx.measureText(l).width/2;
+      words.forEach(w=>{ const k=eOut(inv(8.6+wi*0.16,9.2+wi*0.16,t)); ctx.save(); ctx.globalAlpha*=k; ctx.fillStyle=INK; ctx.fillText(w,x,y0+i*px*1.05+(1-k)*14*S); ctx.restore(); x+=ctx.measureText(w+' ').width; wi++; }); font(px,'Serif',400,'italic'); });
+    const k=eOut(inv(10.4,11.0,t)); ctx.save(); ctx.globalAlpha*=k; ctx.fillStyle=OR; const cp=30*S; font(cp,'Archivo',800); spaced('1 CORÍNTIOS 14:40',CX,y0+L.length*px*1.05+30*S,cp,0.14); ctx.restore();
+  });
+  // 3. ilustração (12.6 – 18.0)
+  scene(t,12.6,18.0,()=>{
+    const s=Math.min(CW/640,(V?1.45:1.15))*S; illustration(CX,CY-(V?60:50)*S,s,t,12.8);
+    const k=eOut(inv(15.6,16.2,t)); ctx.save(); ctx.globalAlpha*=k; ctx.fillStyle=INK; const cp=fitPx('GESTÃO DE ACAMPAMENTOS E RETIROS',34*S,CW,'Archivo',800); font(cp,'Archivo',800);
+    spaced('GESTÃO DE ACAMPAMENTOS E RETIROS',CX,CY+(V?330:260)*S,cp,0.06); ctx.restore();
+  });
+  // 4. jornada (18.0 – 26.0)
+  scene(t,18.0,26.0,()=>{
+    const hp=44*S; ctx.fillStyle=OR; font(hp,'Archivo',800); const steps=[['edit','Pré-inscrição'],['card','Pagamento'],['form','Ficha do campista'],['qr','Check-in'],['tent','Acampamento'],['chart','Financeiro']];
+    const cols=V?1:2, rows=V?6:3, rowH=(V?190:175)*S, colW=V?CW:CW/2;
+    const top=CY-(rows*rowH)/2+(V?40:60)*S;
+    spaced('COMO FUNCIONA',CX,top-(V?70:60)*S,hp,0.12);
+    let lp=(V?62:46)*S; const lw=V?CW-245*S:CW/2-215*S; for(const [,l] of steps) lp=Math.min(lp,fitPx(l.toUpperCase(),lp,lw,'Archivo',800));
+    steps.forEach(([ic,lab],i)=>{ const c=V?0:Math.floor(i/3), r=V?i:i%3; const x=V? CX-CW/2+40*S : (c? CX+50*S : CX-CW/2+20*S), y=top+r*rowH+rowH*0.5;
+      const t0=18.6+i*1.05, k=eOut(inv(t0,t0+0.5,t)); if(k<=0) return;
+      // trilha pontilhada até a próxima etapa
+      if(V && i<5){ const kl=inv(t0+0.4,t0+1.05,t); ctx.save(); ctx.strokeStyle=OR; ctx.lineWidth=5*S; ctx.setLineDash([2*S,14*S]); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x+48*S,y+55*S); ctx.lineTo(x+48*S,y+55*S+(rowH-110*S)*kl); ctx.stroke(); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha*=k; ctx.translate((1-k)*-30*S,0);
+      ctx.fillStyle=OR; PIXF(120*S); ctx.textAlign='left'; const nn=String(i+1).padStart(2,'0'); ctx.fillText(nn,x,y+40*S);
+      icon(ic,x+150*S,y,56*S);
+      ctx.fillStyle=INK; font(lp,'Archivo',800); ctx.fillText(lab.toUpperCase(),x+(V?205:200)*S,y+lp*0.36);
+      ctx.restore(); });
+  });
+  // 5. número (26.0 – 29.4)
+  scene(t,26.0,29.4,()=>{
+    const k=eOut(inv(26.3,27.7,t)); const n=Math.round(650*k); const s='+'+n+'MIL'; const np=fitPx('+650MIL',(V?300:280)*S,CW,'Jersey',400);
+    PIXF(np); ctx.fillStyle=INK; ctx.textAlign='center'; ctx.fillText(s,CX,CY+np*0.12);
+    const kc=eOut(inv(27.2,27.8,t)); ctx.save(); ctx.globalAlpha*=kc; font(88*S,'Archivo',400); ctx.fillStyle=INK; spaced('CAMPISTAS',CX,CY+np*0.12+120*S,88*S,0.04); ctx.restore();
+  });
+  // 6. logotipo + contato (29.4 – fim)
+  if(t>=29.4){
+    const k=step(eBack(inv(29.5,30.1,t)),7); const lh=(V?230:175)*S; const w=lockW(lh);
+    ctx.save(); ctx.globalAlpha=inv(29.45,29.6,t); ctx.translate(CX,CY-(V?210:175)*S); ctx.scale(lerp(1.3,1,k),lerp(1.3,1,k)); lockup(-w/2,0,lh); ctx.restore();
+    const kc=eOut(inv(30.6,31.2,t)); ctx.save(); ctx.globalAlpha=kc; ctx.translate(0,(1-kc)*20*S); ctx.fillStyle=INK;
+    const y=CY+(V?90:60)*S; font(50*S,'Archivo',800); spaced('FALE CONOSCO!',CX,y,50*S,0.02);
+    font(36*S,'Archivo',800); let a='WHATSAPP ', b='(41) 99102-5507'; let wa=ctx.measureText(a).width; font(36*S,'Archivo',400); let wb=ctx.measureText(b).width; let x=CX-(wa+wb)/2;
+    font(36*S,'Archivo',800); ctx.fillText(a,x,y+70*S); font(36*S,'Archivo',400); ctx.fillText(b,x+wa,y+70*S);
+    font(36*S,'Archivo',800); a='SITE '; b='novoingresso.com.br'; wa=ctx.measureText(a).width; font(36*S,'Archivo',400); wb=ctx.measureText(b).width; x=CX-(wa+wb)/2;
+    font(36*S,'Archivo',800); ctx.fillText(a,x,y+122*S); font(36*S,'Archivo',400); ctx.fillText(b,x+wa,y+122*S);
+    ctx.restore();
+    const kf=eOut(inv(31.4,32.0,t)); ctx.save(); ctx.globalAlpha=kf; ctx.fillStyle=INK; const fp=fitPx('NOVO INGRESSO · GESTÃO DE ACAMPAMENTOS E RETIROS',26*S,CW,'Archivo',400); font(fp,'Archivo',400);
+    spaced('NOVO INGRESSO · GESTÃO DE ACAMPAMENTOS E RETIROS',CX,SY1-(V?110:70)*S,fp,0.05); ctx.restore();
+  }
+  // fade final
+  grain(t);
+};
+window.ready=(async()=>{ await Promise.all(['400 40px Jersey','400 40px Archivo','700 40px Archivo','800 40px Archivo','italic 400 40px Serif'].map(f=>document.fonts.load(f)));
+  await Promise.all([loadImg('sym','../assets/sym_brown.png'),loadImg('word','../assets/word_brown.png')]);
+  render(+(Q.get('t')||0)); return true; })();
+</script>
+</body>
+</html>
