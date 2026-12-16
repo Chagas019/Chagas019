@@ -1,15 +1,15 @@
 """Trilha original + efeitos sincronizados com o motion (tudo sintetizado aqui, sem samples de terceiros).
-Uso: python trilha.py <pasta_com_c0..c4.wav> <saida.wav>
+Uso: python trilha.py <pasta_com_k0..k3.wav> <saida.wav> [sem-musica]
 """
 import sys, wave, subprocess, numpy as np
 
 SR = 48000
-DUR = 26.0
+DUR = 33.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 
 # mesmo mapeamento de tempo do index.html (tempo da referência -> tempo do vídeo)
-ANC = [(0, 0), (6.56, 7.45), (12.5, 12.8), (17.04, 16.3), (21.02, 21.3), (24, 26)]
+ANC = [(0, 0), (6.56, 8.6), (12.5, 17.4), (17.04, 23.6), (21.02, 28.8), (24, 33)]
 def W(t):  # referência -> vídeo
     for (a0, b0), (a1, b1) in zip(ANC, ANC[1:]):
         if t <= a1:
@@ -211,9 +211,9 @@ def ler(f):
     a = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     return np.frombuffer(a, np.float32).astype(np.float64)
 pasta = sys.argv[1]
-INICIOS = [0.12, 7.45, 12.8, 16.3, 21.3]
+INICIOS = [0.35, 8.9, 19.2, 23.9]
 for k, ti in enumerate(INICIOS):
-    v = ler(f'{pasta}/c{k}.wav'); i = int(ti * SR); v = v[: N - i]
+    v = ler(f'{pasta}/k{k}.wav'); i = int(ti * SR); v = v[: N - i]
     voz[i:i + len(v)] += v
 # presença e compressão leve
 voz = voz + 0.35 * hp_fast(voz, 3000)
@@ -228,7 +228,8 @@ voz = voz + lp_fast(rv, 4000) * .6
 envv = lp_fast(np.abs(voz), 8)
 duck = 1 - .55 * np.clip(envv / (envv.max() * .25), 0, 1)
 
-mix = mus * duck * .55 + fx * .7 + np.vstack([voz, voz]) * .85
+SEM_MUSICA = len(sys.argv) > 3 and sys.argv[3] == 'sem-musica'
+mix = (0 if SEM_MUSICA else 1) * mus * duck * .55 + fx * .7 + np.vstack([voz, voz]) * .85
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix /= np.max(np.abs(mix)) / .95
 with wave.open(sys.argv[2], 'wb') as w:

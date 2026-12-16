@@ -108,6 +108,11 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;strok
 .url{position:absolute;height:140px;top:-70px;border-radius:70px;background:linear-gradient(180deg,#fff,#f2f4f8);box-shadow:0 24px 50px rgba(15,30,70,.14),0 4px 0 #e2e5ec,inset 0 2px 0 #fff;overflow:hidden}
 .url i{position:absolute;left:44px;top:46px;width:48px;height:48px;border-radius:50%;background:var(--c);box-shadow:0 0 0 12px rgba(0,127,198,.16)}
 .url>span{position:absolute;left:126px;top:30px;font-size:62px;font-weight:400;letter-spacing:-2px;color:#0a0f1f;white-space:nowrap;line-height:80px}
+/* formato deitado 1920x1080 */
+body.h #tela{width:1920px;height:1080px}
+body.h .s>.c0,body.h .persp>.c0{zoom:.72;left:1333px;top:750px}
+body.h .pub{top:36px}
+body.h #A .ctn,body.h #D>svg,body.h #F>.halo{transform:translate(420px,-420px)}
 </style>
 </head>
 <body>
@@ -226,8 +231,9 @@ function letras(el,txt){el.innerHTML=[...txt].map(c=>`<span class="l">${c}</span
 function digita(el,t,t0,dur,step){if(!el._l)return;const n=el._l.length;step=step||Math.min(.045,dur/n);
   el._l.forEach((s,i)=>{const k=eo(R(t,t0+i*step,t0+i*step+.22));s.style.opacity=k;s.style.filter=k<.98?`blur(${(1-k)*10}px)`:'none';s.style.transform=`translateY(${(1-k)*14}px)`;});}
 // ---------- tempo: a cena é escrita no tempo da referência e esticada para caber a narração ----------
-const ANC=[[0,0],[6.56,7.45],[12.5,12.8],[17.04,16.3],[21.02,21.3],[24,26]];
-window.DUR=26;
+const ANC=[[0,0],[6.56,8.6],[12.5,17.4],[17.04,23.6],[21.02,28.8],[24,33]];
+window.DUR=33;
+const HZ=location.search.includes('h');if(HZ)document.body.classList.add('h');
 function warp(T){for(let i=1;i<ANC.length;i++){if(T<=ANC[i][1]){const[a0,b0]=ANC[i-1],[a1,b1]=ANC[i];return a0+(a1-a0)*(T-b0)/(b1-b0);}}return 24;}
 // ---------- montagem ----------
 const PILS=[['ficha','inscrições'],['sel','seleção'],['pag','pagamentos'],['cam','camisetas'],['chk','check-in']];
@@ -336,8 +342,8 @@ window.render=function(T){const t=warp(T);cenas(t);
   camT($('Jcam'),0,-o*80,1+(t-16.9)*.05+o*.5);B($('Jcam'),o*40);$('Jcam').style.opacity=1-o;}
  // K — tendas 3D com profundidade, pontos ligados, ícone grande, check
  {const tk=eo(R(t,17.84,18.3));
-  $('Kt1').style.transform=`translate(${lerp(-700,-170,tk)+(t-17.8)*30}px,${lerp(-300,60,tk)}px) rotate(${lerp(-40,-14,tk)}deg)`;B($('Kt1'),lerp(24,12,tk));
-  $('Kt2').style.transform=`translate(${lerp(1300,640,tk)-(t-17.8)*30}px,${lerp(1900,1380,tk)}px) rotate(${lerp(30,10,tk)}deg)`;B($('Kt2'),lerp(26,6,tk));
+  $('Kt1').style.transform=`translate(${lerp(-700,-170,tk)+(t-17.8)*30+(HZ?150:0)}px,${lerp(-300,60,tk)-(HZ?180:0)}px) rotate(${lerp(-40,-14,tk)}deg)`;B($('Kt1'),lerp(24,12,tk));
+  $('Kt2').style.transform=`translate(${lerp(1300,640,tk)-(t-17.8)*30+(HZ?820:0)}px,${lerp(1900,1380,tk)-(HZ?760:0)}px) rotate(${lerp(30,10,tk)}deg)`;B($('Kt2'),lerp(26,6,tk));
   const xs=[-300,-100,100,300],m=eio(R(t,18.72,18.98)),gr=eo(R(t,18.5,18.72));
   xs.forEach((x,i)=>{const kk=pop(R(t,17.86+i*.08,18.12+i*.08)),e=$('KD'+i);
    e.style.transform=`translate(${lerp(x,0,m)}px,0) scale(${kk*lerp(.55,1,gr)*(1+m*.6)})`;e.style.opacity=t<18.98?1:0;});
