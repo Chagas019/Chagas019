@@ -37,3 +37,9 @@ Renderizar: `DUR=33 node gravar.js . <pasta> 60` (horizontal: `HZ=1`), depois ff
   Várias tomadas por frase; fica a que a transcrição automática confirma palavra por palavra (`audio/narracao_parler.py`).
 - Áudio: narração + música do teaser (música segura mais baixa durante as frases) + efeitos discretos nas viradas:
   `mix_teaser.py teaser.wav voz.wav saida.wav 40.5 efeitos.wav .2`.
+
+### Versão 3 em 3D (atual: `index.html`, `motion-apple-em-pe.mp4`, `motion-apple-deitado.mp4`, 38,5 s)
+Mesma versão 3 (voz, música, tempo e textos iguais), só com os elementos em 3D de verdade: cartões, ícones,
+selos, botões de alternância, balões e linhas da lista ganham espessura (camadas em profundidade com a lateral
+na mesma cor, mais escura), giram levemente no espaço e o carrossel passa em coverflow.
+A versão 4 (voz Parler, câmera com chicotes) ficou em `index-v4.html` e `motion-apple-v4-*.mp4`.
