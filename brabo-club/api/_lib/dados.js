@@ -84,7 +84,7 @@ export function autorizado(request) { const q = quem(request); return !!q && q.p
 // ---- blob ----
 async function lerJSON(pathname) {
   const r = await get(pathname, { access: 'private', useCache: false });
-  if (!r || r.statusCode !== 200) return null;
+  if (!r || r.statusCode !== 200) { console.warn('blob get', pathname, r && r.statusCode); return null; }
   return JSON.parse(await new Response(r.stream).text());
 }
 
@@ -190,7 +190,7 @@ export async function reservasFuturas() {
   const hoje = agoraSP().data;
   const lista = (await listarReservas()).filter(r => r.data >= hoje);
   const docs = await Promise.all(lista.map(async r => {
-    const d = await lerJSON(r.pathname).catch(() => null);
+    const d = await lerJSON(r.pathname).catch(e => { console.error('ler reserva', r.pathname, e && e.message); return null; });
     if (!d) return null;
     const { chaveHash, ...resto } = d;
     return { id: r.id, ...resto };
