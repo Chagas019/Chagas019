@@ -1,10 +1,11 @@
 """Trilha original + efeitos sincronizados às palavras da narração (tudo sintetizado, sem samples de terceiros).
-Uso: python trilha.py narracao.wav saida.wav [sem-musica]
+Uso: python trilha.py narracao.wav saida.wav [com-musica]
+Por padrão sai só voz + efeitos (sem música).
 """
 import sys, wave, subprocess, numpy as np
 
 SR = 48000
-DUR = 29.6
+DUR = 33.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 
@@ -127,7 +128,7 @@ CH = [(50, [62, 66, 69, 74]), (45, [61, 64, 69, 73]), (47, [62, 66, 71, 74]), (4
 ENTRA = 3.42       # bateria entra no "Então você chegou"
 PRETO = (4.62, 5.6) # pausa no corte para o preto ("lugar certo")
 QUEBRA = (15.6, 17.4)  # "ainda mais... tranquila": só pad
-FIM = 27.9
+FIM = 30.5
 for b in range(int(DUR / BAR) + 2):
     tb = b * BAR
     raiz, acorde = CH[b % 4]
@@ -159,42 +160,56 @@ mus *= fade
 
 # ---------------- efeitos (marcas das palavras) ----------------
 fx = np.zeros((2, N))
+import json, os
+WARP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'warp.json')))
+def O(t):  # tempo da animação base -> tempo do vídeo
+    for (a0, b0), (a1, b1) in zip(WARP, WARP[1:]):
+        if t <= b1 and b1 > b0: return a0 + (a1 - a0) * (t - b0) / (b1 - b0)
+    return WARP[-1][0]
+def addf(sig, t, g=1.0, pan=0.0):
+    if 23.5 < t < 26.0: return  # trecho do direct removido
+    add(fx, sig, O(t), g, pan)
 for t, d, up, p in [(1.42, .35, True, 0), (3.2, .3, False, 0), (5.45, .3, False, 0), (7.5, .35, False, 0), (8.36, .35, False, .5),
                     (9.0, .35, False, .5), (9.6, .35, False, .5), (10.5, .3, False, 0), (11.6, .4, True, 0), (13.2, .3, False, 0),
                     (14.86, .3, False, 0), (17.25, .3, False, 0), (20.88, .3, False, 0), (23.4, .3, False, 0), (24.6, .35, True, .3),
                     (25.86, .3, False, 0), (27.72, .4, True, 0)]:
-    add(fx, whoosh(d, up), t, .45, p)
-for w in [.0, .16, .74, .88]: add(fx, tique(), w, .14)
-add(fx, popo(700, .14), 1.6, .45)
-add(fx, popo(900, .1), 2.64, .45); add(fx, sino(1318.5, 1.0), 2.66, .14)
-for i in range(6): add(fx, popo(800 + i * 60, .07), 2.2 + i * .06, .18, (i % 3 - 1) * .5)
-for w in [3.46, 3.78, 4.12, 4.46]: add(fx, tique(), w, .12)
-add(fx, impacto(), 4.62, .45)
-add(fx, tique(), 5.7, .12); add(fx, tique(), 5.94, .12)
-add(fx, riser(.5), 5.85, .3); add(fx, brilho(.8), 6.36, .35, .2)
-for t in [8.0, 8.7, 9.4]: add(fx, popo(620, .1), t, .35)
-for i in range(5): add(fx, tique(), 11.6 + i * .08, .14, (i % 2) * .6 - .3)
-add(fx, popo(560, .14), 12.3, .4)
-for i in range(5): add(fx, tique(), 13.32 + i * .06, .1)
-add(fx, popo(450, .16), 14.45, .5); add(fx, sino(1567.98, 1.2), 14.5, .2)
-add(fx, riser(.6), 16.05, .3); add(fx, impacto(), 16.64, .4); add(fx, popo(500, .16), 17.0, .35)
-for t in [18.32, 19.34, 19.99, 20.71]: add(fx, popo(1000, .08), t, .4)
-for t, f in [(21.1, 660), (21.98, 740), (22.62, 880)]: add(fx, popo(f, .12), t, .45)
-add(fx, popo(600, .12), 23.56, .4); add(fx, tique(), 24.26, .35); add(fx, popo(1200, .06), 24.28, .3)
-add(fx, tique(), 26.14, .12); add(fx, tique(), 26.66, .12); add(fx, tique(), 26.92, .12); add(fx, tique(), 27.18, .12)
-add(fx, impacto(), 27.92, .5); add(fx, sino(1174.66, 2.0), 27.95, .25); add(fx, brilho(.9), 28.55, .35)
+    addf(whoosh(d, up), t, .45, p)
+for w in [.0, .16, .74, .88]: addf(tique(), w, .14)
+addf(popo(700, .14), 1.6, .45)
+addf(popo(900, .1), 2.64, .45); addf(sino(1318.5, 1.0), 2.66, .14)
+for i in range(6): addf(popo(800 + i * 60, .07), 2.2 + i * .06, .18, (i % 3 - 1) * .5)
+for w in [3.46, 3.78, 4.12, 4.46]: addf(tique(), w, .12)
+addf(impacto(), 4.62, .45)
+addf(tique(), 5.7, .12); addf(tique(), 5.94, .12)
+addf(riser(.5), 5.85, .3); addf(brilho(.8), 6.36, .35, .2)
+for t in [8.0, 8.7, 9.4]: addf(popo(620, .1), t, .35)
+for i in range(5): addf(tique(), 11.6 + i * .08, .14, (i % 2) * .6 - .3)
+addf(popo(560, .14), 12.3, .4)
+for i in range(5): addf(tique(), 13.32 + i * .06, .1)
+addf(popo(450, .16), 14.45, .5); addf(sino(1567.98, 1.2), 14.5, .2)
+addf(riser(.6), 16.05, .3); addf(impacto(), 16.64, .4); addf(popo(500, .16), 17.0, .35)
+for t in [18.32, 19.34, 19.99, 20.71]: addf(popo(1000, .08), t, .4)
+for t, f in [(21.1, 660), (21.98, 740), (22.62, 880)]: addf(popo(f, .12), t, .45)
+addf(popo(600, .12), 23.56, .4); addf(tique(), 24.26, .35); addf(popo(1200, .06), 24.28, .3)
+addf(tique(), 26.14, .12); addf(tique(), 26.66, .12); addf(tique(), 26.92, .12); addf(tique(), 27.18, .12)
+addf(impacto(), 27.92, .5); addf(sino(1174.66, 2.0), 27.95, .25); addf(brilho(.9), 28.55, .35)
 
 # ---------------- voz ----------------
 def ler(f):
     a = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     return np.frombuffer(a, np.float32).astype(np.float64)
 v = ler(sys.argv[1]); voz = np.zeros(N); voz[:min(N, len(v))] = v[:N]
-voz = voz + 0.3 * hp_fast(voz, 3000)
+voz = voz + 0.18 * lp_fast(voz, 250) + 0.12 * hp_fast(voz, 3500)
 voz /= (np.max(np.abs(voz)) or 1)
-voz = np.tanh(voz * 1.6) / np.tanh(1.6)
+voz = np.tanh(voz * 1.15) / np.tanh(1.15)
+rv = np.zeros(N)
+for d, g in [(.019, .16), (.029, .13), (.043, .1), (.061, .08), (.083, .06), (.11, .04), (.15, .025)]:
+    i = int(d * SR); rv[i:] += voz[:-i] * g
+voz = voz + lp_fast(rv, 3500) * .5
+voz /= np.max(np.abs(voz))
 envv = lp_fast(np.abs(voz), 8)
 duck = 1 - .6 * np.clip(envv / (envv.max() * .25), 0, 1)
-SEM = len(sys.argv) > 3 and sys.argv[3] == 'sem-musica'
+SEM = not (len(sys.argv) > 3 and sys.argv[3] == 'com-musica')
 mix = (0 if SEM else 1) * mus * duck * .5 + fx * .55 + np.vstack([voz, voz]) * .9
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix /= np.max(np.abs(mix)) / .95
