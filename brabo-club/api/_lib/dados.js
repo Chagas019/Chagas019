@@ -215,6 +215,24 @@ export async function reservaDoCliente(id, codigo) {
   return { id, ...resto };
 }
 
+// Reservas copiadas na troca de armazenamento ficaram sem nome e telefone ("antiga").
+// Quando o cliente volta ao site, o aparelho dele manda o código da reserva e o nome e o WhatsApp
+// que ele usou; a reserva recupera esses dados e o código passa a valer para desmarcar.
+export async function recuperarAntiga(id, codigo, cliente) {
+  if (!RESERVA_RE.test(String(id)) || !codigo || typeof codigo !== 'string' || codigo.length < 16) return false;
+  const d = await lerJSON(`reservas/${id}.json`);
+  if (!d || !d.antiga || d.chaveHash) return false;
+  const nome = String((cliente && cliente.nome) || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+  const telefone = String((cliente && cliente.telefone) || '').trim().slice(0, 20);
+  const dig = telefone.replace(/\D/g, '');
+  const { antiga, ...resto } = d;
+  const novo = { ...resto, chaveHash: hashCodigo(codigo) };
+  if (nome.length >= 2) novo.nome = nome;
+  if (dig.length >= 10 && dig.length <= 13) novo.telefone = telefone;
+  await rpc('doc_put', { p: `reservas/${id}.json`, d: novo, sobrescrever: true });
+  return true;
+}
+
 export async function apagarReserva(id) {
   if (!RESERVA_RE.test(id)) return false;
   return rpc('doc_del', { p: `reservas/${id}.json` });

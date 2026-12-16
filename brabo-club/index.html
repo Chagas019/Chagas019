@@ -1514,6 +1514,7 @@
     function lerCodigos(){ try { var v = JSON.parse(localStorage.getItem(MEUS_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
     function salvarCodigos(v){ try { localStorage.setItem(MEUS_KEY, JSON.stringify(v.slice(-30))); } catch (e) {} }
     function guardarCodigo(id, codigo){ var v = lerCodigos().filter(function(x){ return x.id !== id; }); v.push({id:id, codigo:codigo}); salvarCodigos(v); }
+    function lerCliente(){ try { return JSON.parse(localStorage.getItem(CLI_KEY) || 'null'); } catch (e) { return null; } }
     function lembrarCliente(){ try { localStorage.setItem(CLI_KEY, JSON.stringify({nome: $('f-nome').value.trim(), telefone: $('f-tel').value.trim()})); } catch (e) {} }
     try { var cli = JSON.parse(localStorage.getItem(CLI_KEY) || 'null'); if (cli) { $('f-nome').value = cli.nome || ''; $('f-tel').value = cli.telefone || ''; } } catch (e) {}
 
@@ -1523,7 +1524,7 @@
       if (!cods.length) { box.appendChild(el('p', 'empty', 'Você ainda não agendou por este aparelho. Os horários que você marcar aqui aparecem nesta aba.')); return; }
       box.appendChild(el('p', 'empty', 'Carregando seus horários…'));
       try {
-        var r = await fetch('/api/meus', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({itens: cods})});
+        var r = await fetch('/api/meus', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({itens: cods, cliente: lerCliente()})});
         var j = await r.json();
         if (!r.ok) throw new Error(j.erro || '');
         if (j.esquecer && j.esquecer.length) salvarCodigos(cods.filter(function(x){ return j.esquecer.indexOf(x.id) < 0; }));
@@ -1705,6 +1706,7 @@
         if (!j || !Array.isArray(j.servicos)) return false;
         apiMode = true; online = true;
         aplicarPrecos(j.servicos); setMode(); carregarOcupados();
+        if (lerCodigos().length) renderMeusApi(); // também devolve nome e WhatsApp às reservas antigas deste aparelho
         setInterval(function(){ if (!document.hidden) carregarOcupados(); }, 15000);
         document.addEventListener('visibilitychange', function(){ if (!document.hidden) carregarOcupados(); });
         return true;
