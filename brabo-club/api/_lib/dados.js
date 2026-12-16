@@ -233,6 +233,39 @@ export async function recuperarAntiga(id, codigo, cliente) {
   return true;
 }
 
+// ---- volta automática dos dados antigos ----
+// Os dados de antes (nome, WhatsApp, serviço e preços) ficaram no armazenamento da Vercel, que está suspenso.
+// No máximo a cada 6 horas, quando alguém abre um painel, o site tenta ler de lá; no dia em que a Vercel
+// liberar, tudo é copiado para cá e as reservas voltam a aparecer completas, sem ninguém fazer nada.
+async function lerBlob(caminho) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN, loja = token.split('_')[3];
+  const r = await fetch(`https://${loja}.private.blob.vercel-storage.com/${caminho}?cache=0`, {
+    headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000)
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`armazenamento antigo respondeu ${r.status}`);
+  return r.json();
+}
+export async function trazerDadosAntigos() {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return;
+  const marca = await lerJSON('config/volta-antigos.json').catch(() => null);
+  if (marca && (marca.feito || Date.now() - Date.parse(marca.tentativa) < 6 * 3600e3)) return;
+  const antigas = (await listarReservas(true)).filter(r => r.dados && r.dados.antiga);
+  await rpc('doc_put', { p: 'config/volta-antigos.json', d: { tentativa: new Date().toISOString(), feito: false }, sobrescrever: true });
+  // um teste só: se a Vercel ainda bloqueia, para aqui e tenta de novo daqui a 6 horas
+  const primeiro = antigas[0] ? `reservas/${antigas[0].id}.json` : PRECOS_PATH;
+  try { await lerBlob(primeiro); } catch (e) { console.warn("dados antigos ainda bloqueados", e && e.message); return; }
+  const precosAntigos = await lerBlob(PRECOS_PATH).catch(() => null);
+  if (precosAntigos && !(await lerJSON(PRECOS_PATH).catch(() => null))) await rpc('doc_put', { p: PRECOS_PATH, d: precosAntigos, sobrescrever: false });
+  for (let i = 0; i < antigas.length; i += 10) {
+    await Promise.all(antigas.slice(i, i + 10).map(async r => {
+      const d = await lerBlob(`reservas/${r.id}.json`).catch(() => null);
+      if (d) await rpc('doc_put', { p: `reservas/${r.id}.json`, d, sobrescrever: true });
+    }));
+  }
+  await rpc('doc_put', { p: 'config/volta-antigos.json', d: { tentativa: new Date().toISOString(), feito: true }, sobrescrever: true });
+}
+
 export async function apagarReserva(id) {
   if (!RESERVA_RE.test(id)) return false;
   return rpc('doc_del', { p: `reservas/${id}.json` });
