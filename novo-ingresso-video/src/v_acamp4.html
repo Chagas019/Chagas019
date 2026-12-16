@@ -143,6 +143,9 @@ window.render=function(t){
     if(t>DUR-0.7){ ctx.fillStyle=`rgba(0,0,0,${inv(DUR-0.7,DUR,t)})`; ctx.fillRect(0,0,W,H); }
   }
   for(const tw of [5.6,10.9,19.0,23.4,26.6]) wipe(t,tw);
+  // logotipo sempre visível (some quando entra o logotipo grande do final)
+  { const k=inv(0.2,0.6,t)*(1-inv(26.45,26.65,t)); if(k>0){ const lh=(V?58:52)*S, lw=lockW(lh); ctx.save(); ctx.globalAlpha=k; ctx.shadowColor='rgba(0,0,0,0.35)'; ctx.shadowBlur=12*S;
+    if(V) lockup(CX-lw/2,(V?120:0)*S,lh); else lockup(64*S,64*S,lh); ctx.restore(); } }
   grain(t);
 };
 window.ready=(async()=>{ await Promise.all(['400 40px Jersey','400 40px Archivo','700 40px Archivo','800 40px Archivo'].map(f=>document.fonts.load(f)));
