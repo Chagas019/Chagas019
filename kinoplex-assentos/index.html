@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kinoplex · Escolha seu assento</title>
+<style>
+  :root{--bg:#05060a;--glass:rgba(14,15,22,.78);--line:rgba(255,255,255,.12);--txt:#f2f3f7;--mut:#9a9db0;--gold:#ffb300}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--bg);color:var(--txt);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;user-select:none}
+  #c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+  .gold{color:var(--gold)}
+
+  .top{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;justify-content:space-between;align-items:flex-start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfd2e0;pointer-events:none}
+  .top b{display:block;font-size:14px;letter-spacing:.02em;text-transform:none;color:#fff;margin-top:3px}
+  .top .r{text-align:right}
+  .sessions{position:fixed;top:calc(env(safe-area-inset-top) + 56px);left:0;right:0;z-index:5;display:flex;justify-content:center;gap:6px;transition:opacity .4s}
+  .sessions button{font-family:inherit;font-weight:600;font-size:12px;color:#fff;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer;backdrop-filter:blur(8px)}
+  .sessions button.on{background:#fff;color:#000}
+
+  .pickbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;display:flex;gap:14px;align-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);padding:9px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:opacity .4s,transform .4s}
+  .pickbar b{font-size:11px;color:#fff}
+  .pickbar small{display:block;color:var(--mut);letter-spacing:.06em;text-transform:none;font-size:10px;margin-top:2px}
+  .pickbar .sep{width:1px;align-self:stretch;background:var(--line)}
+  .pickbar i{display:inline-block;width:9px;height:9px;background:var(--gold);margin-right:6px;vertical-align:-1px}
+
+  .hud{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:6;transform:translate(-50%,30px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);padding:8px 8px 8px 14px;transition:opacity .5s,transform .5s;white-space:nowrap}
+  .hud .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .hud .s{font-size:10px;color:var(--mut);margin-top:3px}
+  .hud button{font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:#fff;padding:9px 10px;cursor:pointer}
+  .hud button.main{background:#fff;color:#000;border-color:#fff}
+  .hint{position:fixed;top:calc(env(safe-area-inset-top) + 60px);left:50%;transform:translateX(-50%);z-index:6;font-size:11px;color:#dfe2ee;background:var(--glass);padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+  body.pov .hud{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition-delay:1s}
+  body.pov .hint{opacity:1;transition-delay:1.6s}
+  body.pov .pickbar,body.pov .sessions,body.pov .cart{opacity:0;pointer-events:none}
+
+  .cart{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:5;display:flex;align-items:center;gap:12px;background:var(--gold);color:#140c00;padding:6px 6px 6px 14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap;font-size:12px;font-weight:700}
+  body.has-cart:not(.pov) .cart{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .cart button{font-family:inherit;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#000;color:#fff;border:0;padding:9px 12px;cursor:pointer}
+
+  .toast{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) scale(.95);z-index:9;background:#000d;border:1px solid var(--line);padding:10px 16px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .card{background:#101118;border:1px solid var(--line);padding:24px;max-width:360px;width:100%;text-align:center}
+  .card h2{font-size:18px;margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase}
+  .card p{color:var(--mut);margin-bottom:18px;line-height:1.5;font-size:14px}
+  .card button{width:100%;font-family:inherit;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding:13px;border:0;background:#fff;color:#000;cursor:pointer}
+</style>
+<script>
+  // ====== Edite aqui ======
+  window.KINO_CONFIG = {
+    cinema: 'Kinoplex Osasco',
+    room: 'Sala 4 · Reclináveis',
+    movie: 'Filme em cartaz',
+    seatType: 'Reclinável de couro',
+    price: 42.00,
+    maxSeats: 8,
+    availability: 0.16,          // fração de poltronas livres (exemplo, até ligar no sistema de vendas)
+    sessions: ['14:20', '17:10', '20:00', '22:40'],
+    trailerUrl: '',              // opcional: caminho de um vídeo .mp4 para passar na tela
+  };
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="top">
+  <div>Kinoplex<b id="roomName"></b></div>
+  <div class="r">Em cartaz<b id="movieName"></b></div>
+</div>
+<div class="sessions" id="sessions"></div>
+
+<div class="pickbar">
+  <div><b>Escolha seu assento</b><small><span id="availCount">0</span> livres de <span id="totalCount">0</span></small></div>
+  <div class="sep"></div>
+  <div><i></i>Amarelo = disponível</div>
+</div>
+
+<div class="cart"><span id="cartList"></span><span id="cartTotal"></span><button id="buyBtn">Continuar</button></div>
+
+<div class="hint">Arraste para olhar ao redor</div>
+<div class="hud">
+  <div><div class="t" id="hudSeat"></div><div class="s" id="hudInfo"></div></div>
+  <button id="otherBtn">Outras</button>
+  <button class="main" id="pickBtn">Escolher</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card">
+  <h2>Assentos reservados</h2>
+  <p id="modalTxt"></p>
+  <button id="modalClose">OK</button>
+</div></div>
+
+<script>
+  document.getElementById('roomName').textContent = KINO_CONFIG.room;
+  document.getElementById('movieName').textContent = KINO_CONFIG.movie;
+</script>
+<script type="module" src="./cinema.js"></script>
+</body>
+</html>
