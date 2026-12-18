@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Metrópole — Construtor de Cidades</title>
+<meta name="claude:search" content="Jogo de construção de cidades isométrico no navegador. O jogador traça ruas, pinta zonas residenciais, comerciais e industriais, fornece energia e água, constrói serviços públicos e ajusta impostos enquanto a cidade cresce. Simulador urbano no estilo dos city builders clássicos, com trânsito, poluição, incêndios e marcos de população.">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d2b1a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef;user-select:none;-webkit-user-select:none}
@@ -599,12 +600,12 @@ $('bHelp').onclick=()=>$('help').classList.toggle('hidden');$('bGo').onclick=()=
 const KEY='metropole_save_v1';
 function save(auto){try{const d={v:1,name:$('cityName').value,money,day,tax,msIdx,demand,tiles:map.map(t=>[t.ter,t.tree,t.b,t.zone,t.lvl,t.occ,t.hw,t.aband,+t.seed.toFixed(3)])};
   localStorage.setItem(KEY,JSON.stringify(d));if(!auto)toast('💾 Cidade salva!')}catch(e){if(!auto)toast('Não foi possível salvar')}}
-function load(){const s=localStorage.getItem(KEY);if(!s){toast('Nenhum jogo salvo');return false}const d=JSON.parse(s);genMap();
+function load(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(!s){toast('Nenhum jogo salvo');return false}const d=JSON.parse(s);genMap();
   d.tiles.forEach((a,i)=>{const t=map[i];[t.ter,t.tree,t.b,t.zone,t.lvl,t.occ,t.hw,t.aband,t.seed]=a;t.gc=grassColor(t)});
   Object.assign(tax,d.tax);money=d.money;day=d.day;msIdx=d.msIdx;Object.assign(demand,d.demand);$('cityName').value=d.name||'Minha Cidade';
   updateNet();allocateUtilities();updateFields();cityStats();buildTools();toast('📂 Cidade carregada');return true}
 $('bSave').onclick=()=>save(false);$('bLoad').onclick=()=>load();
-$('bNew').onclick=()=>{if(confirm('Começar um novo mapa? O progresso não salvo será perdido.')){genMap();updateNet();buildTools();hideInfo()}};
+let newArm=0;$('bNew').onclick=()=>{if(!newArm){newArm=1;toast('🆕 Clique de novo em 🆕 para começar um mapa novo (o progresso não salvo será perdido).');setTimeout(()=>newArm=0,4000);return}newArm=0;genMap();updateNet();buildTools();hideInfo()};
 
 // ================= Loop =================
 function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cvs.width=W*DPR;cvs.height=H*DPR;cvs.style.width=W+'px';cvs.style.height=H+'px'}
@@ -616,7 +617,7 @@ function frame(now){const dt=Math.min(0.1,(now-last)/1000);last=now;
   uiT+=dt;if(uiT>0.25){uiT=0;updateUI()}
   requestAnimationFrame(frame)}
 resize();genMap();updateNet();allocateUtilities();updateFields();buildTools();setSpeed(1);setTool('select');updateUI();
-if(localStorage.getItem(KEY))toast('Há uma cidade salva — clique em 📂 para continuar.');
+try{if(localStorage.getItem(KEY))toast('Há uma cidade salva — clique em 📂 para continuar.')}catch(e){}
 requestAnimationFrame(frame);
 // acesso para testes
 window.game={get map(){return map},T,simTick,setTool,apply,get stats(){return stats},get money(){return money},set money(v){money=v},
