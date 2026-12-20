@@ -1,0 +1,184 @@
+{
+  "nome": "pafies",
+  "formato": "16:9",
+  "fps": 60,
+  "idioma": "pt",
+  "marca": {
+    "nome": "PAFiES",
+    "simbolo": "midia/pafies/simbolo.svg"
+  },
+  "cores": {
+    "principal": "#3D6BFF",
+    "escuro": "#0B1E5C",
+    "profundo": "#050E33",
+    "claro": "#F3F6FF",
+    "realce": "#FFD84D",
+    "quente": "#FF5B3A"
+  },
+  "numeros": {
+    "prefixo": "",
+    "sufixo": "",
+    "casas": 0,
+    "decimal": ",",
+    "milhar": "."
+  },
+  "objeto": {
+    "forma": "moeda",
+    "face": {
+      "icone": "trophy"
+    },
+    "faceDepois": "10ª"
+  },
+  "cenas": [
+    {
+      "tipo": "exemplos",
+      "acumulado": null,
+      "itens": [
+        {
+          "palavra": "PROVAS",
+          "fundo": "principal",
+          "tinta": "escuro",
+          "adesivo": {
+            "icone": "trophy",
+            "cor": "realce",
+            "tamanho": 0.8,
+            "y": 0.55,
+            "giro": -7
+          },
+          "antes": "Em breve",
+          "depois": "22 de janeiro",
+          "ganho": ""
+        },
+        {
+          "palavra": "EQUIPES",
+          "fundo": "escuro",
+          "tinta": "principal",
+          "adesivo": {
+            "icone": "users",
+            "cor": "realce",
+            "tamanho": 0.8,
+            "y": 0.5,
+            "giro": -4
+          },
+          "antes": "Treinando",
+          "depois": "Prontas",
+          "ganho": ""
+        },
+        {
+          "palavra": "TORCIDA",
+          "fundo": "realce",
+          "tinta": "escuro",
+          "adesivo": {
+            "icone": "megaphone",
+            "cor": "quente",
+            "tamanho": 0.8,
+            "y": 0.5,
+            "giro": 5
+          },
+          "antes": "Aquecendo",
+          "depois": "Ansiosa",
+          "ganho": ""
+        }
+      ]
+    },
+    {
+      "tipo": "mecanismo",
+      "fundo": "profundo",
+      "tinta": "principal",
+      "linhas": [
+        "Quem tá",
+        "*contando*",
+        "os dias?"
+      ]
+    },
+    {
+      "tipo": "numero",
+      "fundo": "principal",
+      "tinta": "escuro",
+      "acima": "vem aí a",
+      "numero": {
+        "texto": "10ª"
+      },
+      "selo": "EDIÇÃO",
+      "abaixo": "da gincana PAFiES"
+    },
+    {
+      "tipo": "recurso1",
+      "fundo": "claro",
+      "tinta": "escuro",
+      "palavra": "CONTAGEM",
+      "adesivo": {
+        "icone": "calendar-days",
+        "cor": "realce",
+        "tamanho": 0.8,
+        "y": 0.55,
+        "giro": 8
+      },
+      "cartao": {
+        "titulo": "Contagem regressiva",
+        "nota": "até 22 de janeiro",
+        "opcoes": [
+          "Dezembro",
+          "Natal",
+          "Ano Novo",
+          "Janeiro"
+        ],
+        "cliques": [
+          1,
+          2
+        ],
+        "item": {
+          "adesivo": {
+            "icone": "trophy",
+            "cor": "realce"
+          },
+          "nome": "10ª gincana",
+          "detalhe": "Provas 22 de janeiro"
+        },
+        "valores": [
+          "Ansioso",
+          "Mais ansioso",
+          "No limite!"
+        ]
+      }
+    },
+    {
+      "tipo": "recurso2",
+      "fundo": "quente",
+      "tinta": "claro",
+      "palavra": "EQUIPE",
+      "adesivo": {
+        "icone": "shirt",
+        "cor": "realce",
+        "tamanho": 0.8,
+        "y": 0.6,
+        "giro": -6
+      },
+      "botao": "Vestir a camisa",
+      "feito": "Equipe pronta!"
+    },
+    {
+      "tipo": "resultado",
+      "fundo": "principal",
+      "tinta": "escuro",
+      "rotulo": "10ª gincana",
+      "numero": {
+        "de": 1,
+        "para": 22,
+        "formato": {
+          "prefixo": "Dia ",
+          "casas": 0
+        }
+      },
+      "abaixo": "de janeiro, começam as provas"
+    },
+    {
+      "tipo": "fecho",
+      "icone": "simbolo",
+      "selo": "10ª",
+      "slogan": "Quem tá contando os dias?",
+      "chamada": "22 de janeiro",
+      "aviso": ""
+    }
+  ]
+}
