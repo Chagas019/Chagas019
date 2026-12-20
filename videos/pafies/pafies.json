@@ -1,0 +1,59 @@
+{
+  "nome": "pafies",
+  "idioma": "pt",
+  "formato": "quadrado",
+  "fps": 30,
+  "marca": {
+    "nome": "PAFiES",
+    "simbolo": "midia/pafies/simbolo.svg",
+    "ancora": 3,
+    "onda": null,
+    "fonte": null
+  },
+  "cores": {
+    "fundo": "#030A26",
+    "texto": "#FFFFFF",
+    "acento": "#4D7CFF"
+  },
+  "voz": "sem",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "linha1": "Tá chegando a 10ª gincana, gente!",
+      "linha2": "22 de janeiro iniciam as provas.",
+      "erro": 3
+    },
+    {
+      "tipo": "giro"
+    },
+    {
+      "tipo": "demo",
+      "janela": {
+        "titulo": "Grupo da gincana",
+        "campo": "Para",
+        "valor": "Todas as equipes"
+      },
+      "entrada": "[gente,] [quando] [começa] [mesmo?] as>As provas [é…] [dia_20?] [não,] +iniciam 22_de_janeiro",
+      "ponto": "!",
+      "tecla": null,
+      "contador": false
+    },
+    {
+      "tipo": "marca",
+      "slogan": "10ª gincana. 22 de janeiro."
+    },
+    {
+      "tipo": "slogan",
+      "partes": [
+        "Quem tá",
+        "contando",
+        "os dias?"
+      ],
+      "baguncada": 1
+    },
+    {
+      "tipo": "fecho",
+      "chamada": "E quem tá ansioso?"
+    }
+  ]
+}
