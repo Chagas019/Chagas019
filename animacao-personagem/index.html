@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animação 2D do Personagem — Rig</title>
+<meta name="claude:search" content="Animação 2D de um personagem cartoon com barba, camiseta preta e bolsa transversal, feita com recortes da própria arte original (cutout). Abas para assistir a apresentação com aceno, o ciclo de caminhada em perfil e seis expressões faciais com transições suaves. Controles de pausa, velocidade e visualização dos pivôs do rig.">
+<style>
+  :root{--bg:#f4f1ec;--panel:#fff;--ink:#17151a;--muted:#6c6670;--line:#e2ddd5;--accent:#c8692f}
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;height:100%}
+  body{font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:700}
+  header p{margin:0;color:var(--muted);font-size:13px}
+  nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  nav button{border:1px solid var(--line);background:#faf8f5;color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+  nav button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 22px}
+  @media (max-width:880px){main{grid-template-columns:1fr}}
+  .stage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  #stage{width:100%;height:min(76vh,760px);min-height:440px;display:block;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f6f3ee 75%)}
+  .controls{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .controls button{border:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+  .controls button.ghost{background:#efebe5;color:var(--ink)}
+  .controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+  .controls input[type=range]{width:120px;accent-color:var(--accent)}
+  .timeline{flex:1;min-width:100px;height:6px;background:#ece7e0;border-radius:3px;position:relative;overflow:hidden}
+  .timeline i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0%}
+  aside{display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .card h2{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .card img{width:100%;border-radius:8px;display:block}
+  .expr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .expr-grid button{border:1px solid var(--line);background:#faf8f5;border-radius:10px;padding:4px 4px 6px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink)}
+  .expr-grid button img{border-radius:6px;margin-bottom:4px}
+  .expr-grid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+  .note{font-size:13px;color:var(--muted);margin:0}
+  ul.steps{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+  ul.steps li.on{color:var(--ink);font-weight:600}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  body.clean header,body.clean aside,body.clean .controls{display:none}
+  body.clean main{display:block;padding:0}
+  body.clean .stage-wrap{border:0;border-radius:0}
+  body.clean #stage{height:100vh}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Personagem — animação 2D</h1>
+    <p>Feita só com recortes da arte original: cabeça, corpo, antebraço, pernas, pés e bolsa em camadas articuladas.</p>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="intro" aria-selected="true">Apresentação</button>
+    <button role="tab" data-tab="walk" aria-selected="false">Caminhada</button>
+    <button role="tab" data-tab="faces" aria-selected="false">Expressões</button>
+    <button role="tab" data-tab="all" aria-selected="false">Sequência completa</button>
+  </nav>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <canvas id="stage" aria-label="Palco da animação"></canvas>
+    <div class="controls">
+      <button id="play">Pausar</button>
+      <button id="restart" class="ghost">Reiniciar</button>
+      <div class="timeline" aria-hidden="true"><i id="prog"></i></div>
+      <label>Velocidade <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><span id="speedv">1×</span></label>
+      <label><input id="bones" type="checkbox"> Mostrar pivôs</label>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2 id="infoTitle">Apresentação</h2>
+      <ul class="steps" id="steps"></ul>
+    </div>
+    <div class="card">
+      <h2>Expressões faciais</h2>
+      <div class="expr-grid" id="exprGrid"></div>
+      <p class="note" style="margin-top:10px">Clique para transicionar. Na aba Expressões a sequência roda sozinha até você escolher uma.</p>
+    </div>
+    <div class="card">
+      <h2>Referência oficial</h2>
+      <img src="ref/model-sheet.jpg" alt="Folha de modelo do personagem">
+    </div>
+  </aside>
+</main>
+
+<script src="parts/parts.js"></script>
+<script>
+{
+const PART = window.PARTS.parts;
+const IMG = {};
+const names = Object.keys(PART).filter(n => !n.endsWith('_full'));
+let loaded = 0;
+names.forEach(n => { const im = new Image(); im.onload = () => loaded++; im.src = `parts/${n}.png`; IMG[n] = im; });
+
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const D=Math.PI/180;
+const noise=(t,s=0)=>Math.sin(t*1.3+s)*.5+Math.sin(t*2.1+s*1.7)*.3+Math.sin(t*.7+s*2.3)*.2;
+function track(keys,t){
+  if(t<=keys[0][0])return keys[0][1];
+  for(let i=1;i<keys.length;i++){ if(t<=keys[i][0]){const [t0,v0]=keys[i-1],[t1,v1]=keys[i];return lerp(v0,v1,ease((t-t0)/(t1-t0)));} }
+  return keys[keys.length-1][1];
+}
+
+/* desenha uma camada na posição original da folha */
+function draw(n, alpha=1){ const p=PART[n], im=IMG[n]; if(!im.complete) return; const a=ctx.globalAlpha; ctx.globalAlpha=a*alpha; ctx.drawImage(im,p.x,p.y,p.w,p.h); ctx.globalAlpha=a; }
+function around(px,py,fn){ ctx.save(); ctx.translate(px,py); fn(); ctx.translate(-px,-py); }
+let showBones=false; const bones=[];
+function pivot(x,y){ if(!showBones) return; const m=ctx.getTransform(); bones.push(m.transformPoint(new DOMPoint(x,y))); }
+
+/* ---------------- câmera ---------------- */
+let cam = {x:212,y:340,h:720}, camT = {...cam};
+const CAMS = { intro:{x:212,y:338,h:700,ar:.62}, faces:{x:140,y:850,h:330,ar:.85}, walk:{x:1010,y:336,h:700,ar:.9} };
+function applyCam(dpr){
+  const W=cv.width, H=cv.height, s=Math.min(H/cam.h, W/(cam.h*(cam.ar||.62)));
+  ctx.setTransform(s,0,0,s, W/2 - cam.x*s, H/2 - cam.y*s);
+}
+
+/* ---------------- piscar ---------------- */
+let nextBlink=1.2, blinkAt=-10, dbl=false;
+function blinking(t){
+  if(t>nextBlink){ blinkAt=t; dbl=Math.random()<.2; nextBlink=t+2.3+Math.random()*2.8; }
+  const dt=t-blinkAt; return dt<.12 || (dbl && dt>.24 && dt<.36);
+}
+
+/* =====================================================================
+   APRESENTAÇÃO — vista frontal
+   ===================================================================== */
+const INTRO_LEN=10;
+const INTRO_STEPS=[[0,'Parado, respirando e piscando'],[1.3,'Olha para um lado'],[2.6,'Olha para o outro'],[3.6,'Olha para frente, sorrindo'],[4.3,'Tira a mão do bolso'],[4.9,'Acena'],[6.6,'Volta a mão ao bolso'],[7.4,'Parado de novo']];
+const intro={
+  tilt:[[0,0],[1.3,0],[1.9,-3.2],[2.6,-3.2],[3.1,2.8],[3.6,2.8],[4.0,0],[4.4,0],[4.9,2],[6.6,2],[7.3,0],[10,0]],
+  look:[[0,0],[1.3,0],[1.9,-1],[2.6,-1],[3.1,1],[3.6,1],[4.0,0],[10,0]],
+  arm:[[0,0],[4.3,0],[4.95,1],[6.55,1],[7.25,0],[10,0]],
+};
+const SKIN='rgb(246,158,96)', SKIN_SH='rgb(214,128,72)', LINE='#161316';
+function hand(alpha, spread){
+  // mão aberta no mesmo traço do antebraço (a folha não mostra mãos fora do bolso)
+  ctx.save(); ctx.globalAlpha*=alpha; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.lineWidth=3.2; ctx.strokeStyle=LINE; ctx.fillStyle=SKIN;
+  const f=(x,len,ang)=>{ ctx.save(); ctx.translate(x,16); ctx.rotate(ang*D*spread); ctx.beginPath(); ctx.roundRect(-4,-4,8,len,4); ctx.fill(); ctx.stroke(); ctx.restore(); };
+  // polegar
+  ctx.save(); ctx.translate(-12,8); ctx.rotate(55*D*spread+10*D); ctx.beginPath(); ctx.roundRect(-4,-3,8,17,4); ctx.fill(); ctx.stroke(); ctx.restore();
+  f(-8,19,12); f(-2,23,4); f(4,22,-4); f(9.5,17,-12);
+  ctx.beginPath(); ctx.roundRect(-13,-6,26,26,8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=SKIN; ctx.fillRect(-11.4,12,22.8,7);
+  ctx.strokeStyle=SKIN_SH; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(-6,6); ctx.quadraticCurveTo(0,12,6,6); ctx.stroke();
+  ctx.restore();
+}
+function poseIntro(t, now){
+  const breath=Math.sin(now*2*Math.PI/3.6), sway=noise(now*.6,1);
+  const tilt=track(intro.tilt,t)+noise(now*.8,4)*.8, look=track(intro.look,t), arm=track(intro.arm,t);
+  ctx.fillStyle='rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(212,657,118,10,0,0,7); ctx.fill();
+  // respiração: o corpo inteiro respira a partir dos pés, bem sutil
+  around(212,657,()=>{ ctx.rotate(sway*.25*D); ctx.scale(1+breath*.0015,1+breath*.004); });
+  // cotovelo (fica atrás da manga, aparece quando o antebraço sobe)
+  if(arm>.02){ ctx.save(); ctx.globalAlpha=smooth(.02,.15,arm); ctx.fillStyle=SKIN; ctx.strokeStyle=LINE; ctx.lineWidth=3.2; ctx.beginPath(); ctx.arc(294,284,12.5,0,7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  draw('front_body');
+  // cabeça
+  ctx.save();
+  around(207,136,()=>{ ctx.translate(look*2.2,-breath*.7 - arm*.6); ctx.rotate(tilt*D); });
+  pivot(207,136);
+  draw(blinking(now)?'front_head_blink':'front_head');
+  ctx.restore();
+  // antebraço + mão (aceno)
+  const wave = smooth(.9,1,arm)*Math.sin((t-4.95)*2*Math.PI*2.1)*15;
+  const ang = lerp(0,-172,ease(arm)) + wave;
+  ctx.save();
+  around(293,283,()=>ctx.rotate(ang*D));
+  pivot(293,283);
+  draw(arm>.02?'front_forearm_soft':'front_forearm');
+  if(arm>.06){
+    ctx.save(); ctx.translate(281,356); ctx.rotate(-8*D);
+    const out=smooth(.06,.4,arm); ctx.translate(0,lerp(-14,0,out));
+    ctx.rotate(wave*.5*D);
+    hand(out, smooth(.4,.9,arm));
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+/* =====================================================================
+   CAMINHADA — vista de perfil, cinemática direta das camadas recortadas
+   ===================================================================== */
+const HIP=[1018,392], KNEE=[1012,505], ANK=[1008,612];
+const HEEL=[-46,43], TOE=[72,41];
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a), x*Math.sin(a)+y*Math.cos(a)];
+const wrapP=p=>{p%=2*Math.PI; if(p<-Math.PI/2)p+=2*Math.PI; if(p>=1.5*Math.PI)p-=2*Math.PI; return p;};
+function legPose(p){
+  p=wrapP(p);
+  const hip=20*Math.sin(p);
+  const knee=3+46*Math.exp(-Math.pow((p+.35)/.72,2))+8*Math.exp(-Math.pow((p-.62*Math.PI)/.35,2));
+  let footW;
+  if(p>=-Math.PI/2 && p<Math.PI/2){ footW=lerp(26,-12,ease((p+Math.PI/2)/Math.PI)); }
+  else { footW=lerp(-12,0,smooth(Math.PI/2,.68*Math.PI,p)) + 28*smooth(1.12*Math.PI,1.5*Math.PI,p); }
+  const a1=-hip, a2=a1+knee;
+  return {a1,a2,a3:footW};
+}
+function legPts(o){
+  const k=rot(KNEE[0]-HIP[0],KNEE[1]-HIP[1],o.a1*D), kx=HIP[0]+k[0], ky=HIP[1]+k[1];
+  const a=rot(ANK[0]-KNEE[0],ANK[1]-KNEE[1],o.a2*D), ax=kx+a[0], ay=ky+a[1];
+  const h=rot(...HEEL,o.a3*D), t=rot(...TOE,o.a3*D);
+  return {heel:[ax+h[0],ay+h[1]], toe:[ax+t[0],ay+t[1]]};
+}
+function drawLeg(o){
+  ctx.save();
+  around(...HIP,()=>ctx.rotate(o.a1*D)); pivot(...HIP);
+    ctx.save();
+    around(...KNEE,()=>ctx.rotate((o.a2-o.a1)*D)); pivot(...KNEE);
+      ctx.save(); around(...ANK,()=>ctx.rotate((o.a3-o.a2)*D)); pivot(...ANK); draw('side_foot'); ctx.restore();
+      draw('side_shin');
+    ctx.restore();
+    draw('side_thigh');
+  ctx.restore();
+}
+let floorX=0, lastC=null;
+const GROUND=656;
+function poseWalk(ph, now, moving){
+  const pN=ph*2*Math.PI, pF=pN+Math.PI;
+  const n=legPose(pN), f=legPose(pF), A=legPts(n), B=legPts(f);
+  const lowA=Math.max(A.heel[1],A.toe[1]), lowB=Math.max(B.heel[1],B.toe[1]);
+  const st=lowA>=lowB?A:B, which=lowA>=lowB?'n':'f';
+  const rootY=GROUND-Math.max(lowA,lowB);
+  const c = Math.abs(st.heel[1]-st.toe[1])<1.5 ? (st.heel[0]+st.toe[0])/2 : (st.heel[1]>st.toe[1]?st.heel[0]:st.toe[0]);
+  if(lastC && lastC.w===which && moving) floorX+=c-lastC.x;
+  lastC={w:which,x:c};
+  // chão
+  ctx.strokeStyle='#d8d0c4'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(500,GROUND); ctx.lineTo(1500,GROUND); ctx.stroke();
+  ctx.strokeStyle='#e4ded4'; ctx.lineCap='round';
+  const off=((floorX%50)+50)%50;
+  for(let x=500-50;x<1550;x+=50){ ctx.beginPath(); ctx.moveTo(x+off,GROUND+8); ctx.lineTo(x+off-12,GROUND+20); ctx.stroke(); }
+  ctx.fillStyle='rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(1020,GROUND,72-rootY*.4,7,0,0,7); ctx.fill();
+
+  ctx.save(); ctx.translate(0,rootY);
+  ctx.save(); ctx.translate(-7,0); ctx.filter='brightness(72%)'; drawLeg(f); ctx.restore();
+  drawLeg(n);
+  const lean=1.5+Math.sin(pN*2)*.5;
+  ctx.save();
+  around(1016,400,()=>ctx.rotate(lean*D)); pivot(1016,400);
+  draw('side_body');
+  ctx.save(); around(999,302,()=>ctx.rotate((-4.5*Math.sin(pN*2-1.2)-1)*D)); pivot(999,302); draw('side_bag'); ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+
+/* =====================================================================
+   EXPRESSÕES — rostos originais da folha, com transição suave
+   ===================================================================== */
+const EXPR={neutra:'Neutra',sorriso:'Sorriso',gargalhada:'Gargalhada',surpresa:'Surpresa',seria:'Séria',desconfiada:'Desconfiada'};
+const KEYS=Object.keys(EXPR);
+let cur='neutra', prev='neutra', xT0=-10, xDur=.32;
+function setExpr(k, now, dur=.32){ if(k===cur) return; prev=cur; cur=k; xT0=now; xDur=dur; syncButtons(); }
+function faceOrigin(k){ const p=PART['face_'+k]; return [p.x+p.w/2, p.y+p.h]; }
+function drawFace(k, alpha, now, blink){
+  const [ox,oy]=faceOrigin(k);
+  ctx.save();
+  ctx.translate(140-ox, 997-oy);          // todas alinhadas pelo centro e pela base
+  const n = (k===cur || k===prev) && blink && PART['face_'+k+'_blink'] ? 'face_'+k+'_blink' : 'face_'+k;
+  draw(n, alpha);
+  ctx.restore();
+}
+function poseFaces(now){
+  const k=clamp((now-xT0)/xDur,0,1), e=ease(k);
+  const breath=Math.sin(now*2*Math.PI/3.6);
+  const shake = cur==='gargalhada' ? Math.sin(now*15)*1.4*smooth(0,.2,now-xT0) : 0;
+  ctx.save();
+  around(140,990,()=>{ ctx.rotate((noise(now*.7,2)*.7+shake*.3)*D); ctx.translate(0,-breath*1.2+Math.abs(shake)*-.8); const s=1+Math.sin(k*Math.PI)*.012; ctx.scale(s,s); });
+  const bl = cur!=='gargalhada' && blinking(now);
+  if(k<1) drawFace(prev,1,now,false);
+  drawFace(cur,e,now,bl);
+  ctx.restore();
+}
+
+/* =====================================================================
+   CONTROLE
+   ===================================================================== */
+let tab='intro', playing=true, speed=1, clock=0, tabTime=0, last=performance.now(), lastMode='intro', fadeAt=-10;
+let auto=true, idx=0, nextAt=0;
+const ALL=[['intro',INTRO_LEN],['faces',KEYS.length*1.7],['walk',6]];
+const STEPS={
+  intro:INTRO_STEPS.map(s=>s[1]),
+  walk:['Ciclo de 2 passos (~1,1 s)','Coxa, joelho e tornozelo articulados','Corpo sobe e desce pelo pé de apoio','Mãos no bolso, como na arte','Bolsa com balanço secundário','Chão acompanha o pé: sem deslizar'],
+  faces:KEYS.map(k=>EXPR[k]),
+  all:['Apresentação','Expressões','Caminhada']
+};
+const TITLES={intro:'Apresentação',walk:'Ciclo de caminhada',faces:'Expressões faciais',all:'Sequência completa'};
+function renderSteps(){ $('steps').innerHTML=STEPS[tab].map(s=>`<li>${s}</li>`).join(''); $('infoTitle').textContent=TITLES[tab]; }
+function hi(i){ [...$('steps').children].forEach((li,j)=>li.classList.toggle('on',j===i)); }
+function selectTab(t){
+  tab=t; tabTime=0; lastC=null; auto=true; idx=0; nextAt=0; fadeAt=clock;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  renderSteps();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
+const grid=$('exprGrid');
+grid.innerHTML=KEYS.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="ref/${k}.jpg" alt="">${EXPR[k]}</button>`).join('');
+grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(tab!=='faces') selectTab('faces'); auto=false; setExpr(b.dataset.k,clock); });
+function syncButtons(){ grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur)); }
+syncButtons();
+$('play').onclick=()=>{ playing=!playing; $('play').textContent=playing?'Pausar':'Reproduzir'; };
+$('restart').onclick=()=>selectTab(tab);
+$('speed').oninput=e=>{ speed=+e.target.value; $('speedv').textContent=(+speed.toFixed(2))+'×'; };
+$('bones').onchange=e=>showBones=e.target.checked;
+
+function resize(){ const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); }
+new ResizeObserver(resize).observe(cv); resize();
+
+function frame(ms){
+  const real=Math.min(.05,(ms-last)/1000); last=ms;
+  const dt=playing?real*speed:0; clock+=dt; tabTime+=dt;
+  let mode=tab, t=tabTime, len=1;
+  if(tab==='all'){
+    const total=ALL.reduce((s,a)=>s+a[1],0); let tt=tabTime%total;
+    for(const [m,l] of ALL){ if(tt<l){mode=m;t=tt;len=l;break;} tt-=l; }
+    if(mode!==lastMode){ lastC=null; idx=0; nextAt=t; fadeAt=clock; }
+    hi(ALL.findIndex(a=>a[0]===mode));
+  }
+  lastMode=mode;
+  const target = CAMS[mode]; cam.ar = target.ar;
+  if(Math.abs(cam.x-target.x)>200 || clock-fadeAt<.02) cam={...target};
+  cam.ar=target.ar;
+  for(const k of ['x','y','h']) cam[k]=lerp(cam[k],target[k],1-Math.pow(.002,real));
+
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  bones.length=0;
+  if(loaded<names.length){ requestAnimationFrame(frame); return; }
+  applyCam();
+  ctx.globalAlpha=smooth(0,.25,clock-fadeAt) || (playing?0:1);
+  if(mode==='intro'){
+    const ti=t%INTRO_LEN; poseIntro(ti,clock);
+    if(tab==='intro'){ let s=0; INTRO_STEPS.forEach((st,i)=>{ if(ti>=st[0]) s=i; }); hi(s); }
+    $('prog').style.width=(ti/INTRO_LEN*100)+'%';
+  } else if(mode==='faces'){
+    if(auto && t>=nextAt){ setExpr(KEYS[idx%KEYS.length],clock); idx++; nextAt=t+1.7; }
+    poseFaces(clock);
+    if(tab==='faces') hi(KEYS.indexOf(cur));
+    $('prog').style.width=auto?(((t%(KEYS.length*1.7))/(KEYS.length*1.7))*100)+'%':'100%';
+  } else {
+    const ph=(t/1.1)%1; poseWalk(ph,clock,dt>0);
+    if(tab==='walk') hi(Math.floor((t*1.1)%6));
+    $('prog').style.width=(ph*100)+'%';
+  }
+  ctx.globalAlpha=1;
+  if(showBones){ ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#ff3d7f'; bones.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,6*(devicePixelRatio||1),0,7); ctx.fill(); }); }
+  requestAnimationFrame(frame);
+}
+renderSteps();
+
+// ?tab=walk&t=0.4&pause&expr=surpresa&clean&bones  (gravação e testes)
+const qs=new URLSearchParams(location.search);
+if(qs.has('clean')) document.body.classList.add('clean');
+if(qs.get('tab')) selectTab(qs.get('tab'));
+if(qs.has('t')){ tabTime=+qs.get('t'); clock=tabTime; fadeAt=-10; }
+if(qs.has('expr')){ auto=false; prev=cur=qs.get('expr'); syncButtons(); }
+if(qs.has('pause')){ playing=false; $('play').textContent='Reproduzir'; }
+if(qs.has('bones')){ showBones=true; $('bones').checked=true; }
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
