@@ -1,0 +1,59 @@
+/* Perguntas: uma tela. O título no alto e as quatro perguntas embaixo, cada uma com um adesivo do tamanduá reagindo a
+   ela, colado torto ao lado (--giro e --i vêm do vite.config.js). --pu é a escala das seções comuns, que encolhe também
+   na tela baixa, para as quatro caberem na altura. Até 2026-11-26 eram oito perguntas sem adesivo, em 1,33 tela. */
+.perguntas { --pu: min(var(--su), 100svh / 820); position: relative; z-index: 5; display: flex; flex-direction: column; min-height: 100svh; background: var(--neve); padding: calc(96 * var(--pu)) 0 calc(76 * var(--pu)); }
+.perguntas h2 { padding: 0 var(--margem); font-size: calc(48 * var(--pu)); line-height: 1; }
+.perguntas__lista { margin: auto 0; padding-top: calc(48 * var(--pu)); }
+.pergunta { position: relative; margin: 0 calc(16 * var(--pu)); transition: color .4s; }
+.pergunta + .pergunta { border-top: 1px solid rgb(13 20 51 / .13); }
+.pergunta__botao { display: grid; grid-template-columns: calc(96 * var(--pu)) 1fr calc(58 * var(--pu)); column-gap: calc(28 * var(--pu)); align-items: center; width: 100%; padding: calc(16 * var(--pu)) 0 calc(16 * var(--pu)) calc(4 * var(--pu)); text-align: left; transition: opacity .35s; }
+/* o adesivo chega colando quando a lista entra na tela (.colou, perguntas.js), um depois do outro; levanta no hover e
+   dá um tapa ao abrir a pergunta. A entrada usa scale e opacity, à parte do transform do giro */
+.pergunta__adesivo { width: 100%; height: calc(96 * var(--pu)); object-fit: contain; transform: rotate(var(--giro)); filter: drop-shadow(0 calc(2 * var(--pu)) calc(3 * var(--pu)) rgb(0 0 0 / .18)); user-select: none; -webkit-user-drag: none;
+  transition: transform .55s var(--sai), filter .4s, scale .6s var(--sai) calc(var(--i) * 90ms), opacity .25s linear calc(var(--i) * 90ms); }
+.perguntas__lista:not(.colou) .pergunta__adesivo { opacity: 0; scale: 1.35; }
+.pergunta__titulo { font: 400 calc(34 * var(--pu))/1.1 var(--serifa); }
+.pergunta__sinal { position: relative; width: calc(57 * var(--pu)); height: calc(57 * var(--pu)); border: 1px solid rgb(13 20 51 / .07); border-radius: 4px; }
+.pergunta__sinal::before, .pergunta__sinal::after { content: ''; position: absolute; left: 50%; top: 50%; width: calc(18 * var(--pu)); height: 1.5px; margin: -.75px 0 0 calc(-9 * var(--pu)); background: currentColor; transition: transform .55s var(--sai); }
+.pergunta__sinal::after { transform: rotate(90deg); }
+.pergunta.aberta .pergunta__sinal::before { transform: rotate(180deg); }
+.pergunta.aberta .pergunta__sinal::after { transform: rotate(180deg); }
+.pergunta__resposta { position: absolute; left: 50%; top: 0; bottom: 0; width: calc(400 * var(--pu)); display: flex; align-items: center; pointer-events: none; }
+.pergunta__resposta > div { overflow: hidden; }
+.pergunta__resposta p { font-size: calc(13.8 * var(--pu)); line-height: 1.3; transform: translateY(105%); transition: transform .5s cubic-bezier(.5, 0, .75, 0); }
+.pergunta__resposta a { text-decoration: underline; text-underline-offset: 2px; }
+/* a resposta fica por cima da linha: só os links dela recebem o clique, o resto da linha abre e fecha */
+.pergunta.aberta .pergunta__resposta a { pointer-events: auto; }
+.pergunta.aberta .pergunta__resposta p { transform: none; transition: transform .75s var(--sai); }
+@media (hover: hover) {
+  .perguntas__lista:hover .pergunta:not(:hover):not(.aberta) .pergunta__botao { opacity: .42; }
+  .pergunta__botao:hover .pergunta__adesivo { transform: translateY(calc(-6 * var(--pu))) rotate(calc(var(--giro) * -.6)) scale(1.06); filter: drop-shadow(0 calc(12 * var(--pu)) calc(14 * var(--pu)) rgb(0 0 0 / .24)); }
+}
+.pergunta.aberta .pergunta__adesivo { transform: rotate(0deg) scale(1.1); animation: tapa .5s var(--sai); }
+@keyframes tapa { 0% { transform: rotate(var(--giro)) scale(1); } 40% { transform: rotate(calc(var(--giro) * -.5)) scale(1.22); } 100% { transform: rotate(0deg) scale(1.1); } }
+.reduzido .pergunta__adesivo { transition: none; animation: none; }
+.perguntas__selo { bottom: calc(26 * var(--pu)); }
+/* tela estreita a partir de 768 px (tablet em pé, janela pequena): a resposta abre embaixo da pergunta, como no
+   celular. Ao lado, a partir do meio da linha, ela cobria o título, que começa depois do adesivo */
+@media (min-width: 768px) and (max-width: 959px) {
+  .pergunta__resposta { position: static; width: auto; display: grid; align-items: stretch; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--sai); }
+  .pergunta__resposta > div { min-height: 0; }
+  .pergunta__resposta p { font-size: 15px; line-height: 1.35; padding: 0 calc(86 * var(--pu)) calc(18 * var(--pu)) calc(128 * var(--pu)); transform: none !important; }
+  .pergunta.aberta .pergunta__resposta { grid-template-rows: 1fr; pointer-events: auto; }
+}
+@media (max-width: 767px) {
+  .perguntas { padding: 84px 0 calc(92px + env(safe-area-inset-bottom)); }
+  .perguntas h2 { font-size: 38px; }
+  .perguntas__lista { padding-top: 36px; }
+  .pergunta { margin: 0 16px; }
+  .pergunta__botao { grid-template-columns: 68px 1fr 44px; column-gap: 14px; padding: 14px 0; }
+  .pergunta__adesivo { height: 68px; }
+  .pergunta__titulo { font-size: 21px; }
+  .pergunta__sinal { width: 44px; height: 44px; }
+  .pergunta__sinal::before, .pergunta__sinal::after { width: 16px; margin-left: -8px; }
+  .pergunta__resposta { position: static; width: auto; display: grid; align-items: stretch; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--sai); }
+  .pergunta__resposta > div { min-height: 0; }
+  .pergunta__resposta p { font-size: 15.5px; line-height: 1.35; padding: 0 56px 18px 82px; transform: none !important; }
+  .pergunta.aberta .pergunta__resposta { grid-template-rows: 1fr; pointer-events: auto; }
+  .perguntas__selo { left: 16px; bottom: calc(26px + env(safe-area-inset-bottom)); width: 40px; }
+}

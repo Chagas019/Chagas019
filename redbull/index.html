@@ -2,176 +2,57 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Red Bull — Te dá asas (conceito)</title>
-  <meta name="description" content="Conceito de landing page para energético em lata: lata 3D, sabores por adesivo e seções que sobem uma por cima da outra.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Red Bull · Te dá asas (conceito)</title>
+  <meta name="description" content="Red Bull Energy Drink em três sabores: Original, Sugarfree e Tropical. Página conceito, não oficial.">
+  <meta name="theme-color" content="#0A1133">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Red Bull · Te dá asas.">
+  <meta property="og:description" content="Energy drink em lata: Original, Sugarfree e Tropical.">
+  <meta property="og:image" content="./img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- primeira pintura: a abertura liga aqui, antes de qualquer arquivo, com o estilo dela inline. Se o JS não subir em
+       8 s, ela cai sozinha e a página aparece normal. -->
   <script>
-    document.documentElement.classList.add('js');
-    setTimeout(function () { document.documentElement.classList.add('abertura-caiu'); }, 8000);
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('reduzido');
+      else r.classList.add('abrindo');
+      if (matchMedia('(hover: none)').matches) r.classList.add('toque');
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      setTimeout(function () { if (!window.__vivo) r.classList.remove('abrindo'); }, 8000);
+    })();
   </script>
   <style>
-    /* estilo crítico da abertura: a primeira pintura nunca sai crua */
-    html,body{margin:0;background:#0a1133}
-    .abertura{position:fixed;inset:0;z-index:100;background:#0a1133;color:#fff;display:flex;align-items:flex-end;padding:5vw;font:800 clamp(48px,11vw,180px)/.9 system-ui,sans-serif;letter-spacing:-.03em}
-    html:not(.js) .abertura,.abertura-caiu .abertura{display:none}
+    html { background: #eceef3; }
+    body { margin: 0; }
+    .abertura { display: none; }
+    .abrindo .abertura { position: fixed; inset: 0; z-index: 60; display: block; overflow: hidden; background: #0f1a52; color: #f1f2f6; }
+    .abrindo .abertura:not(.viva) > * { visibility: hidden; }
+    .abrindo body { overflow: hidden; }
   </style>
-  <link rel="stylesheet" href="/src/estilo.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="/src/estilo/site.css">
 </head>
 <body>
-
-<!-- 01 abertura -->
-<div class="abertura" aria-hidden="true">
-  <div class="abertura__linha"><span class="abertura__txt">Decolando <span class="abertura__n">0</span>%</span></div>
-</div>
-
-<!-- topo -->
-<header class="topo">
-  <nav class="topo__lado">
-    <a href="#produtos" data-chegada="produtos">Loja</a>
-    <a href="#perguntas" data-chegada="perguntas">Para empresas</a>
-  </nav>
-  <a class="topo__marca" href="#hero" data-chegada="hero" aria-label="Red Bull, início">RED&nbsp;BULL</a>
-  <nav class="topo__lado topo__lado--dir">
-    <a href="#rodape" data-chegada="rodape">Conta</a>
-    <button class="topo__sacola" type="button">Sacola (<span class="sacola-n">0</span>)</button>
-  </nav>
-</header>
-
-<main>
-  <!-- 02 + 03: hero e sabores dividem o mesmo palco preso -->
-  <section class="palco" id="hero">
-    <div class="palco__tela">
-      <div class="hero">
-        <div class="hero__fundo"><div class="hero__facho"></div><div class="hero__nevoa"></div></div>
-        <p class="rotulo hero__sobre">Red Bull te dá</p>
-        <h1 class="hero__letreiro" aria-label="Red Bull">
-          <span class="fenda"><span class="fenda__in">RED</span></span><span class="fenda"><span class="fenda__in">BULL</span></span>
-        </h1>
-        <div class="hero__adesivos" aria-hidden="true">
-          <span class="adesivo adesivo--sol" style="--x:4%;--y:6%;--r:-12deg">80<small>mg</small></span>
-          <span class="adesivo adesivo--touro" style="--x:22%;--y:58%;--r:8deg"><img class="touro" alt=""></span>
-          <span class="adesivo adesivo--azul" style="--x:40%;--y:-8%;--r:-6deg">250 ml</span>
-          <span class="adesivo adesivo--amarelo" style="--x:47%;--y:70%;--r:10deg">Tropical</span>
-          <span class="adesivo adesivo--vermelho" style="--x:63%;--y:2%;--r:7deg">Melancia</span>
-          <span class="adesivo adesivo--claro" style="--x:76%;--y:64%;--r:-9deg">Sugarfree</span>
-          <span class="adesivo adesivo--touro" style="--x:88%;--y:-4%;--r:-14deg"><img class="touro touro--esq" alt=""></span>
-          <span class="adesivo adesivo--sol adesivo--mini" style="--x:93%;--y:56%;--r:16deg">asas</span>
-        </div>
-        <p class="rotulo hero__sob">asas</p>
-        <p class="rotulo hero__lado hero__lado--esq">Energy drink<br>gelado</p>
-        <p class="rotulo hero__lado hero__lado--dir">Para quem<br>não para</p>
-        <div class="hero__pe">
-          <button class="botao botao--claro" type="button" data-pedir="Pack Sortido">Pedir o Pack Sortido</button>
-          <ul class="hero__sabores">
-            <li><a href="#sabores" data-sabor="original">Original</a></li>
-            <li><a href="#sabores" data-sabor="sugarfree">Sugarfree</a></li>
-            <li><a href="#sabores" data-sabor="tropical">Tropical</a></li>
-            <li><a href="#sabores" data-sabor="melancia">Melancia</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="sabores" id="sabores">
-        <div class="sabores__varre"></div>
-        <div class="sabores__conteudo">
-          <p class="rotulo">Sabores</p>
-          <h2 class="sabores__titulo">
-            <span class="fenda"><span class="fenda__in" data-linha="0">Original</span></span>
-            <span class="fenda"><span class="fenda__in" data-linha="1">sem freio</span></span>
-          </h2>
-          <div class="sabores__adesivos" role="tablist" aria-label="Escolha o sabor"></div>
-          <dl class="sabores__ficha"></dl>
-        </div>
-      </div>
-
-      <img class="lata-reserva" src="./img/lata-estudio.jpg" alt="Lata de Red Bull Energy Drink">
-      <canvas class="gl" aria-hidden="true"></canvas>
+  <a class="pular" href="#sabores">Pular para os sabores</a>
+  <!-- @secao abertura -->
+  <!-- @secao topo -->
+  <main>
+    <div class="cena" id="topo" data-chegada="inicio">
+      <div class="cena__voo" aria-hidden="true"><div class="palco"><canvas class="palco__tela"></canvas></div></div>
+      <!-- @secao hero -->
+      <!-- @secao sabores -->
+      <div class="cena__pausa" aria-hidden="true" data-chegada="pausa" data-secao="sabores"></div>
     </div>
-  </section>
-
-  <!-- 04 produtos -->
-  <div class="capitulo">
-    <section class="produtos secao-clara" id="produtos">
-      <header class="produtos__topo">
-        <p class="rotulo">4 produtos</p>
-        <h2 class="titulo">Chega todo mês na sua porta.<br><em>Você é que já saiu correndo.</em></h2>
-      </header>
-      <div class="produtos__faixa"><ul class="produtos__lista"></ul></div>
-      <div class="produtos__guia">
-        <button type="button" class="produtos__ant">Anterior</button>
-        <span class="produtos__tracos" aria-hidden="true"><i></i><i></i><i></i></span>
-        <button type="button" class="produtos__prox">Próximo</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- 05 ingredientes -->
-  <div class="capitulo">
-    <section class="ingredientes" id="ingredientes">
-      <canvas class="fio" aria-hidden="true"></canvas>
-      <div class="ingredientes__texto">
-        <p class="rotulo">O que vai dentro</p>
-        <h2 class="titulo">Tudo à vista<br>no rótulo.<br><em>Menos o cansaço.</em></h2>
-        <ol class="ingredientes__lista">
-          <li><b>Cafeína</b><span>80 mg por lata, mais ou menos uma xícara de café.</span></li>
-          <li><b>Taurina</b><span>Aminoácido. Não, não vem de touro.</span></li>
-          <li><b>Vitaminas B</b><span>B3, B5, B6 e B12.</span></li>
-          <li><b>Açúcares</b><span>Ou nenhum, no Sugarfree.</span></li>
-        </ol>
-        <p class="ingredientes__dica">Passe o dedo no fio para parar.</p>
-      </div>
-    </section>
-  </div>
-
-  <!-- 06 relatos -->
-  <div class="relatos-bloco">
-    <div class="letreiro" aria-hidden="true">
-      <p>Um gole</p><p>e criou</p><p>asas.</p>
-    </div>
-    <div class="capitulo capitulo--relatos">
-      <section class="relatos" id="relatos">
-        <div class="relatos__fotos"></div>
-        <div class="relatos__miolo">
-          <p class="rotulo">Quem já bebeu</p>
-          <blockquote class="relatos__texto"></blockquote>
-          <p class="relatos__quem"></p>
-          <div class="relatos__minis" role="tablist" aria-label="Escolha o relato"></div>
-        </div>
-        <aside class="cartao">
-          <p class="rotulo">Pack Sortido</p>
-          <p class="cartao__nome">12 × 250 ml</p>
-          <p class="cartao__preco">[preencher]</p>
-          <button type="button" class="botao" data-pedir="Pack Sortido">Pedir</button>
-        </aside>
-      </section>
-    </div>
-  </div>
-
-  <!-- 07 perguntas -->
-  <div class="capitulo">
-    <section class="perguntas secao-clara" id="perguntas">
-      <h2 class="titulo perguntas__titulo">Antes de<br>decolar</h2>
-      <ul class="perguntas__lista"></ul>
-      <div class="perguntas__resposta" aria-live="polite"></div>
-    </section>
-  </div>
-
-  <!-- 08 rodapé -->
-  <footer class="rodape" id="rodape">
-    <div class="rodape__fundo"></div>
-    <span class="adesivo adesivo--sol rodape__clube">Clube<br>das Asas</span>
-    <div class="rodape__colunas">
-      <div><p class="rotulo">Loja</p><a href="#produtos" data-chegada="produtos">Packs</a><a href="#sabores" data-chegada="sabores">Sabores</a><a href="#relatos" data-chegada="relatos">Assinatura</a></div>
-      <div><p class="rotulo">Empresa</p><a href="#perguntas" data-chegada="perguntas">Para empresas</a><a href="#ingredientes" data-chegada="ingredientes">Ingredientes</a><a href="#perguntas" data-chegada="perguntas">Perguntas</a></div>
-      <div><p class="rotulo">Por onde anda</p><a href="#" rel="noopener">Instagram [preencher]</a><a href="#" rel="noopener">YouTube [preencher]</a><a href="#">E-mail [preencher]</a></div>
-    </div>
-    <p class="rodape__nota">Conceito de página, não oficial. © Red Bull é marca da Red Bull GmbH. Feito sem dormir.</p>
-    <p class="rodape__letreiro" aria-hidden="true">RED BULL</p>
-    <div class="gotas" aria-hidden="true"></div>
-  </footer>
-</main>
-
-<script type="module" src="/src/main.js"></script>
+    <div class="capitulo" data-chegada data-secao="produtos"><!-- @secao produtos --></div>
+    <div class="capitulo" data-chegada data-secao="ingredientes"><!-- @secao ingredientes --></div>
+    <!-- @secao relatos -->
+    <div class="capitulo" data-chegada data-secao="perguntas"><!-- @secao perguntas --></div>
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

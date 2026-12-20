@@ -1,0 +1,34 @@
+/* Rodapé: uma tela inteira na mata escura com geada. O gotas.js desenha a mata, o letreiro e as gotas num canvas do tamanho
+   dele; antes disso, e sem WebGL, a foto entra pelo CSS (só quando o rodapé chega perto: classe .perto). Colunas em cima,
+   com o adesivo do clube no alto à esquerda, o pé da página logo acima do letreiro, e o letreiro, branco e sem enfeite,
+   desce além do fim do site: a margem de baixo negativa esconde --corte da altura dele (o rodapé corta o que passa). */
+.rodape { --corte: .24; --ml: calc(7 * var(--u)); --mr: var(--ml); position: relative; z-index: 5; display: flex; flex-direction: column; min-height: 100svh; color: #fff; background: #10191c; overflow: clip; text-shadow: 0 1px 2px rgb(4 12 14 / .35); }
+.rodape.perto { background: #10191c url('/img/rodape/floresta.webp') 50% 0 / cover no-repeat; }
+.rodape__fundo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.rodape__alto, .rodape__pe, .rodape__nome { position: relative; z-index: 1; }
+.rodape__alto { display: flex; justify-content: space-between; padding: calc(62 * var(--su)) var(--margem) 0; }
+.rodape__emblema { width: calc(128 * var(--su)); height: calc(128 * var(--su)); transition: transform .9s var(--sai); filter: drop-shadow(0 6px 10px rgb(0 0 0 / .35)); }
+@media (hover: hover) { .rodape__emblema:hover { transform: rotate(-14deg) scale(1.06); } }
+.rodape__colunas { display: grid; grid-template-columns: calc(215 * var(--su)) calc(212 * var(--su)) calc(206 * var(--su)); }
+.rodape__coluna h3 { font: 400 calc(26 * var(--su))/1.1 var(--serifa); }
+.rodape__coluna ul { margin-top: calc(26 * var(--su)); display: grid; gap: calc(10 * var(--su)); padding-left: calc(3 * var(--su)); font-size: calc(14.2 * var(--su)); }
+.rodape__coluna a { transition: opacity .3s; }
+@media (hover: hover) { .rodape__coluna a:hover { opacity: .55; } }
+.seta { opacity: .6; font-size: .86em; }
+.rodape__pe { display: flex; justify-content: space-between; margin-top: auto; padding: calc(48 * var(--su)) calc(39 * var(--su)) calc(18 * var(--su)); font-size: calc(14.2 * var(--su)); }
+.rodape__nome { flex: none; margin: 0 var(--mr) calc((100% - var(--ml) - var(--mr)) * 791 / 3778 * var(--corte) * -1) var(--ml); color: #fff; }
+.rodape__nome > svg { width: 100%; height: auto; }
+.rodape__nome.vivo > svg { visibility: hidden; }   /* o canvas desenha o letreiro, para as gotas o refratarem */
+/* tela em pé (tablet): sobra altura; as colunas vão para o meio do espaço livre */
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) { .rodape__alto { margin-top: auto; } }
+@media (max-width: 767px) {
+  .rodape { --ml: 8px; }
+  .rodape.perto { background-image: url('/img/rodape/floresta-m.webp'); }
+  .rodape__alto { flex-direction: column; gap: 40px; padding: 48px 16px 0; }
+  .rodape__emblema { width: 112px; height: 112px; }
+  .rodape__colunas { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
+  .rodape__coluna h3 { font-size: 24px; }
+  .rodape__coluna ul { margin-top: 12px; gap: 0; font-size: 15.5px; padding-left: 0; }
+  .rodape__coluna a { display: block; padding: 13px 0; }
+  .rodape__pe { padding: 40px 16px 12px; font-size: 13.5px; gap: 16px; }
+}

@@ -1,0 +1,64 @@
+/* O letreiro é uma tela inteira, presa; o painel de fotos sobe por cima dele, para inteiro no alto da tela por
+   --pausa-relatos e as perguntas sobem por cima dele (margem negativa do tamanho do painel em perguntas.css). Com a
+   rolagem solta, em nenhum ponto ele aparece cortado em cima com as perguntas embaixo (pedido do Gustavo, 2026-11-26).
+   Painel mais alto que a tela (tela baixa): prende com o pé alinhado ao pé da tela, para as miniaturas ficarem à vista. */
+:root { --painel: max(100svh, calc(640 * var(--su))); --pausa-relatos: 40svh; }
+.relatos { position: relative; z-index: 5; margin-bottom: calc(-1 * var(--painel)); background: var(--papel); }   /* as perguntas sobem por cima do painel preso */
+.relatos__letreiro { position: sticky; top: 0; z-index: 1; height: 100svh; min-height: calc(520 * var(--u)); padding: calc(62 * var(--u)) calc(17 * var(--u)) 0; }
+.relatos__letreiro h2 { font-size: calc(212 * var(--uc)); line-height: .84; }
+.relatos__trilho { position: absolute; right: calc(15 * var(--su)); top: 0; bottom: 0; z-index: 3; padding-top: calc(64 * var(--su)); pointer-events: none; }   /* o cartão acompanha até as perguntas cobrirem */
+.relatos__trilho .cartao { position: sticky; top: calc(64 * var(--su)); pointer-events: auto; }
+.relatos__painel { position: sticky; top: min(0px, calc(100svh - var(--painel))); z-index: 2; height: var(--painel); overflow: clip; color: #fff; background: #17241c; }
+.relatos__pausa { height: calc(var(--pausa-relatos) + var(--painel)); }
+.relatos__fundos, .relatos__fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.relatos__fundos { isolation: isolate; }
+.relatos__fundo { display: block; opacity: 0; }
+.relatos__fundo img { width: 100%; height: 100%; object-fit: cover; }
+.relatos__fundo:first-child { opacity: 1; }
+.relatos__fundos::after { content: ''; position: absolute; inset: 0; z-index: 2; background: radial-gradient(90% 78% at 8% 82%, rgb(6 10 30 / .58), transparent 72%), linear-gradient(90deg, rgb(6 10 30 / .42), rgb(6 10 30 / .1) 52%, rgb(6 10 30 / .16)), linear-gradient(0deg, rgb(6 10 30 / .4), rgb(6 10 30 / .06) 46%, rgb(6 10 30 / .34)); }
+.relatos__confirma { position: absolute; left: var(--margem); top: calc(62 * var(--su)); font-size: calc(46 * var(--su)); line-height: 1; }
+.relatos__fila { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+/* o relato começa um pouco acima do meio do painel (50% menos 28 unidades); se não couber até o pé (tela baixa), ele
+   sobe o necessário: o vão de cima (::before) encolhe. Até 2026-11-26 o relato mais longo passava 18 px do pé em
+   1440 × 700 */
+.relato { position: absolute; left: var(--margem); top: calc(24 * var(--su)); bottom: calc(40 * var(--su)); width: calc(472 * var(--su)); display: flex; flex-direction: column; }
+.relato::before { content: ''; flex: 0 1 calc(50% - 20 * var(--su)); }
+.relato > * { flex: none; }
+.relato__nome { display: block; overflow: hidden; padding-bottom: .12em; font: 500 calc(27 * var(--su))/1.05 var(--display); white-space: nowrap; }
+.relato__nome > span { display: inline-block; }
+.relato__nome small { font: 750 calc(12.5 * var(--su))/1 var(--texto); letter-spacing: .12em; margin-right: .5em; vertical-align: .25em; opacity: .8; }
+.relato__retrato { margin-top: calc(22 * var(--su)); width: calc(109 * var(--su)); height: calc(131 * var(--su)); object-fit: cover; border-radius: 3px; }
+.relato__texto { margin-top: calc(25 * var(--su)); font: 400 calc(36 * var(--su))/1.08 var(--display); letter-spacing: -.012em; max-width: 12.6em; }
+.relato__texto i { display: inline-block; font-style: normal; white-space: pre; will-change: transform, opacity; }
+.relato__papel { margin-top: calc(22 * var(--su)); font-size: calc(13.5 * var(--su)); }
+.relatos__minis { position: absolute; right: calc(20 * var(--su)); bottom: calc(26 * var(--su)); display: flex; align-items: flex-end; gap: calc(14 * var(--su)); z-index: 2; }
+/* cada miniatura leva o nome de quem conta: a fila de nomes fica aqui, não solta no meio da foto */
+.mini--relato { display: grid; gap: calc(8 * var(--su)); width: calc(92 * var(--su)); color: #fff; text-align: left; opacity: .62; transition: opacity .4s; }
+.mini--relato img { width: 100%; height: calc(92 * var(--su)); object-fit: cover; object-position: 50% 22%; border-radius: 3px; transition: box-shadow .5s; }
+.mini--relato[aria-selected=true] { opacity: 1; }
+.mini--relato[aria-selected=true] img { box-shadow: 0 0 0 3px rgb(0 0 0 / .42), 0 0 0 4px rgb(255 255 255 / .85); }
+.mini__nome { font-size: calc(13.5 * var(--su)); font-weight: 650; white-space: nowrap; }
+.mini__nome small { margin-right: .45em; font-size: .86em; font-weight: 750; letter-spacing: .08em; opacity: .7; }
+@media (hover: hover) { .mini--relato:hover { opacity: 1; } }
+/* tela em pé (tablet): a largura limita o letreiro; ele cresce e fica no meio da altura, longe do cartão */
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) {
+  .relatos__letreiro { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+  .relatos__letreiro h2 { font-size: calc(270 * var(--u)); }
+}
+@media (max-width: 767px) {
+  :root { --painel: max(100svh, 620px); --pausa-relatos: 30svh; }
+  .relatos__letreiro { min-height: 400px; padding: 78px 14px 0; display: flex; flex-direction: column; justify-content: center; }
+  .relatos__letreiro h2 { font-size: calc(96 * var(--u)); line-height: .86; margin-top: -10svh; }
+  /* o cartão fica dentro do painel, 72 px abaixo do alto dele, e segue preso com ele */
+  .relatos__trilho { left: 12px; right: 12px; top: max(100svh, 400px); bottom: 0; padding: 72px 0 0; }
+  .relatos__trilho .cartao { top: 72px; }
+  .relatos__confirma { left: 16px; top: 26px; font-size: 27px; }
+  .relato { left: 16px; right: 16px; width: auto; top: auto; bottom: 132px; display: block; }
+  .relato::before { display: none; }
+  .relato__texto { font-size: 29px; line-height: 1.08; margin-top: 16px; max-width: 12em; }
+  .relato__retrato { width: 84px; height: 101px; margin-top: 14px; }
+  .relato__papel { margin-top: 12px; font-size: 14px; }
+  .relato__nome { font-size: 22px; }
+  .relatos__minis { left: 16px; right: auto; bottom: calc(18px + env(safe-area-inset-bottom)); gap: 10px; }
+  .mini--relato { width: 70px; gap: 6px; } .mini--relato img { height: 70px; } .mini__nome { font-size: 12px; }
+}
