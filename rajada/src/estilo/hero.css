@@ -1,0 +1,50 @@
+/* A hero é um cartaz: o "Sumiço" gigante no alto, de ponta a ponta, a lata grande no meio, na frente dele (palco.js
+   mede o letreiro e põe o topo da lata na metade da altura dele), e rótulos miúdos nos cantos. O cenário é a floresta de
+   estúdio (floresta.js). Letreiro e rótulos em branco; os adesivos de guaraná, café e limão ficam colados por cima das
+   letras (posições no vite.config.js), longe do meio de baixo, onde a lata passa. */
+.hero { position: sticky; top: 0; z-index: 1; height: 100svh; min-height: 520px; overflow: hidden; background: #141c2e; color: #fff; }
+.papeis { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__titulo { position: absolute; inset: 0; margin: 0; font: inherit; pointer-events: none; will-change: filter, opacity; }   /* some na névoa ao rolar (floresta.js) */
+.hero__nome { position: absolute; left: 50%; top: calc(64px + env(safe-area-inset-top)); width: min(95vw, (58svh - 64px) * 4.045); aspect-ratio: 4045 / 1000; translate: -50% 0; }
+.hero__letreiro { position: absolute; inset: -2% 0 0; overflow: hidden; }   /* a fenda de onde o letreiro sobe */
+/* o letreiro é uma imagem (public/img/letreiro-branco.svg, o src/marca/letreiro.svg em branco): pinta na primeira tela e
+   conta como o maior conteúdo (LCP); em SVG embutido não contava, e o LCP do celular virava o link da sacola, aos 4 s */
+.hero__letreiro img { display: block; width: 100%; height: auto; margin-top: 2%; user-select: none; }
+.hero__adesivo { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; translate: -50% -50%; rotate: var(--giro); filter: drop-shadow(0 .22vw .3vw rgb(4 8 30 / .32)); pointer-events: auto; transition: scale .55s var(--sai), filter .55s var(--sai); }
+@media (hover: hover) { .hero__adesivo:hover { scale: 1.09; filter: drop-shadow(0 .7vw .9vw rgb(4 8 30 / .3)); } }
+/* rótulos miúdos, como no cartaz: caixa alta espaçada */
+.hero__miudo { font-size: calc(12.5 * var(--su)); font-weight: 680; letter-spacing: .11em; line-height: 1.24; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgb(4 18 10 / .5), 0 0 16px rgb(4 18 10 / .5); }
+.hero__miudo .corte { display: block; }
+.hero__antes { position: absolute; left: 21.5%; top: 8.5%; white-space: nowrap; }
+.hero__depois { position: absolute; right: .4%; top: 86%; }
+.hero__lado { position: absolute; top: 64%; }
+.hero__lado--esq { left: var(--margem); }
+.hero__lado--dir { right: var(--margem); text-align: right; }
+.hero__pedido, .hero__sabores { position: absolute; bottom: calc(38 * var(--su)); }
+.hero__pedido { left: 15%; text-align: left; }
+.hero__sabores { right: 15%; text-align: right; }
+.hero__sabores a { display: block; }
+.hero__pedir span { text-decoration: underline 1px; text-underline-offset: .28em; }
+.hero__pedido, .hero__sabores a { transition: opacity .3s; }
+@media (hover: hover) { .hero__pedido:hover, .hero__sabores a:hover { opacity: .7; } }
+/* sem WebGL: a lata entra como foto, uma por sabor */
+.sem-3d .hero::after, .sem-3d .sabores::after { content: ''; position: absolute; left: 50%; top: 56%; width: calc(330 * var(--u)); aspect-ratio: .64; background: url('/img/lata-tradicional.webp') 50% 0 / contain no-repeat; transform: translateX(-50%); pointer-events: none; }
+.sem-3d .hero { background: #141c2e url('/img/hero/floresta.webp') 50% 50% / cover no-repeat; }
+.sem-3d .hero::after { top: 31%; width: auto; height: 74%; }
+.sem-3d .sabores::after { left: 69%; top: 18%; width: calc(340 * var(--u)); }
+.sem-3d .sabores[data-sabor=cafe]::after { background-image: url('/img/lata-cafe.webp'); }
+.sem-3d .sabores[data-sabor=guarana]::after { background-image: url('/img/lata-guarana.webp'); }
+@media (max-width: 767px) {
+  /* no celular: o letreiro de margem a margem, uma linha de rótulos embaixo dele (o chá e o pedido) e a lata embaixo */
+  .hero__nome { top: calc(86px + env(safe-area-inset-top)); width: calc(100vw - 24px); }
+  .hero__miudo { font-size: 12px; letter-spacing: .07em; }
+  .hero__antes { top: 3%; left: 22%; }
+  .hero__depois { top: 92%; }
+  .hero__lado--esq, .hero__pedido { top: calc(86px + env(safe-area-inset-top) + (100vw - 24px) / 4.045 + 34px); bottom: auto; }
+  .hero__lado--esq { left: 14px; }
+  .hero__pedido { left: auto; right: 14px; text-align: right; }
+  .hero__lado--dir, .hero__sabores { display: none; }
+  .sem-3d .hero { background-image: url('/img/hero/floresta-m.webp'); }
+  .sem-3d .hero::after { top: 40%; height: 58%; }
+  .sem-3d .sabores::after { left: 56%; top: 42%; width: calc(200 * var(--u)); }
+}
