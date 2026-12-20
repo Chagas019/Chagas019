@@ -1,0 +1,174 @@
+{
+  "nome": "pafies",
+  "idioma": "pt",
+  "marca": {
+    "nome": "PAFiES",
+    "logo": null,
+    "simbolo": "midia/pafies/simbolo.svg",
+    "palavra": "PAFiES",
+    "sufixo": "",
+    "fonte": null,
+    "mergulho": [
+      0.72,
+      0.335
+    ]
+  },
+  "cores": {
+    "noite": "#030A26",
+    "papel": "#F7F9FF",
+    "tinta": "#0E1330",
+    "neve": "#F2F5FF",
+    "acento": "#1F49D8",
+    "gradiente": [
+      "#EAF0FF",
+      "#7FA6FF",
+      "#3A6BFF",
+      "#1B3FC4",
+      "#0B1E7A"
+    ]
+  },
+  "apresenta": {
+    "conheca": "Tá chegando",
+    "frase": "a 10ª gincana PAFiES"
+  },
+  "peca": {
+    "nome": "10ª Gincana",
+    "chamada": "10ª GINCANA",
+    "titulo": "PAFiES",
+    "data": "3",
+    "data_nova": "2",
+    "mes": "DIAS",
+    "local": "PROVAS DIA 22",
+    "icone": "trophy",
+    "colinas": false,
+    "cores": {
+      "antes": {
+        "bg1": "#E6EDFF",
+        "bg2": "#B9CCFF",
+        "bg3": "#7FA0FF",
+        "sun1": "#3A6BFF",
+        "sun2": "#0B2E9E",
+        "sunglow": "rgba(58,107,255,.45)",
+        "hill1": "#1B3FC4",
+        "hill2": "#0B1E7A",
+        "tink": "#0B1E7A",
+        "date": "#0B1E7A"
+      },
+      "depois": {
+        "bg1": "#061033",
+        "bg2": "#0B2E9E",
+        "bg3": "#3A6BFF",
+        "sun1": "#FFE27A",
+        "sun2": "#FFB627",
+        "sunglow": "rgba(255,200,80,.55)",
+        "hill1": "#0B1E7A",
+        "hill2": "#040A26",
+        "tink": "#FFFFFF",
+        "date": "#FFE27A"
+      }
+    }
+  },
+  "produto": {
+    "mesmo": "Dia 22",
+    "prompt": "iniciam as provas",
+    "em": "quem tá",
+    "camadas_txt": "pronto?",
+    "camadas": [
+      {
+        "papel": "fundo",
+        "nome": "Equipes",
+        "cor": "#3A6BFF"
+      },
+      {
+        "papel": "sol",
+        "nome": "Troféu",
+        "cor": "#FFB627"
+      },
+      {
+        "papel": "titulo",
+        "nome": "Gincana",
+        "cor": "#F04E98"
+      },
+      {
+        "papel": "data",
+        "nome": "Contagem",
+        "cor": "#1F49D8"
+      }
+    ],
+    "trilha": "Torcida",
+    "no_ritmo": "Contagem",
+    "duracao": "dia 22",
+    "meta": "10ª gincana · provas"
+  },
+  "edicoes": {
+    "data": [
+      "contando",
+      "os dias"
+    ],
+    "cor": [
+      "vista",
+      "a camisa"
+    ],
+    "paleta": "Equipe",
+    "paletas": [
+      {
+        "nome": "Azul"
+      },
+      {
+        "nome": "Noite"
+      },
+      {
+        "nome": "Verde",
+        "cores": [
+          "#08130F",
+          "#00A86B",
+          "#7BE0A8",
+          "#E8FFF2"
+        ]
+      },
+      {
+        "nome": "Vermelha",
+        "cores": [
+          "#1A0508",
+          "#C8102E",
+          "#FF6B6B",
+          "#FFE8E8"
+        ]
+      }
+    ],
+    "editor": "Contagem",
+    "ritmo": "no ritmo"
+  },
+  "fecho": {
+    "linha1": "Quem tá",
+    "linha2": "ansioso?",
+    "linha3": "10ª gincana",
+    "linha4": "Dia 22.",
+    "comece": "contando",
+    "hoje": "os dias"
+  },
+  "cenas": {
+    "problema": false,
+    "recurso2": false,
+    "recurso4": false,
+    "formatos": false
+  },
+  "voz": "sem",
+  "falas": {},
+  "problema": {
+    "prompt": "Provas da 10ª gincana · dia 22",
+    "gerando": "Contando",
+    "arquivo": "gincana.mp4",
+    "tempo": "dia 22",
+    "lado1": "10ª",
+    "lado2": "gincana",
+    "pergunta": "Quem tá contando?",
+    "de_novo": "faltam poucos dias"
+  },
+  "abertura": {
+    "linha1": "10ª",
+    "icone1": "trophy",
+    "linha2": "gincana",
+    "icone2": "spark"
+  }
+}
