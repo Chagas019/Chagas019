@@ -38,7 +38,7 @@
     "data": "10ª",
     "data_nova": "10ª",
     "mes": "EDIÇÃO",
-    "local": "PROVAS DIA 22",
+    "local": "PROVAS 22 JAN",
     "icone": "trophy",
     "colinas": false,
     "cores": {
@@ -69,7 +69,7 @@
     }
   },
   "produto": {
-    "mesmo": "Dia 22",
+    "mesmo": "22 de janeiro",
     "prompt": "iniciam as provas",
     "em": "quem tá",
     "camadas_txt": "pronto?",
@@ -97,7 +97,7 @@
     ],
     "trilha": "Torcida",
     "no_ritmo": "Contagem",
-    "duracao": "dia 22",
+    "duracao": "22 jan",
     "meta": "10ª gincana · provas"
   },
   "edicoes": {
@@ -143,7 +143,7 @@
     "linha1": "Quem tá",
     "linha2": "ansioso?",
     "linha3": "10ª gincana",
-    "linha4": "Dia 22.",
+    "linha4": "22 de janeiro.",
     "comece": "contando",
     "hoje": "os dias"
   },
@@ -157,7 +157,7 @@
   "voz": "sem",
   "falas": {},
   "problema": {
-    "prompt": "Provas da 10ª gincana · dia 22",
+    "prompt": "Provas da 10ª gincana · 22 de janeiro",
     "gerando": "Contando",
     "arquivo": "gincana.mp4",
     "tempo": "dia 22",
