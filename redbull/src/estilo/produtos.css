@@ -1,0 +1,50 @@
+/* Produtos: uma tela inteira. Cabeçalho em cima, guia embaixo e o trilho no meio; o cartão se mede pela altura que
+   sobra (--resto é tudo o que não é foto: margens, cabeçalho, legendas e guia).
+   A faixa (--caixa) tem até 1200 px e fica no meio (docs/escala.md). No computador as quatro latas cabem inteiras nela,
+   sem guia; o carrossel fica para o tablet em pé e o celular. Até 2026-11-26 a caixa sortida aparecia cortada na ponta
+   da faixa ("a galeria ficou cortada", Gustavo), e antes disso o trilho ia até a borda da tela. */
+.produtos { --resto: calc(296 * var(--su) + 40px); --caixa: min(100vw - 2 * var(--margem), 1200px); --vao: calc(8 * var(--su)); position: relative; z-index: 5; display: flex; flex-direction: column; height: 100svh; min-height: calc(560 * var(--su)); background: var(--neve); padding: calc(62 * var(--su)) max(var(--margem), calc((100% - 1200px) / 2)) calc(30 * var(--su)); overflow: clip; }
+.produtos__cabeca { flex: none; display: grid; grid-template-columns: 1fr 2fr; align-items: baseline; }
+.produtos__conta { font-size: calc(12.5 * var(--su)); font-weight: 700; letter-spacing: .14em; }
+.produtos h2 { font: 400 calc(45 * var(--su))/1.06 var(--serifa); letter-spacing: -.01em; margin-left: calc(6 * var(--su)); }
+.produtos__trilho { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; margin-top: calc(34 * var(--su)); overflow: hidden; touch-action: pan-y; cursor: grab; }
+.produtos__trilho.arrastando { cursor: grabbing; }
+.produtos__trilho.arrastando a { pointer-events: none; }
+.produtos__lista { display: flex; gap: var(--vao); width: max-content; will-change: transform; }
+.produto { width: min(calc((var(--caixa) - 3 * var(--vao)) / 4), calc((100svh - var(--resto)) * 405 / 513)); flex: none; }
+.produto__elo { display: block; }
+.produto__fotos { position: relative; display: block; aspect-ratio: 405 / 513; overflow: hidden; background: #e6e3dc; }
+.produto__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.produto__foto--uso { opacity: 0; transition: opacity .7s cubic-bezier(.4, 0, .2, 1); }
+@media (hover: hover) { .produto__elo:hover .produto__foto--uso, .produto__elo:focus-visible .produto__foto--uso { opacity: 1; } }
+.produto__selo { position: absolute; left: calc(12 * var(--su)); top: calc(12 * var(--su)); display: flex; align-items: center; gap: 7px; padding: calc(5 * var(--su)) calc(9 * var(--su)); background: #fff; border-radius: 3px; font-size: calc(12 * var(--su)); }
+.produto__selo i { width: 8px; height: 8px; border-radius: 50%; background: #d2361c; }
+.produto__linha { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: calc(12 * var(--su)); padding: 0 calc(8 * var(--su)); font-size: calc(13.5 * var(--su)); white-space: nowrap; }
+.produto__linha span:last-child { padding-left: 12px; }
+.produto__preco { display: block; padding: calc(5 * var(--su)) calc(8 * var(--su)) 0; font-size: calc(13.5 * var(--su)); opacity: .5; }
+.produtos__guia { flex: none; display: flex; justify-content: center; align-items: center; gap: calc(26 * var(--su)); margin-top: calc(22 * var(--su)); font-size: calc(13.5 * var(--su)); }
+.produtos__guia button { padding: 10px 6px; transition: opacity .4s; }
+.produtos__guia button:disabled { opacity: .32; cursor: default; }
+.produtos__barras { display: flex; gap: calc(15 * var(--su)); }
+.produtos__barras i { width: 1.5px; height: calc(13 * var(--su)); background: currentColor; opacity: .26; transition: opacity .4s; }
+.produtos__barras i.viva { opacity: 1; }
+/* tela deitada a partir de 768 px: as quatro inteiras, então sem guia nem arrasto (a altura da guia volta para o cartão) */
+@media (min-width: 768px) and (min-aspect-ratio: 5/4) {
+  .produtos { --resto: calc(236 * var(--su) + 40px); }
+  .produtos__guia { display: none; }
+  .produtos__trilho { cursor: auto; }
+}
+/* tela em pé (tablet): o cartão cresce na largura, porque a altura sobra */
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) { .produto { width: min(calc(var(--caixa) * .46), calc((100svh - var(--resto)) * 405 / 513)); } }
+@media (max-width: 767px) {
+  /* no celular a seção ocupa pelo menos a tela; se o cartão não couber nem no tamanho mínimo, ela cresce */
+  .produtos { --resto: 372px; height: auto; min-height: 100svh; padding: 56px 0 30px; }
+  .produtos__cabeca { grid-template-columns: 1fr; gap: 18px; padding: 0 16px; }
+  .produtos h2 { font-size: min(28px, 7.3vw); line-height: 1.08; margin-left: 0; }
+  .produtos__trilho { margin-top: 28px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; touch-action: auto; cursor: auto; }
+  .produtos__trilho::-webkit-scrollbar { display: none; }
+  .produto { width: max(58vw, min(78vw, calc((100svh - var(--resto)) * 405 / 513))); scroll-snap-align: start; }
+  .produto__linha, .produto__preco { font-size: 14.5px; }
+  .produtos__guia { margin-top: 18px; gap: 22px; font-size: 14.5px; }
+  .produtos__guia button { padding: 12px 10px; min-height: 44px; }
+}

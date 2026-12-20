@@ -1,0 +1,47 @@
+/* Sabores: a seção fica presa na tela inteira (a pausa em base.css) enquanto se escolhe o sabor */
+.sabores { position: sticky; top: 0; z-index: 2; height: 100svh; min-height: 560px; overflow: clip; color: #fff; background: #050a24; }
+.sabores__fundo, .sabores__cor { position: absolute; inset: 0; }
+.sabores__cor { background: linear-gradient(180deg, var(--a), var(--b) 52%, var(--c) 100%); }
+
+.sabores__texto { position: absolute; left: calc(20 * var(--uc)); top: max(70px, calc(74 * var(--uc))); z-index: 3; }
+/* título na escala de site (docs/escala.md: até 64 px no desktop e 40 no celular; numa cena, no máximo ~72): até
+   2026-11-26 era de cartaz, 124 unidades de cena (136 px em 1440 × 900). Encolhe também em tela baixa (a altura, não a
+   largura: no tablet em pé a largura o deixaria com 33 px). */
+.sabores__titulo { font-size: calc(56 * min(var(--su), 100svh / 820)); line-height: .9; }
+.sabores__titulo .fenda { padding: .16em .05em .02em .02em; margin-top: -.16em; }
+.sabores__titulo .fenda--desce { padding: .02em .05em .22em .02em; margin-top: 0; }
+
+/* os tipos: os próprios adesivos dos sabores, logo abaixo do título. O escolhido fica colado (inteiro e com cor);
+   os outros, soltos (menores e apagados). O giro de cada um vem do HTML (--giro). */
+.sabores__tipos { display: flex; align-items: center; gap: calc(12 * var(--su)); margin-top: calc(20 * var(--su)); margin-left: calc(-6 * var(--su)); }
+.tipo { position: relative; flex: none; width: calc(132 * var(--su)); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; transform: rotate(var(--giro)); -webkit-tap-highlight-color: transparent; }
+.tipo__adesivo { display: block; width: 100%; height: 100%; opacity: .62; transform: scale(.82); filter: saturate(.62) drop-shadow(0 calc(2 * var(--su)) calc(3 * var(--su)) rgb(0 0 0 / .3)); transition: transform .55s var(--sai), opacity .4s, filter .4s; }
+.tipo__adesivo img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tipo[aria-selected=true] .tipo__adesivo { opacity: 1; transform: none; filter: saturate(1) drop-shadow(0 calc(4 * var(--su)) calc(6 * var(--su)) rgb(0 0 0 / .36)); }
+.tipo:focus-visible { outline: 2px solid #fff; outline-offset: calc(2 * var(--su)); }
+@media (hover: hover) {
+  .tipo:hover .tipo__adesivo { opacity: 1; filter: saturate(1) drop-shadow(0 calc(16 * var(--su)) calc(18 * var(--su)) rgb(0 0 0 / .34)); transform: translateY(calc(-7 * var(--su))) scale(.92) rotate(calc(var(--giro) * -.7)); }
+  .tipo[aria-selected=true]:hover .tipo__adesivo { transform: translateY(calc(-5 * var(--su))) scale(1.04) rotate(calc(var(--giro) * -.4)); }
+}
+
+.sabores__ficha { position: absolute; left: var(--margem); bottom: calc(52 * var(--su)); display: grid; grid-template-columns: calc(300 * var(--su)) calc(260 * var(--su)) calc(170 * var(--su)); z-index: 3; }
+.sabores__ficha h3 { font: 560 calc(26 * var(--su))/1.05 var(--display); letter-spacing: -.01em; }
+.sabores__ficha h3 + p { margin-top: calc(10 * var(--su)); line-height: 1.32; }
+.sabores__ficha > div:not(:first-child) { padding-top: calc(5 * var(--su)); max-width: calc(232 * var(--su)); font-size: calc(14 * var(--su)); }
+.sabores__ficha .fraco { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: calc(12 * var(--su)); opacity: .62; }
+.sabores__ficha .forte { margin-top: calc(10 * var(--su)); line-height: 1.18; font-weight: 560; }
+.sabores__ficha .corte { padding-bottom: .16em; margin-bottom: -.16em; }
+
+.sabores__lata { position: absolute; left: 58%; top: 19%; width: 22%; height: 64%; z-index: 2; cursor: pointer; border-radius: 12px; outline-offset: -6px; }
+
+/* tela em pé a partir de 768 px: a lata desce para o vão entre os adesivos e a ficha (palco.js) */
+@media (min-width: 768px) and (max-aspect-ratio: 5/4) { .sabores__lata { left: 50%; top: 33%; width: 38%; height: 50%; } }
+
+@media (max-width: 767px) {
+  .sabores__texto { left: 14px; right: 14px; top: calc(64px + env(safe-area-inset-top)); }
+  .sabores__titulo { font-size: calc(40 * min(var(--su), var(--uc))); }
+  .sabores__tipos { gap: 6px; margin-top: 14px; margin-left: -4px; }
+  .tipo { width: min(104px, calc((100vw - 40px) / 3.3)); }
+  .sabores__ficha { display: none; }
+  .sabores__lata { left: 30%; top: 46%; width: 48%; height: 44%; }
+}

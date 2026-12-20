@@ -1,0 +1,16 @@
+.abertura__titulo { position: absolute; left: calc(14 * var(--uc)); top: calc(22 * var(--uc)); font-size: calc(176 * var(--uc)); line-height: .86; }
+.abertura__titulo .fenda { padding: .04em .03em; margin: -.04em 0; }
+.abertura__conta { display: inline-block; font-variant-numeric: tabular-nums; }
+.abertura__pe { position: absolute; left: 0; right: 0; top: 49.4%; height: calc(34 * var(--su)); font-size: calc(14 * var(--su)); }
+.abertura__a, .abertura__b { position: absolute; top: 0; line-height: 1.12; white-space: nowrap; }
+.abertura__a { left: var(--margem); }
+.abertura__b { left: calc(50% - calc(384 * var(--su))); opacity: .55; font-weight: 700; letter-spacing: .14em; font-size: calc(12.5 * var(--su)); }
+.abertura__marca { position: absolute; right: var(--margem); top: 0; display: flex; align-items: center; gap: calc(7 * var(--su)); }
+.abertura__selo svg { width: calc(24 * var(--su)); height: calc(24 * var(--su)); }
+.abertura__nome svg { height: calc(21 * var(--su)); width: auto; }
+@media (max-width: 767px) {
+  .abertura__titulo { left: 12px; top: calc(20px + env(safe-area-inset-top)); font-size: calc(78 * var(--u)); }
+  .abertura__pe { top: 46%; }
+  .abertura__b { left: 46%; }
+  .abertura__marca { top: calc(54svh - 64px - env(safe-area-inset-bottom)); }
+}

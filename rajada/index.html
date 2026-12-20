@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rajada · Energético</title>
+  <meta name="claude:search" content="Landing page de uma marca fictícia de energético em lata, a Rajada. Uma lata 3D posa na frente de um cartaz e troca de rótulo a cada sabor escolhido por adesivo; as seções sobem uma por cima da outra. Site de bebida com rolagem animada e WebGL.">
+  <meta name="description" content="Rajada, energético em lata em três sabores: Original, Zero e Tropical. Toma e vai.">
+  <meta name="theme-color" content="#16110F">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Rajada · Toma e vai.">
+  <meta property="og:description" content="Energético em lata: Original, Zero e Tropical.">
+  <meta property="og:image" content="./img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- primeira pintura: a abertura liga aqui, antes de qualquer arquivo, com o estilo dela inline. Se o JS não subir em
+       8 s, ela cai sozinha e a página aparece normal. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('reduzido');
+      else r.classList.add('abrindo');
+      if (matchMedia('(hover: none)').matches) r.classList.add('toque');
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      setTimeout(function () { if (!window.__vivo) r.classList.remove('abrindo'); }, 8000);
+    })();
+  </script>
+  <style>
+    html { background: #f4f1ee; }
+    body { margin: 0; }
+    .abertura { display: none; }
+    .abrindo .abertura { position: fixed; inset: 0; z-index: 60; display: block; overflow: hidden; background: #ff4a1c; color: #fff8f2; }
+    .abrindo .abertura:not(.viva) > * { visibility: hidden; }
+    .abrindo body { overflow: hidden; }
+  </style>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="/src/estilo/site.css">
+</head>
+<body>
+  <a class="pular" href="#sabores">Pular para os sabores</a>
+  <!-- @secao abertura -->
+  <!-- @secao topo -->
+  <main>
+    <div class="cena" id="topo" data-chegada="inicio">
+      <div class="cena__voo" aria-hidden="true"><div class="palco"><canvas class="palco__tela"></canvas></div></div>
+      <!-- @secao hero -->
+      <!-- @secao sabores -->
+      <div class="cena__pausa" aria-hidden="true" data-chegada="pausa" data-secao="sabores"></div>
+    </div>
+    <div class="capitulo" data-chegada data-secao="produtos"><!-- @secao produtos --></div>
+    <div class="capitulo" data-chegada data-secao="ingredientes"><!-- @secao ingredientes --></div>
+    <!-- @secao relatos -->
+    <div class="capitulo" data-chegada data-secao="perguntas"><!-- @secao perguntas --></div>
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

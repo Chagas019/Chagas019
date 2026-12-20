@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Red Bull · Te dá asas (conceito)</title>
+  <meta name="description" content="Red Bull Energy Drink em três sabores: Original, Sugarfree e Tropical. Página conceito, não oficial.">
+  <meta name="theme-color" content="#0A1133">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Red Bull · Te dá asas.">
+  <meta property="og:description" content="Energy drink em lata: Original, Sugarfree e Tropical.">
+  <meta property="og:image" content="./img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- primeira pintura: a abertura liga aqui, antes de qualquer arquivo, com o estilo dela inline. Se o JS não subir em
+       8 s, ela cai sozinha e a página aparece normal. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('reduzido');
+      else r.classList.add('abrindo');
+      if (matchMedia('(hover: none)').matches) r.classList.add('toque');
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+      setTimeout(function () { if (!window.__vivo) r.classList.remove('abrindo'); }, 8000);
+    })();
+  </script>
+  <style>
+    html { background: #eceef3; }
+    body { margin: 0; }
+    .abertura { display: none; }
+    .abrindo .abertura { position: fixed; inset: 0; z-index: 60; display: block; overflow: hidden; background: #0f1a52; color: #f1f2f6; }
+    .abrindo .abertura:not(.viva) > * { visibility: hidden; }
+    .abrindo body { overflow: hidden; }
+  </style>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="/src/estilo/site.css">
+</head>
+<body>
+  <a class="pular" href="#sabores">Pular para os sabores</a>
+  <!-- @secao abertura -->
+  <!-- @secao topo -->
+  <main>
+    <div class="cena" id="topo" data-chegada="inicio">
+      <div class="cena__voo" aria-hidden="true"><div class="palco"><canvas class="palco__tela"></canvas></div></div>
+      <!-- @secao hero -->
+      <!-- @secao sabores -->
+      <div class="cena__pausa" aria-hidden="true" data-chegada="pausa" data-secao="sabores"></div>
+    </div>
+    <div class="capitulo" data-chegada data-secao="produtos"><!-- @secao produtos --></div>
+    <div class="capitulo" data-chegada data-secao="ingredientes"><!-- @secao ingredientes --></div>
+    <!-- @secao relatos -->
+    <div class="capitulo" data-chegada data-secao="perguntas"><!-- @secao perguntas --></div>
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
