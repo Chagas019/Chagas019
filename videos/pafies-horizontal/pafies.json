@@ -33,11 +33,11 @@
   },
   "peca": {
     "nome": "10ª Gincana",
-    "chamada": "10ª GINCANA",
+    "chamada": "GINCANA",
     "titulo": "PAFiES",
-    "data": "3",
-    "data_nova": "2",
-    "mes": "DIAS",
+    "data": "10ª",
+    "data_nova": "10ª",
+    "mes": "EDIÇÃO",
     "local": "PROVAS DIA 22",
     "icone": "trophy",
     "colinas": false,
@@ -151,7 +151,8 @@
     "problema": false,
     "recurso2": false,
     "recurso4": false,
-    "formatos": false
+    "formatos": false,
+    "recurso1": false
   },
   "voz": "sem",
   "falas": {},
