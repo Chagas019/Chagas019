@@ -10,19 +10,50 @@
     "onda": null,
     "fonte": null
   },
-  "cores": { "fundo": "#030A26", "texto": "#FFFFFF", "acento": "#4D7CFF" },
+  "cores": {
+    "fundo": "#030A26",
+    "texto": "#FFFFFF",
+    "acento": "#4D7CFF"
+  },
   "voz": "sem",
   "cenas": [
-    { "tipo": "gancho", "linha1": "Tá perto da 10ª gincana, hein?", "linha2": "Quem tá contando os dias?", "erro": 2 },
-    { "tipo": "giro" },
-    { "tipo": "demo",
-      "janela": { "titulo": "Grupo da gincana", "campo": "Para", "valor": "Todas as equipes" },
-      "entrada": "[gente,] [quando] [é] [mesmo] a>A 10ª gincana [tá] [chegando?] [acho] [que…] +está_chegando",
+    {
+      "tipo": "gancho",
+      "linha1": "Tá chegando a 10ª gincana, gente!",
+      "linha2": "Dia 22 iniciam as provas.",
+      "erro": 3
+    },
+    {
+      "tipo": "giro"
+    },
+    {
+      "tipo": "demo",
+      "janela": {
+        "titulo": "Grupo da gincana",
+        "campo": "Para",
+        "valor": "Todas as equipes"
+      },
+      "entrada": "[gente,] [quando] [começa] [mesmo?] as>As provas [é…] [dia_20?] [não,] +iniciam dia_22",
       "ponto": "!",
       "tecla": null,
-      "contador": false },
-    { "tipo": "marca", "slogan": "A 10ª gincana vem aí." },
-    { "tipo": "slogan", "partes": ["Prepara", "a equipe.", "Tá", "chegando."], "baguncada": 1 },
-    { "tipo": "fecho", "chamada": "Quem tá contando os dias?" }
+      "contador": false
+    },
+    {
+      "tipo": "marca",
+      "slogan": "10ª gincana. Dia 22."
+    },
+    {
+      "tipo": "slogan",
+      "partes": [
+        "Quem tá",
+        "contando",
+        "os dias?"
+      ],
+      "baguncada": 1
+    },
+    {
+      "tipo": "fecho",
+      "chamada": "E quem tá ansioso?"
+    }
   ]
 }
