@@ -4,57 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animação 2D do Personagem — Rig</title>
-<meta name="claude:search" content="Projeto de animação 2D de um personagem cartoon com barba, camiseta preta e bolsa transversal, montado com rig em SVG. Abas para assistir a apresentação com aceno, o ciclo de caminhada em perfil e seis expressões faciais com transições suaves. Controles de pausa, velocidade e visualização dos ossos do rig.">
+<meta name="claude:search" content="Animação 2D de um personagem cartoon com barba, camiseta preta e bolsa transversal, feita com recortes da própria arte original (cutout). Abas para assistir a apresentação com aceno, o ciclo de caminhada em perfil e seis expressões faciais com transições suaves. Controles de pausa, velocidade e visualização dos pivôs do rig.">
 <style>
-  :root{
-    --bg:#f4f1ec; --panel:#ffffff; --ink:#17151a; --muted:#6c6670; --line:#e2ddd5;
-    --accent:#c8692f; --accent-ink:#fff;
-  }
-  *{box-sizing:border-box}
+  :root{--bg:#f4f1ec;--panel:#fff;--ink:#17151a;--muted:#6c6670;--line:#e2ddd5;--accent:#c8692f}
+  *{box-sizing:border-box;min-width:0}
   html,body{margin:0;height:100%}
   body{font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
   header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-  header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+  header h1{font-size:17px;margin:0;font-weight:700}
   header p{margin:0;color:var(--muted);font-size:13px}
   nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-  nav button{border:1px solid var(--line);background:#faf8f5;color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  nav button{border:1px solid var(--line);background:#faf8f5;color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
   nav button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 22px;min-height:calc(100% - 70px)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 22px}
   @media (max-width:880px){main{grid-template-columns:1fr}}
   .stage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  #stage{width:100%;flex:1;min-height:520px;display:block;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#f6f3ee 70%)}
+  #stage{width:100%;height:min(76vh,760px);min-height:440px;display:block;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f6f3ee 75%)}
   .controls{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
-  .controls button{border:0;background:var(--accent);color:var(--accent-ink);padding:9px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+  .controls button{border:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
   .controls button.ghost{background:#efebe5;color:var(--ink)}
   .controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
   .controls input[type=range]{width:120px;accent-color:var(--accent)}
-  .timeline{flex:1;min-width:120px;height:6px;background:#ece7e0;border-radius:3px;position:relative;overflow:hidden}
+  .timeline{flex:1;min-width:100px;height:6px;background:#ece7e0;border-radius:3px;position:relative;overflow:hidden}
   .timeline i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0%}
   aside{display:flex;flex-direction:column;gap:14px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .card h2{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
   .card img{width:100%;border-radius:8px;display:block}
-  .expr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .expr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .expr-grid button{border:1px solid var(--line);background:#faf8f5;border-radius:10px;padding:4px 4px 6px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink)}
   .expr-grid button img{border-radius:6px;margin-bottom:4px}
   .expr-grid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
   .note{font-size:13px;color:var(--muted);margin:0}
   ul.steps{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
   ul.steps li.on{color:var(--ink);font-weight:600}
-  .bone{display:none}
-  .show-bones .bone{display:inline}
-  .far{filter:brightness(.62)}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   body.clean header,body.clean aside,body.clean .controls{display:none}
   body.clean main{display:block;padding:0}
-  body.clean .stage-wrap{border:0;border-radius:0;height:100vh}
+  body.clean .stage-wrap{border:0;border-radius:0}
   body.clean #stage{height:100vh}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Personagem — animação 2D com rig</h1>
-    <p>Cabeça, tronco, braços, pernas e rosto em camadas separadas e articuladas.</p>
+    <h1>Personagem — animação 2D</h1>
+    <p>Feita só com recortes da arte original: cabeça, corpo, antebraço, pernas, pés e bolsa em camadas articuladas.</p>
   </div>
   <nav role="tablist">
     <button role="tab" data-tab="intro" aria-selected="true">Apresentação</button>
@@ -66,25 +61,24 @@
 
 <main>
   <section class="stage-wrap">
-    <svg id="stage" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid meet" aria-label="Palco da animação"></svg>
+    <canvas id="stage" aria-label="Palco da animação"></canvas>
     <div class="controls">
       <button id="play">Pausar</button>
       <button id="restart" class="ghost">Reiniciar</button>
       <div class="timeline" aria-hidden="true"><i id="prog"></i></div>
-      <label>Velocidade <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><span id="speedv">1.0×</span></label>
-      <label><input id="bones" type="checkbox"> Mostrar rig</label>
+      <label>Velocidade <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><span id="speedv">1×</span></label>
+      <label><input id="bones" type="checkbox"> Mostrar pivôs</label>
     </div>
   </section>
-
   <aside>
-    <div class="card" id="infoCard">
+    <div class="card">
       <h2 id="infoTitle">Apresentação</h2>
       <ul class="steps" id="steps"></ul>
     </div>
-    <div class="card" id="exprCard">
+    <div class="card">
       <h2>Expressões faciais</h2>
       <div class="expr-grid" id="exprGrid"></div>
-      <p class="note" style="margin-top:10px">Clique para transicionar. Na aba “Expressões” a sequência roda sozinha até você escolher uma.</p>
+      <p class="note" style="margin-top:10px">Clique para transicionar. Na aba Expressões a sequência roda sozinha até você escolher uma.</p>
     </div>
     <div class="card">
       <h2>Referência oficial</h2>
@@ -93,562 +87,283 @@
   </aside>
 </main>
 
+<script src="parts/parts.js"></script>
 <script>
-/* =========================================================================
-   PALETA — tirada da folha de modelo
-   ========================================================================= */
-const C = {
-  line:'#141214', skin:'#d6915c', skinSh:'#b8733f', skinHi:'#e6a774',
-  hair:'#5b351a', hairHi:'#83522b', hairDk:'#3a2210', brow:'#2c190c',
-  beard:'#3d2615', beardHi:'#5a3a22',
-  tee:'#1c1b1e', teeSh:'#0e0d10', teeHi:'#2c2b30',
-  pants:'#2c2c31', pantsSh:'#1d1d21', pantsHi:'#3b3b42',
-  shoe:'#151417', sole:'#f1e9da', lace:'#f1e9da',
-  bag:'#1f1e22', bagHi:'#303036', strap:'#28272c', cord:'#ece5d6',
-  mouth:'#4c1a15', tongue:'#c9564b', teeth:'#fbf7ef', eyeW:'#fbf8f2', iris:'#3b2414'
-};
-const S = `stroke="${C.line}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
-const S2 = `stroke="${C.line}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-const bone = (x1,y1,x2,y2)=>`<g class="bone"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff3d7f" stroke-width="3" opacity=".85"/><circle cx="${x1}" cy="${y1}" r="5" fill="#ff3d7f"/></g>`;
+{
+const PART = window.PARTS.parts;
+const IMG = {};
+const names = Object.keys(PART).filter(n => !n.endsWith('_full'));
+let loaded = 0;
+names.forEach(n => { const im = new Image(); im.onload = () => loaded++; im.src = `parts/${n}.png`; IMG[n] = im; });
 
-/* =========================================================================
-   VISTA FRONTAL — usada em Apresentação e Expressões
-   ========================================================================= */
-function frontArm(p){ // braço do lado esquerdo da tela; o direito é espelhado
-  return `
-  <g id="${p}Upper">
-    <path d="M124,288 L152,288 L150,324 L123,324 Z" fill="${C.skin}" ${S}/>
-    <g id="${p}Fore">
-      <path d="M123,316 L150,316 L154,378 L128,380 Z" fill="${C.skin}" ${S}/>
-      <path d="M128,330 L132,374" stroke="${C.skinSh}" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <g id="${p}Hand">
-        <g id="${p}Fist">
-          <path d="M127,378 C124,392 128,408 141,410 C154,410 158,394 155,378 Z" fill="${C.skin}" ${S}/>
-          <path d="M134,398 L148,398" stroke="${C.skinSh}" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <g id="${p}Open" opacity="0">
-          <path d="M125,378 L157,378 L158,400 L124,400 Z" fill="${C.skin}" ${S}/>
-          <path d="M126,398 l0,20 a4,4 0 0 0 8,0 l0,-20" fill="${C.skin}" ${S2}/>
-          <path d="M134,398 l0,24 a4,4 0 0 0 8,0 l0,-24" fill="${C.skin}" ${S2}/>
-          <path d="M142,398 l0,23 a4,4 0 0 0 8,0 l0,-23" fill="${C.skin}" ${S2}/>
-          <path d="M150,397 l0,18 a4,4 0 0 0 8,0 l0,-18" fill="${C.skin}" ${S2}/>
-          <path d="M125,384 C116,388 112,396 116,400 C120,402 126,396 127,392" fill="${C.skin}" ${S2}/>
-        </g>
-      </g>
-      ${bone(136,318,141,382)}
-    </g>
-    <path d="M128,230 C138,222 158,226 162,244 L160,300 C146,306 130,306 116,302 L116,258 C117,244 120,236 128,230 Z" fill="#232227" ${S}/>
-    <path d="M122,262 L124,298" stroke="${C.teeHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M146,252 L150,298" stroke="${C.teeSh}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
-    ${bone(140,240,136,318)}
-  </g>`;
-}
-function frontLeg(p){
-  return `
-  <g id="${p}Thigh">
-    <g id="${p}Shin">
-      <path d="M136,652 C136,640 210,638 214,652 L218,670 L132,672 Z" fill="${C.shoe}" ${S}/>
-      <path d="M150,652 l10,-6 M164,650 l10,-6 M178,650 l10,-6" stroke="${C.lace}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M128,670 L222,670 L222,680 C190,690 150,690 128,682 Z" fill="${C.sole}" ${S}/>
-      <path d="M150,496 L202,496 L208,656 L144,656 Z" fill="${C.pants}" ${S}/>
-      <path d="M190,520 L196,640" stroke="${C.pantsSh}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M160,560 L170,600" stroke="${C.pantsHi}" stroke-width="3" stroke-linecap="round"/>
-      ${bone(176,500,176,650)}
-    </g>
-    <path d="M138,346 L206,346 L202,504 L148,504 Z" fill="${C.pants}" ${S}/>
-    <path d="M190,380 L192,494" stroke="${C.pantsSh}" stroke-width="7" stroke-linecap="round"/>
-    <path d="M162,430 L172,470" stroke="${C.pantsHi}" stroke-width="3" stroke-linecap="round"/>
-    ${bone(176,360,176,500)}
-  </g>`;
-}
-function frontHead(){
-  const eye = (id,cx)=>`
-    <g transform="translate(${cx},131)">
-      <g id="${id}Ball">
-        <path d="M-11,0 Q0,-9 11,0 Q0,7 -11,0 Z" fill="${C.eyeW}"/>
-        <g clip-path="url(#eyeClip)"><g id="${id}Iris">
-          <circle r="5.6" fill="${C.iris}"/><circle r="2.7" fill="#000"/><circle cx="-1.8" cy="-1.8" r="1.4" fill="#fff"/>
-        </g></g>
-      </g>
-      <path id="${id}Lash" d="M-12,1 Q0,-10 12,0" fill="none" stroke="${C.line}" stroke-width="3.4" stroke-linecap="round"/>
-    </g>`;
-  const brow = `<path d="M-15,3 C-8,-4 6,-5 15,-1 L15,4 C5,1 -7,3 -15,6 Z" fill="${C.brow}" stroke="${C.brow}" stroke-width="1.5" stroke-linejoin="round"/>`;
-  return `
-  <g id="fHead">
-    <g id="fEarL"><path d="M151,120 C137,112 132,140 140,152 C145,159 151,156 153,151 Z" fill="${C.skin}" ${S}/><path d="M146,128 C141,132 142,142 147,146" stroke="${C.skinSh}" stroke-width="2.5" fill="none"/></g>
-    <g id="fEarR"><path d="M249,120 C263,112 268,140 260,152 C255,159 249,156 247,151 Z" fill="${C.skin}" ${S}/><path d="M254,128 C259,132 258,142 253,146" stroke="${C.skinSh}" stroke-width="2.5" fill="none"/></g>
-    <path d="M150,100 C150,62 250,62 250,100 L252,150 C252,190 226,213 200,215 C174,213 148,190 148,150 Z" fill="${C.skin}" ${S}/>
-    <path d="M150,104 C152,130 152,150 156,160 C150,152 149,130 150,104 Z" fill="${C.skinSh}"/>
-    <path d="M250,104 C248,130 248,150 244,160 C250,152 251,130 250,104 Z" fill="${C.skinSh}"/>
-    <g id="fFeat">
-      <path d="M149,138 C151,180 170,211 200,217 C230,211 249,180 251,138 C248,156 242,166 232,170 C222,173 211,170 200,170 C189,170 178,173 168,170 C158,166 152,156 149,138 Z" fill="${C.beard}" ${S2}/>
-      <path d="M190,200 C196,206 204,206 210,200" stroke="${C.beardHi}" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M163,176 l2,6 M236,176 l-2,6 M172,192 l2,5 M228,192 l-2,5" stroke="${C.beardHi}" stroke-width="2" stroke-linecap="round"/>
-      <g id="fMouth">
-        <clipPath id="mouthClip"><path id="fMouthClipPath" d=""/></clipPath>
-        <path id="fMouthFill" d="" fill="${C.mouth}"/>
-        <g clip-path="url(#mouthClip)">
-          <rect id="fTeeth" x="160" y="160" width="80" height="12" fill="${C.teeth}"/>
-          <ellipse id="fTongue" cx="200" cy="205" rx="14" ry="8" fill="${C.tongue}"/>
-        </g>
-        <path id="fMouthLine" d="" fill="none" stroke="${C.line}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-      </g>
-      <path id="fMust" d="M177,175 C185,166 195,166 200,170 C205,166 215,166 223,175 C213,172 206,174 200,176 C194,174 187,172 177,175 Z" fill="${C.beard}" ${S2}/>
-      <path d="M201,134 C199,146 194,152 191,157 C195,162 205,162 209,157" fill="none" ${S2}/>
-      <path d="M194,158 l3,-2 M206,158 l-3,-2" stroke="${C.skinSh}" stroke-width="2.4" stroke-linecap="round"/>
-      ${eye('fEyeL',178)}
-      ${eye('fEyeR',222)}
-      <g id="fBrowL">${brow}</g>
-      <g id="fBrowR">${brow}</g>
-    </g>
-    <g id="fHair">
-      <path d="M146,122 L143,90 L131,82 L149,72 L141,52 L163,57 L164,34 L181,47 L193,24 L204,45 L220,28 L222,51 L243,42 L239,64 L260,66 L249,84 L257,98 L254,122 C247,98 231,87 200,87 C169,87 153,98 146,122 Z" fill="${C.hair}" ${S}/>
-      <path d="M160,70 L168,56 M178,62 L190,40 M204,60 L216,42 M226,66 L238,52 M170,80 C182,72 210,70 232,80" stroke="${C.hairHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M149,104 C150,96 152,92 156,90 L154,112 Z M251,104 C250,96 248,92 244,90 L246,112 Z" fill="${C.hairDk}"/>
-    </g>
-    ${bone(200,212,200,120)}
-  </g>`;
-}
-function frontRig(){
-  return `
-  <g id="front">
-    <ellipse cx="200" cy="684" rx="110" ry="10" fill="#000" opacity=".12"/>
-    <g id="fRoot">
-      <g id="fLegs">
-        ${frontLeg('fLegL')}
-        <g transform="translate(400,0) scale(-1,1)">${frontLeg('fLegR')}</g>
-      </g>
-      <g id="fBody">
-        <path d="M184,192 L216,192 L218,232 L182,232 Z" fill="${C.skin}" ${S}/>
-        <path d="M184,206 C192,214 208,214 216,206 L216,214 C208,220 192,220 184,214 Z" fill="${C.skinSh}"/>
-        <g id="fTorso">
-          <path d="M140,232 C162,220 238,220 260,232 L268,300 L272,380 C240,392 160,392 128,380 L132,300 Z" fill="${C.tee}" ${S}/>
-          <path d="M150,300 C170,330 175,360 170,384 M236,286 C228,320 232,350 240,386" stroke="${C.teeSh}" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M156,250 C170,246 182,250 186,262" stroke="${C.teeHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M178,227 C186,238 214,238 222,227" fill="${C.teeSh}" ${S2}/>
-          <path d="M189,229 Q193,268 200,292 Q207,268 211,229" fill="none" stroke="${C.cord}" stroke-width="2.6"/>
-          <g id="fPendant"><path d="M194,292 h12 v6 h6 v12 h-6 v6 h-12 v-6 h-6 v-12 h6 z" fill="${C.cord}" ${S2}/><path d="M197,302 h6 v6 h-6z" fill="${C.line}" opacity=".7"/></g>
-          <path d="M246,228 L256,236 L168,334 L158,326 Z" fill="${C.strap}" ${S}/>
-          <path d="M243,232 l7,6" stroke="${C.bagHi}" stroke-width="3"/>
-          <g id="fBag">
-            <path d="M132,330 C132,322 172,318 176,326 L180,360 C180,368 140,374 134,366 Z" fill="${C.bag}" ${S}/>
-            <path d="M138,338 L174,333" stroke="${C.line}" stroke-width="2.4"/>
-            <path d="M140,342 L172,338" stroke="${C.bagHi}" stroke-width="2.2"/>
-            <path d="M144,340 v8 h4 v-8" fill="#cfc8bb" ${S2}/>
-            ${bone(160,326,152,356)}
-          </g>
-        </g>
-        ${frontArm('fArmL')}
-        <g transform="translate(400,0) scale(-1,1)">${frontArm('fArmR')}</g>
-        <g id="fPocketL"><path d="M139,398 L178,391 L176,424 L142,426 Z" fill="${C.pants}"/><path d="M139,398 L178,391" stroke="${C.line}" stroke-width="3.2" stroke-linecap="round"/></g>
-        <g id="fPocketR" transform="translate(400,0) scale(-1,1)"><path d="M139,398 L178,391 L176,424 L142,426 Z" fill="${C.pants}"/><path d="M139,398 L178,391" stroke="${C.line}" stroke-width="3.2" stroke-linecap="round"/></g>
-        ${frontHead()}
-        ${bone(200,362,200,212)}
-      </g>
-    </g>
-  </g>`;
-}
-
-/* =========================================================================
-   VISTA DE PERFIL — usada na Caminhada (olhando para a direita)
-   ========================================================================= */
-function sideArm(p){
-  return `
-  <g id="${p}Upper">
-    <path d="M188,288 L214,288 L212,324 L189,324 Z" fill="${C.skin}" ${S}/>
-    <g id="${p}Fore">
-      <path d="M189,316 L213,316 L211,380 L191,380 Z" fill="${C.skin}" ${S}/>
-      <g id="${p}Hand">
-        <path d="M189,376 C186,392 192,408 203,408 C214,406 216,390 212,376 Z" fill="${C.skin}" ${S}/>
-        <path d="M206,388 C211,392 211,398 207,402" stroke="${C.skinSh}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      </g>
-      ${bone(201,320,201,382)}
-    </g>
-    <path d="M182,232 C194,222 220,224 226,244 L226,300 C212,306 194,306 180,302 L178,256 C178,244 180,238 182,232 Z" fill="#232227" ${S}/>
-    <path d="M214,252 L218,298" stroke="${C.teeSh}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
-    ${bone(202,242,201,320)}
-  </g>`;
-}
-function sideLeg(p){
-  return `
-  <g id="${p}Thigh">
-    <g id="${p}Shin">
-      <g id="${p}Foot">
-        <path d="M178,632 L224,632 C236,636 252,644 262,652 C268,656 268,666 263,670 L175,670 C170,660 172,642 178,632 Z" fill="${C.shoe}" ${S}/>
-        <path d="M222,642 l8,-4 M232,648 l8,-4 M196,652 l18,-8 M200,660 l18,-8" stroke="${C.lace}" stroke-width="3" stroke-linecap="round"/>
-        <path d="M172,668 L267,668 C269,676 265,682 256,682 L176,682 C170,682 169,674 172,668 Z" fill="${C.sole}" ${S}/>
-        ${bone(207,640,262,668)}
-      </g>
-      <path d="M182,496 L232,496 L234,648 L180,648 Z" fill="${C.pants}" ${S}/>
-      <path d="M222,512 L224,640" stroke="${C.pantsSh}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M192,540 L198,600" stroke="${C.pantsHi}" stroke-width="3" stroke-linecap="round"/>
-      ${bone(206,500,207,640)}
-    </g>
-    <path d="M180,370 L234,370 L232,504 L182,504 Z" fill="${C.pants}" ${S}/>
-    <path d="M224,384 L224,494" stroke="${C.pantsSh}" stroke-width="7" stroke-linecap="round"/>
-    <path d="M216,470 C210,484 220,496 230,500" stroke="${C.pantsSh}" stroke-width="3" fill="none"/>
-    ${bone(206,380,206,500)}
-  </g>`;
-}
-function sideRig(){
-  return `
-  <g id="side" display="none">
-    <g id="floor">
-      <line x1="-400" y1="682" x2="800" y2="682" stroke="#d9d2c7" stroke-width="3"/>
-      <g id="floorMarks"></g>
-    </g>
-    <ellipse id="sShadow" cx="214" cy="682" rx="90" ry="8" fill="#000" opacity=".12"/>
-    <g id="sRoot">
-      <g class="far">${sideLeg('sLegF')}</g>
-      <g class="far">${sideArm('sArmF')}</g>
-      ${sideLeg('sLegN')}
-      <g id="sBody">
-        <g id="sBag">
-          <path d="M150,330 C150,322 176,320 178,328 L180,368 C180,374 156,376 152,370 Z" fill="${C.bag}" ${S}/>
-          <path d="M156,338 L176,336" stroke="${C.bagHi}" stroke-width="2.2"/>
-          ${bone(170,324,164,356)}
-        </g>
-        <path d="M198,192 L222,192 L224,232 L196,232 Z" fill="${C.skin}" ${S}/>
-        <path d="M198,206 C206,214 218,214 222,208 L222,216 C214,222 204,220 198,214 Z" fill="${C.skinSh}"/>
-        <path d="M168,226 C186,216 224,216 238,232 C246,262 248,320 246,388 L162,388 C158,330 160,270 168,226 Z" fill="${C.tee}" ${S}/>
-        <path d="M236,252 C240,300 238,340 238,384" stroke="${C.teeSh}" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M172,250 C170,300 172,340 172,380" stroke="${C.teeHi}" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M220,228 Q232,256 238,282" fill="none" stroke="${C.cord}" stroke-width="2.6"/>
-        <path d="M234,282 h8 v5 h4 v9 h-4 v5 h-8 v-5 h-4 v-9 h4 z" fill="${C.cord}" ${S2}/>
-        <path d="M206,222 L216,226 L178,330 L168,326 Z" fill="${C.strap}" ${S}/>
-        <g id="sHead">
-          <path d="M188,122 C176,114 172,140 180,152 C185,158 191,156 193,151 Z" fill="${C.skin}" ${S}/>
-          <path d="M166,98 C166,66 232,60 242,98 L246,120 L257,140 C258,144 254,147 248,147 L249,160 C249,184 238,204 220,212 L200,212 C186,206 178,192 174,180 C164,160 160,124 166,98 Z" fill="${C.skin}" ${S}/>
-          <path d="M184,124 C178,118 176,138 182,148 C186,152 190,150 191,146 Z" fill="${C.skin}" ${S}/>
-          <path d="M185,130 C182,134 183,142 187,144" stroke="${C.skinSh}" stroke-width="2.4" fill="none"/>
-          <path d="M174,150 C178,186 192,208 220,213 C238,208 247,192 249,172 L245,166 C238,170 230,169 224,165 C214,160 204,160 196,160 C188,158 180,154 174,150 Z" fill="${C.beard}" ${S2}/>
-          <path id="sMouth" d="M234,182 Q241,184 246,179" fill="none" stroke="${C.line}" stroke-width="3" stroke-linecap="round"/>
-          <path d="M226,170 C234,164 244,166 249,172 C242,172 236,174 228,174 Z" fill="${C.beard}" ${S2}/>
-          <g transform="translate(236,129)">
-            <g id="sEyeBall"><path d="M-7,0 Q1,-8 8,-1 Q3,5 -7,0 Z" fill="${C.eyeW}"/><circle cx="3" cy="-.5" r="3.8" fill="${C.iris}"/><circle cx="3.6" cy="-.5" r="1.8" fill="#000"/></g>
-            <path id="sLash" d="M-8,0 Q1,-10 9,-1" fill="none" stroke="${C.line}" stroke-width="3.2" stroke-linecap="round"/>
-          </g>
-          <path d="M222,115 C230,108 242,108 248,114 L247,118 C240,114 230,114 223,119 Z" fill="${C.brow}"/>
-          <path d="M164,122 L160,92 L149,84 L166,74 L160,53 L181,60 L186,37 L201,52 L214,33 L221,56 L239,46 L236,70 L252,74 L243,94 C232,84 202,82 182,90 C172,98 168,110 164,122 Z" fill="${C.hair}" ${S}/>
-          <path d="M176,66 L186,48 M200,62 L212,44 M222,70 L234,56" stroke="${C.hairHi}" stroke-width="3" stroke-linecap="round"/>
-          ${bone(210,212,210,120)}
-        </g>
-        ${bone(205,380,208,212)}
-      </g>
-      ${sideArm('sArmN')}
-    </g>
-  </g>`;
-}
-
-const svg = document.getElementById('stage');
-svg.innerHTML = `<defs><clipPath id="eyeClip"><path d="M-11,0 Q0,-9 11,0 Q0,7 -11,0 Z"/></clipPath></defs>` + frontRig() + sideRig();
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
-const T = (id, t) => { const el = $(id); if (el) el.setAttribute('transform', t); };
-const marks = []; for (let i=-8;i<=16;i++) marks.push(`<line x1="${i*60}" y1="690" x2="${i*60-14}" y2="704" stroke="#e3ddd3" stroke-width="3" stroke-linecap="round"/>`);
-$('floorMarks').innerHTML = marks.join('');
-
-/* =========================================================================
-   UTILITÁRIOS DE ANIMAÇÃO
-   ========================================================================= */
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,t)=>a+(b-a)*t;
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      // easeInOutCubic
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const D=Math.PI/180;
-// trilha de keyframes: [[tempo, valor], ...] com easing suave entre chaves
+const noise=(t,s=0)=>Math.sin(t*1.3+s)*.5+Math.sin(t*2.1+s*1.7)*.3+Math.sin(t*.7+s*2.3)*.2;
 function track(keys,t){
   if(t<=keys[0][0])return keys[0][1];
   for(let i=1;i<keys.length;i++){ if(t<=keys[i][0]){const [t0,v0]=keys[i-1],[t1,v1]=keys[i];return lerp(v0,v1,ease((t-t0)/(t1-t0)));} }
   return keys[keys.length-1][1];
 }
-// ruído suave para micro-movimentos (soma de senos)
-const noise=(t,s=0)=>Math.sin(t*1.3+s)*.5+Math.sin(t*2.1+s*1.7)*.3+Math.sin(t*.7+s*2.3)*.2;
 
-/* =========================================================================
-   EXPRESSÕES — parâmetros do rosto
-   ========================================================================= */
-const EXPR = {
-  neutra:      {nome:'Neutra',      bLr:0,   bLa:0,   bRr:0,   bRa:0,   open:1,   happy:0, iris:1,   gx:0,  w:16, smile:.3,  mOpen:0,   teeth:0, shift:0, asym:.25},
-  sorriso:     {nome:'Sorriso',     bLr:.4,  bLa:-3,  bRr:.4,  bRa:-3,  open:.85, happy:.2,iris:1,   gx:0,  w:25, smile:1,   mOpen:.55, teeth:1, shift:0, asym:0},
-  gargalhada:  {nome:'Gargalhada',  bLr:.9,  bLa:-6,  bRr:.9,  bRa:-6,  open:0,   happy:1, iris:1,   gx:0,  w:27, smile:1,   mOpen:1.25,teeth:1, shift:0, asym:0},
-  surpresa:    {nome:'Surpresa',    bLr:2.1, bLa:-4,  bRr:2.1, bRa:-4,  open:1.35,happy:0, iris:.72, gx:0,  w:9,  smile:-.1, mOpen:.95, teeth:0, shift:0, asym:0},
-  seria:       {nome:'Séria',       bLr:-.9, bLa:13,  bRr:-.9, bRa:13,  open:.72, happy:0, iris:1,   gx:0,  w:15, smile:-.3, mOpen:0,   teeth:0, shift:0, asym:0},
-  desconfiada: {nome:'Desconfiada', bLr:1.2, bLa:-7,  bRr:-.8, bRa:12,  open:.6,  happy:0, iris:1,   gx:3,  w:15, smile:.25, mOpen:0,   teeth:0, shift:3, asym:1.1},
+/* desenha uma camada na posição original da folha */
+function draw(n, alpha=1){ const p=PART[n], im=IMG[n]; if(!im.complete) return; const a=ctx.globalAlpha; ctx.globalAlpha=a*alpha; ctx.drawImage(im,p.x,p.y,p.w,p.h); ctx.globalAlpha=a; }
+function around(px,py,fn){ ctx.save(); ctx.translate(px,py); fn(); ctx.translate(-px,-py); }
+let showBones=false; const bones=[];
+function pivot(x,y){ if(!showBones) return; const m=ctx.getTransform(); bones.push(m.transformPoint(new DOMPoint(x,y))); }
+
+/* ---------------- câmera ---------------- */
+let cam = {x:212,y:340,h:720}, camT = {...cam};
+const CAMS = { intro:{x:212,y:338,h:700,ar:.62}, faces:{x:140,y:850,h:330,ar:.85}, walk:{x:1010,y:336,h:700,ar:.9} };
+function applyCam(dpr){
+  const W=cv.width, H=cv.height, s=Math.min(H/cam.h, W/(cam.h*(cam.ar||.62)));
+  ctx.setTransform(s,0,0,s, W/2 - cam.x*s, H/2 - cam.y*s);
+}
+
+/* ---------------- piscar ---------------- */
+let nextBlink=1.2, blinkAt=-10, dbl=false;
+function blinking(t){
+  if(t>nextBlink){ blinkAt=t; dbl=Math.random()<.2; nextBlink=t+2.3+Math.random()*2.8; }
+  const dt=t-blinkAt; return dt<.12 || (dbl && dt>.24 && dt<.36);
+}
+
+/* =====================================================================
+   APRESENTAÇÃO — vista frontal
+   ===================================================================== */
+const INTRO_LEN=10;
+const INTRO_STEPS=[[0,'Parado, respirando e piscando'],[1.3,'Olha para um lado'],[2.6,'Olha para o outro'],[3.6,'Olha para frente, sorrindo'],[4.3,'Tira a mão do bolso'],[4.9,'Acena'],[6.6,'Volta a mão ao bolso'],[7.4,'Parado de novo']];
+const intro={
+  tilt:[[0,0],[1.3,0],[1.9,-3.2],[2.6,-3.2],[3.1,2.8],[3.6,2.8],[4.0,0],[4.4,0],[4.9,2],[6.6,2],[7.3,0],[10,0]],
+  look:[[0,0],[1.3,0],[1.9,-1],[2.6,-1],[3.1,1],[3.6,1],[4.0,0],[10,0]],
+  arm:[[0,0],[4.3,0],[4.95,1],[6.55,1],[7.25,0],[10,0]],
 };
-const KEYS = Object.keys(EXPR);
-let face = {...EXPR.neutra};
-let faceFrom = {...face}, faceTo = {...face}, faceT0 = -10, faceDur = .38;
-function setExpr(name, now, dur=.38){ faceFrom = {...face}; faceTo = {...EXPR[name]}; faceT0 = now; faceDur = dur; currentExpr = name; updateExprButtons(); }
-function stepFace(now){ const k = faceDur<=.001 ? 1 : ease(clamp((now-faceT0)/faceDur,0,1)); for (const p in faceTo) if (typeof faceTo[p]==='number') face[p] = lerp(faceFrom[p], faceTo[p], k); }
-
-function applyFrontFace(f, blink, gazeX, gazeY){
-  const open = Math.max(.02, f.open * (1-blink));
-  const happy = f.happy;
-  ['L','R'].forEach((s,i)=>{
-    const scaleY = clamp(open,0.05,1.4), scaleX = 1 + (f.open>1 ? (f.open-1)*.25 : 0);
-    T(`fEyeL`.replace('L',s)+'Ball', `scale(${scaleX},${scaleY})`);
-    const gx = gazeX + f.gx; T(`fEye${s}Iris`, `translate(${gx},${gazeY}) scale(${f.iris})`);
-    const ctrl = 1 - 11*Math.min(open,1.4)/1 - 7*happy*(1-Math.min(open,1));
-    const lift = (f.open>1 ? -(f.open-1)*8 : 0);
-    $(`fEye${s}Lash`).setAttribute('d', `M${-12*scaleX},${1+lift*.3} Q0,${ctrl+lift} ${12*scaleX},${lift*.3}`);
-  });
-  T('fBrowL', `translate(176,${114 - f.bLr*6}) rotate(${f.bLa})`);
-  T('fBrowR', `translate(224,${114 - f.bRr*6}) scale(-1,1) rotate(${f.bRa})`);
-  // boca
-  const cx = 200 + f.shift, cy = 183, w = f.w;
-  const Ly = cy - f.smile*5 + f.asym*2.5, Ry = cy - f.smile*5 - f.asym*3.5;
-  const Lx = cx - w, Rx = cx + w;
-  const topY = cy + f.smile*2.5 - f.mOpen*1.5 - f.asym*.5;
-  const botY = cy + f.smile*4 + f.mOpen*24 - f.asym*.5;
-  const shape = `M${Lx},${Ly} C${cx-w*.45},${topY} ${cx+w*.45},${topY} ${Rx},${Ry} C${cx+w*.55},${botY} ${cx-w*.55},${botY} ${Lx},${Ly} Z`;
-  $('fMouthFill').setAttribute('d', shape);
-  $('fMouthClipPath').setAttribute('d', shape);
-  $('fMouthLine').setAttribute('d', f.mOpen>.04 ? shape : `M${Lx},${Ly} C${cx-w*.45},${topY+1} ${cx+w*.45},${topY+1} ${Rx},${Ry}`);
-  $('fMouthFill').setAttribute('opacity', clamp(f.mOpen*8,0,1));
-  const tTop = Math.min(Ly,Ry) - 2, tH = 4 + 6*f.teeth*clamp(f.mOpen*2,0,1);
-  const teeth = $('fTeeth'); teeth.setAttribute('y', tTop); teeth.setAttribute('height', tH); teeth.setAttribute('opacity', f.teeth);
-  const tg = $('fTongue'); tg.setAttribute('cx', cx); tg.setAttribute('cy', cy + f.smile*3 + f.mOpen*20); tg.setAttribute('rx', w*.6); tg.setAttribute('opacity', clamp(f.mOpen-.2,0,1));
-  T('fMust', `translate(${f.shift*.6},${-f.smile*1.2 - f.mOpen*1.5}) rotate(${-f.asym*3},200,172)`);
+const SKIN='rgb(246,158,96)', SKIN_SH='rgb(214,128,72)', LINE='#161316';
+function hand(alpha, spread){
+  // mão aberta no mesmo traço do antebraço (a folha não mostra mãos fora do bolso)
+  ctx.save(); ctx.globalAlpha*=alpha; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.lineWidth=3.2; ctx.strokeStyle=LINE; ctx.fillStyle=SKIN;
+  const f=(x,len,ang)=>{ ctx.save(); ctx.translate(x,16); ctx.rotate(ang*D*spread); ctx.beginPath(); ctx.roundRect(-4,-4,8,len,4); ctx.fill(); ctx.stroke(); ctx.restore(); };
+  // polegar
+  ctx.save(); ctx.translate(-12,8); ctx.rotate(55*D*spread+10*D); ctx.beginPath(); ctx.roundRect(-4,-3,8,17,4); ctx.fill(); ctx.stroke(); ctx.restore();
+  f(-8,19,12); f(-2,23,4); f(4,22,-4); f(9.5,17,-12);
+  ctx.beginPath(); ctx.roundRect(-13,-6,26,26,8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=SKIN; ctx.fillRect(-11.4,12,22.8,7);
+  ctx.strokeStyle=SKIN_SH; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(-6,6); ctx.quadraticCurveTo(0,12,6,6); ctx.stroke();
+  ctx.restore();
 }
-
-/* =========================================================================
-   PISCAR — natural, aleatório, com piscadas duplas ocasionais
-   ========================================================================= */
-let nextBlink = 1.2, blinkStart = -10, doubleBlink = false;
-function blinkAmt(t){
-  if (t > nextBlink){ blinkStart = t; doubleBlink = Math.random()<.18; nextBlink = t + 2.2 + Math.random()*3; }
-  const dt = t - blinkStart, d = .16;
-  let b = dt<d ? Math.sin(Math.PI*dt/d) : 0;
-  if (doubleBlink && dt>d+.08 && dt<2*d+.08) b = Math.sin(Math.PI*(dt-d-.08)/d);
-  return clamp(b*1.15,0,1);
-}
-
-/* =========================================================================
-   APRESENTAÇÃO (vista frontal)
-   ========================================================================= */
-const INTRO_LEN = 10;
-const INTRO_STEPS = [
-  [0,'Parado, respirando'],[1.3,'Olha para os lados'],[3.4,'Olha para frente e sorri'],
-  [4.3,'Levanta a mão'],[4.9,'Acena'],[6.6,'Abaixa a mão'],[7.4,'Sorriso de volta ao neutro']
-];
-const intro = {
-  turn:  [[0,0],[1.3,0],[2.0,-.9],[2.7,-.9],[3.2,.6],[3.6,.6],[4.0,0],[10,0]],
-  gazeX: [[0,0],[1.3,0],[1.8,-3.2],[2.7,-3.2],[3.1,3],[3.6,3],[3.95,0],[10,0]],
-  gazeY: [[0,1.2],[1.2,1.2],[1.6,0],[10,0]],
-  tilt:  [[0,0],[1.3,0],[2.0,-3],[2.7,-3],[3.3,2],[3.7,2],[4.1,4],[6.6,4],[7.3,0],[10,0]],
-  armUp: [[0,0],[4.3,0],[4.95,1],[6.55,1],[7.3,0],[10,0]],
-};
-let introExprState = '';
-function introExpr(t){
-  const want = t<3.5 ? 'neutra' : t<4.6 ? 'sorriso' : t<6.8 ? 'sorriso' : t<7.6 ? 'sorriso' : 'neutra';
-  return want;
-}
-function poseFront(t, now, opts={}){
-  const breath = Math.sin(now*2*Math.PI/3.6);                 // ciclo respiratório ~3,6s
-  const sway = noise(now*.6,1)*1.2;
-  const turn = opts.turn ?? 0, tilt = opts.tilt ?? 0, armUp = opts.armUp ?? 0;
-  T('fRoot', `translate(${sway*.6},0)`);
-  T('fTorso', `translate(0,${-breath*.9}) scale(1,${1+breath*.006})`);
-  // pernas: leve transferência de peso
-  T('fLegLThigh', `rotate(${sway*.35},176,360)`); T('fLegRThigh', `rotate(${-sway*.35},176,360)`);
+function poseIntro(t, now){
+  const breath=Math.sin(now*2*Math.PI/3.6), sway=noise(now*.6,1);
+  const tilt=track(intro.tilt,t)+noise(now*.8,4)*.8, look=track(intro.look,t), arm=track(intro.arm,t);
+  ctx.fillStyle='rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(212,657,118,10,0,0,7); ctx.fill();
+  // respiração: o corpo inteiro respira a partir dos pés, bem sutil
+  around(212,657,()=>{ ctx.rotate(sway*.25*D); ctx.scale(1+breath*.0015,1+breath*.004); });
+  // cotovelo (fica atrás da manga, aparece quando o antebraço sobe)
+  if(arm>.02){ ctx.save(); ctx.globalAlpha=smooth(.02,.15,arm); ctx.fillStyle=SKIN; ctx.strokeStyle=LINE; ctx.lineWidth=3.2; ctx.beginPath(); ctx.arc(294,284,12.5,0,7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  draw('front_body');
   // cabeça
-  const hx = turn*2.4, hy = -breath*1.4;
-  T('fHead', `translate(${hx},${hy}) rotate(${tilt + noise(now*.8,4)*1.1},200,212)`);
-  T('fFeat', `translate(${turn*7},${Math.abs(turn)*.6})`);
-  T('fHair', `translate(${turn*2.5},0)`);
-  T('fEarL', `translate(${-turn*4},0)`); T('fEarR', `translate(${-turn*6},0)`);
-  // braço que acena (lado esquerdo da tela = mão direita do personagem)
-  const wave = armUp>0.98 ? Math.sin((now)*2*Math.PI*2.1)*18 : 0;
-  const breathArm = breath*1.2;
-  T('fArmLUpper', `rotate(${lerp(-5+breathArm, 128, armUp)},140,240)`);
-  T('fArmLFore',  `rotate(${lerp(-6, 52, armUp) + wave*armUp},136,318)`);
-  T('fArmLHand',  `rotate(${wave*.35*armUp},141,380)`);
-  $('fArmLOpen').setAttribute('opacity', smooth(.35,.75,armUp));
-  $('fArmLFist').setAttribute('opacity', 1-smooth(.35,.75,armUp));
-  $('fPocketL').setAttribute('opacity', 1-smooth(0,.18,armUp));
-  T('fArmRUpper', `rotate(${-5+breathArm},140,240)`);
-  T('fArmRFore', `rotate(-6,136,318)`);
-  // bolsa: movimento secundário com atraso em relação ao corpo
-  T('fBag', `rotate(${noise(now*.8-0.6,1)*2.2 + armUp*2},160,326)`);
+  ctx.save();
+  around(207,136,()=>{ ctx.translate(look*2.2,-breath*.7 - arm*.6); ctx.rotate(tilt*D); });
+  pivot(207,136);
+  draw(blinking(now)?'front_head_blink':'front_head');
+  ctx.restore();
+  // antebraço + mão (aceno)
+  const wave = smooth(.9,1,arm)*Math.sin((t-4.95)*2*Math.PI*2.1)*15;
+  const ang = lerp(0,-172,ease(arm)) + wave;
+  ctx.save();
+  around(293,283,()=>ctx.rotate(ang*D));
+  pivot(293,283);
+  draw(arm>.02?'front_forearm_soft':'front_forearm');
+  if(arm>.06){
+    ctx.save(); ctx.translate(281,356); ctx.rotate(-8*D);
+    const out=smooth(.06,.4,arm); ctx.translate(0,lerp(-14,0,out));
+    ctx.rotate(wave*.5*D);
+    hand(out, smooth(.4,.9,arm));
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.restore();
 }
 
-/* =========================================================================
-   CAMINHADA (vista de perfil) — cinemática direta + chão sem deslizar
-   ========================================================================= */
-const LEG = { hip:[206,380], th:120, sh:140, heel:[-35,42], toe:[60,42] };
+/* =====================================================================
+   CAMINHADA — vista de perfil, cinemática direta das camadas recortadas
+   ===================================================================== */
+const HIP=[1018,392], KNEE=[1012,505], ANK=[1008,612];
+const HEEL=[-46,43], TOE=[72,41];
 const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a), x*Math.sin(a)+y*Math.cos(a)];
 const wrapP=p=>{p%=2*Math.PI; if(p<-Math.PI/2)p+=2*Math.PI; if(p>=1.5*Math.PI)p-=2*Math.PI; return p;};
 function legPose(p){
-  p = wrapP(p);
-  const H = 24;
-  const hip = H*Math.sin(p);                                       // + = coxa para frente
-  const knee = 4 + 50*Math.exp(-Math.pow((p+.35)/.72,2)) + 9*Math.exp(-Math.pow((p-.62*Math.PI)/.35,2));
-  // ângulo do pé no mundo: + = ponta para baixo (calcanhar sobe)
+  p=wrapP(p);
+  const hip=20*Math.sin(p);
+  const knee=3+46*Math.exp(-Math.pow((p+.35)/.72,2))+8*Math.exp(-Math.pow((p-.62*Math.PI)/.35,2));
   let footW;
-  if (p >= -Math.PI/2 && p < Math.PI/2){                           // balanço
-    const s = (p + Math.PI/2)/Math.PI; footW = lerp(28,-14, ease(s));
-  } else {                                                         // apoio
-    footW = lerp(-14,0,smooth(Math.PI/2,.68*Math.PI,p)) + 30*smooth(1.12*Math.PI,1.5*Math.PI,p);
-  }
-  const a1 = -hip, a2 = a1 + knee, a3 = footW;                     // graus, convenção SVG
-  return {a1,a2,a3,foot:a3-a2};
+  if(p>=-Math.PI/2 && p<Math.PI/2){ footW=lerp(26,-12,ease((p+Math.PI/2)/Math.PI)); }
+  else { footW=lerp(-12,0,smooth(Math.PI/2,.68*Math.PI,p)) + 28*smooth(1.12*Math.PI,1.5*Math.PI,p); }
+  const a1=-hip, a2=a1+knee;
+  return {a1,a2,a3:footW};
 }
-function legPoints(pose){
-  const [hx,hy]=LEG.hip; const k = rot(0,LEG.th,pose.a1*D); const kx=hx+k[0], ky=hy+k[1];
-  const a = rot(0,LEG.sh,pose.a2*D); const ax=kx+a[0], ay=ky+a[1];
-  const h = rot(...LEG.heel,pose.a3*D), to = rot(...LEG.toe,pose.a3*D);
-  return {ax,ay,heel:[ax+h[0],ay+h[1]],toe:[ax+to[0],ay+to[1]]};
+function legPts(o){
+  const k=rot(KNEE[0]-HIP[0],KNEE[1]-HIP[1],o.a1*D), kx=HIP[0]+k[0], ky=HIP[1]+k[1];
+  const a=rot(ANK[0]-KNEE[0],ANK[1]-KNEE[1],o.a2*D), ax=kx+a[0], ay=ky+a[1];
+  const h=rot(...HEEL,o.a3*D), t=rot(...TOE,o.a3*D);
+  return {heel:[ax+h[0],ay+h[1]], toe:[ax+t[0],ay+t[1]]};
 }
-let floorX = 0, lastContact = null;
-function poseWalk(phase, now, dtPhase){
-  const pN = phase*2*Math.PI, pF = pN + Math.PI;
-  const n = legPose(pN), f = legPose(pF);
-  const ptsN = legPoints(n), ptsF = legPoints(f);
-  // pé de apoio = o mais baixo; o corpo é posicionado para que ele toque o chão
-  const lowN = Math.max(ptsN.heel[1],ptsN.toe[1]), lowF = Math.max(ptsF.heel[1],ptsF.toe[1]);
-  const stance = lowN>=lowF ? ptsN : ptsF, which = lowN>=lowF ? 'N':'F';
-  const low = Math.max(lowN,lowF);
-  const rootY = 682 - low;
-  // contato: ponto do pé de apoio que está no chão; o chão anda junto com ele
-  const cpt = stance.heel[1] > stance.toe[1] ? stance.heel : stance.toe;
-  const cx = (stance.heel[1]+stance.toe[1])/2 > 0 ? (Math.abs(stance.heel[1]-stance.toe[1])<1 ? (stance.heel[0]+stance.toe[0])/2 : cpt[0]) : cpt[0];
-  if (lastContact && lastContact.which===which && dtPhase>0) floorX += cx - lastContact.x;
-  lastContact = {which, x:cx};
-  T('floorMarks', `translate(${((floorX%60)+60)%60 - 60},0)`);
-  const lean = 3 + noise(now,2)*.4;
-  T('sRoot', `translate(0,${rootY})`);
-  T('sShadow', `translate(0,0) scale(${1 - (rootY)*.004},1)`);
-  $('sShadow').style.transformOrigin = '214px 682px';
-  const set = (id,pose)=>{
-    T(id+'Thigh', `rotate(${pose.a1},206,380)`);
-    T(id+'Shin',  `rotate(${pose.a2-pose.a1},206,500)`);
-    T(id+'Foot',  `rotate(${pose.foot},207,640)`);
-  };
-  set('sLegN',n); set('sLegF',f);
-  T('sBody', `rotate(${lean},205,382) translate(0,${-rootY*.25})`);
-  // braços: oposição às pernas, cotovelo dobra mais no balanço para frente
-  const armN = 20*Math.sin(pF), armF = 20*Math.sin(pN);
-  const setArm=(id,a,ofs)=>{
-    T(id+'Upper', `translate(${ofs},0) rotate(${-a + lean},202,242)`);
-    T(id+'Fore',  `rotate(${-(12 + 16*Math.max(0,a/20))},201,320)`);
-    T(id+'Hand',  `rotate(${-6 - 4*Math.max(0,a/20)},201,380)`);
-  };
-  setArm('sArmN',armN,9); setArm('sArmF',armF,2);
-  // cabeça: contra-balanço suave
-  T('sHead', `rotate(${-lean*.6 + Math.sin(pN*2+.6)*1.2},210,212)`);
-  // bolsa: pêndulo atrasado, quica com o passo
-  T('sBag', `rotate(${-6*Math.sin(pN*2-1.1) - 4},170,324)`);
-  // olhos e boca
-  const b = blinkAmt(now), o = Math.max(.05,1-b);
-  T('sEyeBall', `scale(1,${o})`);
-  $('sLash').setAttribute('d', `M-8,0 Q1,${-10*o+1} 9,-1`);
+function drawLeg(o){
+  ctx.save();
+  around(...HIP,()=>ctx.rotate(o.a1*D)); pivot(...HIP);
+    ctx.save();
+    around(...KNEE,()=>ctx.rotate((o.a2-o.a1)*D)); pivot(...KNEE);
+      ctx.save(); around(...ANK,()=>ctx.rotate((o.a3-o.a2)*D)); pivot(...ANK); draw('side_foot'); ctx.restore();
+      draw('side_shin');
+    ctx.restore();
+    draw('side_thigh');
+  ctx.restore();
+}
+let floorX=0, lastC=null;
+const GROUND=656;
+function poseWalk(ph, now, moving){
+  const pN=ph*2*Math.PI, pF=pN+Math.PI;
+  const n=legPose(pN), f=legPose(pF), A=legPts(n), B=legPts(f);
+  const lowA=Math.max(A.heel[1],A.toe[1]), lowB=Math.max(B.heel[1],B.toe[1]);
+  const st=lowA>=lowB?A:B, which=lowA>=lowB?'n':'f';
+  const rootY=GROUND-Math.max(lowA,lowB);
+  const c = Math.abs(st.heel[1]-st.toe[1])<1.5 ? (st.heel[0]+st.toe[0])/2 : (st.heel[1]>st.toe[1]?st.heel[0]:st.toe[0]);
+  if(lastC && lastC.w===which && moving) floorX+=c-lastC.x;
+  lastC={w:which,x:c};
+  // chão
+  ctx.strokeStyle='#d8d0c4'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(500,GROUND); ctx.lineTo(1500,GROUND); ctx.stroke();
+  ctx.strokeStyle='#e4ded4'; ctx.lineCap='round';
+  const off=((floorX%50)+50)%50;
+  for(let x=500-50;x<1550;x+=50){ ctx.beginPath(); ctx.moveTo(x+off,GROUND+8); ctx.lineTo(x+off-12,GROUND+20); ctx.stroke(); }
+  ctx.fillStyle='rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(1020,GROUND,72-rootY*.4,7,0,0,7); ctx.fill();
+
+  ctx.save(); ctx.translate(0,rootY);
+  ctx.save(); ctx.translate(-7,0); ctx.filter='brightness(72%)'; drawLeg(f); ctx.restore();
+  drawLeg(n);
+  const lean=1.5+Math.sin(pN*2)*.5;
+  ctx.save();
+  around(1016,400,()=>ctx.rotate(lean*D)); pivot(1016,400);
+  draw('side_body');
+  ctx.save(); around(999,302,()=>ctx.rotate((-4.5*Math.sin(pN*2-1.2)-1)*D)); pivot(999,302); draw('side_bag'); ctx.restore();
+  ctx.restore();
+  ctx.restore();
 }
 
-/* =========================================================================
-   CONTROLE GERAL
-   ========================================================================= */
-let tab = 'intro', playing = true, speed = 1, clock = 0, tabTime = 0, last = performance.now();
-let currentExpr = 'neutra', exprAuto = true, exprIdx = 0, exprNext = 0;
-const VIEW = { intro:'0 0 400 720', faces:'112 22 176 250', walk:'-110 0 620 720', all:'0 0 400 720' };
-
-const ALL = [ ['intro',INTRO_LEN], ['faces',KEYS.length*1.6], ['walk',6] ];
-function show(which){
-  $('front').setAttribute('display', which==='walk' ? 'none':'inline');
-  $('side').setAttribute('display', which==='walk' ? 'inline':'none');
+/* =====================================================================
+   EXPRESSÕES — rostos originais da folha, com transição suave
+   ===================================================================== */
+const EXPR={neutra:'Neutra',sorriso:'Sorriso',gargalhada:'Gargalhada',surpresa:'Surpresa',seria:'Séria',desconfiada:'Desconfiada'};
+const KEYS=Object.keys(EXPR);
+let cur='neutra', prev='neutra', xT0=-10, xDur=.32;
+function setExpr(k, now, dur=.32){ if(k===cur) return; prev=cur; cur=k; xT0=now; xDur=dur; syncButtons(); }
+function faceOrigin(k){ const p=PART['face_'+k]; return [p.x+p.w/2, p.y+p.h]; }
+function drawFace(k, alpha, now, blink){
+  const [ox,oy]=faceOrigin(k);
+  ctx.save();
+  ctx.translate(140-ox, 997-oy);          // todas alinhadas pelo centro e pela base
+  const n = (k===cur || k===prev) && blink && PART['face_'+k+'_blink'] ? 'face_'+k+'_blink' : 'face_'+k;
+  draw(n, alpha);
+  ctx.restore();
 }
-let viewBox = VIEW.intro.split(' ').map(Number), viewTarget = viewBox.slice();
-function setView(v){ viewTarget = VIEW[v].split(' ').map(Number); }
-
-function renderSteps(){
-  const ul = $('steps');
-  const content = {
-    intro: INTRO_STEPS.map(s=>s[1]),
-    walk: ['Ciclo completo de 2 passos (~1,05 s)','Coxa, joelho e tornozelo articulados','Corpo sobe e desce pelo pé de apoio','Braços em oposição às pernas','Bolsa com movimento secundário','Chão acompanha o pé: sem deslizar'],
-    faces: KEYS.map(k=>EXPR[k].nome),
-    all: ['Apresentação','Expressões','Caminhada'],
-  }[tab];
-  ul.innerHTML = content.map((s,i)=>`<li data-i="${i}">${s}</li>`).join('');
-  $('infoTitle').textContent = {intro:'Apresentação',walk:'Ciclo de caminhada',faces:'Expressões faciais',all:'Sequência completa'}[tab];
+function poseFaces(now){
+  const k=clamp((now-xT0)/xDur,0,1), e=ease(k);
+  const breath=Math.sin(now*2*Math.PI/3.6);
+  const shake = cur==='gargalhada' ? Math.sin(now*15)*1.4*smooth(0,.2,now-xT0) : 0;
+  ctx.save();
+  around(140,990,()=>{ ctx.rotate((noise(now*.7,2)*.7+shake*.3)*D); ctx.translate(0,-breath*1.2+Math.abs(shake)*-.8); const s=1+Math.sin(k*Math.PI)*.012; ctx.scale(s,s); });
+  const bl = cur!=='gargalhada' && blinking(now);
+  if(k<1) drawFace(prev,1,now,false);
+  drawFace(cur,e,now,bl);
+  ctx.restore();
 }
-function highlightStep(i){ [...$('steps').children].forEach((li,j)=>li.classList.toggle('on', j===i)); }
 
+/* =====================================================================
+   CONTROLE
+   ===================================================================== */
+let tab='intro', playing=true, speed=1, clock=0, tabTime=0, last=performance.now(), lastMode='intro', fadeAt=-10;
+let auto=true, idx=0, nextAt=0;
+const ALL=[['intro',INTRO_LEN],['faces',KEYS.length*1.7],['walk',6]];
+const STEPS={
+  intro:INTRO_STEPS.map(s=>s[1]),
+  walk:['Ciclo de 2 passos (~1,1 s)','Coxa, joelho e tornozelo articulados','Corpo sobe e desce pelo pé de apoio','Mãos no bolso, como na arte','Bolsa com balanço secundário','Chão acompanha o pé: sem deslizar'],
+  faces:KEYS.map(k=>EXPR[k]),
+  all:['Apresentação','Expressões','Caminhada']
+};
+const TITLES={intro:'Apresentação',walk:'Ciclo de caminhada',faces:'Expressões faciais',all:'Sequência completa'};
+function renderSteps(){ $('steps').innerHTML=STEPS[tab].map(s=>`<li>${s}</li>`).join(''); $('infoTitle').textContent=TITLES[tab]; }
+function hi(i){ [...$('steps').children].forEach((li,j)=>li.classList.toggle('on',j===i)); }
 function selectTab(t){
-  tab = t; tabTime = 0; lastContact = null; nextBlink = clock + 1.0;
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t));
-  exprAuto = true; exprIdx = 0; exprNext = 0;
-  if (t!=='faces') setExpr('neutra', clock, .3);
+  tab=t; tabTime=0; lastC=null; auto=true; idx=0; nextAt=0; fadeAt=clock;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
   renderSteps();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
+const grid=$('exprGrid');
+grid.innerHTML=KEYS.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="ref/${k}.jpg" alt="">${EXPR[k]}</button>`).join('');
+grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(tab!=='faces') selectTab('faces'); auto=false; setExpr(b.dataset.k,clock); });
+function syncButtons(){ grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur)); }
+syncButtons();
+$('play').onclick=()=>{ playing=!playing; $('play').textContent=playing?'Pausar':'Reproduzir'; };
+$('restart').onclick=()=>selectTab(tab);
+$('speed').oninput=e=>{ speed=+e.target.value; $('speedv').textContent=(+speed.toFixed(2))+'×'; };
+$('bones').onchange=e=>showBones=e.target.checked;
 
-const grid = $('exprGrid');
-grid.innerHTML = KEYS.map(k=>`<button data-k="${k}" aria-pressed="false"><img src="ref/${k}.jpg" alt="">${EXPR[k].nome}</button>`).join('');
-grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  if (tab!=='faces') selectTab('faces');
-  exprAuto = false; setExpr(b.dataset.k, clock);
-});
-function updateExprButtons(){ grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===currentExpr)); }
+function resize(){ const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); }
+new ResizeObserver(resize).observe(cv); resize();
 
-$('play').onclick = ()=>{ playing=!playing; $('play').textContent = playing?'Pausar':'Reproduzir'; };
-$('restart').onclick = ()=>selectTab(tab);
-$('speed').oninput = e=>{ speed = +e.target.value; $('speedv').textContent = speed.toFixed(2).replace(/0$/,'')+'×'; };
-$('bones').onchange = e=>svg.classList.toggle('show-bones', e.target.checked);
-
-function frame(nowMs){
-  const real = Math.min(.05,(nowMs-last)/1000); last = nowMs;
-  const dt = playing ? real*speed : 0;
-  clock += dt; tabTime += dt;
-
-  let mode = tab, t = tabTime, len = 1;
-  if (tab==='all'){
-    const total = ALL.reduce((s,a)=>s+a[1],0); let tt = tabTime % total;
-    for (const [m,l] of ALL){ if (tt<l){ mode=m; t=tt; len=l; break; } tt-=l; }
-    if (mode!==lastMode){ lastContact=null; exprIdx=0; exprNext=t; if(mode!=='faces') setExpr('neutra',clock,.3); }
-    highlightStep(ALL.findIndex(a=>a[0]===mode));
+function frame(ms){
+  const real=Math.min(.05,(ms-last)/1000); last=ms;
+  const dt=playing?real*speed:0; clock+=dt; tabTime+=dt;
+  let mode=tab, t=tabTime, len=1;
+  if(tab==='all'){
+    const total=ALL.reduce((s,a)=>s+a[1],0); let tt=tabTime%total;
+    for(const [m,l] of ALL){ if(tt<l){mode=m;t=tt;len=l;break;} tt-=l; }
+    if(mode!==lastMode){ lastC=null; idx=0; nextAt=t; fadeAt=clock; }
+    hi(ALL.findIndex(a=>a[0]===mode));
   }
-  lastMode = mode;
-  show(mode);
-  setView(mode);
-  for (let i=0;i<4;i++) viewBox[i] = lerp(viewBox[i], viewTarget[i], 1-Math.pow(.0015, real));
-  svg.setAttribute('viewBox', viewBox.map(v=>v.toFixed(2)).join(' '));
+  lastMode=mode;
+  const target = CAMS[mode]; cam.ar = target.ar;
+  if(Math.abs(cam.x-target.x)>200 || clock-fadeAt<.02) cam={...target};
+  cam.ar=target.ar;
+  for(const k of ['x','y','h']) cam[k]=lerp(cam[k],target[k],1-Math.pow(.002,real));
 
-  if (mode==='intro'){
-    const ti = t % INTRO_LEN; len = INTRO_LEN;
-    const want = introExpr(ti);
-    if (want!==currentExpr) setExpr(want, clock, .45);
-    stepFace(clock);
-    poseFront(ti, clock, { turn:track(intro.turn,ti), tilt:track(intro.tilt,ti), armUp:track(intro.armUp,ti) });
-    applyFrontFace(face, blinkAmt(clock), track(intro.gazeX,ti), track(intro.gazeY,ti));
-    if (tab==='intro'){ let s=0; INTRO_STEPS.forEach((st,i)=>{ if(ti>=st[0]) s=i; }); highlightStep(s); }
-    $('prog').style.width = (ti/INTRO_LEN*100)+'%';
-  } else if (mode==='faces'){
-    if (exprAuto && t>=exprNext){ setExpr(KEYS[exprIdx%KEYS.length], clock, .4); exprIdx++; exprNext = t+1.6; }
-    stepFace(clock);
-    poseFront(0, clock, { turn: Math.sin(clock*.9)*.12, tilt: face.smile>.8 && face.mOpen>1 ? Math.sin(clock*14)*1.5 : (currentExpr==='desconfiada'? -4 : 0) });
-    applyFrontFace(face, currentExpr==='gargalhada'?0:blinkAmt(clock), 0, 0);
-    if (tab==='faces') highlightStep(KEYS.indexOf(currentExpr));
-    len = KEYS.length*1.6; $('prog').style.width = exprAuto ? ((t%len)/len*100)+'%' : '100%';
-  } else if (mode==='walk'){
-    const cycle = 1.05;                                  // segundos por ciclo (2 passos)
-    const ph = (t/cycle)%1;
-    poseWalk(ph, clock, dt);
-    if (tab==='walk') highlightStep(Math.floor((t*1.2)%6));
-    $('prog').style.width = (ph*100)+'%';
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  bones.length=0;
+  if(loaded<names.length){ requestAnimationFrame(frame); return; }
+  applyCam();
+  ctx.globalAlpha=smooth(0,.25,clock-fadeAt) || (playing?0:1);
+  if(mode==='intro'){
+    const ti=t%INTRO_LEN; poseIntro(ti,clock);
+    if(tab==='intro'){ let s=0; INTRO_STEPS.forEach((st,i)=>{ if(ti>=st[0]) s=i; }); hi(s); }
+    $('prog').style.width=(ti/INTRO_LEN*100)+'%';
+  } else if(mode==='faces'){
+    if(auto && t>=nextAt){ setExpr(KEYS[idx%KEYS.length],clock); idx++; nextAt=t+1.7; }
+    poseFaces(clock);
+    if(tab==='faces') hi(KEYS.indexOf(cur));
+    $('prog').style.width=auto?(((t%(KEYS.length*1.7))/(KEYS.length*1.7))*100)+'%':'100%';
+  } else {
+    const ph=(t/1.1)%1; poseWalk(ph,clock,dt>0);
+    if(tab==='walk') hi(Math.floor((t*1.1)%6));
+    $('prog').style.width=(ph*100)+'%';
   }
+  ctx.globalAlpha=1;
+  if(showBones){ ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#ff3d7f'; bones.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,6*(devicePixelRatio||1),0,7); ctx.fill(); }); }
   requestAnimationFrame(frame);
 }
-let lastMode = 'intro';
 renderSteps();
-requestAnimationFrame(frame);
 
-// Para gravação/testes: ?tab=walk&t=0.4&pause
-const qs = new URLSearchParams(location.search);
-if (qs.get('tab')) selectTab(qs.get('tab'));
-if (qs.has('t')) { tabTime = +qs.get('t'); clock = tabTime; }
-if (qs.has('expr')) { exprAuto=false; setExpr(qs.get('expr'), clock, .001); }
-if (qs.has('pause')) { playing=false; $('play').textContent='Reproduzir'; }
-if (qs.has('clean')) document.body.classList.add('clean');
-if (qs.has('bones')) { $('bones').checked=true; svg.classList.add('show-bones'); }
+// ?tab=walk&t=0.4&pause&expr=surpresa&clean&bones  (gravação e testes)
+const qs=new URLSearchParams(location.search);
+if(qs.has('clean')) document.body.classList.add('clean');
+if(qs.get('tab')) selectTab(qs.get('tab'));
+if(qs.has('t')){ tabTime=+qs.get('t'); clock=tabTime; fadeAt=-10; }
+if(qs.has('expr')){ auto=false; prev=cur=qs.get('expr'); syncButtons(); }
+if(qs.has('pause')){ playing=false; $('play').textContent='Reproduzir'; }
+if(qs.has('bones')){ showBones=true; $('bones').checked=true; }
+requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>

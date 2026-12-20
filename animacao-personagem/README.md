@@ -1,22 +1,23 @@
 # Animação 2D do personagem
 
-Projeto de animação com rig 2D em SVG + JavaScript, feito a partir da folha de modelo em `ref/model-sheet.jpg`.
+Animação feita **só com recortes da arte original** (`ref/model-sheet.jpg`). Nenhuma parte do personagem foi redesenhada: cabeça, corpo, antebraço, coxa, canela, pé e bolsa são pedaços da própria imagem, com o fundo branco removido, articulados como num rig de recorte (cutout).
 
 Abra `index.html` no navegador. Abas:
 
-- **Apresentação**: parado, respirando, piscando, olha para os lados, sorri e acena.
-- **Caminhada**: ciclo completo em perfil, com joelho/tornozelo articulados, braços em oposição, balanço do corpo e bolsa com movimento secundário. O chão acompanha o pé de apoio, então não há deslizamento.
-- **Expressões**: neutra, sorriso, gargalhada, surpresa, séria e desconfiada, com transições suaves (clique para escolher).
-- **Sequência completa**: as três em sequência.
+- **Apresentação** (vista de frente da folha): respira, pisca, inclina a cabeça para um lado e para o outro, tira a mão do bolso, acena e volta a mão ao bolso.
+- **Caminhada** (vista de perfil da folha): ciclo completo com quadril, joelho e tornozelo articulados, corpo subindo e descendo pelo pé de apoio, bolsa balançando, chão acompanhando o pé (sem deslizar). As mãos ficam no bolso, como no desenho.
+- **Expressões**: os 6 rostos da folha (neutra, sorriso, gargalhada, surpresa, séria, desconfiada) com transição suave, respiração e piscada.
+- **Sequência completa**: tudo em sequência.
 
-Controles: pausar, reiniciar, velocidade, e "Mostrar rig" para ver os ossos.
+## O que foi acrescentado (não existe na folha)
 
-## Rig
+- **Mão aberta do aceno**: na folha as mãos estão sempre no bolso. A mão foi desenhada nas cores e no contorno do antebraço original.
+- **Olhos fechados da piscada**: pintados com a pele do próprio rosto e um traço de pálpebra.
 
-Hierarquia (vista frontal e de perfil): raiz → pernas (coxa → canela → pé), tronco (camiseta, colar, alça, bolsa) → braços (braço → antebraço → mão; mão fechada/aberta) → cabeça (orelhas, cabelo, traços do rosto). O rosto é controlado por parâmetros: sobrancelhas (altura e ângulo de cada uma), abertura dos olhos, direção do olhar, largura/curva/abertura da boca, dentes e língua.
+## Arquivos
 
-## Vídeos
+- `parts/`: camadas recortadas (PNG em 2x) e `parts.json`/`parts.js` com posições e pivôs.
+- `tools/extract_parts.py`: gera as camadas a partir da folha (`python3 tools/extract_parts.py`, precisa de numpy, scipy e Pillow).
+- `videos/`: `intro.mp4`, `walk.mp4`, `faces.mp4`, `all.mp4`.
 
-`videos/` tem gravações MP4 de cada animação: `intro.mp4`, `walk.mp4`, `faces.mp4`, `all.mp4`.
-
-Para gravar só o palco: `index.html?clean&tab=walk` (tabs: intro, walk, faces, all).
+Gravar só o palco: `index.html?clean&tab=walk` (tabs: intro, walk, faces, all).
