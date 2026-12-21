@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — Exposição dos Milagres Eucarísticos (v2 retrô)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bitter:ital,wght@0,400;0,500;0,600;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --display:'Bowlby One', Impact, sans-serif;
+    --slab:'Bitter', Georgia, serif;
+    --paper:#EEE5D5;
+    --red:#C4401F;
+    --blue:#1F4FE0;
+    --ink:#141414;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#333;font-family:var(--slab);color:var(--ink)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper);margin:0 auto 40px}
+  /* papel: grão + manchas */
+  .slide::before{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+    background:
+      radial-gradient(120% 80% at 50% 50%,transparent 60%,rgba(120,90,50,.18)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  .rough{filter:url(#rough)}
+
+  /* faixa quadriculada */
+  .checker{position:absolute;left:0;right:0;height:56px;z-index:2;
+    background:conic-gradient(var(--red) 25%,transparent 0 50%,var(--red) 0 75%,transparent 0) 0 0/56px 56px;filter:url(#rough)}
+  .checker.top{top:38px}
+  .checker.bot{bottom:38px}
+  .checker.gap::after{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:210px;transform:translateX(-50%);background:var(--paper)}
+
+  .display{font-family:var(--display);color:var(--red);text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+  .slabi{font:italic 900 26px/1 var(--slab);color:var(--red);text-transform:uppercase;letter-spacing:.01em}
+  .burst{position:absolute;display:flex;align-items:center;justify-content:center;z-index:6}
+  .burst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .burst span{position:relative;font:italic 900 24px/1.05 var(--slab);color:var(--paper);text-transform:uppercase;text-align:center}
+  .spark{position:absolute;z-index:6;color:var(--ink)}
+  .spark svg{width:100%;height:100%}
+  .ellipse{position:absolute;border:5px dotted var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .pill{position:absolute;border:3px solid var(--red);border-radius:999px;display:flex;align-items:center;justify-content:center;
+    font:italic 800 26px/1.2 var(--slab);color:var(--red);text-transform:uppercase;text-align:center;background:var(--paper);z-index:5}
+  .photo{position:absolute;z-index:4;border:7px solid var(--blue);border-radius:28px;background:url(assets/carlo.jpg) no-repeat;}
+  .chip-logo{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;z-index:7;width:150px;height:84px;border-radius:24px;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;font:italic 900 22px/1 var(--slab);color:var(--paper);text-transform:uppercase}
+  .p{font:500 26px/1.42 var(--slab);color:var(--ink)}
+  .p b{font-weight:800;color:var(--red)}
+
+  /* ---------- S1 ---------- */
+  .s1 .kick{position:absolute;top:128px;left:0;right:0;text-align:center}
+  .s1 .ellipse{left:290px;top:168px;width:500px;height:120px}
+  .s1 .ellipse b{font:italic 900 52px/1 var(--slab);color:var(--blue);text-transform:uppercase}
+  .s1 .under{position:absolute;top:302px;left:0;right:0;text-align:center}
+  .s1 .l1{position:absolute;top:360px;left:0;right:0;text-align:center;font-size:62px}
+  .s1 .l2{position:absolute;top:430px;left:0;right:0;text-align:center;font-size:200px;z-index:5}
+  .s1 .l3{position:absolute;top:930px;left:0;right:0;text-align:center;font-size:112px;z-index:5}
+  .s1 .boom{left:300px;top:545px;width:480px;height:400px;z-index:3}
+  .s1 .photo{left:410px;top:585px;width:260px;height:325px;background-size:auto 128%;background-position:76% 0;transform:rotate(-4deg)}
+  .s1 .pill{left:110px;right:110px;top:1076px;height:116px;padding:0 40px;font-size:27px}
+
+  /* ---------- S2 ---------- */
+  .s2 .tag{position:absolute;top:120px;left:72px;display:flex;align-items:center;gap:16px}
+  .s2 h2{position:absolute;top:170px;left:72px;font-size:118px}
+  .s2 h2 .b{color:var(--blue)}
+  .s2 .boom{left:20px;top:520px;width:520px;height:560px;z-index:3}
+  .s2 .photo{left:92px;top:570px;width:380px;height:470px;background-size:auto 112%;background-position:70% 0;transform:rotate(-3deg)}
+  .s2 .col{position:absolute;left:540px;top:560px;width:470px}
+  .s2 .col .p + .p{margin-top:22px}
+  .s2 .code{display:inline-flex;margin-bottom:24px;border:3px solid var(--ink);border-radius:999px;padding:8px 18px;font:italic 800 20px/1 var(--slab);text-transform:uppercase}
+  .s2 .pill{left:72px;right:72px;top:1112px;height:84px;font-size:25px}
+
+  /* ---------- S3 ---------- */
+  .s3 h2{position:absolute;top:135px;left:72px;font-size:70px;width:730px}
+  .s3 .medal{position:absolute;right:58px;top:118px;width:250px;height:250px;z-index:3}
+  .s3 .photo{right:98px;top:158px;width:170px;height:170px;border-radius:50%;background-size:230% auto;background-position:96% 30%}
+  .s3 .globe{position:absolute;left:140px;top:460px;width:800px;height:560px;z-index:1;opacity:.9}
+  .s3 .grid{position:absolute;left:72px;right:72px;top:470px;display:grid;grid-template-columns:1fr 1fr;row-gap:26px;column-gap:40px;z-index:4}
+  .s3 .cell{position:relative;padding:0 0 0 0}
+  .s3 .n{font-family:var(--display);font-size:156px;line-height:.92;color:var(--red)}
+  .s3 .n.blue{color:var(--blue)}
+  .s3 .n small{font-size:84px}
+  .s3 .lab{font:800 27px/1.15 var(--slab);text-transform:uppercase;margin-top:6px}
+  .s3 .q{display:inline-block;margin-bottom:10px;border:3px solid currentColor;border-radius:999px;padding:6px 14px;font:italic 800 17px/1 var(--slab);text-transform:uppercase;color:var(--ink);background:var(--paper)}
+  .s3 .box{position:absolute;left:72px;right:72px;top:1040px;border:3px solid var(--red);border-radius:30px;padding:22px 34px;background:var(--paper);z-index:4}
+  .s3 .box .p{font-size:24px;text-align:center}
+
+  /* ---------- S4 ---------- */
+  .s4 h2{position:absolute;top:122px;left:72px;font-size:80px}
+  .s4 h2 .b{color:var(--blue)}
+  .s4 .lead{position:absolute;top:400px;left:72px;width:690px;font-size:24px}
+  .s4 .medal{position:absolute;right:40px;top:370px;width:240px;height:240px;z-index:3}
+  .s4 .photo{right:80px;top:410px;width:160px;height:160px;border-radius:50%;background-size:230% auto;background-position:96% 30%}
+  .win{position:absolute;background:#fff;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 var(--ink);z-index:4}
+  .win .bar{height:38px;border-bottom:4px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--paper)}
+  .win .bar i{width:12px;height:12px;border-radius:50%;border:3px solid var(--ink)}
+  .win .bar span{margin-left:10px;font:italic 800 14px/1 var(--slab);color:var(--ink)}
+  .win img{display:block;width:100%;height:calc(100% - 38px);object-fit:cover;object-position:left top}
+  .s4 .w1{left:60px;top:610px;width:390px;height:460px;transform:rotate(-2.5deg)}
+  .s4 .w2{left:480px;top:600px;width:540px;height:286px;transform:rotate(2deg)}
+  .s4 .w3{left:440px;top:820px;width:540px;height:290px;transform:rotate(-1.5deg);z-index:5}
+  .s4 .n1{left:22px;top:560px;width:120px;height:120px}
+  .s4 .n2{left:930px;top:550px;width:120px;height:120px}
+  .s4 .n3{left:390px;top:1020px;width:120px;height:120px}
+  .s4 .url{position:absolute;left:72px;right:72px;top:1140px;height:92px;border:4px solid var(--red);border-radius:999px;background:var(--paper);z-index:6;
+    display:flex;align-items:center;justify-content:center;gap:18px;font:800 37px/1 var(--slab);color:var(--blue);letter-spacing:-.01em}
+  .s4 .url em{width:58px;height:58px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+  .s4 .final{position:absolute;left:90px;right:90px;top:1252px;text-align:center;font:italic 700 25px/1.3 var(--slab);color:var(--ink)}
+  .s4 .final b{color:var(--red);font-weight:900}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.55" result="ga"/>
+    <feComposite in="d" in2="ga" operator="in"/>
+  </filter>
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 0 C21.5 14 26 18.5 40 20 C26 21.5 21.5 26 20 40 C18.5 26 14 21.5 0 20 C14 18.5 18.5 14 20 0Z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ================= 01 CAPA ================= -->
+<section class="slide s1" id="s1">
+  <div class="checker top"></div>
+  <div class="spark" style="left:250px;top:180px;width:30px;height:30px"><svg><use href="#spark"/></svg></div>
+  <div class="spark" style="left:810px;top:250px;width:30px;height:30px"><svg><use href="#spark"/></svg></div>
+  <div class="spark" style="left:285px;top:228px;width:16px;height:16px"><svg><use href="#spark"/></svg></div>
+  <div class="kick slabi">Você já ouviu falar tanto</div>
+  <div class="ellipse"><b class="rough">de Carlo Acutis…</b></div>
+  <div class="under slabi">mas você sabe qual é</div>
+  <div class="display l1 rough">o nome do</div>
+  <div class="display l2 rough">site</div>
+  <div class="burst boom" data-burst="14,.55,#141414,7"></div>
+  <div class="photo rough-none"></div>
+  <div class="spark" style="left:250px;top:700px;width:60px;height:60px;color:var(--blue)"><svg><use href="#spark"/></svg></div>
+  <div class="spark" style="left:770px;top:640px;width:46px;height:46px;color:var(--blue)"><svg><use href="#spark"/></svg></div>
+  <div class="burst" data-burst="16,.72,#1F4FE0,11" style="left:40px;top:690px;width:230px;height:190px;transform:rotate(-8deg)"><span>≈ 136<br>milagres</span></div>
+  <div class="burst" data-burst="16,.72,#1F4FE0,23" style="left:810px;top:700px;width:230px;height:190px;transform:rotate(9deg)"><span style="font-size:21px">5<br>continentes</span></div>
+  <div class="display l3 rough">da exposição?</div>
+  <div class="pill">A exposição que percorreu o mundo para testemunhar a fé na Eucaristia.</div>
+  <div class="checker bot gap"></div>
+  <div class="chip-logo">Arraste →</div>
+</section>
+
+<!-- ================= 02 HISTÓRIA ================= -->
+<section class="slide s2" id="s2">
+  <div class="checker top"></div>
+  <div class="tag"><span class="slabi">02 · A história</span></div>
+  <h2 class="display rough">Uma ideia<br>que nasceu<br><span class="b">da fé.</span></h2>
+  <div class="spark" style="left:880px;top:420px;width:52px;height:52px;color:var(--blue)"><svg><use href="#spark"/></svg></div>
+  <div class="spark" style="left:950px;top:385px;width:22px;height:22px"><svg><use href="#spark"/></svg></div>
+  <div class="burst boom" data-burst="15,.6,#141414,5"></div>
+  <div class="photo"></div>
+  <div class="burst" data-burst="16,.72,#1F4FE0,31" style="left:20px;top:960px;width:250px;height:170px;transform:rotate(-7deg)"><span>Tecnologia</span></div>
+  <div class="burst" data-burst="16,.72,#1F4FE0,41" style="left:330px;top:520px;width:220px;height:160px;transform:rotate(8deg)"><span>Pesquisa</span></div>
+  <div class="col">
+    <div class="code">&lt;/&gt; informática a serviço da fé</div>
+    <p class="p">Carlo Acutis utilizou seus <b>conhecimentos de informática</b> para desenvolver uma exposição internacional sobre os milagres eucarísticos.</p>
+    <p class="p">Seu objetivo era reunir <b>registros históricos e fotográficos</b> de acontecimentos relacionados à Eucaristia, ajudando outras pessoas a conhecerem e aprofundarem sua fé.</p>
+  </div>
+  <div class="pill">Uma iniciativa que uniu tecnologia, pesquisa e evangelização.</div>
+  <div class="checker bot gap"></div>
+  <div class="chip-logo">Arraste →</div>
+</section>
+
+<!-- ================= 03 DIMENSÃO ================= -->
+<section class="slide s3" id="s3">
+  <div class="checker top"></div>
+  <h2 class="display rough">Uma exposição que <span style="color:var(--blue)">atravessou o mundo.</span></h2>
+  <div class="burst medal" data-burst="15,.62,#141414,9"></div>
+  <div class="photo"></div>
+  <svg class="globe" viewBox="0 0 800 560" fill="none" stroke="#1F4FE0" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round">
+    <ellipse cx="400" cy="280" rx="390" ry="270"/><ellipse cx="400" cy="280" rx="260" ry="270"/><ellipse cx="400" cy="280" rx="120" ry="270"/>
+    <path d="M10 280H790"/><path d="M45 160Q400 120 755 160"/><path d="M45 400Q400 440 755 400"/>
+  </svg>
+  <div class="grid">
+    <div class="cell"><span class="q">≈ aproximadamente</span><div class="n rough">136</div><div class="lab">milagres eucarísticos</div></div>
+    <div class="cell"><span class="q">≈ aproximadamente</span><div class="n blue rough">166</div><div class="lab">painéis da exposição</div></div>
+    <div class="cell"><span class="q" style="visibility:hidden">.</span><div class="n blue rough">5</div><div class="lab">continentes alcançados</div></div>
+    <div class="cell"><span class="q">quase · segundo o site oficial</span><div class="n rough">10<small> mil</small></div><div class="lab">paróquias nos Estados Unidos</div></div>
+  </div>
+  <div class="box"><p class="p">Uma exposição composta por <b>fotografias, documentos e descrições históricas</b> que permite conhecer acontecimentos eucarísticos de diferentes épocas e países.</p></div>
+  <div class="checker bot gap"></div>
+  <div class="chip-logo">Arraste →</div>
+</section>
+
+<!-- ================= 04 CONVITE ================= -->
+<section class="slide s4" id="s4">
+  <div class="checker top"></div>
+  <h2 class="display rough">Você também<br>pode conhecer<br><span class="b">essa exposição.</span></h2>
+  <p class="p lead">O site disponibiliza <b>histórias, fotografias, painéis e materiais gratuitos</b> para conhecer e compartilhar a exposição. Uma verdadeira viagem pela história da fé eucarística.</p>
+  <div class="burst medal" data-burst="15,.62,#141414,13"></div>
+  <div class="photo"></div>
+  <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>Lista de milagres</span></div><img src="assets/print-lista.jpg" alt=""></div>
+  <div class="win w2"><div class="bar"><i></i><i></i><i></i><span>Museu virtual · por país</span></div><img src="assets/print-museu-fiecht.jpg" alt=""></div>
+  <div class="win w3"><div class="bar"><i></i><i></i><i></i><span>Santos, místicos e a Eucaristia</span></div><img src="assets/print-santos-catarina.jpg" alt=""></div>
+  <div class="burst n1" data-burst="14,.7,#1F4FE0,3" style="transform:rotate(-10deg)"><span style="font-size:40px">01</span></div>
+  <div class="burst n2" data-burst="14,.7,#1F4FE0,17" style="transform:rotate(10deg)"><span style="font-size:40px">02</span></div>
+  <div class="burst n3" data-burst="14,.7,#1F4FE0,29"><span style="font-size:40px">03</span></div>
+  <div class="url"><em><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#EEE5D5" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 3 16.8 0 20M12 2c-3 3.2-3 16.8 0 20"/></svg></em>www.miracolieucaristici.org/pr/</div>
+  <p class="final">A tecnologia pode anunciar aquilo que o coração precisa descobrir: <b>Jesus na Eucaristia.</b></p>
+</section>
+
+<script>
+  // gera os selos estrelados (pontas irregulares, como no cartaz de referência)
+  function rnd(seed){let s=seed;return()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s));}
+  document.querySelectorAll('[data-burst]').forEach(el=>{
+    const [n,inner,color,seed]=el.dataset.burst.split(',');const r=rnd(+seed);const N=+n*2;let pts=[];
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;const rad=i%2?(+inner)*(0.92+r()*.16):(0.86+r()*.14);
+      pts.push((50+50*rad*Math.cos(a)).toFixed(2)+','+(50+50*rad*Math.sin(a)).toFixed(2));}
+    el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts.join(' ')}" fill="${color}" filter="url(#rough)"/></svg>`);
+  });
+</script>
+</body>
+</html>
