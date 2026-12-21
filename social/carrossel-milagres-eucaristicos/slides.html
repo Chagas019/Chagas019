@@ -34,24 +34,25 @@
   .c{position:absolute;left:0;right:0;text-align:center}
 
   /* ---------- 01 ---------- */
+  .s1 .c{text-align:left;left:64px;z-index:4}
   .s1 .k{top:190px}
   .s1 .n1{top:262px;font-size:92px}
   .s1 .k2{top:420px}
-  .s1 .n2{top:470px;font-size:330px}
-  .s1 .n3{top:760px;font-size:150px;z-index:4}
+  .s1 .n2{top:450px;font-size:300px}
+  .s1 .n3{top:735px;font-size:140px;z-index:4}
   .s1 .ph{left:250px;top:880px;width:580px;height:520px;border-radius:290px 290px 0 0;border:10px solid var(--cream);border-bottom:none;background-size:110% auto;background-position:50% 0}
 
   /* ---------- 02 ---------- */
   .s2 h2{position:absolute;left:64px;top:210px;font-size:112px;white-space:nowrap;line-height:.95}
   .s2 .ph{left:64px;top:620px;width:440px;height:600px;border-radius:220px;background-size:cover;background-position:62% 0;border:10px solid var(--red)}
-  .s2 .t{position:absolute;left:560px;top:680px;width:466px}
-  .s2 .tags{position:absolute;left:560px;top:1000px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .s2 .t{position:absolute;left:570px;top:640px;width:466px}
+  .s2 .tags{position:absolute;left:570px;top:900px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 
   /* ---------- 03 ---------- */
   .s3 h2{position:absolute;left:64px;top:200px;font-size:100px}
   .s3 .ph{right:64px;top:330px;width:190px;height:190px;border-radius:50%;border:8px solid var(--cream);background-size:230% auto;background-position:96% 30%}
-  .s3 .grid{position:absolute;left:64px;right:64px;top:560px;display:grid;grid-template-columns:1fr 1fr;row-gap:56px;column-gap:40px}
-  .s3 .n{font-size:190px}
+  .s3 .grid{position:absolute;z-index:4;left:64px;right:64px;top:420px;display:grid;grid-template-columns:1fr 1fr;row-gap:34px;column-gap:40px}
+  .s3 .n{font-size:150px}
   .s3 .n small{font-size:100px;margin-left:.15em}
   .s3 .l{font:700 28px/1.15 var(--sans);text-transform:uppercase;margin-top:16px}
   .s3 .q{font:800 18px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:12px;height:18px}
@@ -69,6 +70,11 @@
   .s4 .url{position:absolute;left:64px;top:1085px;width:400px}
   .s4 .bar{position:absolute;left:64px;right:64px;top:1210px;height:96px;border-radius:999px;background:var(--red);color:var(--cream);
     display:flex;align-items:center;justify-content:center;font:800 40px/1 var(--sans);letter-spacing:-.01em}
+  .cut{position:absolute;display:block;height:auto;z-index:3;filter:drop-shadow(0 20px 40px rgba(0,0,0,.18))}
+  .s1 .cut{right:30px;bottom:-6px;width:580px}
+  .s2 .cut{left:-20px;bottom:-6px;width:560px}
+  .s3 .cut{right:60px;bottom:-6px;width:340px}
+  .s4 .cut{right:40px;top:300px;width:300px;z-index:2}
 </style>
 </head>
 <body>
@@ -88,14 +94,14 @@
   <div class="c k2 label">mas sabe qual é o nome do</div>
   <div class="c n2 goo">site</div>
   <div class="c n3 goo">dele?</div>
-  <div class="ph"></div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
 </section>
 
 <!-- 02 · HISTÓRIA -->
 <section class="slide cream s2" id="s2">
   <svg class="drips top" data-drips="11"></svg>
   <h2 class="goo">Uma ideia<br>que nasceu<br>da fé.</h2>
-  <div class="ph"></div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
   <p class="t txt">Carlo usou a <b>informática</b> para criar uma exposição sobre os <b>milagres eucarísticos.</b></p>
   <div class="tags"><span class="pill solid">Tecnologia</span><span class="pill">Pesquisa</span><span class="pill">Evangelização</span></div>
 </section>
@@ -104,7 +110,7 @@
 <section class="slide red s3" id="s3">
   <svg class="drips top" data-drips="19"></svg>
   <h2 class="goo">Atravessou<br>o mundo</h2>
-  <div class="ph"></div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
   <div class="grid">
     <div><div class="q">aprox.</div><div class="n goo">136</div><div class="l">milagres eucarísticos</div></div>
     <div><div class="q">aprox.</div><div class="n goo">166</div><div class="l">painéis</div></div>
@@ -118,7 +124,7 @@
   <svg class="drips top" data-drips="27"></svg>
   <h2 class="goo">Conheça<br>o site</h2>
   <p class="t txt">Histórias, painéis e <b>downloads gratuitos.</b></p>
-  <div class="ph"></div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
   <div class="win w1"><img src="assets/print-lista.jpg" alt="Lista de milagres"></div>
   <div class="win w2"><img src="assets/print-museu-fiecht.jpg" alt="Museu virtual"></div>
   <div class="win w3"><img src="assets/print-santos-catarina.jpg" alt="Santos e místicos"></div>
