@@ -73,8 +73,15 @@
   .cut{position:absolute;display:block;height:auto;z-index:3;filter:drop-shadow(0 20px 40px rgba(0,0,0,.18))}
   .s1 .cut{right:30px;bottom:-6px;width:580px}
   .s2 .cut{left:-20px;bottom:-6px;width:560px}
-  .s3 .cut{right:60px;bottom:-6px;width:340px}
+  .s3 .cut{right:40px;bottom:-6px;width:400px}
   .s4 .cut{right:40px;top:300px;width:300px;z-index:2}
+  .s3 .lbl{position:absolute;left:64px;top:190px}
+  .s3 .big{position:absolute;left:64px;top:245px;font-size:172px;white-space:nowrap}
+  .s3 .intro{position:absolute;left:64px;top:470px;width:900px;font-size:32px}
+  .s3 .tl{position:absolute;left:64px;top:660px;width:640px;z-index:4;display:flex;flex-direction:column;gap:34px}
+  .s3 .row{display:flex;align-items:center;gap:26px;border-top:4px solid var(--cream);padding-top:22px}
+  .s3 .y{font-size:60px;flex:none;width:250px;letter-spacing:0;filter:none}
+  .s3 .d{font:600 27px/1.25 var(--sans)}
 </style>
 </head>
 <body>
@@ -106,17 +113,18 @@
   <div class="tags"><span class="pill solid">Tecnologia</span><span class="pill">Pesquisa</span><span class="pill">Evangelização</span></div>
 </section>
 
-<!-- 03 · DIMENSÃO -->
+<!-- 03 · QUEM FOI CARLO -->
 <section class="slide red s3" id="s3">
   <svg class="drips top" data-drips="19"></svg>
-  <h2 class="goo">Atravessou<br>o mundo</h2>
-  <img class="cut" src="assets/carlo-recorte.png" alt="">
-  <div class="grid">
-    <div><div class="q">aprox.</div><div class="n goo">136</div><div class="l">milagres eucarísticos</div></div>
-    <div><div class="q">aprox.</div><div class="n goo">166</div><div class="l">painéis</div></div>
-    <div><div class="q"></div><div class="n goo">5</div><div class="l">continentes</div></div>
-    <div><div class="q">quase</div><div class="n goo">10<small>mil</small></div><div class="l">paróquias nos EUA</div></div>
+  <div class="lbl label">Quem foi Carlo Acutis?</div>
+  <div class="big goo">15 anos</div>
+  <p class="intro txt">Um jovem que ia à <b>missa todos os dias</b> e usava a internet para falar de Deus.</p>
+  <div class="tl">
+    <div class="row"><span class="y goo">1991</span><span class="d">Nasce em Londres e cresce em Milão, na Itália.</span></div>
+    <div class="row"><span class="y goo">2006</span><span class="d">Morre de leucemia, com apenas 15 anos.</span></div>
+    <div class="row"><span class="y goo">2025</span><span class="d">É declarado santo pela Igreja.</span></div>
   </div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
 </section>
 
 <!-- 04 · CONVITE -->
