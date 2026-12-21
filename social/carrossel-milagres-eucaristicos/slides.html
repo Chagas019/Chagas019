@@ -2,163 +2,149 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Carrossel — Exposição dos Milagres Eucarísticos (v3 Light Red + Cream)</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Carrossel — Exposição dos Milagres Eucarísticos (v4 etiquetas bordadas)</title>
+<link href="https://fonts.googleapis.com/css2?family=Leckerli+One&family=Oswald:wght@500;600;700&family=Instrument+Serif:ital@1&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --display:'Unbounded', sans-serif;   /* substituta da fonte enviada */
-    --sans:'Outfit', system-ui, sans-serif;
-    --red:#BB211F;
-    --cream:#F2E7D5;
+    --script:'Leckerli One', cursive;
+    --cond:'Oswald', sans-serif;
+    --serif:'Instrument Serif', serif;
+    --sans:'Outfit', sans-serif;
+    --blue:#0B2F9C;
+    --blue-d:#082577;
+    --cream:#F6ECDD;
+    --red:#C3191D;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#333;font-family:var(--sans)}
-  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
-  .red{background:var(--red);color:var(--cream);--fg:var(--cream);--bg:var(--red)}
-  .cream{background:var(--cream);color:var(--red);--fg:var(--red);--bg:var(--cream)}
+  body{background:#222;font-family:var(--sans)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px;background:var(--blue);color:var(--cream)}
 
-  /* tipografia "derretida": letras coladas + filtro gooey arredonda e funde os encontros */
-  .goo{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.04em;word-spacing:.32em;filter:url(#goo);color:var(--fg)}
-  .label{font:700 26px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em}
-  .txt{font:500 34px/1.3 var(--sans)}
-  .txt b{font-weight:800}
-  .pill{display:inline-flex;align-items:center;justify-content:center;border:4px solid var(--fg);border-radius:999px;padding:14px 30px;font:800 24px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em}
-  .pill.solid{background:var(--fg);color:var(--bg)}
-  .drips{position:absolute;left:0;width:1080px;height:150px;z-index:1}
-  .drips.top{top:0}
-  .drips.bot{bottom:0;transform:scaleY(-1)}
-  .ph{position:absolute;background:url(assets/carlo.jpg) no-repeat;z-index:3}
-  .num{position:absolute;right:64px;font:800 22px/1 var(--sans);letter-spacing:.1em;z-index:5}
-  .swipe{position:absolute;right:64px;bottom:60px;display:flex;align-items:center;gap:14px;font:800 22px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;z-index:5}
-  .swipe i{width:56px;height:56px;border-radius:50%;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px}
-  .c{position:absolute;left:0;right:0;text-align:center}
+  /* microtipografia nos cantos */
+  .tl,.tr,.bl,.br{position:absolute;z-index:8}
+  .tl{left:64px;top:72px;font:italic 400 30px/1.12 var(--serif)}
+  .tr{right:64px;top:74px;text-align:right;font:700 19px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+  .bl{left:64px;bottom:66px;font:700 18px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+  .br{right:64px;bottom:60px;text-align:right;font:600 38px/1.1 var(--cond);text-transform:uppercase}
+
+  /* etiquetas bordadas */
+  .patch{position:absolute;border-radius:7px;z-index:5;
+    box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 18px rgba(0,0,0,.35);
+    background-color:var(--cream);
+    background-image:
+      repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 1px,transparent 1px 3px);}
+  .patch::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(120,90,60,.35);border-radius:4px;pointer-events:none}
+  .patch.red{background-color:var(--red)}
+  .patch.red::after{border-color:rgba(255,220,200,.45)}
+  .patch.blue{background-color:var(--blue-d)}
+  .patch.blue::after{border-color:rgba(255,255,255,.3)}
+  .emb{text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.25),0 2px 2px rgba(0,0,0,.18)}
+  .patch .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .checker{background-image:conic-gradient(var(--blue-d) 25%,var(--cream) 0 50%,var(--blue-d) 0 75%,var(--cream) 0)!important;background-size:56px 56px!important;background-position:10px 10px!important}
+
+  .script{font-family:var(--script);font-weight:400;line-height:.9}
+  .cond{font-family:var(--cond);font-weight:600;text-transform:uppercase;line-height:1}
+  .cut{position:absolute;z-index:4;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
 
   /* ---------- 01 ---------- */
-  .s1 .c{text-align:left;left:64px;z-index:4}
-  .s1 .k{top:165px;font-size:32px}
-  .s1 .n1{top:262px;font-size:92px}
-  .s1 .k2{top:420px}
-  .s1 .n2{top:205px;font-size:330px}
-  .s1 .n3{top:510px;font-size:124px;z-index:4;line-height:.95}
-  .s1 .ph{left:250px;top:880px;width:580px;height:520px;border-radius:290px 290px 0 0;border:10px solid var(--cream);border-bottom:none;background-size:110% auto;background-position:50% 0}
+  .s1 .q1{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:52px;letter-spacing:.02em}
+  .s1 .q2{position:absolute;left:0;right:0;top:325px;text-align:center;font-size:330px;z-index:6;text-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .s1 .q3{position:absolute;left:0;right:0;top:625px;text-align:center;font-size:70px;letter-spacing:.01em;z-index:6}
+  .s1 .cut{left:50%;transform:translateX(-50%);bottom:-6px;width:470px}
 
   /* ---------- 02 ---------- */
-  .s2 h2{position:absolute;left:64px;top:210px;font-size:112px;white-space:nowrap;line-height:.95}
-  .s2 .ph{left:64px;top:620px;width:440px;height:600px;border-radius:220px;background-size:cover;background-position:62% 0;border:10px solid var(--red)}
-  .s2 .t{position:absolute;left:570px;top:720px;width:466px}
-  .s2 .tags{position:absolute;left:570px;top:900px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .s2 .h1{position:absolute;left:64px;top:205px;font-size:150px;z-index:6}
+  .s2 .h2{position:absolute;left:70px;top:370px;font-size:92px;z-index:6}
+  .s2 .cut{left:-10px;bottom:-6px;width:560px}
+  .s2 .card{left:560px;top:720px;width:456px;height:300px;transform:rotate(1.5deg)}
+  .s2 .card p{position:absolute;inset:44px 40px;font:500 31px/1.3 var(--sans);color:var(--red)}
+  .s2 .card p b{font-weight:800}
 
   /* ---------- 03 ---------- */
-  .s3 h2{position:absolute;left:64px;top:200px;font-size:100px}
-  .s3 .ph{right:64px;top:330px;width:190px;height:190px;border-radius:50%;border:8px solid var(--cream);background-size:230% auto;background-position:96% 30%}
-  .s3 .grid{position:absolute;z-index:4;left:64px;right:64px;top:420px;display:grid;grid-template-columns:1fr 1fr;row-gap:34px;column-gap:40px}
-  .s3 .n{font-size:150px}
-  .s3 .n small{font-size:100px;margin-left:.15em}
-  .s3 .l{font:700 28px/1.15 var(--sans);text-transform:uppercase;margin-top:16px}
-  .s3 .q{font:800 18px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:12px;height:18px}
+  .s3 .h1{position:absolute;left:64px;top:170px;font-size:44px;letter-spacing:.03em}
+  .s3 .h2{position:absolute;left:58px;top:215px;font-size:120px;z-index:6}
+  .s3 .cut{right:40px;top:150px;width:250px;z-index:3}
+  .s3 .story{left:48px;right:48px;top:455px;height:830px}
+  .s3 .story .tx{position:absolute;inset:48px 52px;color:var(--red);display:flex;flex-direction:column;justify-content:center}
+  .s3 .story p{font:400 24px/1.38 var(--sans);margin-bottom:18px}
+  .s3 .story p b{font-weight:800}
+  .s3 .story .fq{font:400 40px/1.05 var(--script);margin:4px 0 18px}
 
   /* ---------- 04 ---------- */
-  .s4 h2{position:absolute;left:64px;top:190px;font-size:128px}
-  .s4 .t{position:absolute;left:64px;top:450px;width:640px}
-  .s4 .ph{right:64px;top:410px;width:220px;height:220px;border-radius:50%;border:8px solid var(--red);background-size:230% auto;background-position:96% 30%}
-  .win{position:absolute;border:8px solid var(--red);border-radius:34px;overflow:hidden;background:#fff;z-index:3}
-  .win img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
-  .s4 .w1{left:64px;top:620px;width:400px;height:440px}
-  .s4 .w2{left:490px;top:660px;width:526px;height:250px}
-  .s4 .w3{left:490px;top:935px;width:526px;height:250px}
-  .s4 .w1 img{object-position:center top}
-  .s4 .url{position:absolute;left:64px;top:1085px;width:400px}
-  .s4 .bar{position:absolute;left:64px;right:64px;top:1210px;height:96px;border-radius:999px;background:var(--red);color:var(--cream);
-    display:flex;align-items:center;justify-content:center;font:800 40px/1 var(--sans);letter-spacing:-.01em}
-  .cut{position:absolute;display:block;height:auto;z-index:3;filter:drop-shadow(0 20px 40px rgba(0,0,0,.18))}
-  .s1 .cut{right:30px;bottom:-6px;width:500px}
-  .s2 .cut{left:-20px;bottom:-6px;width:560px}
-  .s3 .cut{right:40px;bottom:-6px;width:400px}
-  .s4 .cut{right:40px;top:300px;width:300px;z-index:2}
-  .s3 .lbl{position:absolute;left:64px;top:190px}
-  .s3 .big{position:absolute;left:64px;top:245px;font-size:172px;white-space:nowrap}
-  .s3 .intro{position:absolute;left:64px;top:470px;width:900px;font-size:32px}
-  .s3 .tl{position:absolute;left:64px;top:600px;width:640px;z-index:4;display:flex;flex-direction:column;gap:26px}
-  .s3 .row{display:flex;align-items:center;gap:26px;border-top:4px solid var(--cream);padding-top:22px}
-  .s3 .y{font-size:60px;flex:none;width:250px;letter-spacing:0;filter:none}
-  .s3 .d{font:600 26px/1.22 var(--sans)}
-  .s3 .d small{display:block;font:800 17px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
-  .s3 .quote{position:absolute;left:64px;top:1120px;width:600px;z-index:4;font:800 38px/1.15 var(--sans);letter-spacing:-.01em}
-  .s3 .lbl{position:absolute;left:64px;top:170px}
-  .s3 .big{position:absolute;left:64px;top:210px;font-size:104px;white-space:nowrap}
-  .s3 .story{position:absolute;left:64px;right:64px;top:340px;z-index:4}
-  .s3 .story p{font:400 26px/1.38 var(--sans);margin-bottom:20px}
-  .s3 .story p b{font-weight:800}
-  .s3 .story .fq{font:800 40px/1.15 var(--sans);margin:4px 0 26px;letter-spacing:-.01em}
-  .s3 .story .nar{width:660px}
-  .s3 .cut{right:30px !important;bottom:-6px;width:340px !important}
+  .s4 .h1{position:absolute;left:64px;top:190px;font-size:140px;z-index:6}
+  .s4 .h2{position:absolute;left:70px;top:350px;font-size:92px;z-index:6}
+  .s4 .lead{position:absolute;left:64px;top:470px;width:560px;font:500 28px/1.3 var(--sans)}
+  .s4 .cut{right:50px;top:170px;width:270px;z-index:3}
+  .frame{position:absolute;z-index:5;padding:14px}
+  .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:3px}
+  .s4 .f1{left:56px;top:600px;width:390px;height:440px;transform:rotate(-2deg)}
+  .s4 .f1 img{object-position:center top}
+  .s4 .f2{left:470px;top:590px;width:556px;height:250px;transform:rotate(1.5deg)}
+  .s4 .f3{left:470px;top:860px;width:556px;height:250px;transform:rotate(-1deg)}
+  .s4 .url{left:64px;right:64px;top:1080px;height:96px;transform:rotate(-.8deg);z-index:7}
+  .s4 .url .in{font:600 46px/1 var(--cond);color:var(--cream);letter-spacing:.02em;text-transform:uppercase}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/>
-    <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
-    <feComposite in="SourceGraphic" in2="g" operator="atop"/>
-  </filter>
-</svg>
 
 <!-- 01 · CAPA -->
-<section class="slide red s1" id="s1">
-  <svg class="drips top" data-drips="7"></svg>
-  <div class="c k label">Você sabe qual é o</div>
-  <div class="c n2 goo">site</div>
-  <div class="c n3 goo">de Carlo<br>Acutis?</div>
+<section class="slide s1" id="s1">
+  <div class="tl">Exposição dos<br>Milagres Eucarísticos</div>
+  <div class="tr">São Carlo<br>Acutis<br>1991–2006</div>
+  <div class="cond q1">Você sabe qual é o</div>
+  <div class="script q2">site</div>
+  <div class="cond q3">de Carlo Acutis?</div>
   <img class="cut" src="assets/carlo-recorte.png" alt="">
+  <div class="patch blue" style="left:90px;top:820px;width:150px;height:150px;transform:rotate(-6deg)"><div class="in"><svg width="96" height="96" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div>
+  <div class="patch" style="left:150px;top:1000px;width:150px;height:170px;transform:rotate(4deg)"><div class="in" style="flex-direction:column;color:var(--red)"><span class="cond emb" style="font-size:34px">Idade</span><span class="cond emb" style="font-size:78px;line-height:.95">15</span></div></div>
+  <div class="patch checker" style="left:800px;top:900px;width:230px;height:96px;transform:rotate(5deg)"></div>
+  <div class="bl">Carrossel 01/04<br>Fé, tecnologia<br>e Eucaristia.</div>
+  <div class="br">Arraste ↗</div>
 </section>
 
 <!-- 02 · HISTÓRIA -->
-<section class="slide cream s2" id="s2">
-  <svg class="drips top" data-drips="11"></svg>
-  <h2 class="goo">Uma ideia<br>que nasceu<br>da fé.</h2>
+<section class="slide s2" id="s2">
+  <div class="tl">Uma ideia<br>com propósito</div>
+  <div class="tr">Capítulo 02<br>A história</div>
+  <div class="script h1">Uma ideia</div>
+  <div class="cond h2">que nasceu da fé.</div>
   <img class="cut" src="assets/carlo-recorte.png" alt="">
-  <p class="t txt">Carlo usou a <b>informática</b> para criar uma exposição sobre os <b>milagres eucarísticos.</b></p>
+  <div class="patch card"><p>Carlo usou a <b>informática</b> para criar uma exposição sobre os <b>milagres eucarísticos.</b></p></div>
+  <div class="patch checker" style="left:620px;top:1080px;width:300px;height:96px;transform:rotate(-3deg)"></div>
+  <div class="bl" style="left:auto;right:64px;bottom:66px;text-align:right">Carrossel 02/04</div>
 </section>
 
-<!-- 03 · QUEM FOI CARLO -->
-<section class="slide red s3" id="s3">
-  <svg class="drips top" data-drips="19"></svg>
-  <div class="lbl label">A história de</div>
-  <div class="big goo">Carlo Acutis</div>
-  <div class="story">
+<!-- 03 · A HISTÓRIA DE CARLO -->
+<section class="slide s3" id="s3">
+  <div class="tl">Quem foi<br>esse jovem?</div>
+  <div class="cond h1">A história de</div>
+  <div class="script h2">Carlo Acutis</div>
+  <img class="cut" src="assets/carlo-recorte.png" alt="">
+  <div class="patch story"><div class="tx">
     <p><b>São Carlo Acutis (1991–2006)</b> foi um jovem italiano conhecido como o padroeiro da internet e exemplo de santidade para a juventude.</p>
     <p>Nascido em Londres, em 3 de maio de 1991, e criado na Itália, Carlo desenvolveu desde cedo uma profunda devoção à Eucaristia e à Virgem Maria. Apaixonado por tecnologia e informática, utilizou seus conhecimentos para evangelizar, criando um site que reunia e documentava milagres eucarísticos reconhecidos ao redor do mundo.</p>
     <p>Sua frase mais conhecida é:</p>
     <p class="fq">“A Eucaristia é a minha estrada para o céu.”</p>
-    <p class="nar">Aos 15 anos, em 12 de outubro de 2006, Carlo faleceu em decorrência de uma leucemia. Sua vida deixou uma mensagem poderosa: é possível ser santo também na juventude, utilizando os próprios talentos, inclusive a tecnologia, para aproximar as pessoas de Deus.</p>
-    <p class="nar">Em 7 de setembro de 2025, foi canonizado pelo Papa Leão XIV, tornando-se o primeiro santo da geração millennial.</p>
-    <p class="nar"><b>Sua história nos ensina que a santidade não depende da idade, mas da maneira como escolhemos viver nossa relação com Deus todos os dias. <span style="font-family:sans-serif">♥</span></b></p>
-  </div>
-  <img class="cut" src="assets/carlo-recorte.png" alt="">
+    <p>Aos 15 anos, em 12 de outubro de 2006, Carlo faleceu em decorrência de uma leucemia. Sua vida deixou uma mensagem poderosa: é possível ser santo também na juventude, utilizando os próprios talentos, inclusive a tecnologia, para aproximar as pessoas de Deus.</p>
+    <p>Em 7 de setembro de 2025, foi canonizado pelo Papa Leão XIV, tornando-se o primeiro santo da geração millennial.</p>
+    <p><b>Sua história nos ensina que a santidade não depende da idade, mas da maneira como escolhemos viver nossa relação com Deus todos os dias. ❤️</b></p>
+  </div></div>
+  <div class="bl" style="bottom:28px">Carrossel 03/04</div>
 </section>
 
 <!-- 04 · CONVITE -->
-<section class="slide cream s4" id="s4">
-  <svg class="drips top" data-drips="27"></svg>
-  <h2 class="goo">Conheça<br>o site</h2>
-  <p class="t txt">Histórias, painéis e <b>downloads gratuitos.</b></p>
+<section class="slide s4" id="s4">
+  <div class="tl">Uma viagem pela<br>fé eucarística</div>
+  <div class="script h1">Conheça</div>
+  <div class="cond h2">o site</div>
+  <p class="lead">Histórias, painéis e <b>downloads gratuitos.</b></p>
   <img class="cut" src="assets/carlo-recorte.png" alt="">
-  <div class="win w1"><img src="assets/print-lista.jpg" alt="Lista de milagres"></div>
-  <div class="win w2"><img src="assets/print-museu-fiecht.jpg" alt="Museu virtual"></div>
-  <div class="win w3"><img src="assets/print-santos-catarina.jpg" alt="Santos e místicos"></div>
-  <p class="url txt" style="font-size:26px;line-height:1.25"><b>Jesus na Eucaristia,</b> anunciado pela tecnologia.</p>
-  <div class="bar">miracolieucaristici.org/pr</div>
+  <div class="patch frame f1"><img src="assets/print-lista.jpg" alt="Lista de milagres"></div>
+  <div class="patch frame f2"><img src="assets/print-museu-fiecht.jpg" alt="Museu virtual"></div>
+  <div class="patch frame f3"><img src="assets/print-santos-catarina.jpg" alt="Santos e místicos"></div>
+  <div class="patch red url"><div class="in emb">miracolieucaristici.org/pr</div></div>
+  <div class="bl">Carrossel 04/04<br>Compartilhe com<br>quem precisa ver.</div>
+  <div class="br">Jesus na<br>Eucaristia ↗</div>
 </section>
-
-<script>
-  // borda "derretida" no topo, na cor oposta ao fundo
-  function rnd(s){return()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s));}
-  document.querySelectorAll('[data-drips]').forEach(svg=>{
-    const r=rnd(+svg.dataset.drips);const fg=getComputedStyle(svg.closest('.slide')).getPropertyValue('--fg');
-    let h=`<g filter="url(#goo)" fill="${fg}"><rect x="-20" y="-20" width="1120" height="48"/>`;
-    for(let x=10;x<1080;x+=r()*70+50){const w=26+r()*34,len=40+r()*90;h+=`<rect x="${x}" y="0" width="${w}" height="${len}" rx="${w/2}"/>`;}
-    svg.setAttribute('viewBox','0 0 1080 150');svg.innerHTML=h+'</g>';
-  });
-</script>
 </body>
 </html>
