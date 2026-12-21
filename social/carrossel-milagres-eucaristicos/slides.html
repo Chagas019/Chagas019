@@ -123,10 +123,23 @@
   .s4 .index li b{font:400 15px/1 var(--mono);color:var(--gold)}
   .s4 .index li.dl{color:var(--gold);font-style:italic}
   .s4 .index li em{font-style:normal;margin-left:auto}
-  .s4 .url{position:absolute;left:72px;right:72px;top:1075px;display:flex;align-items:center;justify-content:center;gap:18px;
+  .s4 .lead{width:740px !important}
+  .s4 .w1{left:72px;top:530px;width:400px;height:560px;transform:rotate(-2deg);z-index:2}
+  .s4 .w2{left:430px;top:510px;width:600px;height:314px;transform:rotate(1.5deg);z-index:3}
+  .s4 .w3{left:390px;top:780px;width:600px;height:318px;transform:rotate(-1deg);z-index:4}
+  .s4 .w2 img,.s4 .w3 img{object-position:left top}
+  .chip{position:absolute;z-index:6;background:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;
+    font:500 15px/1 var(--sans);letter-spacing:.04em;color:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .chip b{font:500 13px/1 var(--mono);color:var(--gold);margin-right:6px}
+  .s4 .c1{left:90px;top:1030px}
+  .s4 .c2{left:640px;top:490px}
+  .s4 .c3{left:610px;top:1058px}
+  .s4 .medal4{position:absolute;right:72px;top:345px;width:150px;height:150px;border-radius:50%;z-index:5;
+    background:url(assets/carlo.jpg) 96% 30%/230% auto no-repeat;border:1px solid var(--gold);outline:8px solid rgba(210,174,114,.12)}
+  .s4 .url{position:absolute;left:72px;right:72px;top:1118px;z-index:7;display:flex;align-items:center;justify-content:center;gap:18px;
     background:var(--cream);color:var(--wine);border-radius:999px;padding:24px 30px;font:600 36px/1 var(--sans);letter-spacing:-.005em;box-shadow:0 20px 50px rgba(0,0,0,.45)}
   .s4 .url svg{width:34px;height:34px}
-  .s4 .final{position:absolute;left:110px;right:110px;bottom:70px;text-align:center;font:italic 400 32px/1.32 var(--serif);color:var(--cream)}
+  .s4 .final{position:absolute;left:110px;right:110px;bottom:52px;text-align:center;font:italic 400 28px/1.3 var(--serif);color:var(--cream)}
   .s4 .final b{font-weight:700;color:var(--gold)}
 </style>
 </head>
@@ -196,7 +209,7 @@
     <div class="stat"><div class="tag">Aproximadamente</div><div class="n"><span class="t">±</span>136</div><div class="d">milagres eucarísticos</div></div>
     <div class="stat"><div class="tag">Aproximadamente</div><div class="n"><span class="t">±</span>166</div><div class="d">painéis da exposição</div></div>
     <div class="stat"><div class="tag exact">Continentes</div><div class="n">5</div><div class="d">continentes alcançados</div></div>
-    <div class="stat"><div class="tag exact">Segundo o site oficial</div><div class="n">10<small>mil</small></div><div class="d">paróquias nos Estados Unidos</div></div>
+    <div class="stat"><div class="tag exact">Quase · segundo o site oficial</div><div class="n">10<small>mil</small></div><div class="d">paróquias nos Estados Unidos</div></div>
   </div>
   <div class="foot">
     <p>Uma exposição composta por <b>fotografias, documentos e descrições históricas</b> que permite conhecer acontecimentos eucarísticos de diferentes épocas e países.</p>
@@ -210,18 +223,13 @@
   <div class="label">Acesse e compartilhe</div>
   <h2>Você também pode conhecer <em>essa exposição.</em></h2>
   <p class="lead">O site disponibiliza <b>histórias, fotografias, painéis e materiais gratuitos</b> para conhecer e compartilhar a exposição. Uma verdadeira viagem pela história da fé eucarística.</p>
-  <div class="portrait"></div>
-  <div class="index">
-    <div class="ih"><span>O que você encontra no site</span><span>PT</span></div>
-    <ol>
-      <li><b>01</b>Milagres eucarísticos por país</li>
-      <li><b>02</b>Painéis introdutórios</li>
-      <li><b>03</b>Santos e místicos</li>
-      <li><b>04</b>Nossa Senhora e a Eucaristia</li>
-      <li><b>05</b>Comunhões prodigiosas</li>
-      <li class="dl"><b>06</b>Downloads gratuitos <em>↓</em></li>
-    </ol>
-  </div>
+  <div class="browser w1"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-lista.jpg" alt="Página Lista de Milagres do site oficial"></div>
+  <div class="browser w2"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-museu-fiecht.jpg" alt="Museu Virtual: Áustria, Fiecht"></div>
+  <div class="browser w3"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-santos-catarina.jpg" alt="Santos, Místicos e a Eucaristia: Catarina de Siena"></div>
+  <div class="chip c1"><b>01</b> Lista de milagres</div>
+  <div class="chip c2"><b>02</b> Museu virtual · por país</div>
+  <div class="chip c3"><b>03</b> Santos, místicos e a Eucaristia</div>
+  <div class="medal4"></div>
   <div class="url">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 3 16.8 0 20M12 2c-3 3.2-3 16.8 0 20"/></svg>
     www.miracolieucaristici.org/pr/
