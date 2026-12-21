@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#AD252F;--red2:#C23A45;--cream:#FEFAEE;--gold:#B8962E;--ink:#2a1a14;--title:'Cinzel',serif;--script:'Pinyon Script',cursive;--serif:'Tinos','Times New Roman',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#333;display:flex;flex-direction:column;gap:30px;padding:30px;align-items:center}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--cream);font-family:var(--serif);
+ background-color:var(--red);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23C8424C' opacity='.55'%3E%3Cg transform='translate(40 40)'%3E%3Ccircle r='6'/%3E%3Cpath d='M-4-6h8l-2-14h-4zM-4 6h8l-2 14h-4zM-6-4v8l-14-2v-4zM6-4v8l14-2v-4z'/%3E%3Ccircle cy='-21' r='4'/%3E%3Ccircle cy='21' r='4'/%3E%3Ccircle cx='-21' r='4'/%3E%3Ccircle cx='21' r='4'/%3E%3C/g%3E%3Ctext x='92' y='132' font-family='Times New Roman' font-size='34' %3EJHS%3C/text%3E%3Cpath d='M108 92v14M102 98h12' stroke='%23C8424C' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");}
+.handle{position:absolute;right:60px;top:56px;font:italic 30px/1 var(--serif);color:var(--cream);z-index:9}
+.nav{position:absolute;left:60px;top:56px;font:italic 30px/1 var(--serif);opacity:.9}
+.t{font-family:var(--title);font-weight:600;letter-spacing:.03em;line-height:1.05}
+.sc{font-family:var(--script);font-weight:400;line-height:1}
+.panel{position:absolute;background:var(--cream);color:var(--ink);box-shadow:0 18px 40px rgba(60,0,5,.45)}
+.panel.gold::before{content:"";position:absolute;inset:18px;border:3px solid var(--gold);pointer-events:none}
+.orn{display:block;margin:0 auto;height:44px}
+.ph{position:absolute;background:#fff;padding:12px;box-shadow:0 14px 30px rgba(50,0,5,.45)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.redt{color:var(--red)}
+.band{background:var(--red);color:#fff}
+.glob{position:absolute;width:300px;filter:drop-shadow(0 20px 30px rgba(40,0,5,.5))}
+
+/* elementos bordados (da versão azul) */
+:root{--blue:#0B2F9C;--blue-d:#082577}
+.panel,.ph{background-color:var(--cream)!important;border-radius:7px;
+ background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 1px,transparent 1px 3px)}
+.panel::after,.ph::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(120,90,60,.38);border-radius:4px;pointer-events:none}
+.panel.gold::before{inset:22px}
+.ph img{border-radius:3px}
+.patch{position:absolute;border-radius:7px;z-index:8;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 18px rgba(40,0,5,.45);background-color:var(--blue-d);
+ background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)}
+.patch::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(255,255,255,.35);border-radius:4px}
+.patch .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.patch.checker{background-image:conic-gradient(var(--blue-d) 25%,var(--cream) 0 50%,var(--blue-d) 0 75%,var(--cream) 0);background-size:50px 50px;background-position:8px 8px}
+.patch.checker::after{border-color:rgba(120,90,60,.4)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="orn" viewBox="0 0 400 50"><g fill="none" stroke="#B8962E" stroke-width="5" stroke-linecap="round">
+<path d="M190 30c-20-22-60-24-90-10-25 12-55 10-80-6 18 2 38-2 50-14"/><path d="M95 30c0-14 22-14 22 0"/>
+<path d="M210 30c20-22 60-24 90-10 25 12 55 10 80-6-18 2-38-2-50-14"/><path d="M305 30c0-14-22-14-22 0"/>
+<circle cx="200" cy="30" r="5" fill="#B8962E"/></g></symbol></defs></svg>
+
+<!-- 01 CAPA -->
+<section class="slide" id="s1">
+  <div class="patch star" style="left:430px;top:640px;width:140px;height:140px;transform:rotate(-6deg)"><div class="in"><svg width="89" height="89" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div><div class="patch checker" style="left:64px;top:1240px;width:230px;height:70px;transform:rotate(-3deg)"></div>
+  <div class="nav">carloacutis.com</div>
+  <div class="handle">@chagas_catolico</div>
+  <div class="ph" style="left:60px;right:60px;top:140px;height:560px;transform:rotate(-1deg)"><img src="assets/site-quadro.jpg" alt="Pintura do topo da página Lista de Milagres"></div>
+  <div style="position:absolute;left:64px;top:770px;z-index:6">
+    <div class="t" style="font-size:54px">VOCÊ SABE<br>QUAL É O</div>
+    <div class="sc" style="font-size:220px;margin:-20px 0 -10px -6px">site</div>
+    <div class="t" style="font-size:58px">DE <span style="color:#FFE6B0">CARLO<br>ACUTIS?</span></div>
+  </div>
+  <img src="assets/carlo-recorte.png" alt="Carlo Acutis" style="position:absolute;right:50px;bottom:0;width:480px;z-index:5;filter:drop-shadow(0 20px 30px rgba(40,0,5,.5))">
+</section>
+
+<!-- 02 A EXPOSIÇÃO -->
+<section class="slide" id="s2">
+  <div class="patch star" style="left:22px;top:96px;width:130px;height:130px;transform:rotate(-8deg)"><div class="in"><svg width="83" height="83" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div><div class="patch checker" style="right:30px;bottom:50px;width:230px;height:70px;transform:rotate(4deg)"></div>
+  <div class="nav">Lista de Milagres</div>
+  <div class="handle">@chagas_catolico</div>
+  <div class="panel gold" style="left:60px;right:60px;top:140px;bottom:90px;padding:70px 70px;text-align:center">
+    <svg class="orn" viewBox="0 0 400 50" style="width:320px"><use href="#orn"/></svg>
+    <div class="t" style="font-size:40px;margin-top:30px">Exposição internacional<br>concebida e levada a cabo<br>pelo servo de Deus <span class="redt">Carlo Acutis</span></div>
+    <div class="sc redt" style="font-size:92px;margin-top:30px;white-space:nowrap">Os Milagres Eucarísticos</div>
+    <div class="t" style="font-size:44px;letter-spacing:.12em;margin-top:14px">NO MUNDO</div>
+    <div style="display:flex;gap:26px;justify-content:center;margin-top:80px">
+      <div style="width:250px"><div class="t redt" style="font-size:96px">≈136</div><div style="font-size:31px;line-height:1.25;margin-top:10px">milagres reconhecidos pela Igreja</div></div>
+      <div style="width:2px;background:var(--gold)"></div>
+      <div style="width:250px"><div class="t redt" style="font-size:96px">≈166</div><div style="font-size:31px;line-height:1.25;margin-top:10px">painéis no formato 60&nbsp;×&nbsp;80</div></div>
+      <div style="width:2px;background:var(--gold)"></div>
+      <div style="width:250px"><div class="t redt" style="font-size:96px">5</div><div style="font-size:31px;line-height:1.25;margin-top:10px">continentes já receberam a exposição</div></div>
+    </div>
+    <p style="font-size:34px;line-height:1.4;margin-top:80px">Só nos Estados Unidos, em quase <b>10.000 paróquias</b>, e em santuários marianos como <b class="redt">Fátima, Lourdes e Guadalupe.</b></p>
+    <svg class="orn" viewBox="0 0 400 50" style="width:260px;margin-top:70px;transform:scaleY(-1)"><use href="#orn"/></svg>
+  </div>
+</section>
+
+<!-- 03 FIECHT -->
+<section class="slide" id="s3">
+  <div class="patch checker" style="right:60px;top:126px;width:210px;height:64px;transform:rotate(3deg)"></div><div class="patch star" style="right:24px;bottom:30px;width:130px;height:130px;transform:rotate(7deg)"><div class="in"><svg width="83" height="83" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div>
+  <div class="nav">Museu Virtual</div>
+  <div class="handle">@chagas_catolico</div>
+  <div style="position:absolute;left:60px;top:130px;font:400 52px/1 var(--serif)">Áustria &gt;Fiecht</div>
+  <div class="panel" style="left:60px;right:60px;top:210px;bottom:80px;background:#fff">
+    <div style="position:absolute;left:0;right:0;top:40px;padding-left:330px">
+      <div class="sc" style="font-size:58px;color:#9a8f86">Eucharistic Miracle of</div>
+    </div>
+    <div class="band" style="position:absolute;left:290px;right:40px;top:115px;height:96px;padding-left:40px;clip-path:polygon(40px 0,100% 0,100% 100%,0 100%)">
+      <div class="t" style="font-size:78px;font-weight:500;line-height:96px;padding-left:20px">FIECHT</div>
+    </div>
+    <div class="t" style="position:absolute;left:350px;top:222px;font-size:24px;color:#8a7f76;letter-spacing:.12em">ÁUSTRIA, 1310</div>
+    <div class="ph" style="left:40px;top:60px;width:230px;height:350px;padding:8px;box-shadow:none;border:1px solid #ddd"><img src="assets/site-fiecht-ostensorio.jpg" alt="Ostensório"></div>
+    <div class="ph" style="left:300px;top:290px;width:310px;height:250px;padding:8px;box-shadow:none;border:1px solid #ddd"><img src="assets/site-fiecht-igreja.jpg" alt="Igreja de Fiecht"></div>
+    <div class="ph" style="left:630px;top:290px;width:290px;height:310px;padding:8px;box-shadow:none;border:1px solid #ddd"><img src="assets/site-fiecht-montanha.jpg" alt="Mosteiro de St. Georgenberg"></div>
+    <div style="position:absolute;left:60px;right:60px;top:640px;color:var(--red);font:400 33px/1.42 var(--serif)">
+      <p>Em 1310, durante a Missa, o sacerdote foi tomado por dúvidas sobre a <b>presença real de Jesus</b>. Logo após a consagração, o vinho se transformou em sangue, começou a ferver e transbordou do cálice.</p>
+      <p style="margin-top:22px">Em 1480, 170 anos depois, o sangue ainda estava “fresco”. Ele é conservado intacto até hoje no relicário do mosteiro de St. Georgenberg.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CATARINA -->
+<section class="slide" id="s4">
+  <div class="patch star" style="right:24px;top:92px;width:130px;height:130px;transform:rotate(8deg)"><div class="in"><svg width="83" height="83" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div><div class="patch checker" style="left:30px;bottom:44px;width:230px;height:70px;transform:rotate(-4deg)"></div>
+  <div class="nav">Santos, Místicos e a Eucaristia</div>
+  <div class="handle">@chagas_catolico</div>
+  <div class="panel gold" style="left:60px;right:60px;top:130px;bottom:80px;padding:60px 70px;text-align:center">
+    <svg class="orn" viewBox="0 0 400 50" style="width:300px"><use href="#orn"/></svg>
+    <div class="t redt" style="font-size:66px;margin-top:20px">Santa Catarina<br>de Siena</div>
+    <div class="t" style="font-size:32px;letter-spacing:.14em;margin-top:10px;color:#7a6a5a">1347 – 1380</div>
+    <div class="ph" style="position:relative;margin:36px auto 0;width:600px;height:470px;transform:rotate(-1deg)"><img src="assets/site-catarina.jpg" alt="Pintura de Santa Catarina recebendo a comunhão"></div>
+    <p style="font-size:33px;line-height:1.4;margin-top:40px">Jesus apareceu a ela para garantir que uma grande chama não diminui, mesmo usada para acender muitas velas.</p>
+    <div class="sc redt" style="font-size:70px;margin-top:14px">Assim é a chama da Sagrada Eucaristia.</div>
+  </div>
+</section>
+
+<!-- 05 HISTÓRIA (texto do usuário) -->
+<section class="slide" id="s5">
+  <div class="patch star" style="left:16px;top:104px;width:120px;height:120px;transform:rotate(-8deg)"><div class="in"><svg width="76" height="76" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div><div class="patch checker" style="right:26px;bottom:28px;width:210px;height:64px;transform:rotate(4deg)"></div>
+  <div class="nav">Carlo Acutis</div>
+  <div class="handle">@chagas_catolico</div>
+  <div class="panel gold" style="left:50px;right:50px;top:120px;bottom:60px;padding:56px 64px;text-align:center">
+    <div class="t redt" style="font-size:46px">A história de</div>
+    <div class="sc redt" style="font-size:96px;margin-top:-6px">Carlo Acutis</div>
+    <div style="font:400 28px/1.42 var(--serif);text-align:left;margin-top:20px">
+      <p><b>São Carlo Acutis (1991–2006)</b> foi um jovem italiano conhecido como o padroeiro da internet e exemplo de santidade para a juventude.</p>
+      <p style="margin-top:14px">Nascido em Londres, em 3 de maio de 1991, e criado na Itália, Carlo desenvolveu desde cedo uma profunda devoção à Eucaristia e à Virgem Maria. Apaixonado por tecnologia e informática, utilizou seus conhecimentos para evangelizar, criando um site que reunia e documentava milagres eucarísticos reconhecidos ao redor do mundo.</p>
+      <p style="margin-top:14px">Sua frase mais conhecida é:</p>
+      <p class="sc redt" style="font-size:50px;text-align:center;margin:10px 0 10px;white-space:nowrap">“A Eucaristia é a minha estrada para o céu.”</p>
+      <p>Aos 15 anos, em 12 de outubro de 2006, Carlo faleceu em decorrência de uma leucemia. Sua vida deixou uma mensagem poderosa: é possível ser santo também na juventude, utilizando os próprios talentos, inclusive a tecnologia, para aproximar as pessoas de Deus.</p>
+      <p style="margin-top:14px">Em 7 de setembro de 2025, foi canonizado pelo Papa Leão XIV, tornando-se o primeiro santo da geração millennial.</p>
+      <p style="margin-top:14px" class="redt"><b>Sua história nos ensina que a santidade não depende da idade, mas da maneira como escolhemos viver nossa relação com Deus todos os dias. ❤️</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CONHEÇA O SITE -->
+<section class="slide" id="s6">
+  <div class="patch star" style="left:560px;top:200px;width:130px;height:130px;transform:rotate(-7deg)"><div class="in"><svg width="83" height="83" viewBox="0 0 100 100"><path d="M50 4 L58 36 L88 18 L68 46 L98 56 L64 62 L76 94 L50 72 L24 94 L36 62 L2 56 L32 46 L12 18 L42 36Z" fill="#F6ECDD"/></svg></div></div>
+  <div class="nav">carloacutis.com</div>
+  <div class="handle">@chagas_catolico</div>
+  <div style="position:absolute;left:60px;top:150px">
+    <div class="sc" style="font-size:150px">Conheça</div>
+    <div class="t" style="font-size:76px;margin-top:-10px">O SITE</div>
+    <div style="font:italic 34px/1.3 var(--serif);margin-top:24px;max-width:560px">Lista de Milagres · Museu Virtual · Mapa · Vídeos · Download · Idiomas</div>
+  </div>
+  <img src="assets/carlo-camera-recorte.png" alt="Carlo Acutis" style="position:absolute;right:30px;top:120px;width:400px;z-index:4;-webkit-mask-image:linear-gradient(#000 80%,transparent 98%);filter:drop-shadow(0 20px 30px rgba(40,0,5,.5))">
+  <div class="ph" style="left:60px;top:640px;width:500px;height:470px;transform:rotate(-2deg)"><img src="assets/print-lista.jpg" style="object-position:top" alt="Página Lista de Milagres"></div>
+  <div class="ph" style="left:520px;top:600px;width:500px;height:240px;transform:rotate(2deg)"><img src="assets/print-museu-fiecht.jpg" alt="Página Museu Virtual"></div>
+  <div class="ph" style="left:540px;top:870px;width:480px;height:230px;transform:rotate(-1deg)"><img src="assets/print-santos-catarina.jpg" alt="Página Santos e a Eucaristia"></div>
+  <div class="panel gold" style="left:60px;right:60px;bottom:70px;height:130px;display:flex;align-items:center;justify-content:center">
+    <div class="t redt" style="font-size:48px">miracolieucaristici.org/pr</div>
+  </div>
+</section>
+</body></html>

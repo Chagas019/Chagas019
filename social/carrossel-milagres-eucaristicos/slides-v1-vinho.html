@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — Exposição dos Milagres Eucarísticos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Troque aqui pela fonte enviada pelo cliente */
+  :root{
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Outfit', system-ui, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --cream:#F4EADB;
+    --cream-2:rgba(244,234,219,.72);
+    --gold:#D2AE72;
+    --wine:#5a0a10;
+    --ink:#140405;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:var(--sans);color:var(--cream)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;
+    background:#120304 url(assets/textura.jpg) center/cover no-repeat;margin:0 auto 40px}
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55));}
+
+  /* Cabeçalho e rodapé comuns */
+  .top{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;z-index:20;
+    font:500 17px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cream-2)}
+  .top .num{font-family:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:24px;color:var(--gold)}
+  .bottom{position:absolute;bottom:52px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;z-index:20;
+    font:500 16px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream-2)}
+  .swipe{display:flex;align-items:center;gap:14px}
+  .swipe i{display:block;width:70px;height:1px;background:var(--gold);position:relative}
+  .swipe i::after{content:"";position:absolute;right:0;top:-5px;width:10px;height:10px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+  .star{width:22px;height:22px;display:inline-block;vertical-align:middle}
+  .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+  /* ---------- SLIDE 1 ---------- */
+  .s1 .photo{position:absolute;right:-40px;top:0;width:820px;height:1350px;
+    background:url(assets/carlo.jpg) 50% 100%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 22%,#000 88%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .s1 .wm{position:absolute;left:-30px;top:150px;font:italic 400 390px/0.8 var(--serif);color:rgba(255,255,255,.035);white-space:nowrap;letter-spacing:-.03em}
+  .s1 .kicker{position:absolute;left:72px;top:190px;z-index:5;display:flex;align-items:center;gap:18px;
+    font:600 20px/1 var(--sans);letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+  .s1 .kicker::before{content:"";width:56px;height:1px;background:var(--gold)}
+  .s1 h1{position:absolute;left:72px;top:250px;width:590px;z-index:5;
+    font:700 74px/1.0 var(--serif);text-transform:uppercase;letter-spacing:-.01em;color:var(--cream);
+    text-shadow:0 4px 40px rgba(0,0,0,.55)}
+  .s1 h1 em{font-style:italic;font-weight:500;text-transform:none;color:var(--gold);letter-spacing:-.01em;display:inline}
+  .s1 h1 .sm{font-size:48px;letter-spacing:.02em;font-weight:500;display:block;margin-bottom:10px}
+  .s1 .sub{position:absolute;left:72px;bottom:150px;width:520px;z-index:5}
+  .s1 .sub p{font:300 30px/1.35 var(--sans);color:var(--cream)}
+  .s1 .sub p b{font-weight:600}
+  .s1 .sub .rule{width:200px;margin-bottom:26px}
+  .s1 .q{position:absolute;right:80px;top:640px;font:italic 400 260px/1 var(--serif);color:var(--gold);opacity:.9;z-index:6}
+
+  /* ---------- SLIDE 2 ---------- */
+  .s2 .arch{position:absolute;left:72px;top:150px;width:470px;height:760px;border-radius:235px 235px 0 0;overflow:hidden;
+    background:url(assets/carlo.jpg) 72% 8%/165% auto no-repeat;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .s2 .arch-line{position:absolute;left:52px;top:130px;width:510px;height:800px;border:1px solid rgba(210,174,114,.55);border-radius:255px 255px 0 0;border-bottom:none}
+  .s2 .code{position:absolute;left:96px;top:930px;font:400 18px/1.7 var(--mono);color:rgba(244,234,219,.55)}
+  .s2 .code b{color:var(--gold);font-weight:500}
+  .s2 .grid{position:absolute;left:600px;top:150px;width:410px;height:300px;
+    background-image:radial-gradient(rgba(244,234,219,.22) 1.4px,transparent 1.6px);background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(200deg,#000,transparent 75%)}
+  .s2 .label{position:absolute;left:610px;top:200px;font:600 18px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .s2 h2{position:absolute;left:610px;top:250px;width:420px;font:700 74px/1.02 var(--serif);text-transform:uppercase;color:var(--cream)}
+  .s2 h2 em{font-style:italic;font-weight:500;text-transform:none;color:var(--gold)}
+  .s2 .body{position:absolute;left:610px;top:600px;width:400px}
+  .s2 .body p{font:300 25px/1.45 var(--sans);color:var(--cream);margin-bottom:22px}
+  .s2 .body p b{font-weight:600;color:#fff}
+  .s2 .tags{position:absolute;left:72px;right:72px;bottom:130px;display:flex;align-items:center;gap:0;
+    border-top:1px solid rgba(210,174,114,.45);border-bottom:1px solid rgba(210,174,114,.45)}
+  .s2 .tags div{flex:1;padding:30px 0;text-align:center;font:italic 500 40px/1 var(--serif);color:var(--cream)}
+  .s2 .tags div + div{border-left:1px solid rgba(210,174,114,.45)}
+  .s2 .tags small{display:block;font:500 14px/1 var(--mono);letter-spacing:.15em;color:var(--gold);margin-bottom:12px;font-style:normal}
+  .s2 .closing{position:absolute;left:72px;bottom:262px;width:936px;font:italic 400 32px/1.3 var(--serif);color:var(--gold);text-align:center;display:none}
+
+  /* ---------- SLIDE 3 ---------- */
+  .s3 .map{position:absolute;inset:0;opacity:.5}
+  .s3 h2{position:absolute;left:72px;top:150px;width:700px;font:700 70px/1.02 var(--serif);text-transform:uppercase;color:var(--cream);z-index:3}
+  .s3 h2 em{font-style:italic;font-weight:500;text-transform:none;color:var(--gold)}
+  .s3 .medal{position:absolute;right:72px;top:140px;width:220px;height:220px;border-radius:50%;
+    background:url(assets/carlo.jpg) 96% 30%/230% auto no-repeat;border:1px solid var(--gold);outline:10px solid rgba(210,174,114,.12);z-index:3}
+  .s3 .stats{position:absolute;left:72px;right:72px;top:470px;display:grid;grid-template-columns:1fr 1fr;z-index:3}
+  .s3 .stat{padding:34px 0 34px;border-top:1px solid rgba(210,174,114,.5)}
+  .s3 .stat:nth-child(odd){padding-right:40px}
+  .s3 .stat:nth-child(even){padding-left:44px;border-left:1px solid rgba(210,174,114,.5)}
+  .s3 .tag{font:500 14px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .s3 .tag::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--gold)}
+  .s3 .tag.exact::before{background:var(--gold)}
+  .s3 .n{font:700 168px/0.9 var(--serif);color:var(--cream);letter-spacing:-.03em}
+  .s3 .n small{font-size:86px;font-weight:500;font-style:italic;color:var(--gold);margin-left:8px;letter-spacing:0}
+  .s3 .n .t{font-size:60px;vertical-align:top;color:var(--gold);font-weight:400;margin-right:4px;position:relative;top:22px}
+  .s3 .d{font:400 24px/1.3 var(--sans);color:var(--cream);margin-top:14px}
+  .s3 .foot{position:absolute;left:72px;right:72px;bottom:120px;display:flex;gap:40px;align-items:flex-end;z-index:3}
+  .s3 .foot p{font:300 23px/1.45 var(--sans);color:var(--cream);flex:1}
+  .s3 .legend{font:400 14px/1.8 var(--mono);color:var(--cream-2);white-space:nowrap}
+  .s3 .legend span{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid var(--gold);margin-right:8px}
+  .s3 .legend span.f{background:var(--gold)}
+
+  /* ---------- SLIDE 4 ---------- */
+  .s4 .label{position:absolute;left:72px;top:150px;font:600 18px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .s4 h2{position:absolute;left:72px;top:195px;width:940px;font:700 66px/1.02 var(--serif);text-transform:uppercase;color:var(--cream)}
+  .s4 h2 em{font-style:italic;font-weight:500;text-transform:none;color:var(--gold)}
+  .s4 .lead{position:absolute;left:72px;top:360px;width:560px;font:300 24px/1.45 var(--sans);color:var(--cream)}
+  .s4 .lead b{font-weight:600}
+  .browser{position:absolute;background:#f6f3ee;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+  .browser .bar{height:40px;background:#e9e4dc;display:flex;align-items:center;gap:8px;padding:0 16px}
+  .browser .bar i{width:11px;height:11px;border-radius:50%;background:#cfc6b8}
+  .browser .bar span{margin-left:12px;flex:1;height:24px;border-radius:12px;background:#fff;font:400 13px/24px var(--sans);color:#6b5b55;padding:0 14px;white-space:nowrap;overflow:hidden}
+  .browser img{display:block;width:100%;height:calc(100% - 40px);object-fit:cover;object-position:top}
+  .s4 .b1{left:72px;top:540px;width:640px;height:440px;transform:rotate(-1.5deg)}
+  .s4 .b2{left:590px;top:640px;width:420px;height:400px;transform:rotate(2deg)}
+  .s4 .cap{position:absolute;font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .s4 .portrait{position:absolute;right:72px;top:345px;width:230px;height:270px;border-radius:115px 115px 0 0;
+    background:url(assets/carlo.jpg) 75% 10%/190% auto no-repeat;border:1px solid var(--gold)}
+  .s4 .index{position:absolute;left:72px;top:650px;width:936px;border-top:1px solid var(--gold);z-index:3}
+  .s4 .ih{display:flex;justify-content:space-between;padding:18px 0;font:500 14px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .s4 .index ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .s4 .index li{display:flex;align-items:baseline;gap:18px;padding:24px 0;border-top:1px solid rgba(210,174,114,.3);font:500 30px/1.15 var(--serif);color:var(--cream)}
+  .s4 .index li b{font:400 15px/1 var(--mono);color:var(--gold)}
+  .s4 .index li.dl{color:var(--gold);font-style:italic}
+  .s4 .index li em{font-style:normal;margin-left:auto}
+  .s4 .lead{width:740px !important}
+  .s4 .w1{left:72px;top:530px;width:400px;height:560px;transform:rotate(-2deg);z-index:2}
+  .s4 .w2{left:430px;top:510px;width:600px;height:314px;transform:rotate(1.5deg);z-index:3}
+  .s4 .w3{left:390px;top:780px;width:600px;height:318px;transform:rotate(-1deg);z-index:4}
+  .s4 .w2 img,.s4 .w3 img{object-position:left top}
+  .chip{position:absolute;z-index:6;background:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;
+    font:500 15px/1 var(--sans);letter-spacing:.04em;color:var(--cream);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .chip b{font:500 13px/1 var(--mono);color:var(--gold);margin-right:6px}
+  .s4 .c1{left:90px;top:1030px}
+  .s4 .c2{left:640px;top:490px}
+  .s4 .c3{left:610px;top:1058px}
+  .s4 .medal4{position:absolute;right:72px;top:345px;width:150px;height:150px;border-radius:50%;z-index:5;
+    background:url(assets/carlo.jpg) 96% 30%/230% auto no-repeat;border:1px solid var(--gold);outline:8px solid rgba(210,174,114,.12)}
+  .s4 .url{position:absolute;left:72px;right:72px;top:1118px;z-index:7;display:flex;align-items:center;justify-content:center;gap:18px;
+    background:var(--cream);color:var(--wine);border-radius:999px;padding:24px 30px;font:600 36px/1 var(--sans);letter-spacing:-.005em;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .s4 .url svg{width:34px;height:34px}
+  .s4 .final{position:absolute;left:110px;right:110px;bottom:52px;text-align:center;font:italic 400 28px/1.3 var(--serif);color:var(--cream)}
+  .s4 .final b{font-weight:700;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L13.6 10.4 L23 12 L13.6 13.6 L12 23 L10.4 13.6 L1 12 L10.4 10.4 Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= SLIDE 1 ================= -->
+<section class="slide s1 grain" id="s1">
+  <div class="wm">Eucaristia</div>
+  <div class="photo"></div>
+  <div class="top"><span><svg class="star" style="color:var(--gold)"><use href="#star"/></svg>&nbsp; Milagres Eucarísticos</span><span class="num">01 / 04</span></div>
+  <div class="kicker">Você sabia</div>
+  <h1><span class="sm">que</span>Carlo Acutis criou uma exposição internacional sobre <em>milagres eucarísticos?</em></h1>
+  <div class="sub">
+    <div class="rule"></div>
+    <p>A exposição que <b>percorreu o mundo</b> para testemunhar a fé na Eucaristia.</p>
+  </div>
+  <div class="bottom"><span>São Carlo Acutis</span><span class="swipe">Arraste <i></i></span></div>
+</section>
+
+<!-- ================= SLIDE 2 ================= -->
+<section class="slide s2 grain" id="s2">
+  <div class="top"><span><svg class="star" style="color:var(--gold)"><use href="#star"/></svg>&nbsp; A história</span><span class="num">02 / 04</span></div>
+  <div class="arch-line"></div>
+  <div class="arch"></div>
+  <div class="code">&lt;<b>exposição</b>&gt; milagres_eucarísticos<br>&nbsp;&nbsp;registros: históricos + fotográficos<br>&lt;/<b>exposição</b>&gt;</div>
+  <div class="grid"></div>
+  <div class="label">Fé + tecnologia</div>
+  <h2>Uma ideia que nasceu <em>da fé.</em></h2>
+  <div class="body">
+    <p>Carlo Acutis utilizou seus <b>conhecimentos de informática</b> para desenvolver uma exposição internacional sobre os milagres eucarísticos.</p>
+    <p>Seu objetivo era reunir <b>registros históricos e fotográficos</b> de acontecimentos relacionados à Eucaristia, ajudando outras pessoas a conhecerem e aprofundarem sua fé.</p>
+  </div>
+  <div class="tags">
+    <div><small>01</small>Tecnologia</div>
+    <div><small>02</small>Pesquisa</div>
+    <div><small>03</small>Evangelização</div>
+  </div>
+  <div class="bottom"><span style="font:italic 400 24px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--cream)">Uma iniciativa que uniu tecnologia, pesquisa e evangelização.</span><span class="swipe"><i></i></span></div>
+</section>
+
+<!-- ================= SLIDE 3 ================= -->
+<section class="slide s3 grain" id="s3">
+  <svg class="map" viewBox="0 0 1080 1350" preserveAspectRatio="none">
+    <g fill="none" stroke="#D2AE72" stroke-width="1" opacity=".35">
+      <ellipse cx="540" cy="900" rx="760" ry="420"/>
+      <ellipse cx="540" cy="900" rx="560" ry="420"/>
+      <ellipse cx="540" cy="900" rx="330" ry="420"/>
+      <ellipse cx="540" cy="900" rx="110" ry="420"/>
+      <path d="M-220 900 H1300"/>
+      <path d="M-160 760 Q540 700 1240 760"/><path d="M-160 1040 Q540 1100 1240 1040"/>
+      <path d="M-40 620 Q540 560 1120 620"/><path d="M-40 1180 Q540 1240 1120 1180"/>
+    </g>
+    <g fill="#D2AE72" opacity=".9">
+      <circle cx="250" cy="800" r="4"/><circle cx="560" cy="740" r="4"/><circle cx="600" cy="1020" r="4"/><circle cx="830" cy="820" r="4"/><circle cx="900" cy="1100" r="4"/>
+    </g>
+  </svg>
+  <div class="top"><span><svg class="star" style="color:var(--gold)"><use href="#star"/></svg>&nbsp; A dimensão do projeto</span><span class="num">03 / 04</span></div>
+  <h2>Uma exposição que <em>atravessou o mundo.</em></h2>
+  <div class="medal"></div>
+  <div class="stats">
+    <div class="stat"><div class="tag">Aproximadamente</div><div class="n"><span class="t">±</span>136</div><div class="d">milagres eucarísticos</div></div>
+    <div class="stat"><div class="tag">Aproximadamente</div><div class="n"><span class="t">±</span>166</div><div class="d">painéis da exposição</div></div>
+    <div class="stat"><div class="tag exact">Continentes</div><div class="n">5</div><div class="d">continentes alcançados</div></div>
+    <div class="stat"><div class="tag exact">Quase · segundo o site oficial</div><div class="n">10<small>mil</small></div><div class="d">paróquias nos Estados Unidos</div></div>
+  </div>
+  <div class="foot">
+    <p>Uma exposição composta por <b>fotografias, documentos e descrições históricas</b> que permite conhecer acontecimentos eucarísticos de diferentes épocas e países.</p>
+  </div>
+  <div class="bottom"><span>Exposição Internacional</span><span class="swipe"><i></i></span></div>
+</section>
+
+<!-- ================= SLIDE 4 ================= -->
+<section class="slide s4 grain" id="s4">
+  <div class="top"><span><svg class="star" style="color:var(--gold)"><use href="#star"/></svg>&nbsp; Convite</span><span class="num">04 / 04</span></div>
+  <div class="label">Acesse e compartilhe</div>
+  <h2>Você também pode conhecer <em>essa exposição.</em></h2>
+  <p class="lead">O site disponibiliza <b>histórias, fotografias, painéis e materiais gratuitos</b> para conhecer e compartilhar a exposição. Uma verdadeira viagem pela história da fé eucarística.</p>
+  <div class="browser w1"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-lista.jpg" alt="Página Lista de Milagres do site oficial"></div>
+  <div class="browser w2"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-museu-fiecht.jpg" alt="Museu Virtual: Áustria, Fiecht"></div>
+  <div class="browser w3"><div class="bar"><i></i><i></i><i></i><span>miracolieucaristici.org/pr/</span></div><img src="assets/print-santos-catarina.jpg" alt="Santos, Místicos e a Eucaristia: Catarina de Siena"></div>
+  <div class="chip c1"><b>01</b> Lista de milagres</div>
+  <div class="chip c2"><b>02</b> Museu virtual · por país</div>
+  <div class="chip c3"><b>03</b> Santos, místicos e a Eucaristia</div>
+  <div class="medal4"></div>
+  <div class="url">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 3 16.8 0 20M12 2c-3 3.2-3 16.8 0 20"/></svg>
+    www.miracolieucaristici.org/pr/
+  </div>
+  <p class="final">A tecnologia pode anunciar aquilo que o coração precisa descobrir: <b>Jesus na Eucaristia.</b></p>
+</section>
+
+</body>
+</html>
