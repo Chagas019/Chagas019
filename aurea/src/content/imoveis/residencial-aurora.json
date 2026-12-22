@@ -1,0 +1,92 @@
+{
+  "nome": "Residencial Aurora",
+  "demonstracao": true,
+  "destaque": 1,
+  "finalidade": "comprar",
+  "tipo": "apartamento",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "bairro": "Itaim Bibi",
+  "preco": 6850000,
+  "condominio": 4200,
+  "quartos": 3,
+  "suites": 3,
+  "banheiros": 5,
+  "vagas": 4,
+  "area": 284,
+  "chamada": "Uma varanda que vira jardim, um living que vira paisagem.",
+  "descricao": [
+    "O apartamento se abre por inteiro para a varanda. Com as portas recolhidas, o jardim das floreiras passa a fazer parte da sala, e a luz da tarde atravessa o living até a cozinha.",
+    "O painel de nogueira com filetes de latão organiza a planta: de um lado a vida social, do outro a galeria que leva às três suítes. À noite, a iluminação indireta desenha o teto e muda o clima de cada ambiente."
+  ],
+  "caracteristicas": [
+    "Varanda com jardineiras",
+    "Cozinha integrada com ilha",
+    "Painel de nogueira e latão",
+    "Piso de madeira em espinha",
+    "Iluminação indireta por cena",
+    "Três suítes com closet",
+    "Automação de luz e cortinas",
+    "Depósito privativo"
+  ],
+  "empreendimento": {
+    "texto": "Torre única com varandas curvas, jardins suspensos em todos os andares e terraço arborizado na cobertura.",
+    "ficha": [
+      {
+        "rotulo": "Torres",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Unidades por andar",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Andares",
+        "valor": "12"
+      },
+      {
+        "rotulo": "Entrega",
+        "valor": "Pronto para morar"
+      }
+    ]
+  },
+  "localizacao": "Rua arborizada, a poucos minutos a pé de restaurantes, escolas e do parque.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/fachada.jpg",
+      "alt": "Torre residencial com varandas curvas e jardins suspensos ao entardecer"
+    },
+    {
+      "src": "../../assets/fotos/varanda.jpg",
+      "alt": "Varanda com jardineiras e portas de vidro abertas para o living"
+    },
+    {
+      "src": "../../assets/fotos/living-dia.jpg",
+      "alt": "Living integrado com sofá curvo, painel em nogueira e cozinha ao fundo"
+    },
+    {
+      "src": "../../assets/fotos/living-noite.jpg",
+      "alt": "Living à noite com iluminação indireta acesa"
+    },
+    {
+      "src": "../../assets/fotos/corredor.jpg",
+      "alt": "Galeria íntima com painel de nogueira e piso de madeira"
+    },
+    {
+      "src": "../../assets/fotos/suite-dia.jpg",
+      "alt": "Suíte master com cabeceira estofada e luz natural"
+    },
+    {
+      "src": "../../assets/fotos/suite-noite.jpg",
+      "alt": "Suíte master com a iluminação acesa ao anoitecer"
+    },
+    {
+      "src": "../../assets/fotos/cozinha.jpg",
+      "alt": "Cozinha com ilha de mármore e armários em nogueira"
+    },
+    {
+      "src": "../../assets/fotos/planta.jpg",
+      "alt": "Maquete do apartamento vista de cima, sem o teto"
+    }
+  ]
+}

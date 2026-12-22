@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { rota } from '../lib/imoveis';
+---
+<Base titulo="Página não encontrada" semIndice>
+  <div class="caixa p">
+    <h1 class="t1">Esta porta não abre.</h1>
+    <p>A página mudou de endereço ou o imóvel saiu do catálogo.</p>
+    <a class="botao" href={rota('/imoveis/')}>Ver os imóveis</a>
+  </div>
+</Base>
+<style>.p { min-height: 85svh; display: grid; gap: 1.5rem; align-content: center; justify-items: start; padding-top: var(--topo); }</style>

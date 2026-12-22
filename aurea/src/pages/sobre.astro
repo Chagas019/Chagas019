@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import folhagem from '../assets/fotos/folhagem.jpg';
+import corredor from '../assets/fotos/corredor.jpg';
+import edificio from '../assets/fotos/edificio-boutique.jpg';
+import sala from '../assets/fotos/sala-dupla.jpg';
+import { rota } from '../lib/imoveis';
+const passos = [
+  { t: 'Escuta', d: 'Uma conversa sobre rotina, família e o que não pode faltar. Só depois falamos de metragem.' },
+  { t: 'Seleção', d: 'Poucos endereços, já visitados. Você recebe os pontos fortes e as ressalvas de cada um.' },
+  { t: 'Visita', d: 'No horário em que a luz conta a verdade sobre o imóvel, sem pressa e com privacidade.' },
+  { t: 'Chaves', d: 'Acompanhamos proposta, documentação e entrega, com a mesma pessoa do começo ao fim.' },
+];
+---
+<Base titulo="A Áurea" descricao="Conheça a ÁUREA Imobiliária: curadoria de imóveis de alto padrão, visitas reservadas e o mesmo consultor do início à entrega das chaves." imagem={edificio} sobreFoto>
+  <section class="abre" data-foto-topo>
+    <div class="folhas"><Image src={folhagem} alt="" widths={[900, 1600, 2400]} sizes="100vw" quality={76} loading="eager" fetchpriority="high" /></div>
+    <h1 class="t1 linhas"><span class="linha"><span>Morar bem é</span></span><span class="linha" style="--i:1"><span>questão de luz.</span></span></h1>
+  </section>
+
+  <section class="texto caixa">
+    <p class="t2" data-revela>A Áurea nasceu para quem escolhe uma casa com calma.</p>
+    <div data-revela style="--i:1">
+      <p>O nome vem do dourado do fim de tarde, a hora em que um bom projeto se revela. É nesse horário que gostamos de visitar os imóveis, e é esse critério que levamos para a seleção.</p>
+      <p>Trabalhamos com um número pequeno de endereços por vez. Assim conhecemos cada planta, cada vista e cada vizinhança, e podemos falar delas com franqueza.</p>
+    </div>
+  </section>
+
+  <div class="par caixa">
+    <figure><div><Image src={sala} alt="Sala com pé-direito duplo aberta para o jardim" widths={[800, 1400, 1920]} sizes="(min-width: 56rem) 58vw, 92vw" quality={80} data-paralaxe="5" /></div></figure>
+    <figure><div><Image src={corredor} alt="Galeria com painel de nogueira e piso de madeira" widths={[600, 1000, 1600]} sizes="(min-width: 56rem) 32vw, 92vw" quality={80} data-paralaxe="8" /></div></figure>
+  </div>
+
+  <section class="passos" aria-labelledby="h-passos">
+    <h2 class="t2" id="h-passos">Da conversa às chaves</h2>
+    <ol>{passos.map((p) => <li data-revela><h3 class="t3">{p.t}</h3><p>{p.d}</p></li>)}</ol>
+  </section>
+
+  <section class="fim caixa">
+    <h2 class="t2" data-revela>Tem um imóvel especial para vender ou alugar?</h2>
+    <a class="botao" href={rota('/contato/')} data-revela style="--i:1">Apresentar meu imóvel</a>
+  </section>
+</Base>
+
+<style>
+  .abre { position: relative; height: 100svh; min-height: 32rem; display: flex; align-items: flex-end; padding: 0 var(--margem) clamp(2.5rem, 7vh, 5rem); color: var(--branco); background: var(--verde-fundo); overflow: clip; }
+  .folhas { position: absolute; inset: 0; }
+  .folhas :global(img) { width: 100%; height: 100%; object-fit: cover; animation: zoom 16s var(--curva) both; }
+  @keyframes zoom { from { transform: scale(1.14); } }
+  .folhas::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 27 20 / .84), rgb(11 27 20 / .1) 65%); }
+  h1 { position: relative; }
+  .texto { padding-block: var(--secao); display: grid; gap: 2.5rem 5rem; }
+  .texto .t2 { font-family: var(--serifa); line-height: 1.05; letter-spacing: -.015em; color: var(--verde); }
+  .texto div { display: grid; gap: 1.25rem; font-size: 1.125rem; max-width: 52ch; }
+  .par { display: grid; gap: clamp(1.25rem, 4vw, 4rem); }
+  .par figure div { overflow: clip; aspect-ratio: 4 / 3; }
+  .par :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .passos { margin-top: var(--secao); padding: var(--secao) var(--margem); background: var(--verde); color: var(--branco); }
+  .passos ol { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .passos li { display: grid; gap: .5rem 3rem; padding-block: clamp(1.5rem, 2.5vw, 2.25rem); border-top: 1px solid var(--linha-clara); }
+  .passos h3 { color: var(--ouro-claro); font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .passos p { max-width: 46ch; font-size: 1.125rem; }
+  .fim { padding-block: var(--secao); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2.5rem; }
+  .fim h2 { max-width: 16ch; }
+  @media (min-width: 56rem) {
+    .texto { grid-template-columns: 1.2fr 1fr; }
+    .par { grid-template-columns: 1.8fr 1fr; align-items: end; }
+    .par figure:last-child div { aspect-ratio: 3 / 4; }
+    .passos li { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
+  }
+</style>

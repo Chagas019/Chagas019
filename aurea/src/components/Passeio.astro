@@ -1,0 +1,171 @@
+---
+import Busca from './Busca.astro';
+import { rota } from '../lib/imoveis';
+const paradas = [
+  { foto: 'fachada', nome: 'Fachada principal', nota: 'Varandas em curva, jardim em todos os andares.' },
+  { foto: 'living-dia', nome: 'Living · 9º andar', nota: 'Da varanda para a sala, sem nada no caminho.' },
+  { foto: 'suite-dia', nome: 'Suíte master · 9º andar', nota: 'Nogueira, latão e luz da manhã.' },
+  { foto: 'suite-noite', nome: 'Suíte master · ao anoitecer', nota: 'A mesma suíte, com as luzes acesas.' },
+  { foto: 'living-noite', nome: 'Living · ao anoitecer', nota: 'A luz indireta redesenha o teto.' },
+  { foto: 'planta', nome: 'Pavimento tipo', nota: 'O apartamento inteiro, visto de cima.' },
+];
+const t = (n: string, w: number) => rota(`/tour/${n}-${w}.webp`);
+---
+<section class="passeio" data-passeio data-foto-topo data-base={rota('/tour/')} aria-label="Passeio por um apartamento conceito" style={`--paradas:${paradas.length}`}>
+  <div class="palco">
+    <div class="fotos">
+      {paradas.map((p, i) => i === 0
+        ? <img class="ativa" src={t(p.foto, 1600)} srcset={`${t(p.foto, 1600)} 1600w, ${t(p.foto, 2400)} 2400w`} sizes="max(100vw, 178vh)" alt="Torre residencial com varandas curvas e jardins suspensos ao entardecer" width="2400" height="1350" fetchpriority="high" />
+        : <img data-src={t(p.foto, 1600)} alt="" width="1600" height="900" />)}
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="veu" aria-hidden="true"></div>
+    <div class="sombra" aria-hidden="true"></div>
+
+    <div class="abertura" data-abertura>
+      <h1 class="t1 linhas">
+        <span class="linha"><span>O seu próximo</span></span>
+        <span class="linha" style="--i:1"><span>capítulo</span></span>
+        <span class="linha" style="--i:2"><span>começa aqui.</span></span>
+      </h1>
+      <div class="acoes" data-revela style="--i:4">
+        <Busca />
+        <a class="linque explorar" href={rota('/imoveis/')}>Explorar propriedades</a>
+      </div>
+    </div>
+
+    <ol class="legendas" data-legendas>
+      {paradas.map((p, i) => <li class:list={{ ativa: i === 0 }}><strong>{p.nome}</strong><span>{p.nota}</span></li>)}
+    </ol>
+
+    <p class="conceito">Apartamento conceito, imagens ilustrativas</p>
+
+    <nav class="paradas" aria-label="Paradas do passeio">
+      {paradas.map((p, i) => <button type="button" data-parada={i} aria-current={i === 0 ? 'step' : undefined}><span class="sr">{p.nome}</span></button>)}
+      <button class="tocar" type="button" data-tocar aria-pressed="false">Assistir</button>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import { criarPasseio } from '../scripts/passeio';
+
+  const raiz = document.querySelector<HTMLElement>('[data-passeio]')!;
+  const tela = raiz.querySelector('canvas')!;
+  const topo = document.querySelector('[data-topo]')!;
+  const legendas = [...raiz.querySelectorAll('[data-legendas] li')];
+  const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-parada]')];
+  const fotos = [...raiz.querySelectorAll<HTMLImageElement>('.fotos img')];
+  const abertura = raiz.querySelector<HTMLElement>('[data-abertura]')!;
+  const tocar = raiz.querySelector<HTMLButtonElement>('[data-tocar]')!;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ultima = botoes.length - 1;
+
+  let parada = -1;
+  const marcar = (i: number) => {
+    if (i === parada) return;
+    parada = i;
+    legendas.forEach((l, n) => l.classList.toggle('ativa', n === i));
+    botoes.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    raiz.classList.toggle('claro', i === ultima);
+    topo.classList.toggle('escuro', i === ultima);
+  };
+
+  const leve = innerWidth < 900 || (navigator.hardwareConcurrency ?? 8) <= 2;
+  const motor = calmo ? null : criarPasseio(tela, raiz.dataset.base!, leve, marcar);
+
+  // sem WebGL ou com movimento reduzido: as fotos trocam por fusão
+  const fusao = (i: number) => {
+    [i, i + 1].forEach((n) => { const f = fotos[n]; if (f?.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } });
+    fotos.forEach((f, n) => f.classList.toggle('ativa', n === i));
+    marcar(i);
+  };
+
+  const curso = () => raiz.offsetHeight - innerHeight;
+  const rolar = () => {
+    const y = scrollY - raiz.offsetTop;
+    const alvo = Math.round(Math.min(1, Math.max(0, y / curso())) * ultima);
+    const inicio = y < curso() / ultima / 2;
+    abertura.classList.toggle('fora', !inicio);
+    abertura.inert = !inicio;
+    raiz.classList.toggle('andando', !inicio);
+    motor ? motor.irPara(alvo) : alvo !== parada && fusao(alvo);
+  };
+  addEventListener('scroll', rolar, { passive: true });
+  addEventListener('resize', rolar);
+  marcar(0);
+  rolar();
+
+  const ir = (i: number) => scrollTo({ top: raiz.offsetTop + (curso() * i) / ultima, behavior: 'instant' });
+  botoes.forEach((b, i) => b.addEventListener('click', () => { parar(); ir(i); }));
+
+  // "Assistir": percorre as paradas sozinho; qualquer gesto devolve o controle
+  let relogio = 0;
+  const parar = () => { clearTimeout(relogio); relogio = 0; tocar.setAttribute('aria-pressed', 'false'); tocar.textContent = 'Assistir'; };
+  const proxima = (i: number) => {
+    ir(i);
+    relogio = window.setTimeout(() => (i < ultima ? proxima(i + 1) : parar()), 5600);
+  };
+  tocar.addEventListener('click', () => {
+    if (relogio) return parar();
+    tocar.setAttribute('aria-pressed', 'true');
+    tocar.textContent = 'Pausar';
+    proxima(parada >= ultima ? 0 : Math.max(0, parada) + 1);
+  });
+  for (const ev of ['wheel', 'touchmove', 'keydown'] as const)
+    addEventListener(ev, (e) => { if (relogio && !(e.target as Element).closest?.('[data-tocar]')) parar(); }, { passive: true });
+
+  if (motor) {
+    const estado = { visivel: true };
+    const aplicar = () => motor.ativo(estado.visivel && !document.hidden);
+    new IntersectionObserver(([e]) => { estado.visivel = e.isIntersecting; aplicar(); }).observe(raiz);
+    document.addEventListener('visibilitychange', aplicar);
+  }
+</script>
+
+<style>
+  .passeio { position: relative; height: calc(100svh + (var(--paradas) - 1) * 85svh); background: var(--areia); color: var(--branco); }
+  .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--verde-fundo); }
+  .fotos img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fotos img { opacity: 0; transition: opacity 1.2s; }
+  .fotos img:first-child { object-position: 78% 50%; }
+  .fotos img.ativa { opacity: 1; }
+  canvas { opacity: 0; transition: opacity .8s; }
+  canvas[data-pronto] { opacity: 1; }
+  .veu { position: absolute; inset: 0; transition: opacity 1.2s;
+    background: linear-gradient(to top, rgb(11 27 20 / .72), rgb(11 27 20 / .3) 38%, transparent 66%), linear-gradient(to bottom, rgb(11 27 20 / .5), transparent 22%); }
+  .sombra { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; pointer-events: none;
+    background: radial-gradient(ellipse 46rem 20rem at 0 100%, rgb(11 27 20 / .72), transparent), linear-gradient(to bottom, rgb(11 27 20 / .5), transparent 8rem), linear-gradient(to left, rgb(11 27 20 / .32), transparent 9rem); }
+  .andando .veu, .claro .sombra { opacity: 0 !important; }
+  .andando .sombra { opacity: 1; }
+
+  .abertura { position: absolute; inset: auto 0 0; padding: 0 var(--margem) clamp(2rem, 5vh, 3.5rem); display: grid; gap: clamp(1.5rem, 4vh, 2.75rem); transition: opacity .7s var(--curva), transform .9s var(--curva), visibility 0s; }
+  .abertura.fora { opacity: 0; transform: translateY(-2.5rem); visibility: hidden; transition: opacity .5s, transform .7s var(--curva), visibility 0s .5s; }
+  h1 { font-size: clamp(3.1rem, min(7.4vw, 14.5vh), 8rem); line-height: .95; text-shadow: 0 0 3rem rgb(11 27 20 / .35); }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.25rem; }
+
+  .legendas { position: absolute; left: var(--margem); bottom: clamp(2rem, 6vh, 3.75rem); width: min(80vw, 34rem); height: 5rem; opacity: 0; transition: opacity .6s; pointer-events: none; }
+  .andando .legendas { opacity: 1; }
+  .legendas li { position: absolute; inset: auto 0 0; opacity: 0; transform: translateY(1.25rem); transition: opacity .5s, transform .8s var(--curva); }
+  .legendas li.ativa { opacity: 1; transform: none; transition-delay: .3s; }
+  .legendas strong { display: block; font: 500 clamp(1.7rem, 2.6vw, 2.5rem)/1.1 var(--serifa); font-variant-numeric: lining-nums; }
+  .legendas span { display: block; margin-top: .5rem; font-size: 1rem; }
+  .conceito { position: absolute; bottom: clamp(2rem, 6vh, 3.75rem); left: 50%; translate: -50%; font-size: .8125rem; opacity: 0; transition: opacity .6s; white-space: nowrap; }
+  .andando .conceito { opacity: .85; }
+  .claro :is(.legendas, .conceito, .paradas) { color: var(--verde); }
+
+  .paradas { position: absolute; right: calc(var(--margem) - .75rem); top: 50%; translate: 0 -50%; display: grid; justify-items: end; transition: color .6s; }
+  .paradas button[data-parada] { width: 3.5rem; height: 2.25rem; padding: .75rem; display: grid; align-items: center; justify-items: end; }
+  .paradas button[data-parada]::after { content: ''; width: 1rem; height: 1.5px; background: currentColor; opacity: .65; transition: width .6s var(--curva), opacity .4s; }
+  .paradas [aria-current]::after { width: 2rem !important; opacity: 1 !important; }
+  .paradas button:hover::after { width: 1.5rem; opacity: 1; }
+  .tocar { padding: .75rem; font-size: .9375rem; font-weight: 500; }
+
+  @media (max-width: 63.99rem) { .conceito { display: none; } }
+  @media (max-width: 47.99rem) {
+    .explorar { display: none; }
+    .paradas { top: 27%; right: calc(var(--margem) - .9rem); }
+    .veu { background: linear-gradient(to top, rgb(11 27 20 / .82), rgb(11 27 20 / .42) 45%, transparent 72%), linear-gradient(to bottom, rgb(11 27 20 / .5), transparent 20%); }
+  }
+  @media (max-height: 38rem) { h1 { font-size: 2.75rem; } .explorar, .paradas { display: none; } }
+</style>

@@ -1,0 +1,71 @@
+{
+  "nome": "Casa das Palmeiras",
+  "demonstracao": true,
+  "destaque": 3,
+  "finalidade": "comprar",
+  "tipo": "casa",
+  "cidade": "Porto Seguro",
+  "uf": "BA",
+  "bairro": "Trancoso",
+  "preco": 9400000,
+  "quartos": 5,
+  "suites": 5,
+  "banheiros": 7,
+  "vagas": 4,
+  "area": 620,
+  "chamada": "Travertino, madeira e água no meio do jardim.",
+  "descricao": [
+    "A piscina corre ao longo da casa e devolve o jardim em reflexo. Os muros de travertino protegem do sol e guiam a chegada até a sala de pé-direito duplo.",
+    "O volume de madeira guarda as suítes, todas com vista para as palmeiras. A sala de banho principal se abre para um jardim fechado."
+  ],
+  "caracteristicas": [
+    "Piscina linear",
+    "Pé-direito duplo",
+    "Sala de banho com jardim",
+    "Cinco suítes",
+    "Casa de hóspedes",
+    "Cozinha de apoio",
+    "Energia solar",
+    "Poço artesiano"
+  ],
+  "empreendimento": {
+    "texto": "Residência em condomínio de baixa densidade, com lotes amplos e vegetação nativa preservada.",
+    "ficha": [
+      {
+        "rotulo": "Terreno",
+        "valor": "2.400 m²"
+      },
+      {
+        "rotulo": "Pavimentos",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Condomínio",
+        "valor": "Fechado"
+      },
+      {
+        "rotulo": "Entrega",
+        "valor": "Pronta e mobiliada"
+      }
+    ]
+  },
+  "localizacao": "Condomínio cercado de mata, com acesso curto ao centro histórico e às praias.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/casa-jardim.jpg",
+      "alt": "Casa contemporânea refletida no espelho d’água da piscina"
+    },
+    {
+      "src": "../../assets/fotos/sala-dupla.jpg",
+      "alt": "Sala com pé-direito duplo aberta para o jardim"
+    },
+    {
+      "src": "../../assets/fotos/banho.jpg",
+      "alt": "Sala de banho com banheira de pedra diante do jardim"
+    },
+    {
+      "src": "../../assets/fotos/suite-serena.jpg",
+      "alt": "Suíte em tons de areia com porta para a varanda"
+    }
+  ]
+}

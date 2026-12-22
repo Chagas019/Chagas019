@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import Icone from '../components/Icone.astro';
+import foto from '../assets/fotos/varanda.jpg';
+import { linkWhatsApp, PENDENTE, site } from '../config/site';
+const redes = site.redes;
+---
+<Base titulo="Contato" descricao="Fale com a ÁUREA Imobiliária pelo WhatsApp, telefone, e-mail ou formulário.">
+  <div class="pagina caixa">
+    <div class="intro">
+      <h1 class="t1 linhas"><span class="linha"><span>Vamos</span></span><span class="linha" style="--i:1"><span>conversar.</span></span></h1>
+      <a class="botao" href={linkWhatsApp('Olá! Gostaria de falar com um consultor da Áurea.')} target="_blank" rel="noopener"><Icone nome="whatsapp" tamanho={22} />Chamar no WhatsApp</a>
+      <dl>
+        <div><dt>Telefone</dt><dd>{site.telefone ? <a href={`tel:${site.telefone.replace(/[^\d+]/g, '')}`}>{site.telefone}</a> : PENDENTE}</dd></div>
+        <div><dt>E-mail</dt><dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : PENDENTE}</dd></div>
+        <div><dt>Endereço</dt><dd>{site.endereco || PENDENTE}</dd></div>
+        <div><dt>Atendimento</dt><dd>{site.horario}</dd></div>
+        <div><dt>Redes sociais</dt><dd class="redes">{redes.map((r) => (r.url ? <a class="linque" href={r.url} target="_blank" rel="noopener">{r.nome}</a> : <span>{r.nome}</span>))}</dd></div>
+      </dl>
+    </div>
+    <section class="form" aria-labelledby="h-form"><h2 class="t3" id="h-form">Deixe seu interesse</h2><Formulario /></section>
+  </div>
+  <div class="foto"><Image src={foto} alt="Varanda com jardineiras aberta para o living" widths={[900, 1600, 2400]} sizes="100vw" quality={80} data-paralaxe="7" /></div>
+</Base>
+
+<style>
+  .pagina { padding-top: calc(var(--topo) + clamp(2.5rem, 6vw, 5rem)); padding-bottom: clamp(4rem, 8vw, 7rem); display: grid; gap: 4rem clamp(3rem, 8vw, 9rem); }
+  .intro { display: grid; gap: 2.25rem; justify-items: start; align-content: start; }
+  dl { display: grid; gap: 1.1rem; }
+  dt { font-size: .9375rem; color: var(--tinta-suave); }
+  dd { font-size: 1.125rem; }
+  .redes { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .form { background: var(--champanhe); padding: clamp(1.75rem, 4vw, 4rem); display: grid; gap: 2rem; align-content: start; }
+  .foto { height: clamp(20rem, 70vh, 48rem); overflow: clip; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 60rem) { .pagina { grid-template-columns: 1fr 1.25fr; } }
+</style>

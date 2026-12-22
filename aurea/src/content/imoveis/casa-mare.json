@@ -1,0 +1,71 @@
+{
+  "nome": "Casa Maré",
+  "demonstracao": true,
+  "destaque": 4,
+  "finalidade": "comprar",
+  "tipo": "casa",
+  "cidade": "Florianópolis",
+  "uf": "SC",
+  "bairro": "Jurerê Internacional",
+  "preco": 18700000,
+  "quartos": 5,
+  "suites": 5,
+  "banheiros": 8,
+  "vagas": 6,
+  "area": 740,
+  "chamada": "O último degrau é a areia.",
+  "descricao": [
+    "Entre a sala e o mar há só a piscina e uma faixa de jardim. Os beirais curvos protegem os vidros e desenham a casa ao anoitecer.",
+    "A cozinha é aberta para a varanda, pensada para receber. No andar de cima, as cinco suítes têm varanda própria."
+  ],
+  "caracteristicas": [
+    "Acesso direto à praia",
+    "Piscina aquecida",
+    "Varanda gourmet",
+    "Cinco suítes com varanda",
+    "Spa e sauna",
+    "Elevador interno",
+    "Garagem para barcos leves",
+    "Automação completa"
+  ],
+  "empreendimento": {
+    "texto": "Projeto assinado para um lote de frente para o mar, com materiais resistentes à maresia.",
+    "ficha": [
+      {
+        "rotulo": "Terreno",
+        "valor": "1.150 m²"
+      },
+      {
+        "rotulo": "Pavimentos",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Posição",
+        "valor": "Frente mar"
+      },
+      {
+        "rotulo": "Entrega",
+        "valor": "Pronta para morar"
+      }
+    ]
+  },
+  "localizacao": "Trecho residencial da orla, com ciclovia e comércio próximos.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/casa-mar.jpg",
+      "alt": "Casa iluminada à beira-mar com piscina"
+    },
+    {
+      "src": "../../assets/fotos/sala-dupla.jpg",
+      "alt": "Sala com pé-direito duplo aberta para o jardim"
+    },
+    {
+      "src": "../../assets/fotos/cozinha.jpg",
+      "alt": "Cozinha com ilha de mármore e armários em nogueira"
+    },
+    {
+      "src": "../../assets/fotos/suite-serena.jpg",
+      "alt": "Suíte em tons de areia com porta para a varanda"
+    }
+  ]
+}

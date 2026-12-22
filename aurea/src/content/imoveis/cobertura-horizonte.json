@@ -1,0 +1,76 @@
+{
+  "nome": "Cobertura Horizonte",
+  "demonstracao": true,
+  "destaque": 2,
+  "finalidade": "comprar",
+  "tipo": "cobertura",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "bairro": "Vila Nova Conceição",
+  "preco": 14900000,
+  "condominio": 7800,
+  "quartos": 4,
+  "suites": 4,
+  "banheiros": 7,
+  "vagas": 5,
+  "area": 512,
+  "chamada": "A cidade inteira na borda da piscina.",
+  "descricao": [
+    "O terraço ocupa todo o andar superior. A piscina de borda infinita acompanha o horizonte, e o pergolado marca a área de estar ao ar livre.",
+    "No andar de baixo, sala, jantar e cozinha dividem o mesmo teto iluminado. As quatro suítes ficam voltadas para o lado mais silencioso do edifício."
+  ],
+  "caracteristicas": [
+    "Piscina de borda infinita",
+    "Pergolado com iluminação",
+    "Elevador privativo",
+    "Quatro suítes",
+    "Adega climatizada",
+    "Espaço gourmet no terraço",
+    "Lareira externa",
+    "Vista permanente"
+  ],
+  "empreendimento": {
+    "texto": "Edifício de poucos moradores, com portaria reservada e paisagismo que sobe da rua até a cobertura.",
+    "ficha": [
+      {
+        "rotulo": "Torres",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Unidades por andar",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Pavimentos",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Entrega",
+        "valor": "Pronta para morar"
+      }
+    ]
+  },
+  "localizacao": "Quadra residencial tranquila, próxima ao parque e aos principais eixos da cidade.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/cobertura-piscina.jpg",
+      "alt": "Terraço com piscina de borda infinita e vista da cidade"
+    },
+    {
+      "src": "../../assets/fotos/living-noite.jpg",
+      "alt": "Living à noite com iluminação indireta acesa"
+    },
+    {
+      "src": "../../assets/fotos/suite-noite.jpg",
+      "alt": "Suíte master com a iluminação acesa ao anoitecer"
+    },
+    {
+      "src": "../../assets/fotos/cozinha.jpg",
+      "alt": "Cozinha com ilha de mármore e armários em nogueira"
+    },
+    {
+      "src": "../../assets/fotos/banho.jpg",
+      "alt": "Sala de banho com banheira de pedra diante do jardim"
+    }
+  ]
+}

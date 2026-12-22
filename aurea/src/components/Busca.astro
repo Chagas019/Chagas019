@@ -1,0 +1,38 @@
+---
+import Icone from './Icone.astro';
+import { listarImoveis, rota, TIPOS } from '../lib/imoveis';
+const cidades = [...new Set((await listarImoveis()).map((i) => i.data.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
+---
+<form class="busca" action={rota('/imoveis/')} method="get" role="search" aria-label="Pesquisar imóveis">
+  <fieldset class="modo">
+    <legend class="sr">Finalidade</legend>
+    <label><input type="radio" name="finalidade" value="comprar" checked /><span>Comprar</span></label>
+    <label><input type="radio" name="finalidade" value="alugar" /><span>Alugar</span></label>
+  </fieldset>
+  <div class="campo tipo"><label for="b-tipo">Tipo</label>
+    <select id="b-tipo" name="tipo"><option value="">Todos os tipos</option>{Object.entries(TIPOS).map(([v, t]) => <option value={v}>{t}</option>)}</select>
+  </div>
+  <div class="campo cidade"><label for="b-cidade">Cidade</label>
+    <select id="b-cidade" name="cidade"><option value="">Todas as cidades</option>{cidades.map((c) => <option>{c}</option>)}</select>
+  </div>
+  <button class="botao ouro" type="submit"><Icone nome="busca" /><span>Buscar imóveis</span></button>
+</form>
+
+<style>
+  .busca { display: grid; grid-template-columns: auto minmax(9rem, 13rem) minmax(9rem, 13rem) auto; gap: 2rem; align-items: end; width: fit-content; max-width: 100%; padding: 1.1rem 1.1rem 1.1rem 1.75rem; background: rgb(11 27 20 / .82); color: var(--branco); }
+  .modo { display: flex; gap: 1.5rem; }
+  .modo label { position: relative; cursor: pointer; }
+  .modo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .modo span { display: block; padding: .65rem 0; line-height: 1.7; opacity: .75; background: linear-gradient(var(--ouro-claro), var(--ouro-claro)) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--curva), opacity .3s; }
+  .modo input:checked + span { opacity: 1; background-size: 100% 1px; }
+  .modo input:focus-visible + span { outline: 2px solid var(--ouro-claro); outline-offset: 3px; }
+  .busca .campo { gap: 0; }
+  .busca .campo label { color: rgb(250 246 238 / .75); }
+  .busca .campo select { min-height: 2.6rem; padding-block: .35rem; border-color: var(--linha-clara); }
+  @media (max-width: 70rem) { .busca { gap: 1.25rem; grid-template-columns: auto minmax(7.5rem, 11rem) minmax(7.5rem, 11rem) auto; } .busca .botao { padding-inline: 1.25rem; } }
+  @media (max-width: 58rem) {
+    .busca { grid-template-columns: 1fr 1fr; width: 100%; gap: .85rem 1.25rem; padding: 1rem 1.1rem 1.1rem; }
+    .modo, .busca .botao { grid-column: 1 / -1; }
+    .modo span { padding: .3rem 0; }
+  }
+</style>

@@ -1,0 +1,60 @@
+{
+  "nome": "Terreno Mata Alta",
+  "demonstracao": true,
+  "finalidade": "comprar",
+  "tipo": "terreno",
+  "cidade": "Nova Lima",
+  "uf": "MG",
+  "bairro": "Vale dos Cristais",
+  "preco": 2350000,
+  "quartos": 0,
+  "suites": 0,
+  "banheiros": 0,
+  "vagas": 0,
+  "area": 2850,
+  "chamada": "Uma clareira pronta para o seu projeto.",
+  "descricao": [
+    "Lote gramado de topografia suave, cercado de mata nativa. O sol da tarde entra pelo lado aberto e a vizinhança fica fora da vista.",
+    "A inclinação favorece uma casa térrea com subsolo de garagem ou um projeto em dois níveis."
+  ],
+  "caracteristicas": [
+    "Topografia suave",
+    "Mata nativa no entorno",
+    "Rua asfaltada",
+    "Rede elétrica subterrânea",
+    "Portaria do condomínio",
+    "Orientação para o poente"
+  ],
+  "empreendimento": {
+    "texto": "Loteamento de baixa densidade com regras de recuo e preservação da vegetação.",
+    "ficha": [
+      {
+        "rotulo": "Frente",
+        "valor": "38 m"
+      },
+      {
+        "rotulo": "Topografia",
+        "valor": "Aclive leve"
+      },
+      {
+        "rotulo": "Condomínio",
+        "valor": "Fechado"
+      },
+      {
+        "rotulo": "Uso",
+        "valor": "Residencial"
+      }
+    ]
+  },
+  "localizacao": "Alto do vale, com acesso por via interna arborizada.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/terreno.jpg",
+      "alt": "Terreno gramado cercado de mata nativa visto do alto"
+    },
+    {
+      "src": "../../assets/fotos/folhagem.jpg",
+      "alt": "Folhagem tropical densa"
+    }
+  ]
+}
