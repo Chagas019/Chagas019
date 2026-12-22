@@ -1,0 +1,70 @@
+{
+  "nome": "Casa Oliva",
+  "demonstracao": true,
+  "finalidade": "comprar",
+  "tipo": "casa",
+  "cidade": "Nova Lima",
+  "uf": "MG",
+  "bairro": "Vale dos Cristais",
+  "preco": 7200000,
+  "quartos": 4,
+  "suites": 4,
+  "banheiros": 6,
+  "vagas": 4,
+  "area": 486,
+  "chamada": "Concreto quente, madeira e oliveiras na porta.",
+  "descricao": [
+    "O caminho de pedra entre as oliveiras prepara a chegada. Por dentro, o concreto aparente ganha calor com a madeira e a luz baixa.",
+    "O telhado é um jardim. A sala principal se abre para os fundos do terreno, com piscina e mata."
+  ],
+  "caracteristicas": [
+    "Telhado verde",
+    "Concreto aparente",
+    "Garagem coberta para dois carros",
+    "Quatro suítes",
+    "Escritório independente",
+    "Piscina",
+    "Captação de água da chuva",
+    "Segurança 24 horas"
+  ],
+  "empreendimento": {
+    "texto": "Condomínio horizontal com trilhas, lago e áreas de mata protegidas.",
+    "ficha": [
+      {
+        "rotulo": "Terreno",
+        "valor": "1.300 m²"
+      },
+      {
+        "rotulo": "Pavimentos",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Condomínio",
+        "valor": "Fechado"
+      },
+      {
+        "rotulo": "Entrega",
+        "valor": "Pronta para morar"
+      }
+    ]
+  },
+  "localizacao": "Região de serra, próxima a escolas e centros de saúde.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/casa-concreto.jpg",
+      "alt": "Casa de concreto e madeira com oliveiras na entrada"
+    },
+    {
+      "src": "../../assets/fotos/sala-dupla.jpg",
+      "alt": "Sala com pé-direito duplo aberta para o jardim"
+    },
+    {
+      "src": "../../assets/fotos/cozinha.jpg",
+      "alt": "Cozinha com ilha de mármore e armários em nogueira"
+    },
+    {
+      "src": "../../assets/fotos/banho.jpg",
+      "alt": "Sala de banho com banheira de pedra diante do jardim"
+    }
+  ]
+}

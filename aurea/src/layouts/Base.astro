@@ -1,0 +1,52 @@
+---
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import serifa from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import capa from '../assets/fotos/fachada.jpg';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../config/site';
+import { rota } from '../lib/imoveis';
+
+interface Props { titulo?: string; descricao?: string; imagem?: ImageMetadata; sobreFoto?: boolean; dados?: object; semIndice?: boolean }
+const { titulo, descricao = site.descricao, imagem = capa, sobreFoto, dados, semIndice } = Astro.props;
+const completo = titulo ? `${titulo} | ${site.nome}` : `${site.nome} | Imóveis de alto padrão`;
+const og = await getImage({ src: imagem, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{completo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#0b1b14" />
+    {semIndice && <meta name="robots" content="noindex" />}
+    {Astro.site && <link rel="canonical" href={abs(Astro.url.pathname)} />}
+    <link rel="icon" href={rota('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={serifa} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={completo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={abs(og.src)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {dados && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Topo sobreFoto={sobreFoto} />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Rodape />
+    <script>import '../scripts/base';</script>
+  </body>
+</html>
+
+<style>main:focus { outline: 0; }</style>

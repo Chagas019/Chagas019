@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+import { site, PENDENTE } from '../config/site';
+import { rota } from '../lib/imoveis';
+const redes = site.redes.filter((r) => r.url);
+---
+<footer class="rodape caixa">
+  <p class="slogan t2">{site.slogan}</p>
+  <div class="colunas">
+    <nav aria-label="Rodapé">
+      <a href={rota('/imoveis/?finalidade=comprar')}>Comprar</a>
+      <a href={rota('/imoveis/?finalidade=alugar')}>Alugar</a>
+      <a href={rota('/sobre/')}>A Áurea</a>
+      <a href={rota('/contato/')}>Contato</a>
+    </nav>
+    <dl>
+      <div><dt>Telefone</dt><dd>{site.telefone || PENDENTE}</dd></div>
+      <div><dt>E-mail</dt><dd>{site.email || PENDENTE}</dd></div>
+      <div><dt>Endereço</dt><dd>{site.endereco || PENDENTE}</dd></div>
+    </dl>
+    {redes.length > 0 && <nav aria-label="Redes sociais">{redes.map((r) => <a href={r.url} rel="noopener" target="_blank">{r.nome}</a>)}</nav>}
+    <p class="aviso">Site em demonstração. Os imóveis, valores e imagens são fictícios e não constituem oferta.{site.creci && ` CRECI ${site.creci}.`}</p>
+  </div>
+  <a class="assina" href={rota('/')} aria-label="Voltar ao início"><Logo /></a>
+</footer>
+
+<style>
+  .rodape { background: var(--verde-fundo); color: var(--branco); padding-top: var(--secao); overflow: clip; --logo-folha: var(--ouro); }
+  .slogan { font-family: var(--serifa); line-height: 1.05; max-width: 15ch; text-wrap: balance; letter-spacing: -.015em; }
+  .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 3rem; margin-top: clamp(3.5rem, 7vw, 6rem); color: rgb(250 246 238 / .82); }
+  nav { display: grid; justify-items: start; align-content: start; }
+  nav a { padding-block: .4rem; transition: color .3s; }
+  nav a:hover { color: var(--ouro-claro); }
+  dl { display: grid; gap: 1rem; align-content: start; }
+  dt { font-size: .875rem; color: rgb(250 246 238 / .66); }
+  .aviso { font-size: .9375rem; max-width: 34ch; }
+  .assina { display: block; margin-top: clamp(3.5rem, 8vw, 7rem); margin-bottom: -1.2vw; color: rgb(250 246 238 / .94); }
+  .assina :global(.logo) { width: 100%; height: auto; }
+</style>

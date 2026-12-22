@@ -1,0 +1,183 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Cartao from '../../components/Cartao.astro';
+import Formulario from '../../components/Formulario.astro';
+import Icone from '../../components/Icone.astro';
+import { FINALIDADES, TIPOS, listarImoveis, lugar, metros, preco, reais, rota, semelhantes, type Imovel } from '../../lib/imoveis';
+import { linkWhatsApp } from '../../config/site';
+
+export async function getStaticPaths() {
+  const todos = await listarImoveis();
+  return todos.map((imovel) => ({ params: { slug: imovel.id }, props: { imovel, outros: semelhantes(imovel, todos) } }));
+}
+interface Props { imovel: Imovel; outros: Imovel[] }
+const { imovel, outros } = Astro.props;
+const d = imovel.data;
+const zap = linkWhatsApp(`Olá! Quero saber mais sobre o imóvel ${d.nome}, em ${lugar(imovel)}.`);
+const numeros = ([
+  ['Área', metros(d.area)], ['Quartos', d.quartos], ['Suítes', d.suites], ['Banheiros', d.banheiros], ['Vagas', d.vagas],
+] as const).filter(([, v]) => v);
+const grandes = await Promise.all(d.fotos.map((f) => getImage({ src: f.src, width: 2000, quality: 82, format: 'webp' })));
+const dados = {
+  '@context': 'https://schema.org', '@type': 'Residence', name: `${d.nome} (demonstração)`, description: d.descricao.join(' '),
+  address: { '@type': 'PostalAddress', addressLocality: d.cidade, addressRegion: d.uf, addressCountry: 'BR' },
+};
+---
+<Base titulo={`${d.nome}, ${TIPOS[d.tipo].toLowerCase()} em ${lugar(imovel)}`} descricao={`${d.chamada} ${TIPOS[d.tipo]} de ${metros(d.area)} em ${lugar(imovel)}. Imóvel fictício de demonstração.`} imagem={d.fotos[0].src} dados={dados} sobreFoto>
+  <section class="capa" data-foto-topo>
+    <div class="fundo" style={`view-transition-name:foto-${imovel.id}`}><Image src={d.fotos[0].src} alt={d.fotos[0].alt} widths={[900, 1600, 2400]} sizes="max(100vw, 150vh)" quality={82} loading="eager" fetchpriority="high" /></div>
+    <div class="titulo">
+      <h1 class="t1 linhas"><span class="linha"><span>{d.nome}</span></span></h1>
+      <p data-revela style="--i:2">{TIPOS[d.tipo]} para {FINALIDADES[d.finalidade].toLowerCase()} em {lugar(imovel)}, {d.uf}</p>
+    </div>
+  </section>
+
+  <div class="resumo caixa">
+    <dl>{numeros.map(([r, v]) => <div><dt>{r}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+
+  <div class="corpo caixa">
+    <div class="texto">
+      <h2 class="t2" data-revela>{d.chamada}</h2>
+      {d.descricao.map((p) => <p class="par" data-revela>{p}</p>)}
+      <section aria-labelledby="h-car"><h2 class="t3" id="h-car">Características</h2><ul class="lista">{d.caracteristicas.map((c) => <li>{c}</li>)}</ul></section>
+      <section aria-labelledby="h-emp"><h2 class="t3" id="h-emp">{d.tipo === 'terreno' ? 'O loteamento' : 'O empreendimento'}</h2><p class="par">{d.empreendimento.texto}</p>
+        <dl class="ficha">{d.empreendimento.ficha.map((f) => <div><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}</dl></section>
+      <section aria-labelledby="h-loc"><h2 class="t3" id="h-loc">Localização</h2><p class="par">{d.localizacao}</p>
+        <a class="linque" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.bairro}, ${d.cidade} - ${d.uf}`)}`} target="_blank" rel="noopener">Ver {d.bairro} no mapa</a></section>
+    </div>
+
+    <aside class="valor">
+      <p class="preco">{preco(imovel)}</p>
+      {d.condominio && <p>Condomínio de {reais(d.condominio)} por mês</p>}
+      {d.demonstracao && <p class="demo">Imóvel e valores fictícios, só para demonstração</p>}
+      <a class="botao" href={zap} target="_blank" rel="noopener"><Icone nome="whatsapp" tamanho={22} />Falar no WhatsApp</a>
+      <a class="linque" href="#interesse">Agendar uma visita</a>
+    </aside>
+  </div>
+
+  <section class="galeria" aria-label="Galeria de fotos">
+    <ul data-trilho tabindex="0" aria-label="Fotos, role para o lado">
+      {d.fotos.map((f, i) => (
+        <li><button type="button" data-abrir={i} data-grande={grandes[i].src} aria-label={`Ampliar foto ${i + 1}: ${f.alt}`}>
+          <Image src={f.src} alt={f.alt} widths={[700, 1200, 1800]} sizes="(min-width: 56rem) 62vw, 86vw" quality={80} loading="lazy" />
+        </button><p>{f.alt}</p></li>
+      ))}
+    </ul>
+    {d.fotos.length > 1 && (
+      <div class="caixa setas">
+        <button type="button" data-anda="-1" aria-label="Foto anterior"><Icone nome="seta" tamanho={28} /></button>
+        <button type="button" data-anda="1" aria-label="Próxima foto"><Icone nome="seta" tamanho={28} /></button>
+      </div>
+    )}
+  </section>
+
+  <dialog class="ampliada" data-ampliada aria-label="Foto ampliada">
+    <img alt="" />
+    <p data-legenda></p>
+    <button class="x" type="button" data-fechar aria-label="Fechar"><Icone nome="fechar" tamanho={28} /></button>
+    <div class="nav"><button type="button" data-passa="-1" aria-label="Foto anterior"><Icone nome="seta" tamanho={30} /></button><button type="button" data-passa="1" aria-label="Próxima foto"><Icone nome="seta" tamanho={30} /></button></div>
+  </dialog>
+
+  <section class="contato" id="interesse" aria-labelledby="h-int">
+    <h2 class="t2" id="h-int">Agende uma visita</h2>
+    <Formulario imovel={`${d.nome} (${lugar(imovel)})`} />
+  </section>
+
+  <section class="outros caixa" aria-labelledby="h-out">
+    <h2 class="t2" id="h-out">Imóveis semelhantes</h2>
+    <div class="grade">{outros.map((o) => <div data-revela><Cartao imovel={o} /></div>)}</div>
+    <a class="linque" href={rota('/imoveis/')}>Ver todos os imóveis</a>
+  </section>
+</Base>
+
+<script>
+  const trilho = document.querySelector<HTMLElement>('[data-trilho]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-anda]').forEach((b) => b.addEventListener('click', () => {
+    const passo = (trilho.children[1] as HTMLElement).offsetLeft - (trilho.children[0] as HTMLElement).offsetLeft;
+    trilho.scrollBy({ left: passo * Number(b.dataset.anda), behavior: 'smooth' });
+  }));
+  const setas = document.querySelectorAll<HTMLButtonElement>('[data-anda]');
+  const limites = () => { if (!setas.length) return; setas[0].disabled = trilho.scrollLeft < 8; setas[1].disabled = trilho.scrollLeft > trilho.scrollWidth - trilho.clientWidth - 8; };
+  trilho.addEventListener('scroll', limites, { passive: true });
+  addEventListener('resize', limites);
+  limites();
+
+  const dlg = document.querySelector<HTMLDialogElement>('[data-ampliada]')!;
+  const img = dlg.querySelector('img')!;
+  const leg = dlg.querySelector<HTMLElement>('[data-legenda]')!;
+  const fotos = [...document.querySelectorAll<HTMLButtonElement>('[data-abrir]')];
+  let n = 0;
+  const mostrar = (i: number) => {
+    n = (i + fotos.length) % fotos.length;
+    const alt = fotos[n].querySelector('img')!.alt;
+    img.src = fotos[n].dataset.grande!;
+    img.alt = alt;
+    leg.textContent = `${n + 1} de ${fotos.length}. ${alt}`;
+    img.getAnimations().forEach((a) => a.cancel());
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.2,1)' });
+  };
+  fotos.forEach((b, i) => b.addEventListener('click', () => { mostrar(i); dlg.showModal(); }));
+  dlg.querySelector('[data-fechar]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll<HTMLElement>('[data-passa]').forEach((b) => b.addEventListener('click', () => mostrar(n + Number(b.dataset.passa))));
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') mostrar(n + 1); if (e.key === 'ArrowLeft') mostrar(n - 1); });
+  let x0 = 0;
+  img.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) mostrar(n + (dx < 0 ? 1 : -1)); });
+</script>
+
+<style>
+  .capa { position: relative; height: 92svh; min-height: 30rem; background: var(--verde-fundo); color: var(--branco); overflow: clip; }
+  .fundo { position: absolute; inset: 0; overflow: clip; }
+  .fundo :global(img) { width: 100%; height: 100%; object-fit: cover; animation: zoom 14s var(--curva) both; }
+  @keyframes zoom { from { transform: scale(1.1); } }
+  .capa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 27 20 / .78), transparent 52%), linear-gradient(to bottom, rgb(11 27 20 / .5), transparent 22%); }
+  .titulo { position: absolute; z-index: 1; inset: auto var(--margem) clamp(2rem, 6vh, 4rem); }
+  .titulo p { margin-top: 1rem; font-size: 1.125rem; }
+
+  .resumo dl { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2rem, 4vw, 3.25rem); border-bottom: 1px solid var(--linha); }
+  dt { font-size: .9375rem; color: var(--tinta-suave); }
+  .resumo dd { font: 400 clamp(1.75rem, 3vw, 2.75rem)/1.15 var(--serifa); font-variant-numeric: lining-nums; }
+
+  @media (max-width: 40rem) { .resumo dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+
+  .corpo { display: grid; gap: 3.5rem clamp(3rem, 8vw, 9rem); padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .par { margin-top: 1.5rem; max-width: 60ch; font-size: 1.125rem; }
+  .texto section { margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .texto section .par { margin-block: 1rem 1.25rem; }
+  .lista { margin-top: 1.25rem; columns: 2 14rem; column-gap: 2.5rem; }
+  .lista li { padding-block: .6rem; break-inside: avoid; }
+  .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 2rem; }
+  .valor { display: grid; gap: .75rem; justify-items: start; align-content: start; }
+  .preco { font: 500 clamp(2.1rem, 3.2vw, 3rem)/1.1 var(--serifa); font-variant-numeric: lining-nums; color: var(--verde); }
+  .valor .demo { background: var(--champanhe); color: var(--tinta); font-size: .9375rem; padding: .45rem .8rem; }
+  .valor .botao { margin-top: 1rem; }
+  @media (min-width: 60rem) { .corpo { grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr); } .valor { position: sticky; top: calc(var(--topo) + 2rem); } }
+  @media (max-width: 59.99rem) { .valor { order: -1; } }
+
+  .galeria ul { position: relative; display: flex; gap: clamp(.75rem, 1.5vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); padding-inline: var(--margem); scrollbar-width: none; }
+  .galeria li { flex: 0 0 min(86vw, 62rem); scroll-snap-align: start; }
+  .galeria button[data-abrir] { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: clip; cursor: zoom-in; }
+  .galeria li :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--curva); }
+  .galeria li p { margin-top: .9rem; color: var(--tinta-suave); }
+  @media (min-width: 56rem) { .galeria li { flex-basis: min(62vw, 62rem); } }
+  @media (hover: hover) { .galeria button:hover :global(img) { transform: scale(1.03); } }
+  .setas { display: flex; gap: .5rem; margin-top: 1rem; margin-left: -.6rem; }
+  .setas button, .ampliada button { padding: .6rem; transition: opacity .3s, transform .4s var(--curva); }
+  .setas button:disabled { opacity: .3; cursor: default; }
+  [data-anda='-1'] :global(svg), [data-passa='-1'] :global(svg) { rotate: 180deg; }
+
+  .ampliada { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: var(--verde-fundo); color: var(--branco); }
+  .ampliada img { width: 100%; height: 100%; object-fit: contain; padding: 4.5rem clamp(0rem, 6vw, 6rem) 5.5rem; }
+  .ampliada p { position: absolute; left: var(--margem); bottom: 1.6rem; max-width: calc(100% - 2 * var(--margem) - 7.5rem); font-size: .9375rem; line-height: 1.35; }
+  .ampliada .x { position: absolute; top: .75rem; right: calc(var(--margem) - .6rem); }
+  .ampliada .nav { position: absolute; right: calc(var(--margem) - .6rem); bottom: .9rem; display: flex; }
+
+  .contato { margin-top: var(--secao); padding: clamp(4rem, 8vw, 7.5rem) var(--margem); background: var(--champanhe); display: grid; gap: 2.5rem 5rem; }
+  .contato :global(.botao) { --luz: var(--ouro); }
+  @media (min-width: 60rem) { .contato { grid-template-columns: 1fr 1.4fr; } }
+  .outros { padding-block: var(--secao); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3rem clamp(1.5rem, 3vw, 3rem); margin-block: clamp(2rem, 4vw, 3.5rem); }
+</style>

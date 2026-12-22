@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cartao from '../../components/Cartao.astro';
+import Icone from '../../components/Icone.astro';
+import { FINALIDADES, TIPOS, listarImoveis, plural, reais } from '../../lib/imoveis';
+
+const imoveis = await listarImoveis();
+const cidades = [...new Set(imoveis.map((i) => i.data.cidade))].sort((a, b) => a.localeCompare(b, 'pt'));
+const bairros = [...new Map(imoveis.map((i) => [`${i.data.cidade}|${i.data.bairro}`, i.data])).values()].sort((a, b) => a.bairro.localeCompare(b.bairro, 'pt'));
+const faixas = [
+  ...[3e6, 7e6, 1e7, 1.5e7].map((v) => ({ v, f: 'comprar' })),
+  ...[12e3, 15e3, 2e4, 3e4].map((v) => ({ v, f: 'alugar' })),
+];
+---
+<Base titulo="Imóveis para comprar e alugar" descricao="Pesquise apartamentos, casas, coberturas e terrenos de alto padrão por cidade, bairro, preço, quartos e metragem.">
+  <div class="caixa pagina">
+    <h1 class="t1 linhas"><span class="linha"><span>Imóveis</span></span></h1>
+    <p class="nota">Catálogo de demonstração: imóveis, endereços e valores são fictícios.</p>
+
+    <form class="filtros" data-filtros aria-label="Filtrar imóveis">
+      <div class="linha1">
+        <fieldset class="modo"><legend class="sr">Finalidade</legend>
+          {[['', 'Todos'], ...Object.entries(FINALIDADES)].map(([v, t]) => <label><input type="radio" name="finalidade" value={v} checked={!v} /><span>{t}</span></label>)}
+        </fieldset>
+        <button class="botao vazado abrir" type="button" aria-expanded="false" aria-controls="mais" data-mais><Icone nome="filtros" /><span>Filtros</span></button>
+      </div>
+      <div class="mais" id="mais">
+        <div class="campo"><label for="tipo">Tipo</label><select id="tipo" name="tipo"><option value="">Todos</option>{Object.entries(TIPOS).map(([v, t]) => <option value={v}>{t}</option>)}</select></div>
+        <div class="campo"><label for="cidade">Cidade</label><select id="cidade" name="cidade"><option value="">Todas</option>{cidades.map((c) => <option>{c}</option>)}</select></div>
+        <div class="campo"><label for="bairro">Bairro</label><select id="bairro" name="bairro"><option value="">Todos</option>{bairros.map((b) => <option data-cidade={b.cidade}>{b.bairro}</option>)}</select></div>
+        <div class="campo"><label for="min">Preço de</label><select id="min" name="min"><option value="">Sem mínimo</option>{faixas.map((x) => <option value={x.v} data-fin={x.f}>{reais(x.v)}</option>)}</select></div>
+        <div class="campo"><label for="max">Preço até</label><select id="max" name="max"><option value="">Sem máximo</option>{faixas.map((x) => <option value={x.v} data-fin={x.f}>{reais(x.v)}</option>)}</select></div>
+        <div class="campo"><label for="quartos">Quartos</label><select id="quartos" name="quartos"><option value="">Qualquer</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n} ou mais</option>)}</select></div>
+        <div class="campo"><label for="area">Metragem</label><select id="area" name="area"><option value="">Qualquer</option>{[100, 200, 300, 500, 1000].map((n) => <option value={n}>A partir de {n} m²</option>)}</select></div>
+      </div>
+      <div class="linha2">
+        <p role="status" aria-live="polite" data-conta>{plural(imoveis.length, 'imóvel', 'imóveis')}</p>
+        <button class="linque" type="button" data-limpar hidden>Limpar filtros</button>
+        <div class="campo ordem"><label class="sr" for="ordem">Ordenar por</label><select id="ordem" name="ordem"><option value="">Seleção da Áurea</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option></select></div>
+      </div>
+    </form>
+
+    <h2 class="sr">Resultados</h2>
+    <ul class="grade" data-grade>
+      {imoveis.map((i, n) => (
+        <li data-finalidade={i.data.finalidade} data-tipo={i.data.tipo} data-cidade={i.data.cidade} data-bairro={i.data.bairro} data-preco={i.data.preco} data-quartos={i.data.quartos} data-area={i.data.area} data-n={n}>
+          <Cartao imovel={i} eager={n < 3} />
+        </li>
+      ))}
+    </ul>
+    <div class="vazio" data-vazio hidden>
+      <p class="t3">Nenhum imóvel com essa combinação.</p>
+      <p>Tente ampliar a faixa de preço ou escolher outra cidade.</p>
+      <button class="botao" type="button" data-limpar>Limpar filtros</button>
+    </div>
+  </div>
+</Base>
+
+<script>import '../../scripts/filtros';</script>
+
+<style>
+  .pagina { padding-top: calc(var(--topo) + clamp(2.5rem, 6vw, 5rem)); padding-bottom: var(--secao); }
+  .nota { margin-top: 1rem; color: var(--tinta-suave); }
+  .filtros { margin-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 4vw, 3.5rem); display: grid; gap: 1.5rem; }
+  .linha1 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .modo { display: flex; gap: clamp(1.25rem, 2.5vw, 2.25rem); font: 400 clamp(1.6rem, 2.6vw, 2.25rem)/1.2 var(--serifa); }
+  .modo label { position: relative; cursor: pointer; }
+  .modo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .modo span { display: block; padding-block: .3rem; color: var(--tinta-suave); background: linear-gradient(var(--ouro), var(--ouro)) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--curva), color .3s; }
+  .modo input:checked + span { color: var(--verde); background-size: 100% 1px; }
+  .modo input:focus-visible + span { outline: 2px solid var(--ouro); outline-offset: 4px; }
+  .abrir { display: none; }
+  .mais { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.25rem 2rem; }
+  .linha2 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
+  .linha2 [role='status'] { font-weight: 500; }
+  .ordem { margin-left: auto; width: 11.5rem; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem); transition: opacity .28s, transform .5s var(--curva); }
+  .grade.troca { opacity: 0; transform: translateY(1rem); }
+  .vazio { padding-block: 3rem 5rem; display: grid; gap: 1rem; justify-items: start; }
+  @media (max-width: 47.99rem) {
+    :global(.js) .abrir { display: inline-flex; padding-inline: .9rem; min-height: 2.9rem; }
+    :global(.js) .mais { display: none; }
+    :global(.js) .mais.aberto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+    .modo { gap: .9rem; font-size: 1.4rem; }
+  }
+</style>

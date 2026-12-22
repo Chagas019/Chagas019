@@ -1,0 +1,74 @@
+{
+  "nome": "Torre Alvorada",
+  "demonstracao": true,
+  "finalidade": "alugar",
+  "tipo": "apartamento",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "bairro": "Itaim Bibi",
+  "preco": 28000,
+  "condominio": 3900,
+  "quartos": 4,
+  "suites": 3,
+  "banheiros": 5,
+  "vagas": 3,
+  "area": 246,
+  "chamada": "O sol nasce primeiro aqui.",
+  "descricao": [
+    "A torre fica de frente para o parque, sem nada entre a janela e as árvores. A luz da manhã chega primeiro às suítes.",
+    "Entregue mobiliado, com cozinha equipada e iluminação por cenas em todos os ambientes."
+  ],
+  "caracteristicas": [
+    "Vista para o parque",
+    "Mobiliado",
+    "Três suítes",
+    "Cozinha equipada",
+    "Academia",
+    "Piscina coberta",
+    "Portaria 24 horas"
+  ],
+  "empreendimento": {
+    "texto": "Torre esguia de vidro e metal champanhe, recuada da rua por um bosque.",
+    "ficha": [
+      {
+        "rotulo": "Torres",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Unidades por andar",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Andares",
+        "valor": "25"
+      },
+      {
+        "rotulo": "Disponível",
+        "valor": "Imediato"
+      }
+    ]
+  },
+  "localizacao": "Em frente ao parque, com ciclovia na porta.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/torre-parque.jpg",
+      "alt": "Torre residencial vista do parque ao nascer do sol"
+    },
+    {
+      "src": "../../assets/fotos/living-dia.jpg",
+      "alt": "Living integrado com sofá curvo, painel em nogueira e cozinha ao fundo"
+    },
+    {
+      "src": "../../assets/fotos/suite-dia.jpg",
+      "alt": "Suíte master com cabeceira estofada e luz natural"
+    },
+    {
+      "src": "../../assets/fotos/corredor.jpg",
+      "alt": "Galeria íntima com painel de nogueira e piso de madeira"
+    },
+    {
+      "src": "../../assets/fotos/banho.jpg",
+      "alt": "Sala de banho com banheira de pedra diante do jardim"
+    }
+  ]
+}

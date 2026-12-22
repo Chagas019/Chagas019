@@ -1,0 +1,69 @@
+{
+  "nome": "Edifício Figueira",
+  "demonstracao": true,
+  "finalidade": "alugar",
+  "tipo": "apartamento",
+  "cidade": "Curitiba",
+  "uf": "PR",
+  "bairro": "Batel",
+  "preco": 14500,
+  "condominio": 2100,
+  "quartos": 3,
+  "suites": 2,
+  "banheiros": 4,
+  "vagas": 2,
+  "area": 178,
+  "chamada": "Sete andares, muitas árvores e nenhuma pressa.",
+  "descricao": [
+    "Edifício baixo, na altura das copas. As plantas pendentes das varandas filtram a rua e refrescam os ambientes.",
+    "O apartamento tem sala clara, cozinha com ilha e três quartos, dois deles suítes."
+  ],
+  "caracteristicas": [
+    "Varanda com floreiras",
+    "Cozinha com ilha",
+    "Duas suítes",
+    "Armários planejados",
+    "Bicicletário",
+    "Salão de festas"
+  ],
+  "empreendimento": {
+    "texto": "Edifício boutique com fachada curva e jardim na entrada.",
+    "ficha": [
+      {
+        "rotulo": "Torres",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Unidades por andar",
+        "valor": "2"
+      },
+      {
+        "rotulo": "Andares",
+        "valor": "7"
+      },
+      {
+        "rotulo": "Disponível",
+        "valor": "Imediato"
+      }
+    ]
+  },
+  "localizacao": "Rua calma do bairro, com cafés e praças ao redor.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/edificio-boutique.jpg",
+      "alt": "Edifício baixo com varandas em curva e plantas pendentes"
+    },
+    {
+      "src": "../../assets/fotos/apto-compacto.jpg",
+      "alt": "Sala clara com janelas para as copas das árvores"
+    },
+    {
+      "src": "../../assets/fotos/cozinha.jpg",
+      "alt": "Cozinha com ilha de mármore e armários em nogueira"
+    },
+    {
+      "src": "../../assets/fotos/suite-serena.jpg",
+      "alt": "Suíte em tons de areia com porta para a varanda"
+    }
+  ]
+}

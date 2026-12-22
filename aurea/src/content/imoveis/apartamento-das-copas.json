@@ -1,0 +1,65 @@
+{
+  "nome": "Apartamento das Copas",
+  "demonstracao": true,
+  "finalidade": "alugar",
+  "tipo": "apartamento",
+  "cidade": "Rio de Janeiro",
+  "uf": "RJ",
+  "bairro": "Leblon",
+  "preco": 11800,
+  "condominio": 1650,
+  "quartos": 2,
+  "suites": 1,
+  "banheiros": 2,
+  "vagas": 1,
+  "area": 98,
+  "chamada": "Compacto por fora, generoso de luz.",
+  "descricao": [
+    "Janelas do piso ao teto na altura das árvores. A sala reúne estar e jantar sem perder a respiração.",
+    "Dois quartos, um deles suíte, e uma cozinha enxuta com boa bancada."
+  ],
+  "caracteristicas": [
+    "Janelas piso-teto",
+    "Piso de madeira clara",
+    "Uma suíte",
+    "Ar-condicionado",
+    "Lavanderia separada",
+    "Aceita animais"
+  ],
+  "empreendimento": {
+    "texto": "Edifício residencial renovado, com poucas unidades por andar.",
+    "ficha": [
+      {
+        "rotulo": "Torres",
+        "valor": "1"
+      },
+      {
+        "rotulo": "Unidades por andar",
+        "valor": "4"
+      },
+      {
+        "rotulo": "Andares",
+        "valor": "8"
+      },
+      {
+        "rotulo": "Disponível",
+        "valor": "Imediato"
+      }
+    ]
+  },
+  "localizacao": "A poucas quadras da praia, em rua arborizada.",
+  "fotos": [
+    {
+      "src": "../../assets/fotos/apto-compacto.jpg",
+      "alt": "Sala clara com janelas para as copas das árvores"
+    },
+    {
+      "src": "../../assets/fotos/suite-serena.jpg",
+      "alt": "Suíte em tons de areia com porta para a varanda"
+    },
+    {
+      "src": "../../assets/fotos/banho.jpg",
+      "alt": "Sala de banho com banheira de pedra diante do jardim"
+    }
+  ]
+}

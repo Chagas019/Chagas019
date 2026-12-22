@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { type Imovel, lugar, metros, plural, preco, rota, TIPOS } from '../lib/imoveis';
+interface Props { imovel: Imovel; sizes?: string; razao?: string; nivel?: 'h2' | 'h3'; eager?: boolean }
+const { imovel, sizes = '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw', razao = '4 / 3', nivel: H = 'h3', eager } = Astro.props;
+const d = imovel.data;
+const ficha = [
+  metros(d.area),
+  d.quartos && plural(d.quartos, 'quarto', 'quartos'),
+  d.banheiros && plural(d.banheiros, 'banheiro', 'banheiros'),
+  d.vagas && plural(d.vagas, 'vaga', 'vagas'),
+].filter(Boolean) as string[];
+---
+<article class="cartao">
+  <div class="foto" style={`aspect-ratio:${razao};view-transition-name:foto-${imovel.id}`}>
+    <Image src={d.fotos[0].src} alt={d.fotos[0].alt} widths={[480, 800, 1200, 1800]} sizes={sizes} quality={78} loading={eager ? 'eager' : 'lazy'} />
+    {d.fotos[1] && <Image class="outra" src={d.fotos[1].src} alt="" widths={[480, 800, 1200]} sizes={sizes} quality={74} loading="lazy" />}
+    {d.demonstracao && <span class="demo">Demonstração</span>}
+  </div>
+  <div class="texto">
+    <div class="nome">
+      <H class="t3"><a href={rota(`/imoveis/${imovel.id}/`)}>{d.nome}</a></H>
+      <p>{TIPOS[d.tipo]} em {lugar(imovel)}</p>
+    </div>
+    <p class="preco">{preco(imovel)}</p>
+    <ul class="ficha" aria-label="Características">{ficha.map((f) => <li>{f}</li>)}</ul>
+    <span class="ver" aria-hidden="true">Ver detalhes</span>
+  </div>
+</article>
+
+<style>
+  .cartao { position: relative; display: grid; gap: 1.25rem; }
+  .foto { position: relative; overflow: clip; background: var(--areia); }
+  .foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--curva), opacity 1s var(--curva); }
+  .foto :global(.outra) { opacity: 0; transform: scale(1.08); }
+  .demo { position: absolute; left: 0; bottom: 0; }
+  .texto { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; align-items: baseline; }
+  .nome p { color: var(--tinta-suave); margin-top: .3rem; }
+  .nome a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .nome a:focus-visible { outline: 0; }
+  .cartao:has(a:focus-visible) { outline: 2px solid var(--ouro); outline-offset: 6px; }
+  .preco { font: 500 clamp(1.25rem, 1.6vw, 1.5rem)/1.2 var(--serifa); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .ficha { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: 1.1rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .ver { justify-self: start; margin-top: .4rem; font-size: .9375rem; font-weight: 500; color: var(--ouro-texto); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .15rem; transition: background-size .6s var(--curva); }
+  @media (hover: hover) {
+    .cartao:hover .foto :global(img:first-child) { transform: scale(1.06); }
+    .cartao:hover .foto :global(.outra) { opacity: 1; transform: scale(1.02); transition-delay: 0s, .15s; }
+    .cartao:hover .ver { background-size: 0 1px; background-position-x: 100%; }
+  }
+  @media (max-width: 30rem) {
+    .texto { grid-template-columns: 1fr; }
+  }
+</style>
