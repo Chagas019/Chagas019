@@ -71,8 +71,8 @@ const t = (n: string, w: number) => rota(`/tour/${n}-${w}.webp`);
     topo.classList.toggle('escuro', i === ultima);
   };
 
-  const largura = innerWidth * Math.min(devicePixelRatio, 2) > 1700 ? 2400 : 1600;
-  const motor = calmo ? null : criarPasseio(tela, (n) => `${raiz.dataset.base}${n}-${largura}.webp`, marcar);
+  const leve = innerWidth < 900 || (navigator.hardwareConcurrency ?? 8) <= 2;
+  const motor = calmo ? null : criarPasseio(tela, raiz.dataset.base!, leve, marcar);
 
   // sem WebGL ou com movimento reduzido: as fotos trocam por fusão
   const fusao = (i: number) => {
@@ -104,7 +104,7 @@ const t = (n: string, w: number) => rota(`/tour/${n}-${w}.webp`);
   const parar = () => { clearTimeout(relogio); relogio = 0; tocar.setAttribute('aria-pressed', 'false'); tocar.textContent = 'Assistir'; };
   const proxima = (i: number) => {
     ir(i);
-    relogio = window.setTimeout(() => (i < ultima ? proxima(i + 1) : parar()), 4600);
+    relogio = window.setTimeout(() => (i < ultima ? proxima(i + 1) : parar()), 5600);
   };
   tocar.addEventListener('click', () => {
     if (relogio) return parar();

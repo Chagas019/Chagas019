@@ -36,8 +36,9 @@ Para usar banco de dados e painel: [docs/BANCO-DE-DADOS.md](docs/BANCO-DE-DADOS.
 | `src/components/Passeio.astro` | Paradas, legendas e controles do passeio |
 | `src/scripts/filtros.ts` | Filtros da listagem, guardados na URL |
 | `src/styles/global.css` | Cores, tipografia e botões |
-| `public/tour/` | As oito cenas do passeio, em dois tamanhos |
+| `public/tour/` | Fotos paradas do passeio, para quem pede menos movimento ou não tem WebGL |
+| `public/tour/3d/` | As oito cenas em 3D: foto, camada de fundo e mapa de relevo (`-relevo`), em dois tamanhos |
 
-O passeio é feito de fotos, não de vídeo. As cenas são alinhadas entre si (a sala vista pela porta da varanda é a mesma foto seguinte), então trocar uma cena pede ajustar as medidas em `passeio.ts`. Com movimento reduzido ou sem WebGL, as fotos trocam por fusão.
+O passeio é 3D em tempo real, montado a partir de fotos. Cada foto tem um mapa de relevo e uma camada de fundo, e as cenas foram calibradas no mesmo espaço, em metros: a câmera anda de verdade entre elas. As posições ficam no começo de `passeio.ts`. Trocar uma cena pede gerar o relevo e o fundo da foto nova e recalibrar a câmera dela. Em aparelhos lentos, o motor reduz a malha e depois a resolução. Com movimento reduzido ou sem WebGL, as fotos trocam por fusão.
 
 Todas as fotos foram geradas por IA. Imóveis, endereços e valores são fictícios.

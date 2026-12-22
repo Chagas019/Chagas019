@@ -124,7 +124,7 @@ teste('menu e filtros no celular', celular, async (p) => {
   await p.locator('[data-mais]').click();
   assert.ok(await p.locator('#tipo').isVisible());
   await p.getByRole('button', { name: /menu/i }).click();
-  await p.getByRole('link', { name: 'A Áurea', exact: true }).first().click();
+  await p.locator('[data-menu]').getByRole('link', { name: 'A Áurea', exact: true }).click();
   await p.waitForURL(/sobre/);
 });
 const irParada = (p, i) => p.evaluate((n) => { const r = document.querySelector('[data-passeio]'); scrollTo({ top: ((r.offsetHeight - innerHeight) * n) / 5, behavior: 'instant' }); }, i);
