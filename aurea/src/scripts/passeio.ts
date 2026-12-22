@@ -111,8 +111,9 @@ void main(){
     float s = amostras==1 ? 1. : (float(i)+j)/float(amostras);
     vec3 ma = mix(a0,a1,s), mb = mix(b0,b1,s);
     vec2 ua = ma.xy+f*ma.z, ub = mb.xy+f*mb.z;
-    if(teto>-1.){ ua = clamp(ua,.002,.998); ub = clamp(ub,.002,.998); } // o fundo liso continua além da foto
-    vec3 ca = texture(A,ua).rgb, cb = texture(B,ub).rgb;
+    float fora = 0.;
+    if(teto>-1.){ fora = smoothstep(-.07, .03, max(max(-ub.x, ub.x-1.), max(-ub.y, ub.y-1.))); ua = clamp(ua,.002,.998); ub = clamp(ub,.002,.998); } // o fundo liso continua além da foto
+    vec3 ca = texture(A,ua).rgb, cb = mix(texture(B,ub).rgb, vec3(.850,.792,.722), fora);
     float alfa = 1.;
     if(aberto>0.){
       vec2 d = min(ua-furo.xy, furo.zw-ua);
@@ -222,7 +223,7 @@ export function criarPasseio(tela: HTMLCanvasElement, url: (nome: string) => str
     w /= zoom; h /= zoom;
     if (seg === 4) {
       // recua até a planta caber inteira, em qualquer formato de tela
-      const recuo = Math.max(1, 0.95 / w, 1.14 / h);
+      const recuo = Math.max(1, 0.95 / w, 1.24 / h);
       const g = Math.pow(recuo, macio(faixa(0.35, 1, e)));
       w *= g; h *= g;
     }
@@ -230,7 +231,7 @@ export function criarPasseio(tela: HTMLCanvasElement, url: (nome: string) => str
     const folga = (1 - w) / 2;
     const x = lim(q.foco - w / 2 + vagar + mouse.x * 0.016);
     const ox = w > 0.9 ? folga + mouse.x * 0.018 : Math.min(1 - w, x);
-    const oy = (1 - h) * (h > 1 ? 0.54 : 0.5) + mouse.y * 0.014;
+    const oy = (1 - h) * (h > 1 ? 0.6 : 0.5) + mouse.y * 0.014;
 
     gl!.activeTexture(gl!.TEXTURE0);
     gl!.bindTexture(gl!.TEXTURE_2D, texturas[q.a]);
