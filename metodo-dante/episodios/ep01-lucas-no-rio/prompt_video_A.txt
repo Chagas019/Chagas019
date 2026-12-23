@@ -1,0 +1,24 @@
+3D animated travel vlog scene with the quality of a theatrical feature animation, in exactly the style of the reference images: stylized caricatured characters, expressive acting, cinematic natural light. Filmed like a phone vlog, gentle natural handheld movement. Vertical 9:16, 6 seconds, 1 shot(s) separated by hard cuts. Dialogue in Brazilian Portuguese, natural accent, exact lip sync; only the character who is speaking moves the mouth. Each line is said once. No music, no narrator, no subtitles, no text on screen.
+
+REFERENCES. Image 1 = LUCAS (full body and face close-up). Keep every face, hairstyle, body and outfit identical in all shots. Never show the sheets or their grey background.
+
+CHARACTERS (never change them).
+LUCAS, 22, clearly an adult, confident and friendly: medium height, slim, fair warm skin with rosy cheeks and light freckles, long oval face with defined jaw, large rounded nose, big ears, very thick dark-brown eyebrows, brown relaxed eyes, dark-brown curly hair on top with a clean mid fade on the sides. Black snapback cap worn backwards. Open caramel-brown short-sleeve shirt over a plain black t-shirt, dark-grey trousers, white sneakers. No glasses, no beard, no earrings, no necklace.
+
+Only LUCAS exists. Nobody else appears near him.
+
+SET: modern barbershop in Rio, sunny morning. Polished concrete floor, one black leather barber chair, wooden shelf with plain bottles, exposed brick wall, two green plants, warm hanging lamps, soft window light from the left. No mirrors, no screens, no other people. Same stylized animated look as the characters, not photographic. No letters, numbers or logos.
+
+FIXED MAP: LUCAS stands in the center, facing the camera, chair behind him on the right.
+
+ANIMATION DIRECTION: strong readable poses, eyes move first, then head, then body. One clear gesture per thought. Expressive eyebrows, natural blinks, visible breathing, real weight. Faces are large in frame during dialogue.
+
+SHOT 1, 0.0 to 6.0 s. Medium close-up at eye level, selfie-like framing, slow push-in. LUCAS holds his cap in his right hand from the first frame, head uncovered, and turns his head slightly to show the clean mid fade, then looks back at the camera. LUCAS says, excited: "Fala, rapaziada! Atualizei o visual aqui no Rio! Olha esse mid fade, ficou chave demais!" He ends smiling, cap still in his right hand.
+
+VOICES. LUCAS: young man, warm bright voice, energetic, a smile in the voice.
+
+SOUND. Quiet barbershop ambience, distant clipper hum. No music at any moment.
+
+RENDER: soft subsurface scattering, glossy eyes, groomed hair, visible fabric weave, rim light on hair and shoulders, saturated colors, shallow depth of field. Faces are the sharpest point.
+
+FORBIDDEN: text, captions, subtitles, logos, letters or numbers; music; extra main characters; a phone visible in frame; glasses or beard on LUCAS; outfit changes; characters changing sides; bodies passing through each other; extra fingers or arms; mirrors; barber; cap on his head.

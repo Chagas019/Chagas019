@@ -1,0 +1,26 @@
+3D animated travel vlog scene with the quality of a theatrical feature animation, in exactly the style of the reference images: stylized caricatured characters, expressive acting, cinematic natural light. Filmed like a phone vlog, gentle natural handheld movement. Vertical 9:16, 10 seconds, 2 shot(s) separated by hard cuts. Dialogue in Brazilian Portuguese, natural accent, exact lip sync; only the character who is speaking moves the mouth. Each line is said once. No music, no narrator, no subtitles, no text on screen.
+
+REFERENCES. Image 1 = LUCAS (full body and face close-up). Image 2 = BIEL (full body and face close-up). Keep every face, hairstyle, body and outfit identical in all shots. Never show the sheets or their grey background.
+
+CHARACTERS (never change them).
+LUCAS, 22, clearly an adult, confident and friendly: medium height, slim, fair warm skin with rosy cheeks and light freckles, long oval face with defined jaw, large rounded nose, big ears, very thick dark-brown eyebrows, brown relaxed eyes, dark-brown curly hair on top with a clean mid fade on the sides. Black snapback cap worn backwards. Open caramel-brown short-sleeve shirt over a plain black t-shirt, dark-grey trousers, white sneakers. No glasses, no beard, no earrings, no necklace.
+BIEL, 28, clearly an adult, cheerful Rio local guide: taller and broader than Lucas, deep brown skin, round face with a wide smile and dimples, short black twists, short neat beard. Plain teal polo shirt, beige shorts, white sneakers, small black waist bag. No hat, no glasses, no necklace.
+Only these 2 people exist in focus.
+
+SET: Copacabana beachfront promenade, bright morning. Black and white wave-pattern stone pavement, sand and blue sea on the left, two beach kiosks with straw roofs, palm trees, a row of tall pale buildings curving away, green hills far behind. Tiny blurred walkers far away only. Same stylized animated look as the characters, not photographic. No letters, numbers or logos.
+
+FIXED MAP: sea on the LEFT, buildings on the RIGHT. LUCAS stands on the left facing right, BIEL on the right facing left, one meter apart. Nobody changes sides.
+
+ANIMATION DIRECTION: strong readable poses, eyes move first, then head, then body. One clear gesture per thought. Expressive eyebrows, natural blinks, visible breathing, real weight. Faces are large in frame during dialogue.
+
+SHOT 1, 0.0 to 6.0 s. Medium two-shot from the waist up, eye level. BIEL opens both arms in a welcoming gesture, without touching LUCAS. BIEL says, warm and lively: "Fala, Lucas! Seja bem-vindo ao Rio! Hoje eu vou te mostrar essa cidade de verdade!" LUCAS listens smiling, mouth closed.
+
+SHOT 2, 6.0 to 10.0 s. Close-up of LUCAS, head and shoulders, eye level; BIEL is not in this frame. LUCAS says, amazed: "Caraca, irmão! Tava querendo conhecer esse lugar há muito tempo!" He holds a big smile until the last frame.
+
+VOICES. LUCAS: young man, warm bright voice, energetic, a smile in the voice. BIEL: man in his late twenties, deeper cheerful voice, relaxed Rio de Janeiro accent.
+
+SOUND. Gentle waves, breeze, distant beach murmur. No music at any moment.
+
+RENDER: soft subsurface scattering, glossy eyes, groomed hair, visible fabric weave, rim light on hair and shoulders, saturated colors, shallow depth of field. Faces are the sharpest point.
+
+FORBIDDEN: text, captions, subtitles, logos, letters or numbers; music; extra main characters; a phone visible in frame; glasses or beard on LUCAS; outfit changes; characters changing sides; bodies passing through each other; extra fingers or arms; handshakes or hugs.
