@@ -1,0 +1,28 @@
+3D animated travel vlog scene with the quality of a theatrical feature animation, in exactly the style of the reference images: stylized caricatured characters, expressive acting, cinematic natural light. Filmed like a phone vlog, gentle natural handheld movement. Vertical 9:16, 14 seconds, 3 shot(s) separated by hard cuts. Dialogue in Brazilian Portuguese, natural accent, exact lip sync; only the character who is speaking moves the mouth. Each line is said once. No music, no narrator, no subtitles, no text on screen.
+
+REFERENCES. Image 1 = LUCAS (full body and face close-up). Keep every face, hairstyle, body and outfit identical in all shots. Never show the sheets or their grey background.
+
+CHARACTERS (never change them).
+LUCAS, 22, clearly an adult, confident and friendly: medium height, slim, fair warm skin with rosy cheeks and light freckles, long oval face with defined jaw, large rounded nose, big ears, very thick dark-brown eyebrows, brown relaxed eyes, dark-brown curly hair on top with a clean mid fade on the sides. Black snapback cap worn backwards. Open caramel-brown short-sleeve shirt over a plain black t-shirt, dark-grey trousers, white sneakers. No glasses, no beard, no earrings, no necklace.
+
+Only LUCAS exists. Nobody else appears near him.
+
+SET: stone viewpoint terrace above Rio, sunny late afternoon. Low stone wall, tropical leaves on both sides, blue bay with small white boats, Sugarloaf Mountain and green hills behind, golden light from the left. Same stylized animated look as the characters, not photographic. No letters, numbers or logos.
+
+FIXED MAP: LUCAS stands in the center facing the camera, wall and bay behind him, Sugarloaf on the right.
+
+ANIMATION DIRECTION: strong readable poses, eyes move first, then head, then body. One clear gesture per thought. Expressive eyebrows, natural blinks, visible breathing, real weight. Faces are large in frame during dialogue.
+
+SHOT 1, 0.0 to 5.0 s. Medium shot from the waist up, eye level. LUCAS says, friendly: "Rapaziada, gostaram desse mini vlog? Quer aprender a criar vídeos assim com inteligência artificial?"
+
+SHOT 2, 5.0 to 9.0 s. Close-up, head and shoulders. LUCAS points downward with one hand. LUCAS says, lively: "O link tá na bio! Me segue aí, compartilha esse vídeo"
+
+SHOT 3, 9.0 to 14.0 s. Medium close-up, slow push-in. LUCAS says, enthusiastic: "e comenta eu quero, que eu quero saber quem também quer aprender!" He ends with a relaxed half smile, still until the last frame.
+
+VOICES. LUCAS: young man, warm bright voice, energetic, a smile in the voice.
+
+SOUND. Soft wind, distant birds, faint city below. No music at any moment.
+
+RENDER: soft subsurface scattering, glossy eyes, groomed hair, visible fabric weave, rim light on hair and shoulders, saturated colors, shallow depth of field. Faces are the sharpest point.
+
+FORBIDDEN: text, captions, subtitles, logos, letters or numbers; music; extra main characters; a phone visible in frame; glasses or beard on LUCAS; outfit changes; characters changing sides; bodies passing through each other; extra fingers or arms; other people.
