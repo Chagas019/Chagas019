@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Método Lucas IA: promoção de Natal</title>
+<meta name="claude:search" content="Página de venda do curso Método Lucas IA, que ensina a criar novelinhas 3D. Mostra três vídeos de exemplo, o que se aprende e a oferta de Natal, de R$77 por R$37, com botão para o checkout. Fundo verde escuro, neve e cartão vermelho.">
+<meta name="description" content="Aprenda a criar vídeos em 3D como os meus. Promoção de Natal: de R$77 por R$37.">
+<meta name="theme-color" content="#04140a">
+<meta property="og:title" content="Método Lucas IA: aprenda a criar novelinhas 3D">
+<meta property="og:description" content="Promoção de Natal: de R$77 por R$37.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<link rel="icon" href="img/avatar.webp">
+<style>
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Manrope;src:url(fontes/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--fundo:#04140a;--painel:#0a1c10;--linha:#1f4a2b;--texto:#f2f6ef;--suave:#a9bdac;--verde:#74f47a;--ouro:#ffd84a;--ouro2:#f7c744;--vermelho:#c3202c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--texto);font:500 17px/1.55 Manrope,system-ui,sans-serif;padding-bottom:calc(112px + env(safe-area-inset-bottom));overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
+h1,h2,.curso-nome,.preco b{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(30px,7.6vw,46px)}
+.wrap{width:min(100% - 40px,1040px);margin-inline:auto}
+section{padding-top:84px}
+.sub{color:var(--suave);margin-top:14px;max-width:46ch}
+em{font-style:normal;color:var(--verde)}
+
+.faixa{background:var(--vermelho);text-align:center;font-weight:700;font-size:15px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:relative;z-index:2}
+.faixa s{opacity:.85;font-weight:500}
+#neve{position:absolute;inset:0 0 auto;width:100%;height:900px;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+
+.topo{padding-top:48px;text-align:center;position:relative;background:radial-gradient(circle at 50% 150px,#1b5a28 0,#0c2c15 230px,transparent 520px)}
+.avatar{width:164px;height:164px;margin:auto;border-radius:50%;border:5px solid var(--verde);padding:5px;background:#050d07;box-shadow:0 0 54px #4be05a66}
+.avatar img{border-radius:50%;background:linear-gradient(#5d1218,#260609);width:100%;height:100%}
+.topo .quem{color:var(--texto);font-size:20px;margin-top:12px}.topo .quem+p{margin-top:6px}
+.topo h1{font-size:clamp(46px,13vw,76px);margin-top:28px}
+.topo p{color:var(--suave);font-size:18px;margin:16px auto 0;max-width:34ch}
+
+.cartao{display:block;position:relative;margin-top:44px;border:1px solid var(--linha);border-radius:34px;overflow:hidden;background:linear-gradient(115deg,#0b1a10 30%,#521019);min-height:430px;text-align:left;transition:border-color .2s}
+.cartao:hover{border-color:var(--verde)}
+.cartao>img{position:absolute;right:-92px;top:-6px;width:420px;max-width:none}
+.cartao::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#07130bcc 72%,#07130b)}
+.cartao div{position:absolute;z-index:1;left:26px;right:26px;bottom:26px}
+.selo{display:inline-flex;align-items:center;gap:8px;background:#07130bcc;border:1px solid var(--linha);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700}
+.selo svg{width:12px;fill:currentColor}
+.curso-nome{display:block;font-size:clamp(34px,9.6vw,58px);margin-top:14px}
+.cartao small{display:block;font-size:16px;color:#cbd8cc;margin-top:12px}
+
+.videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:0;padding:40px 20px 44px;scrollbar-width:none}
+.videos::-webkit-scrollbar{display:none}
+.video{flex:0 0 min(76vw,320px);scroll-snap-align:center}
+.tela{position:relative;display:block;width:100%;padding:0;border:6px solid #0b0f0c;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #2f6b3d,0 0 38px #35d05840;aspect-ratio:9/16;cursor:pointer;color:inherit;font:inherit}
+.tela video{width:100%;height:100%;object-fit:cover}
+.som{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:#06110ad9;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700}
+.som svg{width:16px;height:16px;fill:currentColor}
+.video h3{font-size:19px;font-weight:800;margin-top:24px;line-height:1.3}
+.video p{color:var(--suave);font-size:16px}
+
+.passos{list-style:none;padding:0;margin-top:34px;border-top:1px solid var(--linha)}
+.passos li{padding:22px 0;border-bottom:1px solid var(--linha)}
+.passos h3{font-size:21px;font-weight:800;line-height:1.3}
+.passos p{color:var(--suave);margin-top:4px;max-width:52ch}
+
+.oferta{margin-top:84px;border-radius:34px;background:radial-gradient(circle at 85% 0,#e2333f,transparent 60%),linear-gradient(150deg,#a81722,#560b12);padding:38px 26px 30px;text-align:center;position:relative;overflow:hidden}
+.oferta h2{font-size:clamp(29px,7.4vw,44px)}
+.de{margin-top:26px;font-size:20px;color:#ffdcd8}
+.preco{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin-top:2px}
+.preco span{font-size:30px;font-weight:800;margin-top:14px;color:var(--ouro)}
+.preco b{font-size:clamp(116px,34vw,168px);line-height:.95;letter-spacing:-.04em}
+.oferta .eco{font-weight:700;margin:12px 0 26px}
+.botao{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:14px 24px;border-radius:99px;background:linear-gradient(100deg,#ffe95c,var(--ouro2));color:#191400;font-weight:800;font-size:18px;line-height:1.2;transition:transform .15s,filter .15s}
+.botao:hover{filter:brightness(1.06)}.botao:active{transform:scale(.98)}
+.botao svg{width:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.oferta .botao{max-width:440px;margin:auto}
+footer{text-align:center;color:var(--suave);font-size:14px;padding:44px 20px 10px}
+
+.fixo{position:fixed;z-index:5;inset:auto 0 0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#06110aeb;border-top:1px solid var(--linha);transition:transform .25s,visibility .25s}
+.fixo .botao{padding-inline:16px;font-size:clamp(15px,4.4vw,18px);gap:8px;max-width:480px;margin:auto;box-shadow:0 0 34px #ffd84a40}
+.fixo.some{transform:translateY(110%);visibility:hidden}
+
+@media(min-width:820px){
+ .cartao{min-height:440px}.cartao>img{right:10px;top:-10px;width:560px}
+ .cartao::after{background:linear-gradient(90deg,#07130b 15%,#07130b99 45%,transparent 70%)}
+ .cartao div{left:48px;bottom:48px;right:46%}
+ .videos{width:min(100% - 40px,1040px);margin-inline:auto;padding-inline:0;gap:24px}.video{flex:1 1 0}
+ .passos{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+ .oferta{padding:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#neve{display:none}}
+</style>
+</head>
+<body>
+<div class="faixa">Promoção de Natal: <s>R$77</s> por R$37</div>
+
+<main>
+<header class="topo">
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="avatar"><img src="img/avatar.webp" alt="Lucas, personagem 3D de boné preto virado para trás" width="440" height="440"></div>
+    <h1>LUCAS <em>IA</em></h1>
+    <p class="quem">Criador de novelinhas 3D</p>
+    <p>Aprenda a criar vídeos como os meus.</p>
+    <a class="cartao" data-comprar href="https://pay.cakto.com.br/i3x5uuu_1537043">
+      <img src="img/personagem.webp" alt="" width="1000" height="1000">
+      <div>
+        <span class="selo"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg>Curso</span>
+        <span class="curso-nome">MÉTODO LUCAS <em>IA</em></span>
+        <small>Aprenda a criar novelinhas 3D. De <s>R$77</s> por R$37 neste Natal.</small>
+      </div>
+    </a>
+  </div>
+</header>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>Você vai aprender a criar vídeos <em>assim</em></h2>
+    <p class="sub">Toque em um vídeo para assistir com som.</p>
+  </div>
+  <div class="videos">
+    <article class="video">
+      <button class="tela" type="button" aria-label="Ouvir o vídeo Só um pedaço"><video src="videos/pizza.mp4" poster="img/pizza.jpg" muted loop playsinline preload="none"></video><span class="som"></span></button>
+      <h3>Só um pedaço?</h3><p>Novelinha com vários personagens</p>
+    </article>
+    <article class="video">
+      <button class="tela" type="button" aria-label="Ouvir o vídeo Galera do Brasil"><video src="videos/aeroporto.mp4" poster="img/aeroporto.jpg" muted loop playsinline preload="none"></video><span class="som"></span></button>
+      <h3>Galera do Brasil!</h3><p>Personagem falando com o público</p>
+    </article>
+    <article class="video">
+      <button class="tela" type="button" aria-label="Ouvir o vídeo Lucas no Rio"><video src="videos/rio.mp4" poster="img/rio.jpg" muted loop playsinline preload="none"></video><span class="som"></span></button>
+      <h3>Lucas no Rio</h3><p>O mesmo personagem em vários cenários</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Da ideia ao vídeo pronto</h2>
+  <ul class="passos">
+    <li><h3>Crie o seu personagem</h3><p>Um rosto e um estilo só seus, que continuam iguais de uma cena para outra.</p></li>
+    <li><h3>Escreva uma história que prende</h3><p>Começo forte, emoção no meio e um final que dá vontade de ver o próximo.</p></li>
+    <li><h3>Dê vida às cenas</h3><p>Cenário, movimento, expressão e fala, como nos vídeos que você viu aqui em cima.</p></li>
+    <li><h3>Monte e poste</h3><p>Junte as cenas, coloque voz e legenda e deixe no formato certo para Reels, TikTok e Shorts.</p></li>
+  </ul>
+</section>
+
+<div class="wrap">
+  <section class="oferta" id="oferta">
+    <h2>Meu presente de Natal para você</h2>
+    <p class="de">De <s>R$77</s> por apenas</p>
+    <p class="preco"><span>R$</span><b>37</b></p>
+    <p class="eco">Você economiza R$40</p>
+    <a class="botao" data-comprar href="https://pay.cakto.com.br/i3x5uuu_1537043">Quero o curso por R$37 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+  </section>
+</div>
+</main>
+<footer>Método Lucas IA</footer>
+
+<div class="fixo"><a class="botao" data-comprar href="https://pay.cakto.com.br/i3x5uuu_1537043">Quero aprender a criar novelinhas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+
+<script>
+// Link de pagamento do curso
+const CHECKOUT = "https://pay.cakto.com.br/i3x5uuu_1537043";
+
+// repassa utm/fbclid para o checkout, para a venda ser atribuída ao anúncio
+const pagar = new URL(CHECKOUT);
+new URLSearchParams(location.search).forEach((v, k) => pagar.searchParams.set(k, v));
+document.querySelectorAll("[data-comprar]").forEach(a => a.href = pagar);
+
+const MUDO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.6 3 3-3-1.4-1.4-3 3-3-3v2.8l1.6 1.6-1.6 1.6v2.8l3-3 3 3 1.4-1.4z"/></svg>Ouvir';
+const SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm11-1v8a4.5 4.5 0 0 0 0-8zm0-4v2.1a6 6 0 0 1 0 11.8V20a8 8 0 0 0 0-16z"/></svg>Com som';
+const telas = [...document.querySelectorAll(".tela")];
+const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pinta = t => { const m = t.firstElementChild.muted; t.lastElementChild.innerHTML = m ? MUDO : SOM; t.setAttribute("aria-pressed", !m); };
+telas.forEach(t => {
+  const v = t.firstElementChild; pinta(t);
+  t.addEventListener("click", () => {
+    const ligar = v.muted;
+    telas.forEach(o => { o.firstElementChild.muted = true; if (o !== t && ligar) o.firstElementChild.pause(); pinta(o); });
+    if (ligar) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); pinta(t); }
+    else if (calmo) v.pause();
+  });
+});
+const olho = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: i }) => {
+  if (!i) { v.pause(); v.muted = true; pinta(v.parentElement); }
+  else if (!calmo && !telas.some(t => !t.firstElementChild.muted)) v.play().catch(() => {});
+}), { threshold: .6 });
+telas.forEach(t => olho.observe(t.firstElementChild));
+
+const fixo = document.querySelector(".fixo");
+new IntersectionObserver(([e]) => fixo.classList.toggle("some", e.isIntersecting), { threshold: .35 }).observe(document.getElementById("oferta"));
+
+if (!calmo) {
+  const c = document.getElementById("neve"), x = c.getContext("2d"); let W, flocos = [], visivel = true;
+  const mede = () => { W = c.width = innerWidth; c.height = 900; flocos = Array.from({ length: Math.min(70, W / 9) }, () => ({ x: Math.random() * W, y: Math.random() * 900, r: .8 + Math.random() * 2, v: .25 + Math.random() * .6 })); };
+  mede(); addEventListener("resize", () => innerWidth !== W && mede());
+  const cai = () => { x.clearRect(0, 0, W, 900); x.fillStyle = "#ffffff8c"; for (const f of flocos) { f.y = (f.y + f.v) % 900; f.x += Math.sin(f.y / 60) * .2; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); } if (visivel) requestAnimationFrame(cai); };
+  new IntersectionObserver(([e]) => { const antes = visivel; visivel = e.isIntersecting; if (visivel && !antes) cai(); }).observe(c); cai();
+}
+</script>
+</body>
+</html>
