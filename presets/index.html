@@ -40,7 +40,21 @@ article{max-width:484px;margin:0 auto 56px}
 
 .btn{display:flex;align-items:center;justify-content:center;width:min(330px,100%);min-height:62px;margin:auto;padding:12px 20px;border-radius:6px;background:var(--btn);box-shadow:0 0 63px 1px var(--glow);color:#fff;font-weight:700;font-size:16px;text-shadow:0 1px 6px #0006;transition:scale .2s}
 .btn:hover{scale:1.04}
-.gap{height:121px;background:#fff6f1}
+.test{background:#fff6f1;color:#370c5e;padding:26px 16px 80px;scroll-margin-top:0}
+.test h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.test>p{max-width:46ch;margin:12px auto 24px}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.tabs button{flex:0 1 150px;min-height:48px;padding:8px;border:2px solid #370c5e;border-radius:6px;background:none;color:#370c5e;font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--btn);border-color:transparent;color:#fff}
+.test :focus-visible{outline-color:#56068a}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:28px}
+.acts .btn{margin:0;box-shadow:none;cursor:pointer;--btn:#1f7d14}
+.acts .up{--btn:#56068a}
+#foto{position:absolute;opacity:0;width:1px;height:1px}
+.up:has(+#foto:focus-visible){outline:3px solid #56068a;outline-offset:4px}
+.test .note{font-size:14px;margin-bottom:0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:900px;margin:0 auto 40px}
+.try{margin-top:36px}
 footer{background:#000;color:#fff;font-weight:300;font-size:14px;padding:44px 16px 60px;display:grid;gap:14px}
 
 .pack{display:none}
@@ -61,8 +75,8 @@ body:has(.pack:target,.pack :target) #inicio{display:none}
 .cream{background:#fff0e0;color:var(--dark)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:auto}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
-.ba{position:relative;margin:auto;max-width:480px;aspect-ratio:4/5;overflow:hidden;border-radius:6px;--p:50%}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.ba{position:relative;margin:auto;width:min(100%,900px,calc(68vh*var(--r,.8)));aspect-ratio:var(--ar,4/5);overflow:hidden;border-radius:6px;--p:50%}
+.ba img,.ba canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
 .ba .old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .ba i::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:#222;font:700 24px/44px Arial,sans-serif}
@@ -118,7 +132,14 @@ details p{padding-bottom:20px}
 </article>
 <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#fff6f1"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg>
 </section>
-<div class="gap"></div>
+<section class="test" id="testar">
+<h2>Teste os presets agora</h2>
+<p>Escolha um pack e arraste a barrinha. Você também pode usar uma foto sua.</p>
+<div class="tabs" role="group" aria-label="Escolher preset"><button type="button" data-p="catolicos" style="--btn:linear-gradient(240deg,#1aa528 36%,#227f10)">Católicos</button><button type="button" data-p="emaus" style="--btn:linear-gradient(240deg,#0092aa 36%,#2da0ab)">Emaús</button><button type="button" data-p="japan" style="--btn:linear-gradient(240deg,#c0262b 36%,#8c1518)" aria-pressed="true">Japan</button></div>
+<figure class="ba" id="palco" style="--ar:630/1116;--r:.5645"><canvas id="depois" role="img" aria-label="Foto com o preset escolhido"></canvas><canvas id="antes" class="old" role="img" aria-label="Foto original"></canvas><i></i><span>Antes</span><span id="rotulo">Japan</span><input id="arrastar" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></figure>
+<div class="acts"><label class="btn up" for="foto">USAR MINHA FOTO</label><input id="foto" type="file" accept="image/*"><a class="btn" id="irpack" href="#japan">QUERO O PACK JAPAN</a></div>
+<p class="note" id="aviso" role="status">Simulação aproximada. No Lightroom, o resultado pode variar. Sua foto não sai do seu aparelho.</p>
+</section>
 <footer><p>Chagas Presets – 2026</p><p>Todos os direitos reservados</p></footer>
 </main>
 
@@ -127,7 +148,7 @@ details p{padding-bottom:20px}
 <section class="hero"><img src="img/catolicos-turibulo.webp" alt="" style="object-position:50% 50%"><div><h1>Pack Católicos</h1><p>UMA COLEÇÃO PARA DAR LUZ E EMOÇÃO ÀS SUAS FOTOS RELIGIOSAS</p><a class="btn" href="#catolicos-comprar">CONHECER O PACK</a></div><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#3f5640"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
 <section class="tint"><h2>Tenha fotos incríveis com apenas um clique</h2><p>Realce o dourado, a fumaça do incenso e os raios de luz em missas, procissões e adoração.</p><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#fff0e0"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
 <section class="cream"><h2>Veja o estilo das fotos</h2>
-<div class="gal"><img loading="lazy" src="img/catolicos-turibulo.webp" alt="Turíbulo com fumaça de incenso em luz dourada" style="object-position:50% 50%"><img loading="lazy" src="img/catolicos-calice.webp" alt="Sacerdote elevando o cálice em luz suave" style="object-position:48% 50%"></div></section>
+<div class="gal"><img loading="lazy" src="img/catolicos-turibulo.webp" alt="Turíbulo com fumaça de incenso em luz dourada" style="object-position:50% 50%"><img loading="lazy" src="img/catolicos-calice.webp" alt="Sacerdote elevando o cálice em luz suave" style="object-position:48% 50%"></div><a class="btn try" href="#testar" data-p="catolicos">TESTAR NA MINHA FOTO</a></section>
 <section class="buy" id="catolicos-comprar"><h2>TENHA ACESSO AGORA</h2>
 <div class="offer"><h3>TUDO O QUE VOCÊ RECEBE:</h3><ul><li>37 presets católicos</li><li>Para o app do Lightroom</li><li>Edição com um clique</li></ul><p>POR APENAS</p><p class="price">R$ 26,00</p><p>ou 3x de R$ 9,62 no cartão</p><p class="safe">Compra segura pela Cakto</p></div>
 <a class="btn gold" href="https://pay.cakto.com.br/367cpwg_917768">QUERO TER ACESSO AGORA</a></section>
@@ -143,8 +164,10 @@ details p{padding-bottom:20px}
 <p class="top dark"><a href="#inicio">‹ Coleções</a><span>EMAÚS R$ 47,90</span></p>
 <section class="hero"><img src="img/emaus-luz-2.webp" alt="" style="object-position:50% 40%"><div><h1>Pack Emaús</h1><p>SOMBRAS PROFUNDAS, AZUL-PETRÓLEO E COBRE NAS SUAS FOTOS</p><a class="btn" href="#emaus-comprar">CONHECER O PACK</a></div><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#123f50"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
 <section class="tint"><h2>Transforme pouca luz em cena de cinema</h2><p>Para interiores de igreja, contraluz e fim de tarde. As sombras ficam densas e a luz ganha destaque.</p><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#fff0e0"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
-<section class="cream"><h2>Veja o estilo das fotos</h2>
-<div class="gal"><img loading="lazy" src="img/emaus-torre-1.webp" alt="Monumento metálico de Nossa Senhora ao entardecer" style="object-position:50% 40%"><img loading="lazy" src="img/emaus-luz-2.webp" alt="Raios de luz atravessando janelas vazadas sobre os fiéis" style="object-position:50% 50%"><img loading="lazy" src="img/emaus-luz-1.webp" alt="Crucifixo suspenso entre janelas iluminadas" style="object-position:50% 100%"><img loading="lazy" src="img/emaus-torre-2.webp" alt="Monumento com céu azul-esverdeado e tons de cobre" style="object-position:50% 50%"></div></section>
+<section class="cream"><h2>Arraste e compare dois estilos do pack</h2>
+<div class="duo"><figure class="ba" style="--ar:562/485;--r:3"><img loading="lazy" src="img/emaus-torre-b.webp" alt="Monumento ao entardecer, estilo 2"><img loading="lazy" class="old" src="img/emaus-torre-a.webp" alt="Monumento ao entardecer, estilo 1"><i></i><span>Estilo 1</span><span>Estilo 2</span><input type="range" min="0" max="100" value="50" aria-label="Comparar estilos: Monumento ao entardecer"></figure><figure class="ba" style="--ar:562/485;--r:3"><img loading="lazy" src="img/emaus-luz-b.webp" alt="Raios de luz no interior da igreja, estilo 2"><img loading="lazy" class="old" src="img/emaus-luz-a.webp" alt="Raios de luz no interior da igreja, estilo 1"><i></i><span>Estilo 1</span><span>Estilo 2</span><input type="range" min="0" max="100" value="50" aria-label="Comparar estilos: Raios de luz no interior da igreja"></figure></div>
+<h2>Veja o estilo das fotos</h2>
+<div class="gal"><img loading="lazy" src="img/emaus-torre-1.webp" alt="Monumento metálico de Nossa Senhora ao entardecer" style="object-position:50% 40%"><img loading="lazy" src="img/emaus-luz-2.webp" alt="Raios de luz atravessando janelas vazadas sobre os fiéis" style="object-position:50% 50%"><img loading="lazy" src="img/emaus-luz-1.webp" alt="Crucifixo suspenso entre janelas iluminadas" style="object-position:50% 100%"><img loading="lazy" src="img/emaus-torre-2.webp" alt="Monumento com céu azul-esverdeado e tons de cobre" style="object-position:50% 50%"></div><a class="btn try" href="#testar" data-p="emaus">TESTAR NA MINHA FOTO</a></section>
 <section class="buy" id="emaus-comprar"><h2>TENHA ACESSO AGORA</h2>
 <div class="offer"><h3>TUDO O QUE VOCÊ RECEBE:</h3><ul><li>Coleção de presets Emaús</li><li>Para o app do Lightroom</li><li>Edição com um clique</li></ul><p>POR APENAS</p><p class="price">R$ 47,90</p><p class="safe">Compra segura pela Cakto</p></div>
 <a class="btn gold" href="https://pay.cakto.com.br/m3jhkhc_985517">QUERO TER ACESSO AGORA</a></section>
@@ -161,7 +184,7 @@ details p{padding-bottom:20px}
 <section class="hero"><img src="img/japan-depois.webp" alt="" style="object-position:50% 85%"><div><h1>Pack Japan</h1><p>CÉU TURQUESA, BRANCOS LIMPOS E CORES VIVAS</p><a class="btn" href="#japan-comprar">CONHECER O PACK</a></div><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#6b1518"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
 <section class="tint"><h2>Deixe o céu das suas fotos inesquecível</h2><p>Para fotos de rua, viagem e arquitetura em dia de sol. Clareia a cena e dá vida às cores.</p><svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" fill="#fff0e0"><path opacity=".35" d="M0 22C120-6 190 34 330 44S560 34 700 14s210 2 300 10 140-12 200-8v74H0z"/><path opacity=".5" d="M0 48c90-30 170-6 260 10s190-28 320-34 190 38 300 32 210-44 320-24v58H0z"/><path d="M0 58c110-28 200 0 300 14s150-12 260-28 180 30 290 34 220-46 350-28v40H0z"/></svg></section>
 <section class="cream"><h2>Arraste e veja: é assim que suas fotos podem ficar</h2>
-<figure class="ba"><img src="img/japan-depois.webp" alt="Fachada de igreja com o preset Japan: céu turquesa e tons claros"><img class="old" src="img/japan-antes.webp" alt="A mesma foto antes da edição"><i></i><span>Antes</span><span>Depois</span><input id="comparar" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></figure></section>
+<figure class="ba"><img src="img/japan-depois.webp" alt="Fachada de igreja com o preset Japan: céu turquesa e tons claros"><img class="old" src="img/japan-antes.webp" alt="A mesma foto antes da edição"><i></i><span>Antes</span><span>Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></figure><a class="btn try" href="#testar" data-p="japan">TESTAR NA MINHA FOTO</a></section>
 <section class="buy" id="japan-comprar"><h2>TENHA ACESSO AGORA</h2>
 <div class="offer"><h3>TUDO O QUE VOCÊ RECEBE:</h3><ul><li>Coleção de presets Japan</li><li>Para o app do Lightroom</li><li>Edição com um clique</li></ul><p>POR APENAS</p><p class="price">R$ 47,90</p><p class="safe">Compra segura pela Cakto</p></div>
 <a class="btn gold" href="https://pay.cakto.com.br/39mo6z4_1399641">QUERO TER ACESSO AGORA</a></section>
@@ -174,7 +197,47 @@ details p{padding-bottom:20px}
 <footer><p>Chagas Presets – 2026</p><p>Todos os direitos reservados</p></footer>
 </main>
 <script>
-{const r=document.getElementById('comparar'),b=r.parentElement,f=()=>b.style.setProperty('--p',r.value+'%');r.addEventListener('input',f);f()}
+{
+const $=i=>document.getElementById(i),J=[[-0.123, 2.243, 0.224, -0.57, -0.756, 0.003, 0.29, -0.392, 0.047, 0.132], [-0.05, -0.235, 1.6, 0.555, 0.122, -0.555, -0.28, 0.113, -0.176, -0.026], [-0.025, -0.279, 0.076, 1.928, 0.221, -0.074, -0.676, 0.138, -0.133, -0.083]];
+for(const r of document.querySelectorAll('.ba input')){const f=()=>r.parentElement.style.setProperty('--p',r.value+'%');r.addEventListener('input',f);f()}
+
+// Cada estilo recebe r,g,b de 0 a 1 e devolve a cor editada.
+const S=x=>x<0?0:x>1?1:x;
+const tom=(r,g,b,o)=>{ // contraste em S, saturação, sombras e luzes tingidas
+  const l=.3*r+.59*g+.11*b,c=l+(l*l*(3-2*l)-l)*o.c+o.e*l*(1-l),m=[r,g,b],w=c*c,d=(1-c)*(1-c);
+  return m.map((v,i)=>S(c+(v-l)*o.s+o.sh[i]*d+o.hi[i]*w));
+};
+const E={
+  japan:(r,g,b)=>J.map(k=>S(k[0]+k[1]*r+k[2]*g+k[3]*b+k[4]*r*r+k[5]*g*g+k[6]*b*b+k[7]*r*g+k[8]*r*b+k[9]*g*b)),
+  emaus:(r,g,b)=>{const q=S((b-r)*2);return tom(r,g+.05*q,b-.05*q,{c:.75,e:-.12,s:1.02,sh:[-.05,.015,.035],hi:[.07,.01,-.06]})},
+  catolicos:(r,g,b)=>{const q=S((b-r)*2);return tom(r+.1*q,g+.02*q,b-.1*q,{c:.6,e:.1,s:.8,sh:[.01,-.005,-.03],hi:[.09,.025,-.1]})}
+};
+const N={japan:'Japan',emaus:'Emaús',catolicos:'Católicos'},A=$('antes'),D=$('depois'),av=$('aviso'),nota=av.textContent;
+let at='japan';
+const pinta=()=>{
+  const w=A.width,h=A.height,im=A.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h),d=im.data,f=E[at];
+  for(let i=0;i<d.length;i+=4){const c=f(d[i]/255,d[i+1]/255,d[i+2]/255);d[i]=c[0]*255;d[i+1]=c[1]*255;d[i+2]=c[2]*255}
+  D.width=w;D.height=h;D.getContext('2d').putImageData(im,0,0);
+};
+const abre=img=>{
+  const k=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);
+  A.width=w;A.height=h;A.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,w,h);
+  $('palco').style.setProperty('--ar',w+'/'+h);$('palco').style.setProperty('--r',w/h);pinta();
+};
+const usa=p=>{
+  at=p;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.p===p);
+  $('rotulo').textContent=N[p];$('irpack').href='#'+p;$('irpack').textContent='QUERO O PACK '+N[p].toUpperCase();if(A.dataset.ok)pinta();
+};
+for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>usa(b.dataset.p));
+$('foto').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const u=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{abre(i);A.dataset.ok=1;URL.revokeObjectURL(u);av.textContent=nota};
+  i.onerror=()=>{URL.revokeObjectURL(u);av.textContent='Não consegui abrir essa foto. Tente uma em JPG ou PNG.'};
+  i.src=u;e.target.value='';
+});
+const ini=new Image();ini.onload=()=>{if(!A.dataset.ok){abre(ini);A.dataset.ok=1}};ini.src='img/japan-antes.webp';
+}
 </script>
 </body>
 </html>
