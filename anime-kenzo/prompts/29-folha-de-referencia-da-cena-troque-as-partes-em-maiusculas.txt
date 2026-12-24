@@ -1,0 +1,8 @@
+Anime reference sheet for an animated film: one picture, 16:9, on a plain light warm-grey background (#E9E7E2), no texture. Clean confident line art, flat cel shading with hard-edged shadows.
+
+Draw every character and the place from the attached pictures, and nothing else:
+- LEFT COLUMN, 40% of the width: one row per character, in this order: PERSONAGENS DA CENA. Each row has three views left to right: full body from the front, full body from the back, face and shoulders close-up.
+- RIGHT SIDE, 60% of the width, full height, bleeding to the top, bottom and right edges: CENÁRIO E HORÁRIO DA CENA, wide view at eye level, completely empty of people.
+- All full-body figures are drawn to one scale so their heights compare; feet visible. Neutral standing pose.
+- Keep each one's face, hair, skin tone, body type, every clothing piece, colour, mark and carried item exactly as shown in the attached pictures.
+- No text of any kind anywhere on the sheet.
