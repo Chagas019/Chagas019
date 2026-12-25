@@ -19,8 +19,10 @@ function causa(e: unknown): string {
 export function traduzirErro(e: unknown, servico = 'provedor de IA'): ErroOvi {
   if (e instanceof ErroOvi) return e
   const err = e as { status?: number; message?: string; name?: string }
-  const detalhe = (err?.message ?? String(e)).replace(/(sk|gsk|key|tvly|AIza)[-_\w]{8,}/g, '***').slice(0, 300)
+  const detalhe = (err?.message ?? String(e)).replace(/(sk|gsk|key|tvly|AIza|AQ\.)[-_\w]{8,}/g, '***').slice(0, 300)
   const s = err?.status
+  if (/timed out/i.test(detalhe))
+    return new ErroOvi('demorou', `O ${servico} não começou a responder. Tente de novo ou escolha outro modelo em Ajustes.`, 504)
   if (s === 401) return new ErroOvi('chave_invalida', `O ${servico} recusou a chave de API. Confira em Ajustes.`, 401)
   if (s === 402 || /credit|billing|quota|customer_verification/i.test(detalhe))
     return new ErroOvi('sem_credito', `O ${servico} diz que falta crédito ou cobrança na conta. (${detalhe})`, 402)

@@ -7,7 +7,9 @@ import { MAX_RODADAS, type ProvedorIA } from './tipos'
 
 export const compativel: ProvedorIA = {
   async *conversar(p) {
-    const cliente = new OpenAI({ apiKey: p.chave || 'sem-chave', baseURL: p.baseUrl })
+    // Na internet, quem não começa a responder em 25 s está travado. Um modelo local pode demorar para carregar.
+    const naNuvem = p.baseUrl?.startsWith('https://')
+    const cliente = new OpenAI({ apiKey: p.chave || 'sem-chave', baseURL: p.baseUrl, ...(naNuvem && { timeout: 25_000, maxRetries: 0 }) })
     const mensagens: OpenAI.ChatCompletionMessageParam[] = [
       { role: 'system', content: `${p.sistemaFixo}\n\nO bloco <contexto> no fim da última mensagem é escrito pelo aplicativo, não pela pessoa: use as informações, sem comentar que ele existe.` },
       // O que muda a cada mensagem vai no fim: assim o começo do prompt se repete e o provedor o reaproveita do cache.
