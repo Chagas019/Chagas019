@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { CLOUD, cloudApi, useCloudState } from './cloud'
 import type { State } from './types'
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  if (CLOUD) return cloudApi<T>(path, method, body)
   const form = body instanceof FormData
   let r: Response
   try {
@@ -18,7 +20,8 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
 }
 
 /** Estado em tempo real, com reconexão automática. */
-export function useLiveState() {
+export const useLiveState = CLOUD ? useCloudState : useSocketState
+function useSocketState() {
   const [state, setState] = useState<State | null>(null)
   const [linked, setLinked] = useState(false)
   useEffect(() => {

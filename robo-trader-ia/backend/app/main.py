@@ -6,6 +6,7 @@ import json
 import os
 import re
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -28,6 +29,7 @@ from .sources.replay import SYNTHETIC, kind_of, parse_csv, synthetic_candles
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_CSV = 20 * 1024 * 1024
+ENGINE: ContextVar[Engine | None] = ContextVar("engine", default=None)  # usado pela versão em nuvem
 
 
 class ReplayRequest(BaseModel):
@@ -77,6 +79,18 @@ def _friendly(errors) -> str:
                      + e["msg"].replace("Value error, ", "") for e in errors)
 
 
+def chart_payload(asset: str, timeframe: str, candles: list, bars: int) -> dict:
+    if len(candles) < 60:
+        return {"asset": asset, "candles": [], "series": {}, "trades": []}
+    df = compute(candles).tail(max(20, min(bars, 300)))
+    keys = ["ema9", "ema21", "sma50", "bb_up", "bb_low", "rsi", "macd", "macd_signal", "macd_hist"]
+    return {"asset": asset, "timeframe": timeframe,
+            "candles": json.loads(df[["t", "o", "h", "l", "c", "v"]].to_json(orient="records", double_precision=10)),
+            "series": {k: [None if x != x else float(x) for x in df[k]] for k in keys},
+            "levels": {k: None if df[k].iloc[-1] != df[k].iloc[-1] else float(df[k].iloc[-1]) for k in ("sup", "res")},
+            "trades": []}
+
+
 def create_app(db_path: str | None = None, source_factory=None, run_loop: bool = True) -> FastAPI:
     hosts = [h.strip() for h in os.getenv("ROBO_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h.strip()]
 
@@ -94,7 +108,7 @@ def create_app(db_path: str | None = None, source_factory=None, run_loop: bool =
 
     app = FastAPI(title="Robô Trader IA", version="1.0.0", lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
-    eng = lambda: app.state.engine
+    eng = lambda: ENGINE.get() or app.state.engine
 
     def same_site(origin: str | None) -> bool:
         return origin is None or urlsplit(origin).hostname in hosts
@@ -217,18 +231,11 @@ def create_app(db_path: str | None = None, source_factory=None, run_loop: bool =
     async def chart(asset: str, bars: int = 200):
         if asset not in eng().candles:
             raise HTTPException(404, "ativo não monitorado")
-        candles = eng().candles[asset]
-        if len(candles) < 60:
-            return {"asset": asset, "candles": [], "series": {}, "trades": []}
-        df = compute(candles).tail(max(20, min(bars, 300)))
-        keys = ["ema9", "ema21", "sma50", "bb_up", "bb_low", "rsi", "macd", "macd_signal", "macd_hist"]
-        first = int(df["t"].iloc[0])
-        return {"asset": asset, "timeframe": eng().timeframe,
-                "candles": json.loads(df[["t", "o", "h", "l", "c", "v"]].to_json(orient="records", double_precision=10)),
-                "series": {k: [None if x != x else float(x) for x in df[k]] for k in keys},
-                "levels": {k: None if df[k].iloc[-1] != df[k].iloc[-1] else float(df[k].iloc[-1]) for k in ("sup", "res")},
-                "trades": eng().db.query("SELECT * FROM trades WHERE account=? AND asset=? AND opened_at>=? ORDER BY opened_at",
-                                         (eng().account, asset, first))}
+        out = chart_payload(asset, eng().timeframe, eng().candles[asset], bars)
+        if out["candles"]:
+            out["trades"] = eng().db.query("SELECT * FROM trades WHERE account=? AND asset=? AND opened_at>=? ORDER BY opened_at",
+                                           (eng().account, asset, out["candles"][0]["t"]))
+        return out
 
     @app.get("/api/signals")
     async def signals(limit: int = 100, only_entries: bool = False):

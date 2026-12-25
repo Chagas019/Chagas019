@@ -6,10 +6,10 @@ import json
 import logging
 import sqlite3
 import time
+from typing import TYPE_CHECKING
 
 from .analysis.explainer import analyze
 from .analysis.indicators import compute
-from .analysis.ml import MLFilter, train
 from .analysis.validation import verdict
 from .assist import Assist
 from .brokers.base import real_mode_gates
@@ -21,6 +21,9 @@ from .risk import RiskManager
 from .sources.base import KIND_LABEL, SourceError, check_quality
 from .sources.live import LIVE_SOURCES
 from .sources.replay import ReplaySource
+
+if TYPE_CHECKING:
+    from .analysis.ml import MLFilter
 
 log = logging.getLogger("robo")
 
@@ -350,6 +353,8 @@ class Engine:
         return out
 
     async def train_ml(self, source: str, asset: str, timeframe: str) -> dict:
+        from .analysis.ml import train  # scikit-learn é pesado; só carrega se usado
+
         candles = self.db.load_candles(source, asset, timeframe, 20_000)
         s, key = self.settings, self._ml_key(source, asset, timeframe)
         be = breakeven_rate(s.stake, s.payout, s.fee)

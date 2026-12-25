@@ -54,6 +54,10 @@ O robô avisa e **você** opera na corretora. Ele não acessa sua conta.
 
 Os avisos só existem com preços reais ao vivo. **Não use em ativos OTC**: os preços deles são da própria corretora e o sinal não vale. O painel precisa ficar aberto para tocar o som.
 
+## Versão para celular (por link)
+
+A pasta também é um projeto da Vercel (`vercel.json`, `api/`, `backend/app/cloud.py`). O mesmo motor roda sob demanda e **a sessão fica salva só no navegador**: limpar os dados do site apaga tudo, e cada aparelho tem a sua. O robô só analisa com a página aberta e a tela ligada. Não há replay, envio de CSV nem aprendizado de máquina; o backtest usa até 5.000 velas recentes por ativo.
+
 ## Fontes de preço
 
 Somente APIs públicas e documentadas, sem chave: **Binance** (padrão), **Kraken** (inclui EUR/USD e GBP/USD) e **Coinbase** (só histórico, porque suas velas chegam com minutos de atraso). Os preços diferem dos da IQ Option, sobretudo em ativos OTC. O painel sempre mostra se os dados são reais ao vivo, históricos ou sintéticos.

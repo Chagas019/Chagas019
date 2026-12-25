@@ -3,10 +3,22 @@ from __future__ import annotations
 
 import math
 
-from scipy.stats import binomtest
+import numpy as np
 
 MIN_TRADES = 100
 ALPHA = 0.05
+
+
+def binom_sf(wins: int, n: int, p: float) -> float:
+    """P(X >= wins) para X ~ Binomial(n, p), exata."""
+    if wins <= 0:
+        return 1.0
+    if p >= 1 or p <= 0:
+        return 1.0 if p >= 1 else 0.0
+    lg = math.lgamma
+    logs = np.array([lg(n + 1) - lg(k + 1) - lg(n - k + 1) + k * math.log(p) + (n - k) * math.log1p(-p) for k in range(wins, n + 1)])
+    top = logs.max()
+    return float(min(1.0, math.exp(top) * np.exp(logs - top).sum()))
 
 
 def wilson(wins: int, n: int, z: float = 1.959964) -> tuple[float, float] | None:
@@ -23,7 +35,7 @@ def verdict(wins: int, losses: int, breakeven: float, comparisons: int = 1) -> d
     """Testa se a taxa de acerto supera o ponto de equilíbrio (Bonferroni para comparações múltiplas)."""
     n = wins + losses
     ci = wilson(wins, n)
-    p = float(binomtest(wins, n, breakeven, alternative="greater").pvalue) if n else 1.0
+    p = binom_sf(wins, n, breakeven) if n else 1.0
     p_adj = min(1.0, p * max(1, comparisons))
     if n < MIN_TRADES:
         status, text = "insuficiente", f"Amostra insuficiente: {n} operações decididas, mínimo {MIN_TRADES}."

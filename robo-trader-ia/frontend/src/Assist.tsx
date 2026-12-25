@@ -40,12 +40,26 @@ export function useAssist(state: State | null, setState: (s: State) => void, not
     for (const a of state?.assist.alerts ?? []) {
       if (seen.current.has(a.signal_id)) continue
       seen.current.add(a.signal_id)
+      navigator.vibrate?.(a.direction === 'CALL' ? [200, 80, 200] : [500])
       if (ctx.current?.state === 'running') beep(ctx.current, a.direction === 'CALL')
       if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(`${a.direction} ${brokerName(a.asset)}`, { body: `Expiração ${a.expiry_minutes} min, ${Math.round(a.score)} pontos. Você decide.`, tag: String(a.signal_id) }) } catch { /* alguns celulares não aceitam */ }
+        const title = `${a.direction} ${brokerName(a.asset)}`
+        const opts = { body: `Expiração ${a.expiry_minutes} min, ${Math.round(a.score)} pontos. Você decide.`, tag: String(a.signal_id) }
+        const sw = navigator.serviceWorker?.ready
+        if (sw) void sw.then((r) => r.showNotification(title, opts)).catch(() => {})
+        else try { new Notification(title, opts) } catch { /* navegador sem suporte */ }
       }
     }
   }, [state?.assist.alerts])
+  // Mantém a tela acesa enquanto os avisos estiverem ligados: com ela apagada o celular suspende a página.
+  const awake = !!state?.assist.enabled && state.robot === 'rodando'
+  useEffect(() => {
+    if (!awake || !('wakeLock' in navigator)) return
+    let lock: WakeLockSentinel | null = null, done = false
+    const get = () => { if (document.visibilityState === 'visible') navigator.wakeLock.request('screen').then((l) => { if (done) void l.release(); else lock = l }, () => {}) }
+    get(); document.addEventListener('visibilitychange', get)
+    return () => { done = true; document.removeEventListener('visibilitychange', get); void lock?.release() }
+  }, [awake])
   return { toggle, sound, enableSound, answer: (signal_id: number, took: boolean) => send('/manual', { signal_id, took }) }
 }
 
@@ -72,7 +86,7 @@ export function AssistPanel({ state, assist }: { state: State; assist: ReturnTyp
           </div>
         </article>))}
       {!live.length && <p><b>Modo assistido.</b> {waiting}</p>}
-      <p className="note">O robô não acessa sua conta: a entrada é feita por você. Não use em ativos OTC. {a.pending > 0 && `${a.pending} entrada(s) sem resultado em Minhas entradas.`}
+      <p className="note">O robô não acessa sua conta: a entrada é feita por você. Não use em ativos OTC. Deixe esta tela aberta. {a.pending > 0 && `${a.pending} entrada(s) sem resultado em Minhas entradas.`}
         {!assist.sound && <> <button className="link" onClick={assist.enableSound}>Ativar som neste navegador</button></>}</p>
     </section>
   )

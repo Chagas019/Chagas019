@@ -34,7 +34,7 @@ function App() {
   const w = state?.watch[asset]
   const chart = useFetch<ChartData>(asset ? `/chart?asset=${encodeURIComponent(asset)}` : null, `${state?.source.key}${w?.forming?.t}${state?.rev}`)
 
-  if (!state || !meta || !w) return <main className="boot"><h1>Robô Trader IA</h1><p>{linked ? 'Carregando…' : 'Aguardando o servidor do robô. Execute o backend e esta página conecta sozinha.'}</p></main>
+  if (!state || !meta || !w) return <main className="boot"><h1>Robô Trader IA</h1><p>{linked ? 'Carregando…' : 'Conectando ao robô. Se demorar, verifique sua internet ou se o servidor está em execução.'}</p></main>
 
   const command = async (name: string) => {
     setBusy(name)
@@ -138,3 +138,5 @@ function Limits({ state: { risk, settings: s } }: { state: State }) {
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
+
+if (import.meta.env.PROD) navigator.serviceWorker?.register('/sw.js').catch(() => {})

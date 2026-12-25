@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { EquityChart } from './Chart'
 import { Dir, SignalDetail } from './Decision'
+import { CLOUD, cloudDatasets } from './cloud'
 import { api, dateOf, KIND, money, pct, price, stamp, STATUS, useFetch, VERDICT } from './lib'
 import type { Backtest, Dataset, Gate, Meta, MLReport, Performance, Settings, Signal, State, Trade, Validation } from './types'
 
@@ -104,9 +105,10 @@ export function Config({ state, meta, notify }: Props) {
   )
 }
 
-function useDatasets() {
+function useDatasets(meta: Meta) {
   const [n, setN] = useState(0)
-  const { data } = useFetch<Dataset[]>('/history', n)
+  const local = useFetch<Dataset[]>(CLOUD ? null : '/history', n).data
+  const data = CLOUD ? cloudDatasets(meta) : local
   const groups = new Map<string, { source: string; timeframe: string; kind: string; items: Dataset[] }>()
   for (const d of data ?? []) {
     const id = `${d.source}|${d.timeframe}`
@@ -122,6 +124,7 @@ function HistoryTools({ state, meta, notify, onDone }: Props & { onDone: () => v
   const [tf, setTf] = useState('1m')
   const [n, setN] = useState('5000')
   const source = meta.sources.find((x) => x.id === src)!
+  if (CLOUD) return null
   const go = async (name: string, fn: () => Promise<string>) => {
     setBusy(name)
     try { notify(await fn()); onDone() } catch (e) { notify((e as Error).message, true) } finally { setBusy('') }
@@ -159,7 +162,7 @@ function HistoryTools({ state, meta, notify, onDone }: Props & { onDone: () => v
 
 export function BacktestTab(p: Props) {
   const { state, meta, notify } = p
-  const { groups, reload, loaded } = useDatasets()
+  const { groups, reload, loaded } = useDatasets(meta)
   const [pick, setPick] = useState('')
   const [risk, setRisk] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -231,7 +234,7 @@ function Report({ r, meta }: { r: Backtest; meta: Meta }) {
 
 export function PerformanceTab({ state, meta, notify }: Props) {
   const { data } = useFetch<Performance[]>('/performance', state.rev)
-  const { groups } = useDatasets()
+  const { groups } = useDatasets(meta)
   const all = [...groups.values()].flatMap((g) => g.items)
   const [pick, setPick] = useState('')
   const [busy, setBusy] = useState(false)
@@ -251,13 +254,13 @@ export function PerformanceTab({ state, meta, notify }: Props) {
             <tr key={x.data_kind + x.strategy}><td>{KIND[x.data_kind]}</td><td>{nameOf(meta, x.strategy)}</td><td className="r num">{x.trades}</td><td className="r num">{x.wins}</td><td className="r num">{x.losses}</td>
               <td className="r num">{pct(x.validation.win_rate)}</td><td className="r num">{pct(x.validation.breakeven)}</td><td className="r num"><Pnl v={x.pnl} /></td><td><Badge v={x.validation} /></td></tr>))}</tbody>
         </table></div>)}
-      <h3>Filtro de aprendizado de máquina</h3>
+      {!CLOUD && <><h3>Filtro de aprendizado de máquina</h3>
       <p className="context">Treina com o passado e testa em períodos posteriores. Só passa a atuar se superar o ponto de equilíbrio com significância, e mesmo assim apenas veta sinais. Vale até reiniciar o programa.</p>
       {!d ? <Empty>Obtenha dados históricos na aba Backtest para treinar.</Empty> : (
         <div className="bar"><label>Histórico<select value={pick || `${d.source}|${d.asset}|${d.timeframe}`} onChange={(e) => setPick(e.target.value)}>
           {all.map((x) => { const id = `${x.source}|${x.asset}|${x.timeframe}`; return <option key={id} value={id}>{x.asset} · {x.timeframe} · {x.source} · {x.candles} velas</option> })}</select></label>
           <button className="primary" disabled={busy} onClick={train}>{busy ? 'Treinando…' : 'Treinar e validar'}</button></div>)}
-      {ml && <p className="summary"><Badge v={ml} /> {ml.asset} {ml.timeframe}: acerto de {pct(ml.win_rate)} em {ml.n} previsões fora da amostra; para empatar, {pct(ml.breakeven)}. {ml.text}</p>}
+      {ml && <p className="summary"><Badge v={ml} /> {ml.asset} {ml.timeframe}: acerto de {pct(ml.win_rate)} em {ml.n} previsões fora da amostra; para empatar, {pct(ml.breakeven)}. {ml.text}</p>}</>}
     </>
   )
 }
@@ -281,7 +284,7 @@ export function Events({ state }: Props) {
 }
 
 export function DemoDialog({ state, meta, notify, close }: Props & { close: () => void }) {
-  const { groups, reload } = useDatasets()
+  const { groups, reload } = useDatasets(meta)
   const [busy, setBusy] = useState(false)
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && close(); addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [close])
   const act = async (path: string, body: unknown, msg: string) => {
@@ -290,12 +293,12 @@ export function DemoDialog({ state, meta, notify, close }: Props & { close: () =
   }
   return (
     <Modal title="Modo demonstração" close={close}>
-      <p>O robô opera sempre com dinheiro fictício. Escolha de onde vêm os preços.</p>
+      <p>O robô opera sempre com dinheiro fictício. {CLOUD ? 'Nesta versão os preços são sempre reais, ao vivo.' : 'Escolha de onde vêm os preços.'}</p>
       {state.robot !== 'parado' && <p className="action bloqueada">Pare o robô para trocar a fonte.</p>}
       <ul className="choices">
         <li><div><b>Preços reais ao vivo</b><small>{meta.sources.find((s) => s.id === state.settings.live_source)?.name}: {state.settings.assets.join(', ')}</small></div>
-          <button disabled={busy} onClick={() => act('/demo/live', undefined, 'Simulação com preços reais ao vivo.')}>Usar</button></li>
-        {[...groups].map(([id, g]) => (
+          {!CLOUD && <button disabled={busy} onClick={() => act('/demo/live', undefined, 'Simulação com preços reais ao vivo.')}>Usar</button>}</li>
+        {!CLOUD && [...groups].map(([id, g]) => (
           <li key={id}><div><b>{g.kind === 'sintetico' ? 'Dados sintéticos' : 'Reproduzir histórico'}</b><small>{g.source}, {g.timeframe}: {g.items.map((i) => i.asset).slice(0, 6).join(', ')}</small></div>
             <button disabled={busy} onClick={() => act('/demo/replay', { source: g.source, timeframe: g.timeframe, assets: g.items.map((i) => i.asset).slice(0, 6) }, 'Reprodução pronta. Inicie o robô para começar.')}>Usar</button></li>))}
       </ul>
