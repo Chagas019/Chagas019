@@ -13,7 +13,7 @@ import * as itens from './itens'
 import { procurarLugar } from './mapa'
 import { formatar, isoLocal, localParaData } from './tempo'
 
-export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void; aoOferecer(opcoes: string[]): void }
+export interface Contexto { eu: string; fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void; aoOferecer(opcoes: string[]): void }
 interface Definicao<T extends z.ZodType = z.ZodType> extends Ferramenta {
   entrada: T
   rotulo: string
@@ -37,8 +37,8 @@ const TODAS: Definicao[] = [
     nome: 'criar_tarefas', rotulo: 'Anotando tarefas',
     descricao: 'Cria uma ou mais tarefas (lista de afazeres, compras, etapas de projeto). Use "lista" para agrupar por projeto ou assunto.',
     entrada: z.object({ tarefas: z.array(texto).min(1).max(50), lista: z.string().max(80).optional() }),
-    async executar(e) {
-      for (const titulo of e.tarefas) await itens.criarItem({ tipo: 'tarefa', titulo, lista: e.lista })
+    async executar(e, c) {
+      for (const titulo of e.tarefas) await itens.criarItem(c.eu, { tipo: 'tarefa', titulo, lista: e.lista })
       return `${e.tarefas.length} tarefa(s) criada(s)${e.lista ? ` na lista ${e.lista}` : ''}.`
     },
   }),
@@ -50,7 +50,7 @@ const TODAS: Definicao[] = [
       if (!e.em_minutos && !e.quando) throw new Error('informe em_minutos ou quando')
       const quando = e.em_minutos ? new Date(Date.now() + e.em_minutos * 60_000) : momento(e.quando!, c.fuso)
       if (quando.getTime() < Date.now() - 60_000) throw new Error('esse horário já passou')
-      const i = await itens.criarItem({ tipo: 'lembrete', titulo: e.titulo, quando })
+      const i = await itens.criarItem(c.eu, { tipo: 'lembrete', titulo: e.titulo, quando })
       return `Lembrete criado para ${formatar(i.quando!, c.fuso)}.`
     },
   }),
@@ -59,7 +59,7 @@ const TODAS: Definicao[] = [
     descricao: 'Marca um compromisso com data e hora na agenda do app.',
     entrada: z.object({ titulo: texto, quando: z.string().describe(HORA), detalhes: z.string().max(1000).optional() }),
     async executar(e, c) {
-      const i = await itens.criarItem({ tipo: 'compromisso', titulo: e.titulo, detalhes: e.detalhes, quando: momento(e.quando, c.fuso) })
+      const i = await itens.criarItem(c.eu, { tipo: 'compromisso', titulo: e.titulo, detalhes: e.detalhes, quando: momento(e.quando, c.fuso) })
       return `Compromisso marcado para ${formatar(i.quando!, c.fuso)}.`
     },
   }),
@@ -68,7 +68,7 @@ const TODAS: Definicao[] = [
     descricao: 'Lista tarefas, compromissos e lembretes salvos, com os ids. Use antes de alterar ou apagar, e sempre que perguntarem o que há para fazer.',
     entrada: z.object({ tipo: z.enum(['tarefa', 'compromisso', 'lembrete']).optional(), incluir_concluidos: z.boolean().optional() }),
     async executar(e, c) {
-      const l = await itens.listarItens(e.tipo, e.incluir_concluidos ?? false)
+      const l = await itens.listarItens(c.eu, e.tipo, e.incluir_concluidos ?? false)
       return l.length ? l.map((i) => `${i.tipo}: ${linha(i, c.fuso)}`).join('\n') : 'Nada salvo.'
     },
   }),
@@ -77,32 +77,32 @@ const TODAS: Definicao[] = [
     descricao: 'Altera uma tarefa, compromisso ou lembrete pelo id: concluir, renomear ou remarcar.',
     entrada: z.object({ id: z.string(), concluido: z.boolean().optional(), titulo: texto.optional(), quando: z.string().optional().describe(HORA), detalhes: z.string().max(1000).optional() }),
     async executar({ id, quando, ...r }, c) {
-      return `Atualizado: ${linha(await itens.mudarItem(id, { ...r, ...(quando ? { quando: momento(quando, c.fuso) } : {}) }), c.fuso)}`
+      return `Atualizado: ${linha(await itens.mudarItem(c.eu, id, { ...r, ...(quando ? { quando: momento(quando, c.fuso) } : {}) }), c.fuso)}`
     },
   }),
   def({
     nome: 'apagar_item', rotulo: 'Apagando da agenda',
     descricao: 'Apaga de vez uma tarefa, compromisso ou lembrete pelo id. Só quando a pessoa pedir para apagar.',
     entrada: z.object({ id: z.string() }),
-    async executar(e) { return `Apagado: ${(await itens.apagarItem(e.id)).titulo}` },
+    async executar(e, c) { return `Apagado: ${(await itens.apagarItem(c.eu, e.id)).titulo}` },
   }),
   def({
     nome: 'guardar_memoria', rotulo: 'Guardando na memória',
     descricao: 'Guarda um fato duradouro sobre a pessoa para conversas futuras (nome, gostos, projetos, contexto). Escreva uma frase curta em terceira pessoa. Não guarde senhas, documentos nem dados bancários.',
     entrada: z.object({ conteudo: texto, categoria: z.enum(CATEGORIAS_MEMORIA) }),
-    async executar(e) { return `Guardado (id=${(await itens.criarMemoria(e.conteudo, e.categoria)).id}).` },
+    async executar(e, c) { return `Guardado (id=${(await itens.criarMemoria(c.eu, e.conteudo, e.categoria)).id}).` },
   }),
   def({
     nome: 'corrigir_memoria', rotulo: 'Atualizando a memória',
     descricao: 'Corrige uma memória existente pelo id, quando o fato mudou.',
     entrada: z.object({ id: z.string(), conteudo: texto }),
-    async executar(e) { await itens.mudarMemoria(e.id, e.conteudo); return 'Memória atualizada.' },
+    async executar(e, c) { await itens.mudarMemoria(c.eu, e.id, e.conteudo); return 'Memória atualizada.' },
   }),
   def({
     nome: 'esquecer_memoria', rotulo: 'Esquecendo',
     descricao: 'Apaga uma memória pelo id, quando a pessoa pedir para esquecer algo.',
     entrada: z.object({ id: z.string() }),
-    async executar(e) { await itens.apagarMemoria(e.id); return 'Memória apagada.' },
+    async executar(e, c) { await itens.apagarMemoria(c.eu, e.id); return 'Memória apagada.' },
   }),
   def({
     nome: 'buscar_conversas', rotulo: 'Relembrando conversas',
@@ -111,8 +111,8 @@ const TODAS: Definicao[] = [
     async executar(e, c) {
       const { rows } = await (await db()).query<{ titulo: string; papel: string; texto: string; criado_em: string }>(
         `select c.titulo, m.papel, left(m.texto, 400) as texto, m.criado_em from ovi_mensagens m join ovi_conversas c on c.id=m.conversa_id
-         where m.texto ilike $1 and m.conversa_id<>$2 order by m.ordem desc limit 12`,
-        [`%${e.termo.replace(/[\\%_]/g, '\\$&')}%`, c.conversaId],
+         where m.texto ilike $1 and m.conversa_id<>$2 and c.usuario_id=$3 order by m.ordem desc limit 12`,
+        [`%${e.termo.replace(/[\\%_]/g, '\\$&')}%`, c.conversaId, c.eu],
       )
       return rows.length
         ? rows.map((r) => `[${formatar(r.criado_em, c.fuso)}, em "${r.titulo}"] ${r.papel === 'user' ? 'pessoa' : 'você'}: ${r.texto}`).join('\n')
@@ -137,12 +137,12 @@ const TODAS: Definicao[] = [
     entrada: z.object({ acao: z.enum(['listar', 'criar', 'marcar', 'desmarcar', 'apagar']), nome: z.string().trim().min(1).max(60).optional() }),
     async executar({ acao, nome }, c) {
       const ver = (h: Habito) => `${h.nome}: ${h.feitoHoje ? 'feito hoje' : 'falta hoje'}, ${h.sequencia} dia(s) seguidos, recorde ${h.recorde}`
-      if (acao === 'listar') return (await habitos.listarHabitos(c.fuso)).map(ver).join('\n') || 'Nenhum hábito criado.'
+      if (acao === 'listar') return (await habitos.listarHabitos(c.eu, c.fuso)).map(ver).join('\n') || 'Nenhum hábito criado.'
       if (!nome) throw new Error('informe o nome do hábito')
-      if (acao === 'criar') return `Criado. ${ver(await habitos.criarHabito(nome, c.fuso))}`
-      const h = await habitos.acharHabito(nome, c.fuso)
-      if (acao === 'apagar') { await habitos.apagarHabito(h.id); return `Apagado: ${h.nome}` }
-      return ver(await habitos.marcarHabito(h.id, acao === 'marcar', c.fuso))
+      if (acao === 'criar') return `Criado. ${ver(await habitos.criarHabito(c.eu, nome, c.fuso))}`
+      const h = await habitos.acharHabito(c.eu, nome, c.fuso)
+      if (acao === 'apagar') { await habitos.apagarHabito(c.eu, h.id); return `Apagado: ${h.nome}` }
+      return ver(await habitos.marcarHabito(c.eu, h.id, acao === 'marcar', c.fuso))
     },
   }),
   def({

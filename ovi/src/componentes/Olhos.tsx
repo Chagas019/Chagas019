@@ -20,9 +20,11 @@ const ALVO: Record<EstadoOlhos, Vetor> = {
   bravo: { x: -0.32, y: 0.3 },
   mimado: { x: 0, y: -0.2 },
   dormindo: { x: 0, y: 0.5 },
+  processando: { x: 0, y: 0.55 },
+  erro: { x: -0.15, y: 0.85 },
 }
 /** Quanto a pálpebra fica fechada em cada estado, fora as piscadas. */
-const FECHO: Partial<Record<EstadoOlhos, number>> = { bravo: 0.42, mimado: 1, dormindo: 1 }
+const FECHO: Partial<Record<EstadoOlhos, number>> = { bravo: 0.42, mimado: 1, dormindo: 1, erro: 0.34 }
 /** Risco dos olhos fechados: arco para cima no carinho, para baixo no sono. */
 const RISCO: Partial<Record<EstadoOlhos, string>> = {
   mimado: 'M392 715Q452 610 520 700M598 742Q664 640 722 730',
@@ -140,6 +142,12 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
         }
       } else if (e === 'pensando') {
         alvo.x += Math.sin(t * 1.5) * 0.75
+      } else if (e === 'processando') {
+        // Lendo linhas: desliza devagar e volta rápido.
+        const f = (t * 0.75) % 1
+        alvo.x = (f < 0.8 ? f / 0.8 : (1 - f) / 0.2) * 1.8 - 0.95
+      } else if (e === 'erro') {
+        alvo.x += Math.sin(t * 9) * 0.5 * Math.max(0, 1 - t / 1.2)
       } else if (e === 'respondendo') {
         alvo.x += Math.sin(t * 2.1) * 0.28 + Math.sin(t * 5.3) * 0.07
         alvo.y += Math.sin(t * 2.9) * 0.14
@@ -188,7 +196,7 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
 
       const pulo = e === 'feliz' ? -Math.abs(Math.sin(t * 7)) * 26 * Math.max(0.25, 1 - t / 2.2) : e === 'bravo' ? 0 : Math.sin(agora / 1300) * 3
       // Falando, balança como quem conversa; parado, só respira.
-      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'tonto' ? Math.sin(t * 6) * 7 * Math.max(0, 1 - t / 2.8) : e === 'bravo' ? Math.sin(t * 34) * 3 * Math.max(0, 1 - t / 0.7) : e === 'mimado' ? Math.sin(t * 2.2) * 5 : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
+      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'tonto' ? Math.sin(t * 6) * 7 * Math.max(0, 1 - t / 2.8) : e === 'bravo' ? Math.sin(t * 34) * 3 * Math.max(0, 1 - t / 0.7) : e === 'erro' ? -4 * Math.min(1, t * 5) : e === 'mimado' ? Math.sin(t * 2.2) * 5 : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
       desenhar(fecha, pulo, giro)
     }
     quadro = requestAnimationFrame(passo)

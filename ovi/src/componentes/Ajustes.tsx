@@ -1,25 +1,13 @@
 'use client'
 
 import { ExternalLink } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { navegadorReconhece } from '@/ganchos/vozEntrada'
+import { useState, type ReactNode } from 'react'
 import type { Ovi } from '@/ganchos/useOvi'
 import { api } from '@/lib/api'
 import type { Config, IdProvedor, RespostaConfig } from '@/lib/tipos'
-
-const Secao = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
-  <section className="border-b border-linha py-6 first:pt-2 last:border-0"><h3 className="mb-4 text-lg font-bold">{titulo}</h3><div className="grid gap-4">{children}</div></section>
-)
-const Campo = ({ nome, dica, children }: { nome: string; dica?: ReactNode; children: ReactNode }) => (
-  <label className="grid gap-1.5"><span className="font-medium">{nome}</span>{children}{dica && <span className="text-sm text-tinta-2">{dica}</span>}</label>
-)
-const Chave = ({ nome, dica, valor, mudar }: { nome: string; dica?: string; valor: boolean; mudar(v: boolean): void }) => (
-  <label className="flex items-center justify-between gap-4">
-    <span><span className="font-medium">{nome}</span>{dica && <span className="block text-sm text-tinta-2">{dica}</span>}</span>
-    <input type="checkbox" role="switch" checked={valor} onChange={(e) => mudar(e.target.checked)}
-      className="relative h-7 w-12 flex-none appearance-none rounded-full bg-tinta-2/45 transition-colors before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-white before:transition-transform checked:bg-laranja checked:before:translate-x-5" />
-  </label>
-)
+import { Campo, Chave, Secao, useAjustar } from './Controles'
+import type { Destino } from './Menu'
+import { Pessoas } from './Pessoas'
 
 function CampoChave({ nome, rotulo, r, salvar, dica }: { nome: string; rotulo: string; r: RespostaConfig; salvar(n: string, v: string): Promise<boolean>; dica?: ReactNode }) {
   const [v, setV] = useState('')
@@ -40,50 +28,41 @@ function CampoChave({ nome, rotulo, r, salvar, dica }: { nome: string; rotulo: s
   )
 }
 
-export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: 'memoria' | 'conversas'): void }) {
+/** Aparência para todos; inteligência, voz do servidor e pessoas só para quem administra. */
+export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: Destino): void }) {
+  const { recado, setRecado, gravar, mudar, voz } = useAjustar(ovi)
   const r = ovi.ajustes
-  const [recado, setRecado] = useState<{ ok: boolean; texto: string } | null>(null)
+  if (!r) return <p className="py-10 text-center text-tinta-2">Sem conexão para carregar as configurações.</p>
+  const c = r.config
+  return (
+    <>
+      <Secao titulo="Aparência">
+        <Campo nome="Tema">
+          <select className="campo" value={c.tema} onChange={(e) => mudar({ tema: e.target.value as Config['tema'] })}>
+            <option value="escuro">Escuro</option><option value="claro">Claro</option><option value="automatico">Igual ao do aparelho</option>
+          </select>
+        </Campo>
+        <Chave nome="Animações dos olhos" dica="Se o seu aparelho pede menos movimento, elas já ficam paradas." valor={c.animacoes} mudar={(v) => mudar({ animacoes: v })} />
+      </Secao>
+      {r.eu.papel === 'dono' ? <Servidor {...{ ovi, r, c, recado, setRecado, gravar, mudar, voz }} /> : (
+        <Secao titulo="Inteligência"><p className="text-tinta-2">{r.ativo ? `As respostas vêm de ${r.provedores[0]?.nome ?? 'uma IA'}, escolhida por quem administra este OVI.` : 'Nenhuma IA conectada ainda. Quem administra este OVI precisa conectar uma.'}</p></Secao>
+      )}
+      <Secao titulo="Histórico e privacidade">
+        <div className="flex flex-wrap gap-2">
+          <button className="botao bg-creme-2" onClick={() => irPara('conversas')}>Ver histórico</button>
+          <button className="botao bg-creme-2" onClick={() => irPara('memoria')}>Gerenciar memória</button>
+          <button className="botao bg-creme-2" onClick={() => irPara('perfil')}>Baixar ou apagar meus dados</button>
+        </div>
+        <button className="min-h-11 text-left font-semibold text-brasa underline underline-offset-3" onClick={() => mudar({ apresentado: false })}>Rever a apresentação</button>
+      </Secao>
+    </>
+  )
+}
+
+type Partes = Pick<ReturnType<typeof useAjustar>, 'recado' | 'setRecado' | 'gravar' | 'mudar' | 'voz'> & { ovi: Ovi; r: RespostaConfig; c: Config }
+function Servidor({ ovi, r, c, recado, setRecado, gravar, mudar, voz }: Partes) {
   const [testando, setTestando] = useState(false)
   const [modelos, setModelos] = useState<string[]>([])
-  const [vozes, setVozes] = useState<SpeechSynthesisVoice[]>([])
-  const espera = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const pendente = useRef<Config | null>(null)
-
-  useEffect(() => {
-    if (!('speechSynthesis' in window)) return
-    const ler = () => setVozes(speechSynthesis.getVoices().filter((v) => /^pt/i.test(v.lang)))
-    ler()
-    speechSynthesis.addEventListener('voiceschanged', ler)
-    return () => speechSynthesis.removeEventListener('voiceschanged', ler)
-  }, [])
-
-  const gravar = async () => {
-    clearTimeout(espera.current)
-    const config = pendente.current
-    pendente.current = null
-    if (!config) return true
-    try {
-      const n = await api<RespostaConfig>('/api/config', 'PUT', { config })
-      // Não atropela o que foi digitado enquanto salvava.
-      ovi.setAjustes((a) => (pendente.current && a ? { ...n, config: a.config } : n))
-      return true
-    } catch (e) { setRecado({ ok: false, texto: `Não salvei: ${(e as Error).message}` }); return false }
-  }
-  const gravarRef = useRef(gravar)
-  gravarRef.current = gravar
-  useEffect(() => () => { void gravarRef.current() }, []) // fechar o painel salva o que faltava
-
-  if (!r) return null
-  const c = r.config
-  const mudar = (m: Partial<Config>) => {
-    const config = { ...c, ...m }
-    pendente.current = config
-    ovi.setAjustes({ ...r, config })
-    clearTimeout(espera.current)
-    espera.current = setTimeout(() => void gravar(), 500)
-  }
-  const voz = (m: Partial<Config['voz']>) => mudar({ voz: { ...c.voz, ...m } })
-  const jeito = (m: Partial<Config['personalidade']>) => mudar({ personalidade: { ...c.personalidade, ...m } })
 
   const salvarChave = async (nome: string, valor: string) => {
     if (!(await gravar())) return false
@@ -137,47 +116,10 @@ export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: 'memoria' | 'conv
           dica={r.ativo?.provedor === 'anthropic' ? 'O Claude já pesquisa sozinho; esta chave só é usada com os outros provedores.' : <>Chave da Tavily. {link('https://app.tavily.com', 'Criar chave')}</>} />
       </Secao>
 
-      <Secao titulo="Personalidade">
-        <Campo nome="Nome"><input className="campo" maxLength={30} defaultValue={c.personalidade.nome} onBlur={(e) => e.target.value.trim() && jeito({ nome: e.target.value.trim() })} /></Campo>
-        <Campo nome="Humor">
-          <select className="campo" value={c.personalidade.humor} onChange={(e) => jeito({ humor: e.target.value as Config['personalidade']['humor'] })}>
-            <option value="brincalhao">Brincalhão</option><option value="equilibrado">Equilibrado</option><option value="serio">Sério</option>
-          </select>
-        </Campo>
-        <Campo nome="Tamanho das respostas">
-          <select className="campo" value={c.personalidade.tamanho} onChange={(e) => jeito({ tamanho: e.target.value as Config['personalidade']['tamanho'] })}>
-            <option value="curto">Curtas</option><option value="medio">Conforme o assunto</option><option value="detalhado">Detalhadas</option>
-          </select>
-        </Campo>
-        <Campo nome="Instruções suas" dica="Como ele deve tratar você, gírias, assuntos preferidos...">
-          <textarea className="campo" rows={3} maxLength={2000} value={c.personalidade.instrucoes} onChange={(e) => jeito({ instrucoes: e.target.value })} />
-        </Campo>
-      </Secao>
-
-      <Secao titulo="Voz">
-        <Chave nome="Responder em voz alta" dica="Também quando você digita. Falando no microfone, ele sempre responde falando." valor={c.voz.responderEmVoz} mudar={(v) => voz({ responderEmVoz: v })} />
-        <Chave nome="Conversa contínua" dica="Volta a ouvir sozinho depois de falar." valor={c.voz.conversaContinua} mudar={(v) => voz({ conversaContinua: v })} />
-        <Campo nome={`Volume: ${Math.round(c.voz.volume * 100)}%`}><input type="range" min={0} max={1} step={0.05} value={c.voz.volume} onChange={(e) => voz({ volume: +e.target.value })} className="h-8 accent-laranja" /></Campo>
-        <Campo nome={`Velocidade: ${c.voz.velocidade.toFixed(2).replace('.', ',')}x`}><input type="range" min={0.5} max={2} step={0.05} value={c.voz.velocidade} onChange={(e) => voz({ velocidade: +e.target.value })} className="h-8 accent-laranja" /></Campo>
-        <Campo nome="Quem escuta" dica={c.voz.ouvir === 'navegador' && !navegadorReconhece() ? 'Este navegador não reconhece fala. Escolha o servidor.' : undefined}>
-          <select className="campo" value={c.voz.ouvir} onChange={(e) => voz({ ouvir: e.target.value as 'navegador' | 'servidor' })}>
-            <option value="navegador">Navegador (grátis)</option><option value="servidor">Servidor (Whisper e similares)</option>
-          </select>
-        </Campo>
-        <Campo nome="Quem fala">
-          <select className="campo" value={c.voz.falar} onChange={(e) => voz({ falar: e.target.value as 'navegador' | 'servidor' })}>
-            <option value="navegador">Navegador (grátis)</option><option value="servidor">Servidor (voz mais natural)</option>
-          </select>
-        </Campo>
-        {c.voz.falar === 'navegador' && (
-          <Campo nome="Voz do navegador" dica={vozes.length ? undefined : 'Não encontrei vozes em português neste aparelho.'}>
-            <select className="campo" value={c.voz.vozNavegador} onChange={(e) => voz({ vozNavegador: e.target.value })}>
-              <option value="">Automática</option>{vozes.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
-            </select>
-          </Campo>
-        )}
-        {(c.voz.ouvir === 'servidor' || c.voz.falar === 'servidor') && (
-          <>
+      <Secao titulo="Voz pelo servidor">
+        <details><summary className="min-h-11 py-2 font-medium">Configurar serviço de voz</summary>
+          <div className="mt-2 grid gap-4">
+            <p className="text-sm text-tinta-2">Usado por quem escolher "Servidor" em Assistente. A voz do navegador é grátis e não precisa disto.</p>
             <Campo nome="Provedor de voz">
               <select className="campo" value={c.voz.provedor} onChange={(e) => voz({ provedor: e.target.value as Config['voz']['provedor'] })}>
                 <option value="openai">OpenAI</option><option value="groq">Groq (escuta)</option><option value="personalizado">Outro compatível</option>
@@ -192,21 +134,10 @@ export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: 'memoria' | 'conv
                 <Campo nome="Nome da voz"><input className="campo" value={c.voz.vozServidor} placeholder="nova" onChange={(e) => voz({ vozServidor: e.target.value })} /></Campo>
               </div>
             </details>
-          </>
-        )}
-        <button className="botao bg-creme-2" onClick={async () => { ovi.falante().desbloquear(); if (await gravar()) ovi.lerEmVoz('Oi! Eu sou o OVI. Tá me ouvindo bem?') }}>Ouvir a voz</button>
-        <p role="alert" className="text-sm font-medium text-brasa empty:hidden">{ovi.aviso}</p>
+          </div>
+        </details>
       </Secao>
-
-      <Secao titulo="Aparência, memória e histórico">
-        <Chave nome="Animações dos olhos" valor={c.animacoes} mudar={(v) => mudar({ animacoes: v })} />
-        <Chave nome="Guardar memórias sozinho" dica="Desligado, só guarda quando você pedir." valor={c.memoriaAutomatica} mudar={(v) => mudar({ memoriaAutomatica: v })} />
-        <div className="flex flex-wrap gap-2">
-          <button className="botao bg-creme-2" onClick={() => irPara('memoria')}>Gerenciar memória</button>
-          <button className="botao bg-creme-2" onClick={() => irPara('conversas')}>Ver histórico</button>
-          {r.protegidoPorSenha && <button className="botao text-brasa" onClick={async () => { await api('/api/sessao', 'DELETE'); location.reload() }}>Sair</button>}
-        </div>
-      </Secao>
+      {r.eu.comConta && <Pessoas c={c} mudar={mudar} />}
     </>
   )
 }

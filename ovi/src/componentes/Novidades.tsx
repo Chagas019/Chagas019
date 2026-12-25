@@ -216,7 +216,6 @@ function IconeCeu({ codigo, dia = true, tamanho }: { codigo: number; dia?: boole
   return <Icone size={tamanho} strokeWidth={1.7} aria-hidden />
 }
 /** Cidade escolhida na tela do clima, para o resumo do dia. */
-export const cidadeDoClima = () => { const l = ler('ovi:clima'); return l && !l.startsWith('lat=') ? new URLSearchParams(l).get('cidade') : null }
 
 /** Previsão do tempo de verdade (Open-Meteo). */
 export function TelaClima({ animar }: { animar: boolean }) {

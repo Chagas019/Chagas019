@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Usuario } from './acesso'
 import { db } from './db'
 import { situacaoChaves } from './cofre'
 import { PROVEDORES } from './ia/catalogo'
@@ -37,20 +38,42 @@ export const esquemaConfig = z.object({
     })
     .prefault({}),
   animacoes: z.boolean().default(true),
-  memoriaAutomatica: z.boolean().default(true),
+  /** Só guarda memórias sozinho se a pessoa disser que quer. */
+  memoriaAutomatica: z.boolean().default(false),
+  tema: z.enum(['escuro', 'claro', 'automatico']).default('escuro'),
+  /** Já viu as boas-vindas. */
+  apresentado: z.boolean().default(false),
+  /** Já leu para onde vai o áudio e aceitou usar o microfone. */
+  aceitouVoz: z.boolean().default(false),
+  /** Quem pode criar conta. */
+  cadastro: z.enum(['convite', 'aberto', 'fechado']).default('convite'),
+  limiteDiario: z.number().int().min(1).max(2000).default(50),
 })
 
-export async function lerConfig(): Promise<Config> {
-  const { rows } = await (await db()).query<{ valor: unknown }>(`select valor from ovi_config where chave='geral'`)
-  const lida = esquemaConfig.safeParse(rows[0]?.valor ?? {})
-  return (lida.success ? lida.data : esquemaConfig.parse({})) as Config
+// Valem para todos e só o dono muda: envolvem a chave de IA dele e endereços que o servidor acessa.
+const DO_SISTEMA = ['provedor', 'modelos', 'urlLocal', 'cadastro', 'limiteDiario'] as const
+const VOZ_DO_SISTEMA = ['provedor', 'urlPersonalizada', 'modeloOuvir', 'modeloFalar', 'vozServidor'] as const
+const pegar = <T extends object, K extends keyof T>(o: T, ks: readonly K[]) => Object.fromEntries(ks.map((k) => [k, o[k]])) as Pick<T, K>
+const interpretar = (v: unknown) => { const r = esquemaConfig.safeParse(v ?? {}); return (r.success ? r.data : esquemaConfig.parse({})) as Config }
+
+export async function configDoSistema(): Promise<Config> {
+  return interpretar((await (await db()).query<{ valor: unknown }>(`select valor from ovi_config where chave='geral'`)).rows[0]?.valor)
 }
 
-export async function salvarConfig(c: Config) {
-  await (await db()).query(
-    `insert into ovi_config (chave, valor) values ('geral', $1) on conflict (chave) do update set valor=excluded.valor`,
-    [JSON.stringify(c)],
-  )
+/** Preferências da pessoa por cima do que é do sistema. */
+export async function lerConfig(eu: Usuario): Promise<Config> {
+  const sistema = await configDoSistema()
+  // Antes das contas, tudo ficava em "geral": o dono herda as preferências de lá.
+  const minha = eu.preferencias ? interpretar(eu.preferencias) : eu.papel === 'dono' ? sistema : interpretar({})
+  return { ...minha, ...pegar(sistema, DO_SISTEMA), voz: { ...minha.voz, ...pegar(sistema.voz, VOZ_DO_SISTEMA) } }
+}
+
+export async function salvarConfig(eu: Usuario, c: Config) {
+  const banco = await db()
+  await banco.query('update ovi_usuarios set preferencias=$2 where id=$1', [eu.id, JSON.stringify(c)])
+  eu.preferencias = c
+  if (eu.papel === 'dono')
+    await banco.query(`insert into ovi_config (chave, valor) values ('geral', $1) on conflict (chave) do update set valor=excluded.valor`, [JSON.stringify(c)])
 }
 
 export const urlLocal = (c: Config) => c.urlLocal || process.env.OVI_LOCAL_URL || ''

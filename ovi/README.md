@@ -29,6 +29,8 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 ## Usar
 
 - **Falar:** toque no microfone e fale. Ele percebe quando você termina, responde falando e volta a ouvir. O X, o Esc ou o botão de som cortado interrompem.
+- **Mandar um arquivo:** o clipe aceita foto, PDF e texto. O PDF é lido no seu aparelho e só o texto segue para a IA, com a conversa.
+- **Copiar, editar, reenviar, compartilhar:** os botões ficam embaixo de cada mensagem e no topo da conversa.
 - **Pedir coisas:** "me lembra daqui a 20 minutos de...", "marca dentista sexta às 15h", "cria uma lista de compras com...", "quanto é 15% de 830?", "guarda que eu prefiro...".
 - **Arrastar para baixo** (ou tocar na barrinha azul de cima): a conversa em cartões. Resposta escrita abre os cartões sozinha; por voz, os olhos ficam na tela com legenda.
 - **Arrastar para cima** (ou tocar na barrinha de baixo): relógio e atalhos (passe para o lado para ver todos).
@@ -57,7 +59,7 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Botões na lateral do aparelho:** volume da voz. Toque nos olhos: carinho.
 - **Pinball:** toque à esquerda ou à direita para as palhetas e segure a mola no canto direito para lançar. No teclado, as setas. Esc volta aos olhos.
 
-Voz: por padrão usa o reconhecimento e a voz do próprio navegador (Chrome, Edge ou Safari, de graça). Em Ajustes → Voz dá para trocar pelo servidor (OpenAI, Groq ou outro compatível), que funciona também no Firefox e soa mais natural.
+Voz: por padrão usa o reconhecimento e a voz do próprio navegador (Chrome, Edge ou Safari, de graça). Em Configurações o dono pode trocar pelo servidor (OpenAI, Groq ou outro compatível), que funciona também no Firefox e soa mais natural.
 
 ## Publicar para usar no celular
 
@@ -66,16 +68,30 @@ O navegador do celular só libera o microfone em HTTPS, então o caminho é publ
 - `OVI_SENHA`: sem ela, o OVI recusa qualquer acesso de fora do computador.
 - `DATABASE_URL`: um Postgres (Neon, Supabase...). Obrigatório na Vercel. Em servidor com disco próprio, basta um volume na pasta `dados/`.
 - `OVI_SEGREDO`: resultado de `openssl rand -hex 32`.
-- A chave de um provedor de IA (ou cole depois, em Ajustes).
+- A chave de um provedor de IA (ou cole depois, em Configurações).
 
 Na Vercel, use `ovi` como *Root Directory*. Em servidor próprio, `npx next start -p $PORT` atrás de um proxy HTTPS que preserve o cabeçalho `Host`.
+
+## Contas
+
+No próprio computador (localhost, sem `OVI_SENHA`) não há login. Publicado, cada pessoa tem a sua conta, com conversas, memórias, agenda, hábitos e preferências separadas.
+
+1. **Dono:** ao abrir o site pela primeira vez, crie a sua conta informando a `OVI_SENHA`. Ela só vale essa vez, e o que já existia no banco fica com você.
+2. **Convidar:** em Configurações → Pessoas, gere um link (uma pessoa, 7 dias). Ali também dá para abrir ou fechar o cadastro, definir o limite diário de mensagens e remover contas.
+3. **Senha esquecida:** cada conta recebe um código de recuperação no cadastro. Com `RESEND_API_KEY` e `OVI_EMAIL_DE`, também chega um link por e-mail.
+4. **Dono sem senha e sem código:** no banco, rode `update ovi_usuarios set senha = null where id = 'dono'; delete from ovi_sessoes where usuario_id = 'dono'` e crie a conta de novo com a `OVI_SENHA`; os dados continuam lá.
+
+Só o dono mexe em chaves, provedor e limites. Em Perfil, cada um baixa os próprios dados, apaga tudo ou exclui a conta. A página `/privacidade` explica o que é guardado; antes de abrir para o público, peça a revisão de um advogado e defina `OVI_CONTATO`.
+
+O banco se atualiza sozinho na primeira visita de uma versão nova, só acrescentando tabelas e colunas. Mesmo assim, faça um backup antes.
 
 ## Limites conhecidos
 
 - Lembretes tocam com o OVI aberto (aba ou app instalado). Com ele fechado, aparecem na próxima abertura.
 - A conversa por voz é por turnos: para interromper uma resposta, use o botão. Não é uma ligação simultânea.
 - A agenda é do próprio OVI; não sincroniza com o Google Agenda.
-- É um assistente para uma pessoa só: quem tem a senha vê tudo.
+- PDF só com imagem (digitalizado) não é lido: não há reconhecimento de texto em imagem de PDF. Word e planilhas também não entram; salve como PDF.
+- Sem internet, abrem jogos, desenho, foco, sons e respiração. A conversa precisa de internet.
 
 ## Por dentro
 
@@ -90,10 +106,14 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |
 | `src/lib/servidor/ia/` | Provedores de IA. Um novo compatível com a OpenAI é uma linha em `catalogo.ts` e outra em `cofre.ts` |
 | `src/lib/servidor/ferramentas.ts` | O que a IA pode fazer: agenda, memória, contas, pesquisa |
+| `src/lib/servidor/acesso.ts`, `contas.ts`, `senhas.ts`, `limites.ts` | Sessão, contas, senhas e limites. Toda rota passa por `rota()` ou `rotaAberta()` |
+| `src/proxy.ts` | Política de conteúdo (CSP) |
+| `public/sw.js` | Abrir sem internet: guarda só arquivos do app |
 | `src/app/api/` | Rotas do backend |
 
 ```bash
 npm run typecheck && npm test      # tipos e lógica
+npm run build && npm run test:contas   # contas, isolamento e segurança da API
 node testes/e2e.mjs                # navegador + IA de verdade (veja o topo do arquivo)
 ```
 

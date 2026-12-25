@@ -1,8 +1,10 @@
 import { rota } from '@/lib/servidor/acesso'
 import { climaEm, climaNaCidade } from '@/lib/servidor/clima'
 import { ErroOvi } from '@/lib/servidor/erros'
+import { limitar } from '@/lib/servidor/limites'
 
-export const GET = rota(async (req) => {
+export const GET = rota(async (req, _ctx, eu) => {
+  await limitar(`clima:${eu.id}`, 30, 60)
   const q = new URL(req.url).searchParams
   const cidade = q.get('cidade')?.trim().slice(0, 100)
   if (cidade) return climaNaCidade(cidade)

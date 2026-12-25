@@ -1,4 +1,4 @@
-import { rota } from '@/lib/servidor/acesso'
+import { rota, soDono } from '@/lib/servidor/acesso'
 import { lerConfig } from '@/lib/servidor/config'
 import { traduzirErro } from '@/lib/servidor/erros'
 import { iaAtiva } from '@/lib/servidor/ia'
@@ -6,8 +6,9 @@ import { iaAtiva } from '@/lib/servidor/ia'
 export const maxDuration = 120
 
 /** Faz uma chamada real e curta ao provedor ativo. */
-export const POST = rota(async () => {
-  const ia = await iaAtiva(await lerConfig())
+export const POST = rota(async (_req, _ctx, eu) => {
+  soDono(eu)
+  const ia = await iaAtiva(await lerConfig(eu))
   const inicio = Date.now()
   let texto = ''
   try {

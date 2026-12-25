@@ -1,28 +1,35 @@
 'use client'
 
-import { Check, Copy, RotateCcw, TriangleAlert, Volume2 } from 'lucide-react'
+import { Check, Copy, FileText, Pencil, RotateCcw, SendHorizontal, TriangleAlert, Volume2 } from 'lucide-react'
 import { memo, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { MensagemTela } from '@/ganchos/useOvi'
+import { copiarTexto } from '@/lib/copiar'
 
-async function copiarTexto(t: string) {
-  try { await navigator.clipboard.writeText(t); return true } catch {
-    // Fora de HTTPS a área de transferência moderna não existe.
-    const a = Object.assign(document.createElement('textarea'), { value: t })
-    document.body.append(a); a.select()
-    const ok = document.execCommand('copy')
-    a.remove()
-    return ok
-  }
-}
+interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; ler(t: string): void; refazer(): void; ajustes(): void; escolher?(t: string): void; reenviar?(t: string): void; editar(t: string): void }
 
-interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; ler(t: string): void; refazer(): void; ajustes(): void; escolher?(t: string): void }
-
-export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes, escolher }: Props) {
+export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes, escolher, reenviar, editar }: Props) {
   const [copiou, setCopiou] = useState<boolean | null>(null)
+  const copiar = async () => { setCopiou(await copiarTexto(m.texto)); setTimeout(() => setCopiou(null), 1600) }
+  const copiado = <span role="status" className="self-center text-sm empty:hidden">{copiou === true ? 'Copiado' : copiou === false ? 'Não consegui copiar' : ''}</span>
   if (m.papel === 'user')
-    return <li className="cartao meu">{m.imagem && <img src={m.imagem} alt="Foto enviada" className="mx-auto mb-3 max-h-64 rounded-2xl" />}{m.texto}</li>
+    return (
+      <li>
+        <div className="cartao meu">
+          {m.imagem && <img src={m.imagem} alt="Foto enviada" className="mx-auto mb-3 max-h-64 rounded-2xl" />}
+          {m.documento && <p className="mb-2 flex items-center justify-center gap-2 text-sm font-semibold"><FileText size={17} className="flex-none" /><span className="truncate">{m.documento}</span></p>}
+          {m.texto}
+        </div>
+        <div className="flex justify-center text-tinta-2">
+          <button className="icone hover:bg-white/10" aria-label="Copiar pergunta" title="Copiar" onClick={copiar}>{copiou ? <Check size={16} className="text-chama" /> : <Copy size={16} />}</button>
+          <button className="icone hover:bg-white/10" aria-label="Editar pergunta" title="Editar e mandar de novo" onClick={() => editar(m.texto)}><Pencil size={16} /></button>
+          {/* A foto e o documento não ficam guardados para um novo envio: aí só dá para editar. */}
+          {!m.imagem && !m.documento && <button className="icone hover:bg-white/10" aria-label="Reenviar pergunta" title="Reenviar" disabled={!reenviar} onClick={() => reenviar?.(m.texto)}><SendHorizontal size={16} /></button>}
+          {copiado}
+        </div>
+      </li>
+    )
   const acoes = [...new Map(m.acoes.map((a) => [a.nome + a.ok, a])).values()]
   return (
     <li className={`cartao ${m.texto.length < 180 && !m.texto.includes("\n") ? "curto" : ""}`}>
@@ -60,12 +67,12 @@ export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refa
       )}
       {!m.parcial && m.texto && (
         <div className="-mb-3 mt-1 flex justify-center text-tinta-2">
-          <button className="icone hover:bg-white/10" aria-label="Copiar resposta" title="Copiar" onClick={async () => { setCopiou(await copiarTexto(m.texto)); setTimeout(() => setCopiou(null), 1600) }}>
+          <button className="icone hover:bg-white/10" aria-label="Copiar resposta" title="Copiar" onClick={copiar}>
             {copiou ? <Check size={17} className="text-chama" /> : <Copy size={17} />}
           </button>
           <button className="icone hover:bg-white/10" aria-label="Ouvir resposta" title="Ouvir" onClick={() => ler(m.texto)}><Volume2 size={18} /></button>
           {ultima && !m.erro && <button className="icone hover:bg-white/10" aria-label="Refazer resposta" title="Refazer" onClick={refazer}><RotateCcw size={17} /></button>}
-          <span role="status" className="self-center text-sm">{copiou === true ? 'Copiado' : copiou === false ? 'Não consegui copiar' : ''}</span>
+          {copiado}
         </div>
       )}
     </li>

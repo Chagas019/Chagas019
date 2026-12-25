@@ -12,5 +12,5 @@ const Novo = z
   })
   .refine((i) => i.tipo === 'tarefa' || i.quando, { message: 'precisa de data e hora', path: ['quando'] })
 
-export const GET = rota(() => listarItens())
-export const POST = rota(async (req) => { const i = await corpo(req, Novo); return criarItem({ ...i, quando: i.quando ? new Date(i.quando) : null }) })
+export const GET = rota(async (_req, _ctx, eu) => listarItens(eu.id))
+export const POST = rota(async (req, _ctx, eu) => { const i = await corpo(req, Novo); return criarItem(eu.id, { ...i, quando: i.quando ? new Date(i.quando) : null }) })

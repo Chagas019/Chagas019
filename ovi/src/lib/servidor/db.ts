@@ -36,7 +36,32 @@ const ESQUEMA = [
      habito_id text not null references ovi_habitos(id) on delete cascade, dia text not null, primary key (habito_id, dia))`,
   `create table if not exists ovi_config (chave text primary key, valor jsonb not null)`,
   `create table if not exists ovi_segredos (nome text primary key, valor text not null, final text not null)`,
+
+  // Contas. Só acrescenta: nenhuma tabela ou coluna antiga muda, e a versão anterior do app continua funcionando sobre este banco.
+  `create table if not exists ovi_usuarios (
+     id text primary key, nome text not null default '', email text unique, senha text, recuperacao text,
+     papel text not null default 'membro', preferencias jsonb, aceite_em timestamptz,
+     criado_em timestamptz not null default now())`,
+  `insert into ovi_usuarios (id, papel) values ('dono', 'dono') on conflict do nothing`,
+  `create table if not exists ovi_sessoes (
+     token text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     aparelho text not null default '', criado_em timestamptz not null default now(),
+     visto_em timestamptz not null default now(), expira_em timestamptz not null)`,
+  `create index if not exists ovi_sessoes_usuario on ovi_sessoes (usuario_id)`,
+  `create table if not exists ovi_convites (codigo text primary key, criado_em timestamptz not null default now(), expira_em timestamptz not null)`,
+  `create table if not exists ovi_redefinicoes (
+     token text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade, expira_em timestamptz not null)`,
+  `create table if not exists ovi_limites (chave text primary key, n integer not null, expira_em timestamptz not null)`,
+  `alter table ovi_mensagens add column if not exists anexo jsonb`,
+  ...['conversas', 'memorias', 'itens', 'habitos'].flatMap((t) => [
+    `alter table ovi_${t} add column if not exists usuario_id text references ovi_usuarios(id) on delete cascade`,
+    // O que existia antes das contas é de quem já usava: o dono.
+    `update ovi_${t} set usuario_id='dono' where usuario_id is null`,
+    `create index if not exists ovi_${t}_usuario on ovi_${t} (usuario_id)`,
+  ]),
+  `insert into ovi_config (chave, valor) values ('versao', '2') on conflict (chave) do update set valor=excluded.valor`,
 ]
+const VERSAO = 2
 
 function travar(pasta: string) {
   // Dois processos no mesmo PGlite corrompem os dados; o segundo é recusado.
@@ -54,7 +79,7 @@ async function abrir(): Promise<Banco> {
   let banco: Banco
   if (process.env.DATABASE_URL) {
     const { Pool } = (await import('pg')).default
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 })
+    const pool = new Pool({ connectionString: process.env.DATABASE_URL.replace(/sslmode=(require|prefer|verify-ca)\b/, 'sslmode=verify-full'), max: 5 })
     pool.on('error', (e) => console.error('[ovi] banco', e.message))
     banco = pool as unknown as Banco
   } else {
@@ -65,7 +90,12 @@ async function abrir(): Promise<Banco> {
     const { PGlite } = await import('@electric-sql/pglite')
     banco = (await PGlite.create(path.join(pasta, 'pg'))) as unknown as Banco
   }
-  for (const sql of ESQUEMA) await banco.query(sql)
+  // Banco em dia: uma consulta só. Senão, aplica tudo (cada comando pode ser repetido sem estrago).
+  const versao = await banco.query<{ valor: number }>(`select valor from ovi_config where chave='versao'`).then((r) => Number(r.rows[0]?.valor ?? 0), () => 0)
+  if (versao >= VERSAO) return banco
+  // No Postgres vai num pedido só: vira uma transação, e a trava impede dois servidores de migrarem ao mesmo tempo.
+  if (process.env.DATABASE_URL) await banco.query(['select pg_advisory_xact_lock(684213)', ...ESQUEMA].join(';\n'))
+  else for (const sql of ESQUEMA) await banco.query(sql)
   return banco
 }
 

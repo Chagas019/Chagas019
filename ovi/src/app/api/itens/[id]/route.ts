@@ -8,8 +8,8 @@ const Mudanca = z.object({
   concluido: z.boolean(), avisado: z.boolean(), quando: z.iso.datetime().nullable(),
 }).partial()
 
-export const PATCH = rota<Ctx>(async (req, { params }) => {
+export const PATCH = rota<Ctx>(async (req, { params }, eu) => {
   const { quando, ...m } = await corpo(req, Mudanca)
-  return mudarItem((await params).id, { ...m, ...(quando !== undefined ? { quando: quando ? new Date(quando) : null } : {}) })
+  return mudarItem(eu.id, (await params).id, { ...m, ...(quando !== undefined ? { quando: quando ? new Date(quando) : null } : {}) })
 })
-export const DELETE = rota<Ctx>(async (_req, { params }) => apagarItem((await params).id))
+export const DELETE = rota<Ctx>(async (_req, { params }, eu) => apagarItem(eu.id, (await params).id))

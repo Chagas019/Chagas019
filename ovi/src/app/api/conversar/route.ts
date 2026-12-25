@@ -7,6 +7,7 @@ import { ErroOvi, traduzirErro } from '@/lib/servidor/erros'
 import { executar, ferramentasDisponiveis, memoriaNoPrompt, rotuloDe } from '@/lib/servidor/ferramentas'
 import { FiltroFala } from '@/lib/servidor/filtro'
 import { iaAtiva } from '@/lib/servidor/ia'
+import { gastarIa } from '@/lib/servidor/limites'
 import { listarMemorias } from '@/lib/servidor/itens'
 import { promptFixo } from '@/lib/servidor/personalidade'
 import { pedidoClaro } from '@/lib/servidor/pedidos'
@@ -20,6 +21,8 @@ const Pedido = z.object({
   texto: z.string().trim().min(1).max(100_000),
   /** Foto da câmera. Vai para a IA nesta mensagem e não fica guardada. */
   imagem: z.string().max(4_000_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/).optional(),
+  /** Texto lido no aparelho da pessoa; o arquivo em si não é enviado. */
+  documento: z.object({ nome: z.string().trim().min(1).max(120), texto: z.string().trim().min(1).max(120_000) }).optional(),
   porVoz: z.boolean().default(false),
   fuso: z.string().max(60).optional(),
   /** Refaz a última resposta sem repetir a mensagem da pessoa. */
@@ -30,46 +33,49 @@ const MAX_MENSAGENS = 60
 const MAX_LETRAS = 200_000
 
 async function historico(conversaId: string) {
-  const { rows } = await (await db()).query<{ papel: 'user' | 'assistant'; texto: string }>(
-    'select papel, texto from ovi_mensagens where conversa_id=$1 order by ordem desc limit $2', [conversaId, MAX_MENSAGENS])
-  const saida: typeof rows = []
+  const { rows } = await (await db()).query<{ papel: 'user' | 'assistant'; texto: string; anexo: { nome: string; texto: string } | null }>(
+    'select papel, texto, anexo from ovi_mensagens where conversa_id=$1 order by ordem desc limit $2', [conversaId, MAX_MENSAGENS])
+  const saida: { papel: 'user' | 'assistant'; texto: string }[] = []
   let letras = 0
-  for (const m of rows) {
+  for (const { papel, texto, anexo } of rows) {
+    // O documento volta em toda rodada, para dar para continuar perguntando sobre ele.
+    const m = { papel, texto: anexo ? `<documento nome=${JSON.stringify(anexo.nome)}>\n${anexo.texto}\n</documento>\n\n${texto}` : texto }
     letras += m.texto.length
     if (saida.length && letras > MAX_LETRAS) break
     // Duas mensagens seguidas do mesmo lado (ex.: resposta que falhou) viram uma só.
     if (saida[0]?.papel === m.papel) saida[0] = { papel: m.papel, texto: `${m.texto}\n\n${saida[0].texto}` }
-    else saida.unshift({ ...m })
+    else saida.unshift(m)
   }
   while (saida[0]?.papel === 'assistant') saida.shift()
   return saida
 }
 
-export const POST = rota(async (req) => {
+export const POST = rota(async (req, _ctx, eu) => {
   const p = await corpo(req, Pedido)
-  const config = await lerConfig()
+  const config = await lerConfig(eu)
   const ia = await iaAtiva(config) // sem IA configurada, falha aqui, antes de gravar qualquer coisa
+  await gastarIa(eu, config.limiteDiario)
   const banco = await db()
   const fuso = fusoValido(p.fuso)
 
   let conversaId = p.conversaId ?? ''
   let titulo = ''
   if (conversaId) {
-    const { rows } = await banco.query<{ titulo: string }>('select titulo from ovi_conversas where id=$1', [conversaId])
+    const { rows } = await banco.query<{ titulo: string }>('select titulo from ovi_conversas where id=$1 and usuario_id=$2', [conversaId, eu.id])
     if (!rows[0]) throw new ErroOvi('nao_encontrado', 'Essa conversa não existe mais.', 404)
     titulo = rows[0].titulo
   } else {
     conversaId = novoId()
     const limpo = p.texto.replace(/\s+/g, ' ')
     titulo = limpo.length > 48 ? `${limpo.slice(0, 47).trimEnd()}…` : limpo
-    await banco.query('insert into ovi_conversas (id, titulo) values ($1,$2)', [conversaId, titulo])
+    await banco.query('insert into ovi_conversas (id, titulo, usuario_id) values ($1,$2,$3)', [conversaId, titulo, eu.id])
   }
   if (p.refazer) {
     await banco.query(
       `delete from ovi_mensagens where conversa_id=$1 and papel='assistant'
        and ordem > (select max(ordem) from ovi_mensagens where conversa_id=$1 and papel='user')`, [conversaId])
   } else {
-    await banco.query('insert into ovi_mensagens (id, conversa_id, papel, texto) values ($1,$2,$3,$4)', [novoId(), conversaId, 'user', p.texto])
+    await banco.query('insert into ovi_mensagens (id, conversa_id, papel, texto, anexo) values ($1,$2,$3,$4,$5)', [novoId(), conversaId, 'user', p.texto, p.documento ? JSON.stringify(p.documento) : null])
   }
   await banco.query('update ovi_conversas set atualizado_em=now() where id=$1', [conversaId])
 
@@ -111,8 +117,8 @@ export const POST = rota(async (req) => {
         const podePesquisar = nativa || !!(await lerChave('tavily'))
         const eventos = ia.ia.conversar({
           modelo: ia.modelo, chave: ia.chave, baseUrl: ia.baseUrl,
-          sistemaFixo: promptFixo(config, p.porVoz, podePesquisar),
-          sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(), fuso),
+          sistemaFixo: promptFixo(config, eu.nome, p.porVoz, podePesquisar),
+          sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(eu.id), fuso),
           historico: await historico(conversaId),
           imagem: p.imagem?.slice(p.imagem.indexOf(',') + 1),
           ferramentas: lista,
@@ -120,7 +126,7 @@ export const POST = rota(async (req) => {
           async executar(nome, entrada) {
             const rotulo = rotuloDe(nome)
             enviar({ t: 'acao', fase: 'inicio', nome, rotulo })
-            const r = await executar(lista, nome, entrada, { fuso, conversaId, aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }), aoOferecer: (v) => enviar({ t: 'opcoes', v }) })
+            const r = await executar(lista, nome, entrada, { eu: eu.id, fuso, conversaId, aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }), aoOferecer: (v) => enviar({ t: 'opcoes', v }) })
             acoes.push({ nome, rotulo, ok: !r.erro })
             enviar({ t: 'acao', fase: 'fim', nome, rotulo, ok: !r.erro })
             return r
@@ -145,7 +151,7 @@ export const POST = rota(async (req) => {
         await gravar().catch((x) => console.error('[ovi] ao gravar', x))
         if (!parar.signal.aborted) {
           const erro = traduzirErro(e, ia.nome)
-          enviar({ t: 'erro', codigo: erro.codigo, mensagem: erro.message + (p.imagem && /^(recusado|modelo_invalido)$/.test(erro.codigo) ? ' Pode ser que este modelo não enxergue fotos: escolha outro em Ajustes.' : '') })
+          enviar({ t: 'erro', codigo: erro.codigo, mensagem: erro.message + (p.imagem && /^(recusado|modelo_invalido)$/.test(erro.codigo) ? ' Pode ser que este modelo não enxergue fotos: escolha outro em Configurações.' : '') })
         }
       }
       try { saida.close() } catch { /* já fechado */ }

@@ -12,13 +12,23 @@
   --color-chama: #ff6a26;
   --color-ferrugem: #b83a0c;
   --color-cartao: #26130b;
+  --color-campo: #1c0d07;
   --font-sans: 'Inter Tight Variable', 'Helvetica Neue', system-ui, sans-serif;
   --font-titulo: var(--font-sans);
   --ease-mola: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Tema claro: troca só as cores de fora do aparelho. Dentro dele a tela é sempre preta, por isso as cores escuras voltam. */
+:root[data-tema='claro'] { color-scheme: light; --color-creme: #fff8f3; --color-creme-2: #fbe5d8; --color-linha: #e8c9b6; --color-tinta: #24120a; --color-tinta-2: #76594a; --color-brasa: #b83a0c; --color-campo: #ffffff; }
+@media (prefers-color-scheme: light) {
+  :root[data-tema='automatico'] { color-scheme: light; --color-creme: #fff8f3; --color-creme-2: #fbe5d8; --color-linha: #e8c9b6; --color-tinta: #24120a; --color-tinta-2: #76594a; --color-brasa: #b83a0c; --color-campo: #ffffff; }
+}
+:root .aparelho { color-scheme: dark; --color-creme: #0f0603; --color-creme-2: #2a1710; --color-linha: #4a2e20; --color-tinta: #fff4ec; --color-tinta-2: #c3a999; --color-brasa: #ff8a55; --color-campo: #1c0d07; }
+
 @layer base {
   html { background: var(--color-creme); color: var(--color-tinta); -webkit-tap-highlight-color: transparent; color-scheme: dark; }
+  :root[data-tema='claro'] body::before { opacity: 0.32; }
+  @media (prefers-color-scheme: light) { :root[data-tema='automatico'] body::before { opacity: 0.32; } }
   /* O brilho de brasa que entra pela esquerda. */
   body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(62vmax 40vmax at -14% 58%, #e8480ad9, #b8330a8c 34%, #6b1d0545 60%, transparent 78%), radial-gradient(38vmax 22vmax at -8% 82%, #e07a3a8c, transparent 72%), radial-gradient(45vmax 30vmax at 112% -6%, #6b1d0559, transparent 70%); }
@@ -30,7 +40,7 @@
 }
 
 @utility campo {
-  width: 100%; border-radius: 0.875rem; border: 1px solid var(--color-linha); background: #1c0d07;
+  width: 100%; border-radius: 0.875rem; border: 1px solid var(--color-linha); background: var(--color-campo);
   padding: 0.625rem 0.875rem; font-size: 1rem; line-height: 1.5rem;
   &::placeholder { color: var(--color-tinta-2); opacity: 0.85; }
 }
@@ -258,3 +268,10 @@ dialog.painel[open]::backdrop { background: #050201b3; }
 
 /* Manchete da tela inicial */
 .manchete { font-size: clamp(1.625rem, 7.2vw, 2.75rem); font-weight: 450; line-height: 0.98; letter-spacing: -0.055em; text-transform: uppercase; }
+
+/* Decisões e boas-vindas */
+dialog.janela { margin: auto; width: min(27rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.75rem 1.5rem max(1.25rem, env(safe-area-inset-bottom)); border-radius: 2rem; border: 1px solid var(--color-linha); background: var(--color-creme); color: inherit; box-shadow: 0 2rem 6rem -1rem #000c, 0 0 5rem -2rem #ff5a1a; animation: entrar 0.35s var(--ease-mola); }
+dialog.janela::backdrop { background: #050201b3; backdrop-filter: blur(6px); }
+/* Microfone ligado */
+.gravando { flex: none; align-self: center; width: 0.7rem; height: 0.7rem; margin-left: 0.75rem; border-radius: 50%; background: #ff3b30; animation: gravando 1.2s infinite ease-in-out; }
+@keyframes gravando { 50% { opacity: 0.35; box-shadow: 0 0 0 0.35rem #ff3b3033; } }

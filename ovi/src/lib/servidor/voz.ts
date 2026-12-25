@@ -1,7 +1,6 @@
 import OpenAI, { toFile } from 'openai'
 import type { Config } from '@/lib/tipos'
 import { lerChave } from './cofre'
-import { lerConfig } from './config'
 import { ErroOvi, traduzirErro } from './erros'
 
 const PADROES = {
@@ -20,8 +19,7 @@ async function cliente(c: Config) {
   return new OpenAI({ apiKey: chave, baseURL, timeout: 60_000 })
 }
 
-export async function transcrever(audio: File) {
-  const c = await lerConfig()
+export async function transcrever(c: Config, audio: File) {
   const api = await cliente(c)
   try {
     const r = await api.audio.transcriptions.create({
@@ -33,8 +31,7 @@ export async function transcrever(audio: File) {
   } catch (e) { throw traduzirErro(e, 'serviço de voz') }
 }
 
-export async function falar(texto: string, sinal: AbortSignal) {
-  const c = await lerConfig()
+export async function falar(c: Config, texto: string, sinal: AbortSignal) {
   const modelo = c.voz.modeloFalar || PADROES[c.voz.provedor].falar
   const voz = c.voz.vozServidor || PADROES[c.voz.provedor].voz
   if (!modelo || !voz) throw new ErroOvi('sem_voz', 'Esse provedor precisa que você informe o modelo e a voz em Ajustes → Voz.', 412)

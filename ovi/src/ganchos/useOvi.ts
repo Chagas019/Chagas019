@@ -23,7 +23,7 @@ export function useOvi() {
   const [legenda, setLegenda] = useState('')
   const [escuta, setEscuta] = useState<FaseEscuta>('nao')
   const [parcial, setParcial] = useState('')
-  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | 'bravo' | null>(null)
+  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [acaoAtual, setAcaoAtual] = useState<string | null>(null)
   /** Muda quando a IA mexe em agenda ou memória, para as telas abertas recarregarem. */
@@ -37,6 +37,7 @@ export function useOvi() {
   const conversaRef = useRef<string | null>(null)
   const modoVozRef = useRef(false)
   const gerandoRef = useRef(false)
+  const documentoRef = useRef<{ nome: string; texto: string } | undefined>(undefined)
   const ajustesRef = useRef<RespostaConfig | null>(null)
   const relogioHumor = useRef<ReturnType<typeof setTimeout>>(undefined)
   const ouvirRef = useRef<() => void>(() => {})
@@ -44,10 +45,10 @@ export function useOvi() {
   conversaRef.current = conversaId
 
   const mudarModoVoz = useCallback((v: boolean) => { modoVozRef.current = v; setModoVoz(v) }, [])
-  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto' | 'bravo') => {
+  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro') => {
     clearTimeout(relogioHumor.current)
     setHumor(h)
-    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800, bravo: 1900 }[h])
+    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800, bravo: 1900, erro: 3600 }[h])
   }, [])
 
   /** Conversa contínua: assim que o OVI termina de falar, volta a ouvir. */
@@ -69,16 +70,21 @@ export function useOvi() {
   }, [mudarModoVoz, talvezOuvirDeNovo])
 
   const carregarAjustes = useCallback(async () => {
-    try { setAjustes(await api<RespostaConfig>('/api/config')) } catch (e) { if ((e as ErroApi).codigo !== 'pedir_senha') setAviso((e as Error).message) }
+    try { setAjustes(await api<RespostaConfig>('/api/config')) } catch (e) { if ((e as ErroApi).codigo !== 'pedir_senha') setAviso(navigator.onLine ? (e as Error).message : null) }
   }, [])
-  useEffect(() => { void carregarAjustes() }, [carregarAjustes])
+  useEffect(() => {
+    void carregarAjustes()
+    addEventListener('online', carregarAjustes)
+    return () => removeEventListener('online', carregarAjustes)
+  }, [carregarAjustes])
   useEffect(() => { if (ajustes) falanteRef.current?.volume(ajustes.config.voz.volume) }, [ajustes])
   useEffect(() => () => { pedido.current?.abort(); escutaRef.current?.cancelar(); falanteRef.current?.parar() }, [])
 
-  const enviar = useCallback(async (texto: string, op: { porVoz?: boolean; refazer?: boolean; imagem?: string } = {}) => {
+  const enviar = useCallback(async (texto: string, op: { porVoz?: boolean; refazer?: boolean; imagem?: string; documento?: { nome: string; texto: string } } = {}) => {
     if (gerandoRef.current || !texto.trim()) return
     const voz = ajustesRef.current?.config.voz
     const emVoz = op.porVoz || !!voz?.responderEmVoz
+    documentoRef.current = op.refazer ? documentoRef.current : op.documento
     const boca = falante()
     boca.parar()
     if (emVoz) boca.desbloquear()
@@ -88,7 +94,7 @@ export function useOvi() {
     setEscrevendo(false)
     setAviso(null)
     setMensagens((m) => {
-      if (!op.refazer) return [...m, { ...nova('user', texto), imagem: op.imagem }, { ...nova('assistant'), parcial: true }]
+      if (!op.refazer) return [...m, { ...nova('user', texto), imagem: op.imagem, documento: op.documento?.nome }, { ...nova('assistant'), parcial: true }]
       const ultima = m.findLastIndex((x) => x.papel === 'user')
       return [...m.slice(0, ultima + 1), { ...nova('assistant'), parcial: true }]
     })
@@ -102,7 +108,7 @@ export function useOvi() {
 
     try {
       const fluxo = conversar({
-        conversaId: conversaRef.current, texto, imagem: op.imagem, porVoz: !!op.porVoz, refazer: !!op.refazer,
+        conversaId: conversaRef.current, texto, imagem: op.imagem, documento: op.documento, porVoz: !!op.porVoz, refazer: !!op.refazer,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
       }, controle.signal)
       let concluiu = false
@@ -140,7 +146,7 @@ export function useOvi() {
         const erro = { codigo: (e as ErroApi).codigo ?? 'sem_conexao', mensagem: e instanceof ErroApi ? e.message : 'A conexão com o servidor caiu. Tente de novo.' }
         mudar((m) => ({ ...m, erro }))
         mudarModoVoz(false)
-        sentir('surpreso')
+        sentir('erro')
       }
     } finally {
       setMensagens((l) => l.map((m) => (m.parcial ? { ...m, parcial: false } : m)))
@@ -170,7 +176,7 @@ export function useOvi() {
         if (t) void enviar(t, { porVoz: true })
         else { mudarModoVoz(false); setAviso('Não ouvi nada. Toque no microfone para tentar de novo.') }
       },
-      erro: (m: string) => { fim(); mudarModoVoz(false); setAviso(m); sentir('surpreso') },
+      erro: (m: string) => { fim(); mudarModoVoz(false); setAviso(m); sentir('erro') },
     }
     const usarNavegador = c.voz.ouvir === 'navegador'
     if (usarNavegador && !navegadorReconhece())
@@ -226,20 +232,21 @@ export function useOvi() {
     // Se o servidor nem chegou a criar a conversa, é um envio novo.
     if (!u) return
     if (conversaRef.current) void enviar(u.texto, { refazer: true, imagem: u.imagem })
-    else { setMensagens([]); void enviar(u.texto, { imagem: u.imagem }) }
+    else { setMensagens([]); void enviar(u.texto, { imagem: u.imagem, documento: documentoRef.current }) }
   }, [enviar, mensagens])
 
   const ocupado = gerando || falando || escuta !== 'nao'
   const estado: EstadoOlhos = useMemo(() => {
-    if (humor === 'surpreso') return 'surpreso'
+    if (humor === 'surpreso' || humor === 'erro') return humor
     if (escuta === 'ouvindo') return 'ouvindo'
     if (humor === 'tonto') return 'tonto'
+    if (gerando && acaoAtual) return 'processando'
     if (escuta === 'transcrevendo' || (gerando && !escrevendo)) return 'pensando'
     if (humor === 'feliz') return 'feliz'
     if (humor === 'bravo') return 'bravo'
     if (escrevendo || falando) return 'respondendo'
     return 'inativo'
-  }, [humor, escuta, gerando, escrevendo, falando])
+  }, [humor, escuta, gerando, escrevendo, falando, acaoAtual])
 
   return {
     ajustes, setAjustes, carregarAjustes, conversaId, mensagens, gerando, falando, legenda, escuta, parcial, estado, aviso, setAviso, acaoAtual,

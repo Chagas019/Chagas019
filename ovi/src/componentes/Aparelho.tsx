@@ -3,20 +3,35 @@
 import {
   AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { CAPAS, type Capa } from '@/lib/capas'
 import type { Lugar } from '@/lib/tipos'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
-import { TelaDados, TelaDesenhar, TelaEncarar, TelaMusica } from './Brincadeiras'
-import { TelaCobrinha } from './Cobrinha'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
-import { TelaMapa } from './Mapa'
-import { TelaClima, TelaGenius, TelaPapagaio, TelaVelha } from './Novidades'
-import { Pinball } from './Pinball'
-import { TelaQuiz } from './Quiz'
-import { Spinner } from './Spinner'
-import { TelaCapa } from './TelaCapa'
+
+// Cada brinquedo só é baixado quando precisa; a tela inicial abre mais leve.
+const pecas = {
+  brincadeiras: () => import('./Brincadeiras'), cobrinha: () => import('./Cobrinha'), mapa: () => import('./Mapa'), novidades: () => import('./Novidades'),
+  pinball: () => import('./Pinball'), quiz: () => import('./Quiz'), spinner: () => import('./Spinner'), capa: () => import('./TelaCapa'),
+}
+/** Com a tela já pronta, adianta os downloads: tudo abre na hora e continua abrindo sem internet. */
+export const adiantarPecas = () => Promise.allSettled(Object.values(pecas).map((f) => f()))
+const TelaDados = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDados), { loading: () => null })
+const TelaDesenhar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDesenhar), { loading: () => null })
+const TelaEncarar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaEncarar), { loading: () => null })
+const TelaMusica = dynamic(() => pecas.brincadeiras().then((m) => m.TelaMusica), { loading: () => null })
+const TelaCobrinha = dynamic(() => pecas.cobrinha().then((m) => m.TelaCobrinha), { loading: () => null })
+const TelaMapa = dynamic(() => pecas.mapa().then((m) => m.TelaMapa), { loading: () => null })
+const TelaClima = dynamic(() => pecas.novidades().then((m) => m.TelaClima), { loading: () => null })
+const TelaGenius = dynamic(() => pecas.novidades().then((m) => m.TelaGenius), { loading: () => null })
+const TelaPapagaio = dynamic(() => pecas.novidades().then((m) => m.TelaPapagaio), { loading: () => null })
+const TelaVelha = dynamic(() => pecas.novidades().then((m) => m.TelaVelha), { loading: () => null })
+const Pinball = dynamic(() => pecas.pinball().then((m) => m.Pinball), { loading: () => null })
+const TelaQuiz = dynamic(() => pecas.quiz().then((m) => m.TelaQuiz), { loading: () => null })
+const Spinner = dynamic(() => pecas.spinner().then((m) => m.Spinner), { loading: () => null })
+const TelaCapa = dynamic(() => pecas.capa().then((m) => m.TelaCapa), { loading: () => null })
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
@@ -63,7 +78,7 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['memoria', 'Memória', Brain],
   ['conversas', 'Conversas', MessagesSquare],
   ['nova', 'Nova conversa', SquarePen],
-  ['ajustes', 'Ajustes', Settings2],
+  ['ajustes', 'Configurações', Settings2],
 ]
 const CAMADAS = 14
 

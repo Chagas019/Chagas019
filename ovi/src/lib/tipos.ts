@@ -2,7 +2,7 @@
 
 import type { Capa } from './capas'
 
-export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo'
+export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo' | 'processando' | 'erro'
 export type Humor = 'feliz' | 'surpreso' | 'neutro'
 
 export interface Fonte { url: string; titulo: string }
@@ -15,6 +15,8 @@ export interface Mensagem {
   acoes: AcaoFeita[]
   fontes: Fonte[]
   criado_em: string
+  /** Nome do documento que foi junto. */
+  documento?: string | null
 }
 export interface Conversa { id: string; titulo: string; atualizado_em: string }
 
@@ -96,6 +98,11 @@ export interface Config {
   }
   animacoes: boolean
   memoriaAutomatica: boolean
+  tema: 'escuro' | 'claro' | 'automatico'
+  apresentado: boolean
+  aceitouVoz: boolean
+  cadastro: 'convite' | 'aberto' | 'fechado'
+  limiteDiario: number
 }
 
 export interface SituacaoChave { definida: boolean; origem: 'app' | 'ambiente' | null; final: string }
@@ -105,5 +112,8 @@ export interface RespostaConfig {
   ativo: { provedor: IdProvedor; modelo: string } | null
   provedores: { id: IdProvedor; nome: string; modeloPadrao: string; ondePegar: string; env: string }[]
   pesquisa: { disponivel: boolean; via: string }
-  protegidoPorSenha: boolean
+  eu: { nome: string; email: string | null; papel: 'dono' | 'membro'; comConta: boolean }
+  /** Mensagens de hoje; null para quem não tem limite. */
+  uso: { hoje: number; maximo: number } | null
+  emailAtivo: boolean
 }

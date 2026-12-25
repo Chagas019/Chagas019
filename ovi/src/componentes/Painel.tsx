@@ -7,13 +7,15 @@ export function Painel({ aberto, aoFechar, titulo, esquerda, acao, children }: {
   aberto: boolean; aoFechar(): void; titulo: string; esquerda?: boolean; acao?: ReactNode; children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const estaAberto = useRef(aberto)
+  estaAberto.current = aberto
   useEffect(() => {
     const d = ref.current!
     if (aberto && !d.open) d.showModal()
     if (!aberto && d.open) d.close()
   }, [aberto])
   return (
-    <dialog ref={ref} className={`painel ${esquerda ? 'esquerda' : ''}`} aria-label={titulo} onClose={aoFechar} onClick={(e) => { if (e.target === ref.current) aoFechar() }}>
+    <dialog ref={ref} className={`painel ${esquerda ? 'esquerda' : ''}`} aria-label={titulo} onClose={() => { if (estaAberto.current) aoFechar() }} onClick={(e) => { if (e.target === ref.current) aoFechar() }}>
       <div className="flex h-full flex-col">
         <header className="flex items-center gap-2 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
           <h2 className="flex-1 text-3xl font-medium uppercase">{titulo}</h2>
