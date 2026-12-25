@@ -107,8 +107,8 @@ try {
   const { config } = (await dono('/api/config')).j
   await dono('/api/config', 'PUT', { config: { ...config, provedor: 'local', urlLocal: `${ia.url}/v1`, limiteDiario: 500 } })
   await ana('/api/conta', 'POST', { nome: 'Ana', email: 'ana@exemplo.com', senha: 'frase boa da ana', aceite: true, aceiteIa: true, convite: (await dono('/api/convites', 'POST')).j.link.split('=')[1] })
-  // Marcada já no começo, para vencer enquanto o resto do teste roda.
-  const hora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' }).format(new Date(Date.now() + 60_000))
+  // Marcada já no começo, para vencer enquanto o resto do teste roda, mas nunca antes de o aparelho se inscrever nos avisos.
+  const hora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' }).format(new Date(Date.now() + (new Date().getSeconds() >= 50 ? 120_000 : 60_000)))
   const rotina = (await dono('/api/rotinas', 'POST', { titulo: 'Bom dia', pedido: `USE apagar_item {"id":"x"}`, hora, dias: '0123456', fuso: FUSO })).j
 
   console.log('\n# proteção')
@@ -191,7 +191,7 @@ try {
 
   console.log('\n# rotinas')
   conferir('ana não roda nem apaga a rotina da dona', (await ana(`/api/rotinas/${rotina.id}`, 'POST')).s === 404 && (await ana(`/api/rotinas/${rotina.id}`, 'DELETE')).s === 404)
-  const feito = await ate(() => avisos.find((a) => a.titulo === 'Bom dia'), 65_000)
+  const feito = await ate(() => avisos.find((a) => a.titulo === 'Bom dia'), 75_000)
   conferir('roda sozinha na hora e avisa', !!feito?.tela?.startsWith('conversa='), avisos)
   const conv = (await dono(`/api/conversas/${feito?.tela.slice(9)}`)).j
   conferir('guarda a resposta numa conversa', conv.mensagens?.length === 2, conv)
