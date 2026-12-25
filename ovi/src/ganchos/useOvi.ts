@@ -8,7 +8,7 @@ import { liberarSons } from './sons'
 import { navegadorReconhece, ouvirNavegador, ouvirServidor, type Escuta } from './vozEntrada'
 import { Falante } from './vozSaida'
 
-export interface MensagemTela extends Omit<Mensagem, 'criado_em'> { erro?: { codigo: string; mensagem: string }; parcial?: boolean; imagem?: string }
+export interface MensagemTela extends Omit<Mensagem, 'criado_em'> { erro?: { codigo: string; mensagem: string }; parcial?: boolean; imagem?: string; opcoes?: string[] }
 type FaseEscuta = 'nao' | 'ouvindo' | 'transcrevendo'
 
 const nova = (papel: 'user' | 'assistant', texto = ''): MensagemTela => ({ id: `tmp-${Math.random()}`, papel, texto, acoes: [], fontes: [] })
@@ -121,7 +121,8 @@ export function useOvi() {
             if (e.fase === 'fim') { setAcaoAtual(null); setVersaoDados((v) => v + 1) }
             mudar((m) => ({ ...m, acoes: [...m.acoes, a] }))
           }
-        } else if (e.t === 'aparelho') comandos.push(e.v)
+        } else if (e.t === 'opcoes') mudar((m) => ({ ...m, opcoes: e.v }))
+        else if (e.t === 'aparelho') comandos.push(e.v)
         else if (e.t === 'fonte') {
           const f: Fonte = { url: e.url, titulo: e.titulo }
           mudar((m) => ({ ...m, fontes: [...m.fontes, f] }))

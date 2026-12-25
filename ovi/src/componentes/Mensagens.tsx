@@ -17,9 +17,9 @@ async function copiarTexto(t: string) {
   }
 }
 
-interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; ler(t: string): void; refazer(): void; ajustes(): void }
+interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; ler(t: string): void; refazer(): void; ajustes(): void; escolher?(t: string): void }
 
-export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes }: Props) {
+export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes, escolher }: Props) {
   const [copiou, setCopiou] = useState<boolean | null>(null)
   if (m.papel === 'user')
     return <li className="cartao meu">{m.imagem && <img src={m.imagem} alt="Foto enviada" className="mx-auto mb-3 max-h-64 rounded-2xl" />}{m.texto}</li>
@@ -51,6 +51,11 @@ export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refa
             {/^(sem_ia|chave_invalida|modelo_invalido|sem_credito|sem_permissao)$/.test(m.erro.codigo) && <button onClick={ajustes} className="botao bg-azul-escuro text-white">Abrir Ajustes</button>}
             <button onClick={refazer} className="botao bg-white"><RotateCcw size={17} />Tentar de novo</button>
           </div>
+        </div>
+      )}
+      {ultima && !m.parcial && !m.erro && !!m.opcoes?.length && (
+        <div className="mt-4 grid gap-2" role="group" aria-label="Escolhas">
+          {m.opcoes.map((o) => <button key={o} disabled={!escolher} className="botao w-full bg-azul-escuro text-white hover:bg-[#084f9e]" onClick={() => escolher?.(o)}>{o}</button>)}
         </div>
       )}
       {!m.parcial && m.texto && (

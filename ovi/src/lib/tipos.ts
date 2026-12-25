@@ -1,5 +1,7 @@
 // Tipos compartilhados entre o navegador e o servidor.
 
+import type { Capa } from './capas'
+
 export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo'
 export type Humor = 'feliz' | 'surpreso' | 'neutro'
 
@@ -36,11 +38,12 @@ export interface Item {
   avisado: boolean
 }
 
-export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'velha', 'genius', 'papagaio', 'clima', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'agenda', 'memoria', 'conversas', 'ajustes'] as const
+export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'ajustes'] as const
 export const SONS_AMBIENTE = ['chuva', 'mar', 'fogueira', 'vento'] as const
 /** O que a IA pode fazer no aparelho da pessoa. */
 export type Comando =
-  | { acao: 'abrir'; tela: (typeof TELAS_APARELHO)[number] }
+  | { acao: 'abrir'; tela: (typeof TELAS_APARELHO)[number]; tema?: string }
+  | { acao: 'capa'; capa: Capa }
   | { acao: 'foco'; minutos: number }
   | { acao: 'parar_foco' }
   | { acao: 'sons'; sons: (typeof SONS_AMBIENTE)[number][] }
@@ -53,10 +56,13 @@ export type EventoConversa =
   | { t: 'humor'; v: Humor }
   | { t: 'texto'; v: string }
   | { t: 'acao'; fase: 'inicio' | 'fim'; nome: string; rotulo: string; ok?: boolean }
+  | { t: 'opcoes'; v: string[] }
   | { t: 'aparelho'; v: Comando }
   | { t: 'fonte'; url: string; titulo: string }
   | { t: 'fim'; mensagemId: string }
   | { t: 'erro'; codigo: string; mensagem: string }
+
+export interface Pergunta { pergunta: string; opcoes: string[]; certa: number; comentario: string }
 
 export type IdProvedor = 'anthropic' | 'openai' | 'gemini' | 'groq' | 'openrouter' | 'vercel' | 'local'
 export type IdVozServidor = 'openai' | 'groq' | 'personalizado'

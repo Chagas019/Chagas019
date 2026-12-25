@@ -5,6 +5,9 @@ import { calcular } from '../../src/lib/servidor/calculo'
 import { FiltroFala } from '../../src/lib/servidor/filtro'
 import { traduzirErro } from '../../src/lib/servidor/erros'
 import { isoLocal, localParaData } from '../../src/lib/servidor/tempo'
+import { andar, comecar, type Ponto } from '../../src/lib/cobrinha'
+import { resumoDosDias } from '../../src/lib/habitos'
+import { lerPerguntas } from '../../src/lib/servidor/quiz'
 import { jogadaDoOvi, linhaFeita, type Casa } from '../../src/lib/velha'
 import { climaNaCidade } from '../../src/lib/servidor/clima'
 import { ehLocal } from '../../src/lib/servidor/acesso'
@@ -94,4 +97,37 @@ test('clima: a sigla do estado escolhe a cidade certa', async () => {
     assert.ok(urls[1].includes('latitude=-29.68'))
     assert.deepEqual([c.agora.temp, c.dias[0]], [22, { data: '2026-12-25', max: 30, min: 19, chuva: 0, codigo: 61 }])
   } finally { globalThis.fetch = original }
+})
+
+test('hábitos: hoje em aberto não quebra a sequência, um dia pulado quebra', () => {
+  const r = (dias: string[]) => { const x = resumoDosDias(dias, '2027-01-02'); return [x.feitoHoje, x.sequencia, x.recorde] }
+  assert.deepEqual(r([]), [false, 0, 0])
+  assert.deepEqual(r(['2026-12-31', '2027-01-01']), [false, 2, 2])
+  assert.deepEqual(r(['2026-12-31', '2027-01-01', '2027-01-02']), [true, 3, 3])
+  assert.deepEqual(r(['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']), [false, 0, 4])
+  assert.deepEqual(resumoDosDias(['2027-01-01'], '2027-01-02').semana.map((d) => d.feito), [false, false, false, false, false, true, false])
+})
+
+test('quiz: embaralha sem perder a resposta certa e descarta pergunta malfeita', () => {
+  const boa = { pergunta: 'Qual é a certa?', opcoes: ['sim', 'a', 'b', 'c'], certa: 0, comentario: 'ok' }
+  const lista = [boa, { ...boa, opcoes: ['a', 'A', 'b', 'c'] }, { ...boa, certa: 4 }, { ...boa, opcoes: ['a', 'b'] }]
+  for (let i = 0; i < 40; i++) {
+    const r = lerPerguntas(`<think>[1]</think>Aqui:\n\`\`\`json\n${JSON.stringify(lista)}\n\`\`\``)
+    assert.equal(r.length, 1)
+    assert.equal(r[0].opcoes[r[0].certa], 'sim')
+    assert.equal(new Set(r[0].opcoes).size, 4)
+  }
+  assert.deepEqual(lerPerguntas('não consegui'), [])
+})
+
+test('cobrinha: come, dá a volta na borda, não vira para trás e bate em si mesma', () => {
+  const dir: Ponto = [1, 0]
+  let p = { ...comecar(() => 0), comida: [6, 6] as Ponto }
+  p = andar(p, dir, () => 0)
+  assert.equal(p.corpo.length, 4)
+  assert.deepEqual(andar(p, [-1, 0]).corpo[0], [7, 6])
+  for (let i = 0; i < 7; i++) p = andar({ ...p, comida: [0, 0] }, dir)
+  assert.deepEqual(p.corpo[0], [0, 6])
+  const volta = { corpo: [[2, 2], [2, 3], [3, 3], [3, 2], [3, 1]] as Ponto[], rumo: [0, -1] as Ponto, comida: [9, 9] as Ponto, fim: false }
+  assert.equal(andar(volta, [1, 0]).fim, true)
 })

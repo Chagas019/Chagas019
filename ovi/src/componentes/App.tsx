@@ -7,18 +7,20 @@ import { useFoco } from '@/ganchos/useFoco'
 import { useOvi } from '@/ganchos/useOvi'
 import { useSacudir } from '@/ganchos/useSacudir'
 import { api } from '@/lib/api'
+import { CAPAS, type Capa } from '@/lib/capas'
 import type { Comando, EstadoOlhos, Item, RespostaConfig } from '@/lib/tipos'
 import { Agenda } from './Agenda'
 import { Ajustes } from './Ajustes'
 import { Aparelho, type Atalho, type Brinquedo, type Posicao } from './Aparelho'
 import { Conversas } from './Conversas'
+import { Habitos } from './Habitos'
 import { Memorias } from './Memorias'
 import { Mensagem } from './Mensagens'
 import { cidadeDoClima } from './Novidades'
 import { Olhos, type Piscadela } from './Olhos'
 import { Painel } from './Painel'
 
-type Tela = 'conversas' | 'agenda' | 'memoria' | 'ajustes' | null
+type Tela = 'conversas' | 'agenda' | 'habitos' | 'memoria' | 'ajustes' | null
 
 const IDEIAS = [
   ['Organizar meu dia', 'Me ajuda a organizar meu dia. Hoje eu preciso: '],
@@ -37,6 +39,10 @@ export function App() {
   const [tela, setTela] = useState<Tela>(null)
   const [pos, setPos] = useState<Posicao>(0)
   const [brinquedo, setBrinquedo] = useState<Brinquedo>(null)
+  const [temaDoQuiz, setTemaDoQuiz] = useState<string>()
+  const [capa, setCapa] = useState<Capa>('preto')
+  useEffect(() => { const c = localStorage.getItem('ovi:capa'); if (c && c in CAPAS) setCapa(c as Capa) }, [])
+  const mudarCapa = (c: Capa) => { setCapa(c); try { localStorage.setItem('ovi:capa', c) } catch { /* sem armazenamento */ } }
   const [foto, setFoto] = useState<string | null>(null)
   const [volume, setVolume] = useState(1)
   const [texto, setTexto] = useState('')
@@ -89,7 +95,13 @@ export function App() {
   const temResposta = ovi.gerando && !!ultima?.texto
   const temErro = !!ultima?.erro
   useEffect(() => { if (ovi.gerando) { setBrinquedo(null); setPos(0) } }, [ovi.gerando])
-  useEffect(() => { if ((temResposta && !porVoz) || temErro) setPos(1) }, [temResposta, temErro, porVoz])
+  const mostrou = useRef(true)
+  useEffect(() => { if ((temResposta && !porVoz) || temErro) { mostrou.current = true; setPos(1) } }, [temResposta, temErro, porVoz])
+  // Resposta que chegou inteira de uma vez, sem passar pelo estado "escrevendo".
+  useEffect(() => {
+    if (ovi.gerando) mostrou.current = false
+    else if (!mostrou.current) { mostrou.current = true; if (ultima?.papel === 'assistant' && ultima.texto && !porVoz) setPos(1) }
+  }, [ovi.gerando, ultima, porVoz])
 
   const salvo = ajustes?.config.voz.volume
   useEffect(() => { if (salvo !== undefined) setVolume(salvo) }, [salvo])
@@ -163,23 +175,28 @@ export function App() {
     if (ovi.gerando) return
     colado.current = true
     const cidade = cidadeDoClima()
-    void ovi.enviar(`Me conta como vai ser o meu dia: o que tem na agenda, o que está pendente e o clima${cidade ? ` em ${cidade}` : ''}.`)
+    void ovi.enviar(`Me conta como vai ser o meu dia: o que tem na agenda, o que está pendente, meus hábitos de hoje e o clima${cidade ? ` em ${cidade}` : ''}.`)
   }
+  const dizer = (t: string) => { if (ovi.gerando) return; colado.current = true; void ovi.enviar(t, { porVoz: ovi.modoVoz }) }
+  const historia = () => { if (ovi.gerando) return; ovi.novaConversa(); dizer('Quero viver uma história em que eu escolho o caminho. Me surpreenda no tema e já começa!') }
   const obedecer = (c: Comando) => {
     if (c.acao === 'foco') foco.iniciar(c.minutos)
     else if (c.acao === 'parar_foco') foco.zerar()
     else if (c.acao === 'sons') definirSons(c.sons)
+    else if (c.acao === 'capa') mudarCapa(c.capa)
     else if (c.acao === 'volume') mudarVolume(c.volume)
     // Um instante para dar tempo de ler a resposta antes de a tela mudar.
-    else setTimeout(() => { if (c.acao === 'abrir') usarAtalho(c.tela); else if (c.acao === 'dormir') usarAtalho('dormir') }, 1600)
+    else setTimeout(() => { if (c.acao === 'abrir') { usarAtalho(c.tela); if (c.tela === 'quiz') setTemaDoQuiz(c.tema) } else if (c.acao === 'dormir') usarAtalho('dormir') }, 1600)
   }
   ovi.aoComandar.current = obedecer
   const usarAtalho = (a: Atalho) => {
+    setTemaDoQuiz(undefined)
     if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
     else if (a === 'dia') meuDia()
+    else if (a === 'historia') historia()
     else if (a === 'dormir') { setPos(0); setBrinquedo(null); setTimeout(() => setDormindo(true), 60) }
     else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
-    else if (a === 'agenda' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
+    else if (a === 'agenda' || a === 'habitos' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
     else setBrinquedo(a)
   }
 
@@ -205,7 +222,7 @@ export function App() {
         <h1 className="sr-only">OVI</h1>
           <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
-            animar={ajustes?.config.animacoes ?? true} foco={foco} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
+            animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} temaDoQuiz={temaDoQuiz} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
             aoDesenhar={(d) => { colado.current = true; void ovi.enviar('Adivinha o que eu desenhei!', { imagem: d }) }}
             olhos={
               <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" data-carinho onContextMenu={(e) => e.preventDefault()} onClick={cutucar}>
@@ -218,7 +235,7 @@ export function App() {
                 <ol className="mx-auto grid min-h-full max-w-xl grid-cols-[minmax(0,1fr)] content-center gap-2.5 px-[max(1rem,calc(var(--w)*0.05))] pt-[calc(var(--w)*0.1)] pb-14">
                   {ovi.mensagens.map((m, i) => (
                     <Mensagem key={i} m={m} ultima={i === ovi.mensagens.length - 1} acaoAtual={i === ovi.mensagens.length - 1 ? ovi.acaoAtual : null}
-                      ler={ovi.lerEmVoz} refazer={ovi.refazer} ajustes={abrirAjustes} />
+                      ler={ovi.lerEmVoz} refazer={ovi.refazer} ajustes={abrirAjustes} escolher={ovi.gerando || i < ovi.mensagens.length - 1 ? undefined : dizer} />
                   ))}
                   {vazio && <li className="cartao text-center">Ainda não conversamos por aqui. Manda um oi!</li>}
                 </ol>
@@ -241,6 +258,7 @@ export function App() {
                     <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Tô de olho. O que vamos fazer?'}</h2>
                     <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
                       <button className="botao flex-none bg-tinta px-4 text-sm text-creme" onClick={meuDia}>Meu dia</button>
+                      <button className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={historia}>Viver uma história</button>
                       {IDEIAS.map(([nome, inicio]) => (
                         <button key={nome} className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={() => {
                           setTexto(inicio)
@@ -313,6 +331,7 @@ export function App() {
         <Conversas atual={ovi.conversaId} versao={ovi.versaoDados} abrir={(id) => { colado.current = true; void ovi.abrirConversa(id); setBrinquedo(null); setPos(1); fechar() }} apagou={(id) => { if (id === ovi.conversaId) ovi.novaConversa() }} />
       </Painel>
       <Painel titulo="Agenda" aberto={tela === 'agenda'} aoFechar={fechar}><Agenda versao={ovi.versaoDados} /></Painel>
+      <Painel titulo="Hábitos" aberto={tela === 'habitos'} aoFechar={fechar}><Habitos versao={ovi.versaoDados} aoCumprir={() => sentir('feliz')} /></Painel>
       <Painel titulo="Memória" aberto={tela === 'memoria'} aoFechar={fechar}><Memorias versao={ovi.versaoDados} /></Painel>
       <Painel titulo="Ajustes" aberto={tela === 'ajustes'} aoFechar={fechar}><Ajustes ovi={ovi} irPara={setTela} /></Painel>
     </div>

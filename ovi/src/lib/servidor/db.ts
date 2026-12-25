@@ -31,6 +31,9 @@ const ESQUEMA = [
      lista text not null default '', quando timestamptz,
      concluido boolean not null default false, avisado boolean not null default false,
      criado_em timestamptz not null default now())`,
+  `create table if not exists ovi_habitos (id text primary key, nome text not null, criado_em timestamptz not null default now())`,
+  `create table if not exists ovi_habitos_dias (
+     habito_id text not null references ovi_habitos(id) on delete cascade, dia text not null, primary key (habito_id, dia))`,
   `create table if not exists ovi_config (chave text primary key, valor jsonb not null)`,
   `create table if not exists ovi_segredos (nome text primary key, valor text not null, final text not null)`,
 ]

@@ -1,21 +1,25 @@
 'use client'
 
 import {
-  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, CloudSun, Dices, Eye, Fan, Hash, LayoutGrid, ListTodo, MessagesSquare, Moon, Music, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, WifiOff, Wind, type LucideIcon,
+  AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { CAPAS, type Capa } from '@/lib/capas'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
 import { TelaDados, TelaDesenhar, TelaEncarar, TelaMusica } from './Brincadeiras'
+import { TelaCobrinha } from './Cobrinha'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 import { TelaClima, TelaGenius, TelaPapagaio, TelaVelha } from './Novidades'
 import { Pinball } from './Pinball'
+import { TelaQuiz } from './Quiz'
 import { Spinner } from './Spinner'
+import { TelaCapa } from './TelaCapa'
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | null
-export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'dormir' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
+export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | null
+export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'historia' | 'dormir' | 'agenda' | 'habitos' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
 function ondulado(amplitude: number, giro: number) {
@@ -33,6 +37,10 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['voz', 'Conversar por voz', AudioLines],
   ['dia', 'Meu dia', Sunrise],
   ['clima', 'Clima', CloudSun],
+  ['habitos', 'Hábitos', Flame],
+  ['historia', 'Viver uma história', BookOpen],
+  ['quiz', 'Quiz', CircleHelp],
+  ['cobrinha', 'Cobrinha', Worm],
   ['desenhar', 'Desenhar', Pencil],
   ['papagaio', 'Papagaio', Speech],
   ['velha', 'Jogo da velha', Hash],
@@ -46,6 +54,7 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['sons', 'Sons', CloudRain],
   ['respirar', 'Respirar', Wind],
   ['dormir', 'Soneca', Moon],
+  ['capa', 'Cor da capa', Palette],
   ['virar', 'Virar o aparelho', Rotate3d],
   ['agenda', 'Agenda', ListTodo],
   ['memoria', 'Memória', Brain],
@@ -106,6 +115,9 @@ interface Props {
   ouvindo: boolean
   animar: boolean
   foco: Foco
+  capa: Capa
+  aoCapa(c: Capa): void
+  temaDoQuiz?: string
   aoFotografar(foto: string): void
   aoDesenhar(desenho: string): void
   aoTontear(): void
@@ -114,7 +126,7 @@ interface Props {
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
@@ -195,6 +207,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
     if (nova !== pos) aoMudarPos(nova)
   }
 
+  const [, luz, base, sombra] = CAPAS[capa]
   const aberta = pos === 1 && !brinquedo
   return (
     <div ref={palco} className="palco min-h-0 flex-1"
@@ -205,7 +218,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         giro.pegar(e)
       }}
       onPointerMove={giro.mover} onPointerUp={giro.soltar} onPointerCancel={giro.soltar}>
-    <div ref={corpo} className="aparelho" data-grande={aberta || undefined} data-virado={virado || undefined}>
+    <div ref={corpo} className="aparelho" style={{ '--luz': luz, '--base': base, '--sombra': sombra } as React.CSSProperties} data-capa={capa} data-grande={aberta || undefined} data-virado={virado || undefined}>
       {Array.from({ length: CAMADAS }, (_, i) => <div key={i} className="lado" aria-hidden style={{ '--z': (i + 1) / (CAMADAS + 1) } as React.CSSProperties} />)}
       <Costas virado={virado} aoVirar={giro.virar} />
       <div className="frente" inert={virado}>
@@ -258,6 +271,9 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
             {brinquedo === 'desenhar' && <TelaDesenhar aoDesenhar={aoDesenhar} />}
             {brinquedo === 'dados' && <TelaDados />}
             {brinquedo === 'musica' && <TelaMusica animar={animar} />}
+            {brinquedo === 'quiz' && <TelaQuiz animar={animar} temaInicial={temaDoQuiz} />}
+            {brinquedo === 'cobrinha' && <TelaCobrinha animar={animar} />}
+            {brinquedo === 'capa' && <TelaCapa capa={capa} aoCapa={aoCapa} animar={animar} />}
             {brinquedo === 'velha' && <TelaVelha animar={animar} />}
             {brinquedo === 'genius' && <TelaGenius animar={animar} />}
             {brinquedo === 'papagaio' && <TelaPapagaio animar={animar} />}

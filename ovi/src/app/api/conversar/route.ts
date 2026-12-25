@@ -119,7 +119,7 @@ export const POST = rota(async (req) => {
           async executar(nome, entrada) {
             const rotulo = rotuloDe(nome)
             enviar({ t: 'acao', fase: 'inicio', nome, rotulo })
-            const r = await executar(lista, nome, entrada, { fuso, conversaId, aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }) })
+            const r = await executar(lista, nome, entrada, { fuso, conversaId, aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }), aoOferecer: (v) => enviar({ t: 'opcoes', v }) })
             acoes.push({ nome, rotulo, ok: !r.erro })
             enviar({ t: 'acao', fase: 'fim', nome, rotulo, ok: !r.erro })
             return r

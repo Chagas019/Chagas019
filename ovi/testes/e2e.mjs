@@ -509,6 +509,133 @@ const TESTES = {
       duble.close()
     }
   },
+  /** Cobrinha, capa, hábitos e quiz. A IA do quiz aqui é um dublê. */
+  async mais() {
+    const { config } = await api('/api/config')
+    let pedido, ruim = true
+    const duble = createServer((req, res) => {
+      let c = ''
+      req.on('data', (d) => (c += d)).on('end', () => {
+        pedido = JSON.parse(c)
+        const lista = Array.from({ length: 5 }, (_, i) => ({ pergunta: `Pergunta de número ${i + 1} sobre futebol, com um texto de tamanho normal?`, opcoes: [`Certa ${i}`, 'Seleção da Alemanha', 'Errada B', 'Errada C'], certa: 0, comentario: 'Uma curiosidade engraçada sobre a resposta, para ver se cabe direitinho na tela do aparelho.' }))
+        const content = ruim ? 'Claro! Aqui vai o quiz.' : '```json\n' + JSON.stringify(lista) + '\n```'
+        ruim = false
+        res.writeHead(200, { 'content-type': 'text/event-stream' })
+        res.end(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content }, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`)
+      })
+    }).listen(0, '127.0.0.1')
+    await new Promise((ok) => duble.once('listening', ok))
+    const NOME = `Hábito do teste ${Date.now()}`
+    try {
+      await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
+      const p = await abrir({ ...devices['iPhone 13'] })
+      const voltar = async () => { await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(500) }
+      await p.getByRole('button', { name: 'Atalhos', exact: true }).click(); await p.waitForTimeout(900)
+      await p.screenshot({ path: 'resultado/atalhos2.png' })
+      const olho = await p.locator('.camada-olhos svg').first().boundingBox(), hora = await p.locator('.camada-atalhos time').boundingBox()
+      conferir('atalhos: o relógio não cobre os olhos', olho.y + olho.height <= hora.y + 10, `${Math.round(hora.y - olho.y - olho.height)} px de folga`)
+
+      await atalho(p, 'Quiz')
+      await p.waitForTimeout(500); await p.screenshot({ path: 'resultado/quiz-temas.png' })
+      await p.getByRole('button', { name: 'Futebol' }).click()
+      let cabe = true
+      for (let i = 0; i < 5; i++) {
+        await p.getByText(`Pergunta ${i + 1} de 5`).waitFor()
+        await p.locator('.opcao').filter({ hasText: i < 3 ? 'Certa' : 'Errada B' }).click()
+        await p.waitForTimeout(250)
+        const b = await p.locator('.quiz .botao').boundingBox(), barra = await p.locator('.entrar .puxador').boundingBox(), t = await p.locator('.tela').boundingBox(), o = await p.locator('.quiz').locator('svg').first().boundingBox()
+        cabe &&= b.y + b.height <= barra.y + 16 && o.y > t.y + 20
+        if (i === 0 || i === 3) await p.screenshot({ path: `resultado/quiz-${i}.png` })
+        await p.locator('.quiz .botao').click()
+      }
+      conferir('quiz: IA fora do formato ganha segunda chance e o placar fecha', await p.getByText('3 de 5').isVisible())
+      conferir('quiz: tudo cabe na tela', cabe)
+      conferir('quiz: o tema chega à IA', pedido.messages.at(-1).content.startsWith('Tema: Futebol'))
+      await voltar()
+
+      await atalho(p, 'Cobrinha')
+      await p.getByRole('button', { name: 'Começar' }).click()
+      // Um piloto simples: vai até a comida, primeiro na horizontal, depois na vertical.
+      const ver = () => p.locator('.terreiro').evaluate((t) => ({ c: t.dataset.cabeca.split(',').map(Number), f: t.dataset.comida.split(',').map(Number), fim: t.parentElement.dataset.fase === 'fim' }))
+      const ate = Date.now() + 16_000
+      let maior = 0
+      while (Date.now() < ate && maior < 3) {
+        const { c, f, fim } = await ver()
+        if (fim) break
+        const dx = f[0] - c[0], dy = f[1] - c[1]
+        await p.keyboard.press(dx ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : dy > 0 ? 'ArrowDown' : 'ArrowUp')
+        maior = (await p.locator('.terreiro > i').count()) - 2
+        await p.waitForTimeout(60)
+      }
+      await p.screenshot({ path: 'resultado/cobrinha.png' })
+      conferir('cobrinha: come e cresce', maior >= 1, `${maior} pontos`)
+      const antes = (await ver()).c
+      const r = await p.locator('.terreiro').boundingBox()
+      await p.mouse.move(r.x + 60, r.y + 60); await p.mouse.down(); await p.mouse.move(r.x + 60, r.y + 100, { steps: 3 }); await p.mouse.up()
+      await p.waitForTimeout(500)
+      const depois = (await ver()).c
+      conferir('cobrinha: deslizar o dedo vira', antes.join() !== depois.join())
+      await voltar()
+
+      await atalho(p, 'Cor da capa'); await p.waitForTimeout(400)
+      const cor = () => p.locator('.carcaca').evaluate((e) => getComputedStyle(e).backgroundImage)
+      const preta = await cor()
+      await p.getByRole('button', { name: 'Azul', exact: true }).click(); await p.waitForTimeout(300)
+      await p.screenshot({ path: 'resultado/capa.png' })
+      const azul = await cor()
+      await p.reload(); await p.locator('.aparelho[data-capa=azul]').waitFor()
+      conferir('capa: muda a cor e continua depois de recarregar', azul !== preta && (await cor()) === azul)
+
+      await atalho(p, 'Hábitos')
+      await p.getByLabel('Novo hábito').fill(NOME); await p.keyboard.press('Enter')
+      const marca = p.getByRole('button', { name: `${NOME}: feito hoje` })
+      await marca.click(); await p.locator(`[aria-label="${NOME}: feito hoje"][aria-pressed=true]`).waitFor()
+      await p.waitForTimeout(300); await p.screenshot({ path: 'resultado/habitos.png' })
+      const salvo = (await api('/api/habitos?fuso=America/Sao_Paulo')).find((h) => h.nome === NOME)
+      conferir('hábito: criado e marcado no servidor', salvo?.feitoHoje && salvo.sequencia === 1)
+      await marca.click(); await p.locator(`[aria-label="${NOME}: feito hoje"][aria-pressed=false]`).waitFor()
+      p.once('dialog', (d) => d.accept())
+      await p.getByRole('button', { name: `Apagar: ${NOME}` }).click(); await marca.waitFor({ state: 'detached' })
+      conferir('hábito: desmarca e apaga', !(await api('/api/habitos')).some((h) => h.nome === NOME))
+      conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    } finally {
+      await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })
+      for (const h of await api('/api/habitos')) if (h.nome === NOME) await api(`/api/habitos/${h.id}`, 'DELETE')
+      duble.close()
+    }
+  },
+  /** História com botões: a IA é um dublê que oferece escolhas. */
+  async historia() {
+    const { config } = await api('/api/config')
+    const pedidos = []
+    const duble = createServer((req, res) => {
+      let c = ''
+      req.on('data', (d) => (c += d)).on('end', () => {
+        const corpo = JSON.parse(c)
+        pedidos.push(corpo)
+        const fim = corpo.messages.at(-1).role === 'tool'
+        const delta = fim ? { content: '[surpreso] Uma porta range no escuro. E agora?' } : { tool_calls: [{ index: 0, id: 'c0', type: 'function', function: { name: 'oferecer_opcoes', arguments: JSON.stringify({ opcoes: ['Abrir a porta', 'Correr para o jardim', 'Gritar por socorro'] }) } }] }
+        res.writeHead(200, { 'content-type': 'text/event-stream' })
+        res.end(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: fim ? 'stop' : 'tool_calls' }] })}\n\ndata: [DONE]\n\n`)
+      })
+    }).listen(0, '127.0.0.1')
+    await new Promise((ok) => duble.once('listening', ok))
+    try {
+      await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
+      const p = await abrir({ ...devices['iPhone 13'] })
+      await p.getByRole('button', { name: 'Viver uma história' }).last().click()
+      await respondeu(p); await p.waitForTimeout(700)
+      await p.screenshot({ path: 'resultado/historia.png' })
+      await p.getByRole('button', { name: 'Correr para o jardim' }).click()
+      await respondeu(p, 2)
+      conferir('a escolha vira a próxima mensagem', pedidos.at(-2).messages.at(-1).content.startsWith('Correr para o jardim'))
+      conferir('só a última resposta tem botões', (await p.getByRole('group', { name: 'Escolhas' }).count()) === 1)
+      conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    } finally {
+      await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })
+      duble.close()
+    }
+  },
   async olhos() {
     const p = await abrir({ viewport: { width: 1200, height: 800 } })
     await p.mouse.move(20, 400); await p.waitForTimeout(700)

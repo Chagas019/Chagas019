@@ -1,15 +1,18 @@
 import { z } from 'zod'
 import { CATEGORIAS_MEMORIA, SONS_AMBIENTE, TELAS_APARELHO, type Comando, type Config, type Item } from '@/lib/tipos'
+import { NOMES_CAPAS } from '@/lib/capas'
+import type { Habito } from '@/lib/habitos'
 import { calcular } from './calculo'
 import { climaEmTexto, climaNaCidade } from './clima'
 import { lerChave } from './cofre'
 import { db } from './db'
 import { ErroOvi } from './erros'
+import * as habitos from './habitos'
 import type { Ferramenta, ResultadoFerramenta } from './ia/tipos'
 import * as itens from './itens'
 import { formatar, isoLocal, localParaData } from './tempo'
 
-export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void }
+export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void; aoOferecer(opcoes: string[]): void }
 interface Definicao<T extends z.ZodType = z.ZodType> extends Ferramenta {
   entrada: T
   rotulo: string
@@ -128,19 +131,41 @@ const TODAS: Definicao[] = [
     async executar(e) { return climaEmTexto(await climaNaCidade(e.cidade)) },
   }),
   def({
+    nome: 'cuidar_habitos', rotulo: 'Cuidando dos hábitos',
+    descricao: 'Hábitos diários com sequência de dias. listar: mostra todos. criar: começa um novo. marcar: feito hoje (use quando a pessoa contar que fez, ex.: "bebi água", "treinei"). desmarcar: tira a marca de hoje. apagar: só se pedirem.',
+    entrada: z.object({ acao: z.enum(['listar', 'criar', 'marcar', 'desmarcar', 'apagar']), nome: z.string().trim().min(1).max(60).optional() }),
+    async executar({ acao, nome }, c) {
+      const ver = (h: Habito) => `${h.nome}: ${h.feitoHoje ? 'feito hoje' : 'falta hoje'}, ${h.sequencia} dia(s) seguidos, recorde ${h.recorde}`
+      if (acao === 'listar') return (await habitos.listarHabitos(c.fuso)).map(ver).join('\n') || 'Nenhum hábito criado.'
+      if (!nome) throw new Error('informe o nome do hábito')
+      if (acao === 'criar') return `Criado. ${ver(await habitos.criarHabito(nome, c.fuso))}`
+      const h = await habitos.acharHabito(nome, c.fuso)
+      if (acao === 'apagar') { await habitos.apagarHabito(h.id); return `Apagado: ${h.nome}` }
+      return ver(await habitos.marcarHabito(h.id, acao === 'marcar', c.fuso))
+    },
+  }),
+  def({
+    nome: 'oferecer_opcoes', rotulo: 'Preparando as escolhas',
+    descricao: 'Mostra de 2 a 4 botões abaixo da sua resposta; a pessoa toca em um e ele vira a próxima mensagem dela. Use em TODO trecho de história interativa ou RPG, e quando você fizer uma pergunta com poucas respostas possíveis. Cada opção: até 40 letras, na voz da pessoa ("Abrir a porta").',
+    entrada: z.object({ opcoes: z.array(z.string().trim().min(1).max(80)).min(2).max(4) }),
+    async executar(e, c) { c.aoOferecer(e.opcoes); return 'Botões prontos. Se ainda não escreveu, escreva agora o texto que vem antes deles, sem repetir a lista de opções.' },
+  }),
+  def({
     nome: 'controlar_aparelho', rotulo: 'Mexendo no aparelho',
     descricao: `Controla o aparelho do OVI na tela da pessoa. É o único jeito de abrir uma tela ou jogo, ligar som ou começar o foco: "abre o jogo da velha", "bora jogar pinball" e "quero desenhar" pedem esta ferramenta. Uma ação por chamada; chame várias vezes se precisar.
-- abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito).
+- abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito; quiz = perguntas de múltipla escolha, com "tema" se a pessoa disser um; cobrinha = jogo da cobrinha; capa = escolher a cor).
+- capa: troca a cor do aparelho pela "cor".
 - foco: começa a contagem de foco com "minutos". parar_foco: cancela.
 - sons: deixa tocando só os sons da lista "sons"; lista vazia silencia.
 - volume: de 0 a 100. dormir: você tira uma soneca.`,
     entrada: z.object({
-      acao: z.enum(['abrir', 'foco', 'parar_foco', 'sons', 'volume', 'dormir']),
-      tela: z.enum(TELAS_APARELHO).optional(), minutos: z.number().int().min(1).max(60).optional(),
+      acao: z.enum(['abrir', 'capa', 'foco', 'parar_foco', 'sons', 'volume', 'dormir']),
+      tela: z.enum(TELAS_APARELHO).optional(), tema: z.string().trim().max(80).optional(), cor: z.enum(NOMES_CAPAS).optional(), minutos: z.number().int().min(1).max(60).optional(),
       sons: z.array(z.enum(SONS_AMBIENTE)).max(4).optional(), volume: z.number().min(0).max(100).optional(),
     }),
-    async executar({ acao, tela, minutos, sons, volume }, c) {
-      if (acao === 'abrir') { if (!tela) throw new Error('informe a tela'); c.aoComandar({ acao, tela }) }
+    async executar({ acao, tela, tema, cor, minutos, sons, volume }, c) {
+      if (acao === 'abrir') { if (!tela) throw new Error('informe a tela'); c.aoComandar({ acao, tela, ...(tema ? { tema } : {}) }) }
+      else if (acao === 'capa') { if (!cor) throw new Error('informe a cor'); c.aoComandar({ acao, capa: cor }) }
       else if (acao === 'foco') c.aoComandar({ acao, minutos: minutos ?? 25 })
       else if (acao === 'sons') { if (!sons) throw new Error('informe os sons'); c.aoComandar({ acao, sons }) }
       else if (acao === 'volume') { if (volume === undefined) throw new Error('informe o volume'); c.aoComandar({ acao, volume: volume / 100 }) }
