@@ -10,8 +10,18 @@ final class TelaTestes: XCTestCase {
         let pular = web.buttons["Pular apresentação"]
         XCTAssertTrue(pular.waitForExistence(timeout: 60), "a página abre dentro do app")
         foto("0-boas-vindas")
-        pular.tap()
-        XCTAssertTrue(web.buttons["Abrir menu"].waitForExistence(timeout: 20))
+        // O simulador não tem placa de vídeo: enquanto o 3D carrega, a página pode perder um toque.
+        sleep(15)
+        let menu = web.buttons["Abrir menu"]
+        var toques = 0
+        while !menu.exists, toques < 3 {
+            pular.tap()
+            toques += 1
+            _ = menu.waitForExistence(timeout: 20)
+        }
+        print("Test Case: a apresentação fechou com \(toques) toque(s)")
+        if !menu.exists { foto("falha-depois-do-toque") }
+        XCTAssertTrue(menu.exists, "o toque em Pular apresentação funciona")
         sleep(8)
         foto("1-olhos")
         web.buttons["Abrir menu"].tap()

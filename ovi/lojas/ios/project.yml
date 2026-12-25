@@ -30,7 +30,7 @@ targets:
         CFBundleDisplayName: OVI
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: { UIColorName: Fundo, UIImageName: OlhosInteiros }
+        UILaunchScreen: { UIColorName: Fundo, UIImageName: Abertura }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Dark
         ITSAppUsesNonExemptEncryption: false

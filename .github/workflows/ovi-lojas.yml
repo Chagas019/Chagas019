@@ -35,6 +35,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -dns-server 8.8.8.8
           working-directory: ovi/lojas/android
           script: bash testar.sh
       - uses: actions/upload-artifact@v4
@@ -67,7 +68,7 @@ jobs:
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID"
           xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100
           set -o pipefail
-          xcodebuild test -project OVI.xcodeproj -scheme OVI -destination "id=$ID" -resultBundlePath resultado.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|Test (Case|Suite)|XCTAssert|\*\* " 
+          xcodebuild test -project OVI.xcodeproj -scheme OVI -destination "id=$ID" -resultBundlePath resultado.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|Test (Case|Suite)|XCTAssert|\*\* "
       - name: Fotos da tela
         if: always()
         working-directory: ovi/lojas/ios
