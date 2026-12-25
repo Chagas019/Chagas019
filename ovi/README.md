@@ -26,6 +26,8 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 | Vercel AI Gateway (exige cartão cadastrado) | vercel.com/dashboard/ai-gateway | `AI_GATEWAY_API_KEY` |
 | Local: Ollama, LM Studio | não precisa | `OVI_LOCAL_URL` |
 
+**Google Play e App Store:** os apps e o passo a passo estão em [`lojas/`](lojas/README.md).
+
 ## Usar
 
 - **Falar:** toque no microfone e fale. Ele percebe quando você termina, responde falando e volta a ouvir. O X, o Esc ou o botão de som cortado interrompem.
