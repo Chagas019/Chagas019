@@ -17,6 +17,8 @@ export const VARIAVEIS: Record<string, string> = {
   local: 'OVI_LOCAL_API_KEY',
   voz: 'OVI_VOZ_API_KEY',
   tavily: 'TAVILY_API_KEY',
+  google_id: 'GOOGLE_CLIENT_ID',
+  google_segredo: 'GOOGLE_CLIENT_SECRET',
 }
 
 function mestra(): Buffer {

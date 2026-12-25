@@ -18,7 +18,9 @@ export default async function Privacidade() {
       <Parte t="O que fica guardado">
         <ul>
           <li>Seu nome, e-mail e a data em que você aceitou esta página. Da senha e do código de recuperação guardamos só um embaralhado que não dá para desfazer.</li>
-          <li>Suas conversas, com o texto dos documentos que você anexar, suas memórias, agenda, hábitos e preferências.</li>
+          <li>Suas conversas, com o texto dos documentos que você anexar, suas memórias, agenda, hábitos, rotinas, produtos vigiados e preferências.</li>
+          <li>Um registro do que o OVI fez por você, por 90 dias, e o que espera sua confirmação, por 24 horas.</li>
+          <li>Se você conectar o Google: o e-mail da conta e a permissão de acesso, cifrada. As mensagens do Gmail não são copiadas para cá, mas o que o OVI responder sobre elas fica na conversa. Se ativar notificações: o endereço de entrega do seu navegador.</li>
           <li>Os aparelhos conectados (por exemplo, "Chrome no Android") e quando foram usados.</li>
           <li>Contadores de uso contra abuso. O endereço de rede entra neles embaralhado e some em até um dia.</li>
         </ul>
@@ -32,6 +34,9 @@ export default async function Privacidade() {
           <li><strong>A inteligência artificial{ia ? ` (${ia})` : ''}:</strong> suas mensagens, o que você anexar, suas memórias e seu nome, para gerar as respostas.{ativo?.provedor === 'gemini' && ' No plano gratuito do Gemini, o Google pode usar esse conteúdo para melhorar os produtos dele: não envie nada confidencial.'}</li>
           <li><strong>Seu navegador:</strong> quando você fala, ele pode mandar o áudio à empresa dele (Google, Apple ou Microsoft) para virar texto.</li>
           <li><strong>Clima e mapa:</strong> a cidade ou a posição arredondada vai para a Open-Meteo; o lugar procurado, para o OpenStreetMap; a região na tela, para o OpenFreeMap.</li>
+          <li><strong>Gmail e Google Agenda:</strong> só se você conectar, e só quando você pede ou marca numa rotina. O que for lido vai para a inteligência artificial. Enviar ou criar algo depende do seu toque. Dá para desconectar em Configurações.</li>
+          <li><strong>Pesquisas, notícias, páginas e preços:</strong> o que você procura vai para o Google ou a Tavily; a loja ou o site aberto recebe só o pedido da página, sem nada seu.</li>
+          <li><strong>Notificações:</strong> passam cifradas pelo serviço do seu navegador (Google, Apple, Mozilla ou Microsoft).</li>
           <li><strong>Hospedagem e banco de dados:</strong> guardam e entregam tudo isso, e podem ficar fora do Brasil.</li>
         </ul>
         <p>Quem administra este OVI vê seu nome, e-mail e quantas mensagens você usou no dia. O app não mostra suas conversas a mais ninguém, mas quem administra o banco de dados tem acesso técnico a ele.</p>

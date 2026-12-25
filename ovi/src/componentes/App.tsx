@@ -27,6 +27,10 @@ const Mensagem = dynamic(() => import('./Mensagens').then((m) => m.Mensagem), { 
 const Agenda = dynamic(() => import('./Agenda').then((m) => m.Agenda), { loading: Carregando })
 const Ajustes = dynamic(() => import('./Ajustes').then((m) => m.Ajustes), { loading: Carregando })
 const Assistente = dynamic(() => import('./Assistente').then((m) => m.Assistente), { loading: Carregando })
+const Atividade = dynamic(() => import('./Atividade').then((m) => m.Atividade), { loading: Carregando })
+const Precos = dynamic(() => import('./Precos').then((m) => m.Precos), { loading: Carregando })
+const Rotinas = dynamic(() => import('./Rotinas').then((m) => m.Rotinas), { loading: Carregando })
+const Confirmar = dynamic(() => import('./Confirmar').then((m) => m.Confirmar), { loading: () => null })
 const BoasVindas = dynamic(() => import('./BoasVindas').then((m) => m.BoasVindas), { loading: () => null })
 const Conversas = dynamic(() => import('./Conversas').then((m) => m.Conversas), { loading: Carregando })
 const Habitos = dynamic(() => import('./Habitos').then((m) => m.Habitos), { loading: Carregando })
@@ -38,13 +42,15 @@ type Tela = Destino | 'menu' | null
 /** A última cidade procurada no clima, para o "meu dia". */
 const cidadeDoClima = () => { try { const l = localStorage.getItem('ovi:clima'); return l && !l.startsWith('lat=') ? new URLSearchParams(l).get('cidade') : null } catch { return null } }
 
-const IDEIAS = [
-  ['Organizar meu dia', 'Me ajuda a organizar meu dia. Hoje eu preciso: '],
-  ['Roteiro de vídeo', 'Escreve um roteiro de vídeo curto, com gancho, cenas e falas, sobre: '],
-  ['Ideias de conteúdo', 'Me dá 10 ideias de conteúdo sobre: '],
-  ['Resumir um texto', 'Resume isto em poucos pontos:\n\n'],
-  ['Planejar um projeto', 'Quero planejar um projeto em etapas, com tarefas. O projeto é: '],
-] as const
+/** Atalhos que deixam o começo da frase pronto para a pessoa completar. */
+const IDEIAS: Partial<Record<Atalho, string>> = {
+  organizar: 'Me ajuda a organizar meu dia. Hoje eu preciso: ',
+  roteiro: 'Escreve um roteiro de vídeo curto, com gancho, cenas e falas, sobre: ',
+  ideias: 'Me dá 10 ideias de conteúdo sobre: ',
+  pagina: 'Resume esta página para mim: ',
+  comparar: 'Pesquisa e compara opções, com preço e link, de: ',
+  projeto: 'Quero planejar um projeto em etapas, com tarefas. O projeto é: ',
+}
 
 const SITUACAO: Partial<Record<EstadoOlhos, string>> = { ouvindo: 'Ouvindo você', pensando: 'Pensando', processando: 'Trabalhando nisso', respondendo: 'Respondendo' }
 const REACAO: Partial<Record<EstadoOlhos, string>> = { tonto: 'Eita, rodou tudo', bravo: 'Ei, isso é o meu olho!', mimado: 'Hmm... aí mesmo', dormindo: 'Zzz... toque para me acordar', erro: 'Opa, tropecei aqui' }
@@ -57,7 +63,7 @@ export function App() {
   const [brinquedo, setBrinquedo] = useState<Brinquedo>(null)
   const [temaDoQuiz, setTemaDoQuiz] = useState<string>()
   const [lugarDoMapa, setLugarDoMapa] = useState<Lugar>()
-  const [capa, setCapa] = useState<Capa>('preto')
+  const [capa, setCapa] = useState<Capa>('fume')
   useEffect(() => { const c = localStorage.getItem('ovi:capa'); if (c && c in CAPAS) setCapa(c as Capa) }, [])
   const mudarCapa = (c: Capa) => { setCapa(c); try { localStorage.setItem('ovi:capa', c) } catch { /* sem armazenamento */ } }
   const [foto, setFoto] = useState<string | null>(null)
@@ -119,7 +125,7 @@ export function App() {
       sentir('surpreso')
       for (const i of novos) {
         vistos.current.add(i.id + i.quando)
-        void notificar(i.tipo === 'lembrete' ? 'OVI: lembrete' : 'OVI: compromisso', i.titulo)
+        void notificar(i.tipo === 'lembrete' ? 'OVI: lembrete' : 'OVI: compromisso', i.titulo, `item-${i.id}`)
       }
     }
     const voltou = () => { if (!document.hidden) void ver() }
@@ -250,8 +256,13 @@ export function App() {
     else if (a === 'historia') historia()
     else if (a === 'dormir') { setPos(0); setBrinquedo(null); setTimeout(() => setDormindo(true), 60) }
     else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
-    else if (a === 'agenda' || a === 'habitos' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
-    else setBrinquedo(a)
+    else if (a === 'agenda' || a === 'habitos' || a === 'memoria' || a === 'conversas' || a === 'precos' || a === 'rotinas' || a === 'atividade' || a === 'ajustes') setTela(a)
+    else if (a in IDEIAS) {
+      const inicio = IDEIAS[a]!
+      setPos(0)
+      setTexto(inicio)
+      requestAnimationFrame(() => { campo.current?.focus(); campo.current?.setSelectionRange(inicio.length, inicio.length) })
+    } else setBrinquedo(a as Brinquedo)
   }
 
   /** Nada é ouvido antes de a pessoa saber para onde vai o áudio e concordar. */
@@ -261,6 +272,14 @@ export function App() {
     setPos(0)
     if (ajustes && !ajustes.config.aceitouVoz) setPedirVoz(true)
     else ovi.microfone()
+  }
+  /** Tecla de voz do aparelho: interrompe a fala em andamento ou liga e desliga as respostas faladas. */
+  const trocarVoz = () => {
+    if (ovi.falando) return ovi.calarFala()
+    if (!ajustes) return
+    const c = ajustes.config, liga = !c.voz.responderEmVoz
+    void api<RespostaConfig>('/api/config', 'PUT', { config: { ...c, voz: { ...c.voz, responderEmVoz: liga } } })
+      .then((r) => { setAjustes(r); setAviso(liga ? 'Agora eu respondo em voz alta.' : 'Agora eu respondo só por texto.') }, (e: Error) => setAviso(e.message))
   }
   const aceitarVoz = async () => {
     setPedirVoz(false)
@@ -288,6 +307,29 @@ export function App() {
   const comecarOutra = () => { ovi.novaConversa(); setBrinquedo(null); setPos(0); fechar(); campo.current?.focus() }
   const abrirConversa = (id: string) => { colado.current = true; void ovi.abrirConversa(id); setBrinquedo(null); setPos(1); fechar() }
 
+  // Toque numa notificação ou volta da tela do Google.
+  const irRef = useRef<(t: string) => void>(() => {})
+  irRef.current = (t) => {
+    if (t.startsWith('conversa=')) abrirConversa(t.slice(9))
+    else if (t === 'agenda' || t === 'precos' || t === 'rotinas') setTela(t)
+  }
+  useEffect(() => {
+    if (!carregou) return
+    const ver = () => {
+      const m = /^#(ir|google)=([\w=-]+)$/.exec(location.hash)
+      if (!m) return
+      history.replaceState(null, '', '/')
+      if (m[1] === 'ir') return irRef.current(m[2])
+      setAviso({ ligada: 'Google conectado. Já posso ver seus e-mails e sua agenda quando você pedir.', cancelada: 'A conexão com o Google foi cancelada.', vencida: 'O pedido de conexão venceu. Tente de novo em Configurações.', faltou_permissao: 'Faltou marcar alguma permissão na tela do Google. Conecte de novo e deixe todas marcadas.' }[m[2]] ?? 'Não consegui conectar ao Google. Confira as credenciais em Configurações.')
+      if (m[2] === 'ligada') sentir('feliz')
+    }
+    const chegou = (e: MessageEvent) => { if (e.data?.tipo === 'ir') irRef.current(String(e.data.tela)) }
+    ver()
+    addEventListener('hashchange', ver)
+    navigator.serviceWorker?.addEventListener('message', chegou)
+    return () => { removeEventListener('hashchange', ver); navigator.serviceWorker?.removeEventListener('message', chegou) }
+  }, [carregou, sentir, setAviso])
+
   const enviar = () => {
     if ((!texto.trim() && !foto && !documento) || ovi.gerando || semRede) return
     colado.current = true
@@ -305,6 +347,15 @@ export function App() {
   useEffect(() => { if (!ovi.gerando) setVersaoLista((v) => v + 1) }, [ovi.gerando, ovi.conversaId, tela])
   const semIa = ajustes && !ajustes.ativo
   const situacao = ovi.escuta === 'transcrevendo' ? 'Entendendo o que você disse' : ovi.falando && ovi.estado !== 'pensando' ? 'Falando' : SITUACAO[ovi.estado] ?? ''
+  // Cumprimenta ao abrir e depois deixa só os olhos.
+  const [saudando, setSaudando] = useState(true)
+  useEffect(() => { if (!carregou) return; const t = setTimeout(() => setSaudando(false), 6000); return () => clearTimeout(t) }, [carregou])
+  const primeiroNome = ajustes?.eu.nome.split(' ')[0]
+  const frase = ovi.legenda || ovi.acaoAtual || situacao || reacao || (saudando && !semIa && ajustes ? `Oi${primeiroNome ? `, ${primeiroNome}` : ''}!` : '')
+  const recado = semIa && !frase ? (
+    ajustes.eu.papel === 'membro' ? <p data-longo>Quem administra este OVI ainda precisa conectar uma inteligência artificial.</p>
+      : <><p>Olhos eu já tenho. Falta o cérebro.</p><button className="botao bg-laranja text-noite" onClick={abrirAjustes}>Conectar uma IA</button></>
+  ) : frase ? <p role="status" data-longo={frase.length > 34 || undefined}>{frase}</p> : null
 
   return (
     <div className="flex h-dvh">
@@ -325,6 +376,7 @@ export function App() {
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
             animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} temaDoQuiz={temaDoQuiz} lugarDoMapa={lugarDoMapa} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
             aoDesenhar={(d) => { colado.current = true; void ovi.enviar('Adivinha o que eu desenhei!', { imagem: d }) }}
+            recado={recado} aoDormir={() => { if (performance.now() - acordouEm.current > 1500) usarAtalho('dormir') }} falando={ovi.falando} vozLigada={ajustes?.config.voz.responderEmVoz ?? false} aoVoz={trocarVoz} aoMicrofone={falarComigo}
             olhos={
               <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" data-carinho onContextMenu={(e) => e.preventDefault()} onClick={cutucar}>
                 <Olhos estado={estado} piscadela={piscadela} animar={ajustes?.config.animacoes ?? true} nivel={ovi.nivel} className="h-full w-auto max-w-full" />
@@ -344,42 +396,7 @@ export function App() {
               </div>
             } />
 
-        {pos !== 1 && (
-          <div className={`flex-none px-5 pt-3 pb-3 text-center ${brinquedo ? 'invisible' : ''}`}>
-            {ovi.legenda ? <p className="mx-auto line-clamp-3 max-w-xl text-lg font-semibold" aria-hidden>{ovi.legenda}</p> : (
-              <>
-                <p role="status" className={`text-sm font-medium text-tinta-2 ${vazio && !situacao ? 'hidden' : 'min-h-6'}`}>{ovi.acaoAtual ?? (situacao || reacao)}</p>
-                {vazio && !situacao && (semIa && ajustes.eu.papel === 'membro' ? (
-                  <>
-                    <h2 className="manchete">Ainda sem cérebro</h2>
-                    <p className="mx-auto mt-1 max-w-md text-tinta-2">Quem administra este OVI precisa conectar uma inteligência artificial antes de a gente conversar.</p>
-                  </>
-                ) : semIa ? (
-                  <>
-                    <h2 className="manchete">{reacao ?? 'Olhos eu já tenho. Falta o cérebro.'}</h2>
-                    <p className="mx-auto mt-1 max-w-md text-tinta-2">Conecte uma inteligência artificial com a sua chave de API e a gente começa a conversar.</p>
-                    <button className="botao mt-3 bg-laranja text-noite" onClick={abrirAjustes}>Conectar uma IA</button>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="manchete">{reacao ?? (ajustes?.eu.nome ? `Tô de olho, ${ajustes.eu.nome.split(' ')[0]}. O que vamos fazer?` : 'Tô de olho. O que vamos fazer?')}</h2>
-                    <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
-                      <button className="botao flex-none bg-tinta px-4 text-sm text-creme" onClick={meuDia}>Meu dia</button>
-                      <button className="botao flex-none border border-linha bg-tinta/6 px-4 text-sm font-medium hover:bg-tinta/12" onClick={historia}>Viver uma história</button>
-                      {IDEIAS.map(([nome, inicio]) => (
-                        <button key={nome} className="botao flex-none border border-linha bg-tinta/6 px-4 text-sm font-medium hover:bg-tinta/12" onClick={() => {
-                          setTexto(inicio)
-                          requestAnimationFrame(() => { campo.current?.focus(); campo.current?.setSelectionRange(inicio.length, inicio.length) })
-                        }}>{nome}</button>
-                      ))}
-                    </div>
-                  </>
-                ))}
-              </>
-            )}
-          </div>
-        )}
-        {pos === 1 && <div className="h-3 flex-none" />}
+        <div className="h-3 flex-none" />
       </main>
 
       <footer className="mx-auto w-full max-w-2xl px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
@@ -389,6 +406,9 @@ export function App() {
             {i.tipo === 'lembrete' && <button className="botao" onClick={() => responderAviso(i, { quando: new Date(Date.now() + 600_000).toISOString() })}>+10 min</button>}
             <button className="botao bg-tinta text-creme" onClick={() => responderAviso(i, i.tipo === 'lembrete' ? { avisado: true, concluido: true } : { avisado: true })}>Ok</button>
           </div>
+        ))}
+        {!ovi.gerando && ovi.pendentes.slice(0, 1).map((c) => (
+          <div key={c.id} className="mb-2"><Confirmar c={c} aoResolver={(t, fez) => { ovi.setPendentes((l) => l.filter((x) => x.id !== c.id)); setAviso(t); if (fez) sentir('feliz') }} /></div>
         ))}
         {ovi.aviso && (
           <div role="alert" className="mb-2 flex items-center gap-2 rounded-2xl bg-creme-2 py-1 pr-1 pl-4 text-sm">
@@ -459,6 +479,9 @@ export function App() {
       <Painel titulo="Agenda" aberto={tela === 'agenda'} aoFechar={fechar}><Agenda versao={ovi.versaoDados} /></Painel>
       <Painel titulo="Hábitos" aberto={tela === 'habitos'} aoFechar={fechar}><Habitos versao={ovi.versaoDados} aoCumprir={() => sentir('feliz')} /></Painel>
       <Painel titulo="Memória" aberto={tela === 'memoria'} aoFechar={fechar}><Memorias versao={ovi.versaoDados} /></Painel>
+      <Painel titulo="Rotinas" aberto={tela === 'rotinas'} aoFechar={fechar}><Rotinas versao={ovi.versaoDados} abrir={abrirConversa} /></Painel>
+      <Painel titulo="Preços" aberto={tela === 'precos'} aoFechar={fechar}><Precos versao={ovi.versaoDados} /></Painel>
+      <Painel titulo="Atividade" aberto={tela === 'atividade'} aoFechar={fechar}><Atividade versao={ovi.versaoDados} resolvida={(id) => ovi.setPendentes((l) => l.filter((x) => x.id !== id))} /></Painel>
       <Painel titulo="Assistente" aberto={tela === 'assistente'} aoFechar={fechar}><Assistente ovi={ovi} irPara={setTela} /></Painel>
       <Painel titulo="Configurações" aberto={tela === 'ajustes'} aoFechar={fechar}><Ajustes ovi={ovi} irPara={setTela} /></Painel>
       <Painel titulo="Perfil" aberto={tela === 'perfil'} aoFechar={fechar}><Perfil ovi={ovi} /></Painel>

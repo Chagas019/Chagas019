@@ -22,9 +22,11 @@ const ALVO: Record<EstadoOlhos, Vetor> = {
   dormindo: { x: 0, y: 0.5 },
   processando: { x: 0, y: 0.55 },
   erro: { x: -0.15, y: 0.85 },
+  triste: { x: -0.2, y: 0.7 },
+  curioso: { x: -0.42, y: -0.25 },
 }
 /** Quanto a pálpebra fica fechada em cada estado, fora as piscadas. */
-const FECHO: Partial<Record<EstadoOlhos, number>> = { bravo: 0.42, mimado: 1, dormindo: 1, erro: 0.34 }
+const FECHO: Partial<Record<EstadoOlhos, number>> = { bravo: 0.42, mimado: 1, dormindo: 1, erro: 0.34, triste: 0.36 }
 /** Risco dos olhos fechados: arco para cima no carinho, para baixo no sono. */
 const RISCO: Partial<Record<EstadoOlhos, string>> = {
   mimado: 'M392 715Q452 610 520 700M598 742Q664 640 722 730',
@@ -92,7 +94,7 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
     addEventListener('pointerdown', mover, { passive: true })
 
     const olhar = { x: 0, y: 0, vx: 0, vy: 0 }
-    let escala = 1, vEscala = 0, pupila = 1, sorriso = 0, volume = 0, fecho = 0
+    let escala = 1, vEscala = 0, pupila = 1, desconfia = 0, sorriso = 0, volume = 0, fecho = 0
     let piscaEm = performance.now() + 1800, piscaInicio = -1e9
     let passeio: Vetor = { x: 0, y: 0 }, passeioAte = 0
     let antes = performance.now(), quadro = 0
@@ -125,7 +127,7 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
       if (parado) {
         // Sem animação, o estado ainda aparece na direção do olhar.
         Object.assign(olhar, alvo, { vx: 0, vy: 0 })
-        escala = 1; pupila = 1; sorriso = e === 'feliz' ? 0.8 : 0
+        escala = 1; pupila = 1; soEsq.current?.setAttribute('transform', 'translate(0 0)'); soDir.current?.setAttribute('transform', `translate(0 ${e === 'curioso' ? 190 : 0})`); sorriso = e === 'feliz' ? 0.8 : 0
         riscar(RISCO[e] ? '1' : '0')
         return desenhar(palpebra?.current ?? FECHO[e] ?? 0, 0, 0)
       }
@@ -159,6 +161,10 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
         alvo.x += Math.sin(t * 30) * 0.18 * Math.max(0, 1 - t)
       } else if (e === 'mimado') {
         alvo.x += Math.sin(t * 2.2) * 0.4
+      } else if (e === 'triste') {
+        alvo.x += Math.sin(t * 0.9) * 0.22
+      } else if (e === 'curioso') {
+        alvo.x += Math.sin(t * 1.7) * 0.5
       } else if (e === 'surpreso' && t < 0.7) {
         alvo.x += Math.sin(t * 38) * 0.4 * (1 - t / 0.7)
       }
@@ -172,10 +178,10 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
 
       volume += ((nivel?.current ?? 0) - volume) * Math.min(1, dt * 14)
       const comSom = e === 'ouvindo' || e === 'respondendo' ? volume : 0
-      const escalaAlvo = (e === 'surpreso' ? 1.09 : e === 'ouvindo' ? 1.035 : e === 'dormindo' ? 0.97 + Math.sin(t * 1.5) * 0.025 : 1) + comSom * 0.1
+      const escalaAlvo = (e === 'surpreso' ? 1.09 : e === 'triste' ? 0.95 : e === 'curioso' ? 1.03 : e === 'ouvindo' ? 1.035 : e === 'dormindo' ? 0.97 + Math.sin(t * 1.5) * 0.025 : 1) + comSom * 0.1
       vEscala += ((escalaAlvo - escala) * 260 - vEscala * 17) * dt
       escala += vEscala * dt
-      pupila += ((e === 'surpreso' ? 0.8 : e === 'ouvindo' ? 1.06 : 1) - pupila) * Math.min(1, dt * 12)
+      pupila += ((e === 'surpreso' ? 0.8 : e === 'ouvindo' ? 1.06 : e === 'curioso' ? 1.1 : e === 'triste' ? 1.04 : 1) - pupila) * Math.min(1, dt * 12)
       sorriso += ((e === 'feliz' ? 1 : 0) - sorriso) * Math.min(1, dt * 10)
 
       fecho += ((FECHO[e] ?? 0) - fecho) * Math.min(1, dt * (e === 'dormindo' ? 2.2 : 14))
@@ -192,11 +198,13 @@ export function Olhos({ estado, animar, nivel, piscadela, palpebra, className }:
       const q = w ? (agora - w.em) / 420 : 1
       const so = q >= 0 && q < 1 ? Math.min(1, Math.sin(Math.PI * q) * 1.5) : 0
       soEsq.current?.setAttribute('transform', `translate(0 ${w?.lado === 'esq' ? so * 500 : 0})`)
-      soDir.current?.setAttribute('transform', `translate(0 ${w?.lado === 'dir' ? so * 500 : 0})`)
+      // Curioso: um olho meio fechado e a cabeça de lado.
+      desconfia += ((e === 'curioso' ? 0.38 : 0) - desconfia) * Math.min(1, dt * 9)
+      soDir.current?.setAttribute('transform', `translate(0 ${Math.max(w?.lado === 'dir' ? so : 0, desconfia) * 500})`)
 
       const pulo = e === 'feliz' ? -Math.abs(Math.sin(t * 7)) * 26 * Math.max(0.25, 1 - t / 2.2) : e === 'bravo' ? 0 : Math.sin(agora / 1300) * 3
       // Falando, balança como quem conversa; parado, só respira.
-      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'tonto' ? Math.sin(t * 6) * 7 * Math.max(0, 1 - t / 2.8) : e === 'bravo' ? Math.sin(t * 34) * 3 * Math.max(0, 1 - t / 0.7) : e === 'erro' ? -4 * Math.min(1, t * 5) : e === 'mimado' ? Math.sin(t * 2.2) * 5 : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
+      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'tonto' ? Math.sin(t * 6) * 7 * Math.max(0, 1 - t / 2.8) : e === 'bravo' ? Math.sin(t * 34) * 3 * Math.max(0, 1 - t / 0.7) : e === 'curioso' ? 7 * Math.min(1, t * 4) + Math.sin(t * 1.7) * 1.5 : e === 'triste' ? -3 * Math.min(1, t * 2) : e === 'erro' ? -4 * Math.min(1, t * 5) : e === 'mimado' ? Math.sin(t * 2.2) * 5 : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
       desenhar(fecha, pulo, giro)
     }
     quadro = requestAnimationFrame(passo)

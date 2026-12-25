@@ -59,9 +59,40 @@ const ESQUEMA = [
     `update ovi_${t} set usuario_id='dono' where usuario_id is null`,
     `create index if not exists ovi_${t}_usuario on ovi_${t} (usuario_id)`,
   ]),
-  `insert into ovi_config (chave, valor) values ('versao', '2') on conflict (chave) do update set valor=excluded.valor`,
+  // Versão 3: segundo plano, confirmações, registro de ações, preços, rotinas e conta Google. Só acrescenta.
+  `alter table ovi_itens add column if not exists empurrado_em timestamptz`,
+  `create table if not exists ovi_push (
+     endpoint text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     p256dh text not null, auth text not null, criado_em timestamptz not null default now())`,
+  `create table if not exists ovi_acoes (
+     id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     nome text not null, resumo text not null, ok boolean not null, origem text not null, criado_em timestamptz not null default now())`,
+  `create index if not exists ovi_acoes_usuario on ovi_acoes (usuario_id, criado_em desc)`,
+  `create table if not exists ovi_pendentes (
+     id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     tipo text not null, dados jsonb not null, situacao text not null default 'pendente',
+     criado_em timestamptz not null default now(), expira_em timestamptz not null)`,
+  `create index if not exists ovi_pendentes_usuario on ovi_pendentes (usuario_id, situacao)`,
+  `create table if not exists ovi_precos (
+     id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     nome text not null, url text not null, moeda text not null default 'BRL', alvo double precision,
+     preco double precision, historico jsonb not null default '[]', erro text not null default '',
+     proxima timestamptz not null default now(), verificado_em timestamptz, criado_em timestamptz not null default now())`,
+  `create index if not exists ovi_precos_proxima on ovi_precos (proxima)`,
+  `create table if not exists ovi_rotinas (
+     id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     titulo text not null, pedido text not null, hora text not null, dias text not null default '0123456', fuso text not null,
+     ativa boolean not null default true, proxima timestamptz not null, ultima timestamptz, erro text not null default '',
+     conversa_id text, criado_em timestamptz not null default now())`,
+  `create index if not exists ovi_rotinas_proxima on ovi_rotinas (proxima) where ativa`,
+  `create table if not exists ovi_google (
+     usuario_id text primary key references ovi_usuarios(id) on delete cascade,
+     email text not null, renovar text not null, acesso text not null, expira_em timestamptz not null, criado_em timestamptz not null default now())`,
+  `create table if not exists ovi_ligacoes (
+     estado text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade, verificador text not null, expira_em timestamptz not null)`,
+  `insert into ovi_config (chave, valor) values ('versao', '3') on conflict (chave) do update set valor=excluded.valor`,
 ]
-const VERSAO = 2
+const VERSAO = 3
 
 function travar(pasta: string) {
   // Dois processos no mesmo PGlite corrompem os dados; o segundo é recusado.

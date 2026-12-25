@@ -27,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:contas
+      - run: npm run test:avancado
       - name: Sobe e responde
         run: |
           npm start & sleep 5

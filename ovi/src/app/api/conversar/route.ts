@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { corpo, rota } from '@/lib/servidor/acesso'
-import { lerChave } from '@/lib/servidor/cofre'
 import { lerConfig } from '@/lib/servidor/config'
 import { db, novoId } from '@/lib/servidor/db'
 import { ErroOvi, traduzirErro } from '@/lib/servidor/erros'
@@ -8,6 +7,7 @@ import { executar, ferramentasDisponiveis, memoriaNoPrompt, rotuloDe } from '@/l
 import { FiltroFala } from '@/lib/servidor/filtro'
 import { iaAtiva } from '@/lib/servidor/ia'
 import { gastarIa } from '@/lib/servidor/limites'
+import { Links } from '@/lib/servidor/links'
 import { listarMemorias } from '@/lib/servidor/itens'
 import { promptFixo } from '@/lib/servidor/personalidade'
 import { pedidoClaro } from '@/lib/servidor/pedidos'
@@ -92,8 +92,10 @@ export const POST = rota(async (req, _ctx, eu) => {
       const acoes: AcaoFeita[] = []
       const fontes: Fonte[] = []
       const filtro = new FiltroFala()
+      const links = new Links()
       const acharFonte = (url: string, tituloFonte: string) => {
         if (!/^https?:\/\//.test(url) || fontes.some((f) => f.url === url)) return
+        links.incluir(url)
         fontes.push({ url, titulo: tituloFonte })
         enviar({ t: 'fonte', url, titulo: tituloFonte })
       }
@@ -113,11 +115,14 @@ export const POST = rota(async (req, _ctx, eu) => {
       enviar({ t: 'inicio', conversaId, titulo })
       try {
         const nativa = ia.provedor === 'anthropic'
-        const lista = await ferramentasDisponiveis(nativa)
-        const podePesquisar = nativa || !!(await lerChave('tavily'))
+        const lista = await ferramentasDisponiveis(eu.id, nativa)
+        const pode = { pesquisa: nativa || lista.some((f) => f.nome === 'pesquisar_na_internet'), google: lista.some((f) => f.nome === 'buscar_emails') }
+        // O texto de documentos não conta: só o que a pessoa escreveu e o que as pesquisas acharam.
+        const { rows: antes } = await banco.query<{ papel: string; texto: string; fontes: Fonte[] }>('select papel, texto, fontes from ovi_mensagens where conversa_id=$1 order by ordem desc limit 40', [conversaId])
+        for (const m of antes) { if (m.papel === 'user') links.doTexto(m.texto); m.fontes.forEach((f) => links.incluir(f.url)) }
         const eventos = ia.ia.conversar({
           modelo: ia.modelo, chave: ia.chave, baseUrl: ia.baseUrl,
-          sistemaFixo: promptFixo(config, eu.nome, p.porVoz, podePesquisar),
+          sistemaFixo: promptFixo(config, eu.nome, p.porVoz, pode),
           sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(eu.id), fuso),
           historico: await historico(conversaId),
           imagem: p.imagem?.slice(p.imagem.indexOf(',') + 1),
@@ -126,7 +131,7 @@ export const POST = rota(async (req, _ctx, eu) => {
           async executar(nome, entrada) {
             const rotulo = rotuloDe(nome)
             enviar({ t: 'acao', fase: 'inicio', nome, rotulo })
-            const r = await executar(lista, nome, entrada, { eu: eu.id, fuso, conversaId, aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }), aoOferecer: (v) => enviar({ t: 'opcoes', v }) })
+            const r = await executar(lista, nome, entrada, { eu: eu.id, fuso, conversaId, origem: 'conversa', links, aoConfirmar: (v) => enviar({ t: 'confirmar', v }), aoAcharFonte: acharFonte, aoComandar: (v) => enviar({ t: 'aparelho', v }), aoOferecer: (v) => enviar({ t: 'opcoes', v }) })
             acoes.push({ nome, rotulo, ok: !r.erro })
             enviar({ t: 'acao', fase: 'fim', nome, rotulo, ok: !r.erro })
             return r

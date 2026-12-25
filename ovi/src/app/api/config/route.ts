@@ -19,7 +19,7 @@ async function resumo(eu: Usuario): Promise<RespostaConfig> {
     provedores: (dono ? PROVEDORES : PROVEDORES.filter((p) => p.id === ativo?.provedor)).map(({ id, nome, modeloPadrao, ondePegar }) => ({ id, nome, modeloPadrao, ondePegar, env: VARIAVEIS[id] })),
     pesquisa: ativo?.provedor === 'anthropic'
       ? { disponivel: true, via: 'pesquisa nativa do Claude' }
-      : { disponivel: chaves.tavily.definida, via: 'Tavily' },
+      : { disponivel: chaves.tavily.definida || chaves.gemini.definida, via: chaves.tavily.definida ? 'Tavily' : 'Google, pela chave do Gemini' },
     eu: { nome: eu.nome, email: eu.email, papel: eu.papel, comConta: comContas() },
     uso: dono ? null : { hoje: await usadasHoje(eu.id), maximo: config.limiteDiario },
     emailAtivo: emailAtivo(),

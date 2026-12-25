@@ -3,6 +3,7 @@
 import { Download, LogOut, MonitorSmartphone, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import type { Ovi } from '@/ganchos/useOvi'
+import { desligarAvisos } from '@/lib/avisos'
 import { api } from '@/lib/api'
 import { esquecerOffline } from '@/lib/offline'
 import { Codigo } from './Codigo'
@@ -24,7 +25,7 @@ export function Perfil({ ovi }: { ovi: Ovi }) {
     try { setRecado({ ok: true, texto: await fazer(Object.fromEntries(new FormData(f)) as Record<string, string>) }); if (!f.dataset.fica) f.reset() } catch (x) { setRecado({ ok: false, texto: (x as Error).message }) }
   }
   const sair = async (todos = false) => {
-    try { await api(`/api/sessao${todos ? '?todos=1' : ''}`, 'DELETE'); await esquecerOffline(); location.reload() } catch (e) { setRecado({ ok: false, texto: (e as Error).message }) }
+    try { await desligarAvisos(); await api(`/api/sessao${todos ? '?todos=1' : ''}`, 'DELETE'); await esquecerOffline(); location.reload() } catch (e) { setRecado({ ok: false, texto: (e as Error).message }) }
   }
   if (codigo) return <Codigo codigo={codigo} pronto={() => setCodigo('')} />
   if (!conta || !eu) return <Aviso r={recado} />

@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
+  Activity, CalendarCheck, Clapperboard, FolderKanban, Lightbulb, Link2, Mic, Repeat, Scale, Tag, AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
@@ -9,6 +9,7 @@ import { CAPAS, type Capa } from '@/lib/capas'
 import type { Lugar } from '@/lib/tipos'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
+import { BotaoLateral } from './BotaoLateral'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 
 // Cada brinquedo só é baixado quando precisa; a tela inicial abre mais leve.
@@ -36,7 +37,7 @@ const TelaCapa = dynamic(() => pecas.capa().then((m) => m.TelaCapa), { loading: 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
 export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | 'mapa' | null
-export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'historia' | 'dormir' | 'agenda' | 'habitos' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
+export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'historia' | 'dormir' | 'agenda' | 'habitos' | 'memoria' | 'conversas' | 'precos' | 'rotinas' | 'atividade' | 'nova' | 'organizar' | 'roteiro' | 'ideias' | 'pagina' | 'comparar' | 'projeto' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
 function ondulado(amplitude: number, giro: number) {
@@ -57,6 +58,12 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['mapa', 'Mapa', IconeMapa],
   ['habitos', 'Hábitos', Flame],
   ['historia', 'Viver uma história', BookOpen],
+  ['organizar', 'Organizar meu dia', CalendarCheck],
+  ['pagina', 'Resumir uma página', Link2],
+  ['comparar', 'Comparar produtos', Scale],
+  ['roteiro', 'Roteiro de vídeo', Clapperboard],
+  ['ideias', 'Ideias de conteúdo', Lightbulb],
+  ['projeto', 'Planejar um projeto', FolderKanban],
   ['quiz', 'Quiz', CircleHelp],
   ['cobrinha', 'Cobrinha', Worm],
   ['desenhar', 'Desenhar', Pencil],
@@ -77,10 +84,17 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['agenda', 'Agenda', ListTodo],
   ['memoria', 'Memória', Brain],
   ['conversas', 'Conversas', MessagesSquare],
+  ['rotinas', 'Rotinas', Repeat],
+  ['precos', 'Preços', Tag],
+  ['atividade', 'Atividade', Activity],
   ['nova', 'Nova conversa', SquarePen],
   ['ajustes', 'Configurações', Settings2],
 ]
+/** Embaixo dos botões cabem poucas letras. */
+const NOME_CURTO: Partial<Record<Atalho | 'virar', string>> = { voz: 'Conversar', historia: 'História', organizar: 'Organizar', pagina: 'Resumir', comparar: 'Comparar', roteiro: 'Roteiro', ideias: 'Ideias', projeto: 'Projeto', velha: 'Velha', capa: 'Capa', virar: 'Virar', nova: 'Nova', ajustes: 'Ajustes' }
 const CAMADAS = 14
+/** Barrinhas da tecla de voz, ao longo da curva: x, y, altura e giro. */
+const BARRAS = [[25, 18, 8, 8], [36, 21, 15, 18], [47, 26.5, 21, 30], [57.5, 35, 24, 42], [66, 45.5, 21, 54], [73, 57.5, 15, 66], [78, 70, 8, 76]] as const
 
 interface Bateria extends EventTarget { level: number; charging: boolean }
 
@@ -141,15 +155,22 @@ interface Props {
   aoDesenhar(desenho: string): void
   aoTontear(): void
   aoMimar(sim: boolean): void
+  /** O que o OVI diz ou faz agora, escrito embaixo dos olhos. */
+  recado: ReactNode
+  aoDormir(): void
+  falando: boolean
+  vozLigada: boolean
+  aoVoz(): void
+  aoMicrofone(): void
   olhos: ReactNode
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, recado, aoDormir, falando, vozLigada, aoVoz, aoMicrofone, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
-  const giro = useGiro(corpo, setVirado, aoTontear)
+  const giro = useGiro(corpo, setVirado, aoTontear, pos === 0 && !brinquedo)
   const rolando = useRef<{ x: number; inicio: number; el: Element } | null>(null)
   const tela = useRef<HTMLDivElement>(null)
   const gesto = useRef<{ x: number; y: number; em: number; p: number; arrastando: boolean } | null>(null)
@@ -157,8 +178,15 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
   const mimo = useRef<{ relogio?: ReturnType<typeof setTimeout>; ativo: boolean }>({ ativo: false })
   const rodaEm = useRef(0)
   const [verVolume, setVerVolume] = useState(false)
+  const [dica, setDica] = useState('')
+  const mostrarDica = useCallback((t: string) => {
+    setDica(t)
+    clearTimeout(relogioDica.current)
+    relogioDica.current = setTimeout(() => setDica(''), 1800)
+  }, [])
+  const relogioDica = useRef<ReturnType<typeof setTimeout>>(undefined)
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => { clearTimeout(relogio.current); clearTimeout(mimo.current.relogio) }, [])
+  useEffect(() => () => { clearTimeout(relogio.current); clearTimeout(relogioDica.current); clearTimeout(mimo.current.relogio) }, [])
 
   const mudarVolume = useCallback((d: number) => {
     aoVolume(Math.round(Math.max(0, Math.min(1, volume + d)) * 10) / 10)
@@ -197,7 +225,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         const trilho = (e.target as Element).closest('.trilho')
         // Nos atalhos, arrastar de lado passa os botões (no toque o navegador já faz isso). No resto, gira o aparelho.
         if (trilho) { rolando.current = { x: e.clientX, inicio: trilho.scrollLeft, el: trilho }; el.setPointerCapture(e.pointerId) }
-        else { palco.current!.setPointerCapture(e.pointerId); giro.pegar(e) }
+        else { palco.current!.setPointerCapture(e.pointerId); giro.pegar({ clientX: g.x, clientY: g.y, timeStamp: g.em }); giro.mover(e) }
         return
       }
       g.arrastando = true
@@ -243,9 +271,8 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
       <div className="frente" inert={virado}>
       <div className="carcaca" aria-hidden />
       <div className="absolute top-[15%] -left-[0.7rem] z-10 grid -rotate-[4deg]">
-        {([['Aumentar volume', 0.1], ['Diminuir volume', -0.1]] as const).map(([nome, d]) => (
-          <button key={nome} className="botao-lateral" aria-label={nome} title={nome} onClick={() => mudarVolume(d)} />
-        ))}
+        <BotaoLateral nome="Aumentar volume" dica="Segure para falar comigo" aoTocar={() => mudarVolume(0.1)} aoSegurar={aoMicrofone} mostrar={mostrarDica} />
+        <BotaoLateral nome="Diminuir volume" dica="Segure para eu dormir" aoTocar={() => mudarVolume(-0.1)} aoSegurar={aoDormir} mostrar={mostrarDica} />
       </div>
 
       <div ref={tela} className="tela" data-pos={pos} data-ouvindo={ouvindo || undefined} style={{ '--p': pos } as React.CSSProperties}
@@ -257,9 +284,10 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
           aoMudarPos(Math.max(-1, Math.min(1, pos - Math.sign(e.deltaY))) as Posicao)
         }}>
 
-        <div className="camada camada-olhos" inert={pos === 1 || !!brinquedo} data-some={!!brinquedo || undefined}>
+        <div className="camada camada-olhos" inert={pos === 1 || !!brinquedo} data-some={!!brinquedo || undefined} data-recado={(pos === 0 && !!(dica || recado)) || undefined}>
           {pos === 0 && <button className="puxador top-[calc(var(--w)*0.1)]" aria-label="Ver a conversa" title="Ver a conversa" onClick={() => aoMudarPos(1)}><i /></button>}
           {olhos}
+          {pos === 0 && (dica || recado) && <div className="recado">{dica ? <p>{dica}</p> : recado}</div>}
           {pos === 0 && foco.rodando && <button className="absolute bottom-10 z-2 rounded-full px-4 py-2 font-semibold text-chama tabular-nums" aria-label="Abrir foco" onClick={() => aoAtalho('foco')}>{mostrarTempo(Math.ceil(foco.resta))}</button>}
           {pos === 0 && <button className="puxador bottom-1" aria-label="Atalhos" title="Atalhos" onClick={() => aoMudarPos(-1)}><i /></button>}
         </div>
@@ -273,6 +301,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
                   <svg viewBox="0 0 100 100" aria-hidden><path d={FORMAS[i % 3]} fill="currentColor" /></svg>
                   <Icone strokeWidth={1.9} />
                 </button>
+                <span aria-hidden>{NOME_CURTO[id] ?? nome}</span>
               </li>
             ))}
           </ul>
@@ -307,6 +336,14 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
           </div>
         )}
 
+        {pos === 0 && !brinquedo && (
+          <div className="teclas">
+            <button className="onda" aria-pressed={vozLigada} data-falando={falando || undefined} aria-label={falando ? 'Interromper a fala' : 'Responder em voz alta'} title={falando ? 'Interromper a fala' : vozLigada ? 'Voz ligada' : 'Voz desligada'} onClick={aoVoz}>
+              <svg viewBox="0 0 100 100" aria-hidden><path d="M18 17Q71 24 81 79" />{BARRAS.map(([x, y, h, g], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${g})`}><rect x="-2.6" y={-h / 2} width="5.2" height={h} rx="2.6" style={{ '--i': i } as React.CSSProperties} /></g>)}</svg>
+            </button>
+            <button className="mic" data-ouvindo={ouvindo || undefined} aria-label={ouvindo ? 'Terminar de falar' : 'Falar com o OVI'} title={ouvindo ? 'Terminar de falar' : 'Falar com o OVI'} onClick={aoMicrofone}><span><Mic strokeWidth={2.4} /></span></button>
+          </div>
+        )}
         <span className="camera" aria-hidden />
         <svg viewBox="0 0 100 100" className="arco" data-ver={verVolume || undefined} aria-hidden>
           <path d="M14 78Q16 24 74 14" stroke="var(--color-chama)" strokeWidth="25" />

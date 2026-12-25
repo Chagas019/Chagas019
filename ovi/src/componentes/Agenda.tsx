@@ -4,6 +4,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useLista } from '@/ganchos/useLista'
 import type { Item, TipoItem } from '@/lib/tipos'
+import { Avisos } from './Avisos'
 import { Situacao } from './Painel'
 
 const ABAS: { id: TipoItem; nome: string; novo: string; vazio: string }[] = [
@@ -16,7 +17,6 @@ const formato = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numer
 export function Agenda({ versao }: { versao: number }) {
   const [aba, setAba] = useState<TipoItem>('tarefa')
   const { lista, erro, carregar, fazer } = useLista<Item>('/api/itens', versao)
-  const [avisos, setAvisos] = useState(() => ('Notification' in window ? Notification.permission : 'denied'))
   const info = ABAS.find((a) => a.id === aba)!
   const daAba = lista?.filter((i) => i.tipo === aba) ?? []
   const grupos = [...new Set(daAba.map((i) => i.lista))].sort()
@@ -51,12 +51,7 @@ export function Agenda({ versao }: { versao: number }) {
           ? <input name="lista" maxLength={80} className="campo" placeholder="Lista ou projeto (opcional)" aria-label="Lista ou projeto" />
           : <input name="quando" type="datetime-local" required className="campo" aria-label="Data e hora" />}
       </form>
-      {aba !== 'tarefa' && (
-        <p className="mt-3 text-sm text-tinta-2">
-          Os avisos tocam enquanto o OVI estiver aberto.{' '}
-          {avisos === 'default' && <button className="font-semibold text-brasa underline underline-offset-3" onClick={async () => setAvisos(await Notification.requestPermission())}>Permitir notificações</button>}
-        </p>
-      )}
+      {aba !== 'tarefa' && <div className="mt-4"><Avisos /></div>}
       <Situacao carregando={!lista} erro={erro} tentar={carregar} vazio={daAba.length ? '' : info.vazio} />
       {grupos.map((g) => (
         <section key={g} className="mt-5">

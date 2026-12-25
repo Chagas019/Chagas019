@@ -27,3 +27,16 @@ export const formatar = (d: Date | string, fuso: string) =>
 export function isoLocal(d: Date, fuso: string) {
   return new Date(d.getTime() + deslocamento(d.getTime(), fuso)).toISOString().slice(0, 16)
 }
+
+/** Próxima vez em que são "hora" (HH:MM) num dos "dias" (0 = domingo), no relógio da pessoa. */
+export function proximaVez(hora: string, dias: string, fuso: string, depois = new Date()): Date | null {
+  const hoje = isoLocal(depois, fuso).slice(0, 10)
+  for (let i = 0; i <= 7; i++) {
+    const dia = new Date(`${hoje}T12:00Z`)
+    dia.setUTCDate(dia.getUTCDate() + i)
+    if (!dias.includes(String(dia.getUTCDay()))) continue
+    const d = localParaData(`${dia.toISOString().slice(0, 10)}T${hora}`, fuso)
+    if (d && d > depois) return d
+  }
+  return null
+}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, conversar, ErroApi } from '@/lib/api'
 import { Frases, paraFalar } from '@/lib/fala'
-import type { AcaoFeita, Comando, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig } from '@/lib/tipos'
+import type { AcaoFeita, Comando, Confirmacao, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig } from '@/lib/tipos'
 import { liberarSons } from './sons'
 import { navegadorReconhece, ouvirNavegador, ouvirServidor, type Escuta } from './vozEntrada'
 import { Falante } from './vozSaida'
@@ -23,12 +23,14 @@ export function useOvi() {
   const [legenda, setLegenda] = useState('')
   const [escuta, setEscuta] = useState<FaseEscuta>('nao')
   const [parcial, setParcial] = useState('')
-  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro' | null>(null)
+  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro' | 'triste' | 'curioso' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [acaoAtual, setAcaoAtual] = useState<string | null>(null)
   /** Muda quando a IA mexe em agenda ou memória, para as telas abertas recarregarem. */
   const [versaoDados, setVersaoDados] = useState(0)
   const [modoVoz, setModoVoz] = useState(false)
+  /** O que espera a confirmação da pessoa. */
+  const [pendentes, setPendentes] = useState<Confirmacao[]>([])
 
   const nivel = useRef(0)
   const aoComandar = useRef<(c: Comando) => void>(() => {})
@@ -45,10 +47,10 @@ export function useOvi() {
   conversaRef.current = conversaId
 
   const mudarModoVoz = useCallback((v: boolean) => { modoVozRef.current = v; setModoVoz(v) }, [])
-  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro') => {
+  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'erro' | 'triste' | 'curioso') => {
     clearTimeout(relogioHumor.current)
     setHumor(h)
-    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800, bravo: 1900, erro: 3600 }[h])
+    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800, bravo: 1900, erro: 3600, triste: 4200, curioso: 3200 }[h])
   }, [])
 
   /** Conversa contínua: assim que o OVI termina de falar, volta a ouvir. */
@@ -77,6 +79,8 @@ export function useOvi() {
     addEventListener('online', carregarAjustes)
     return () => removeEventListener('online', carregarAjustes)
   }, [carregarAjustes])
+  const entrou = !!ajustes
+  useEffect(() => { if (entrou) api<{ pendentes: Confirmacao[] }>('/api/acoes').then((r) => setPendentes(r.pendentes), () => { /* aparecem em Atividade */ }) }, [entrou])
   useEffect(() => { if (ajustes) falanteRef.current?.volume(ajustes.config.voz.volume) }, [ajustes])
   useEffect(() => () => { pedido.current?.abort(); escutaRef.current?.cancelar(); falanteRef.current?.parar() }, [])
 
@@ -127,7 +131,8 @@ export function useOvi() {
             if (e.fase === 'fim') { setAcaoAtual(null); setVersaoDados((v) => v + 1) }
             mudar((m) => ({ ...m, acoes: [...m.acoes, a] }))
           }
-        } else if (e.t === 'opcoes') mudar((m) => ({ ...m, opcoes: e.v }))
+        } else if (e.t === 'confirmar') setPendentes((l) => [...l, e.v])
+        else if (e.t === 'opcoes') mudar((m) => ({ ...m, opcoes: e.v }))
         else if (e.t === 'aparelho') comandos.push(e.v)
         else if (e.t === 'fonte') {
           const f: Fonte = { url: e.url, titulo: e.titulo }
@@ -243,14 +248,14 @@ export function useOvi() {
     if (gerando && acaoAtual) return 'processando'
     if (escuta === 'transcrevendo' || (gerando && !escrevendo)) return 'pensando'
     if (humor === 'feliz') return 'feliz'
-    if (humor === 'bravo') return 'bravo'
+    if (humor === 'bravo' || humor === 'triste' || humor === 'curioso') return humor
     if (escrevendo || falando) return 'respondendo'
     return 'inativo'
   }, [humor, escuta, gerando, escrevendo, falando, acaoAtual])
 
   return {
     ajustes, setAjustes, carregarAjustes, conversaId, mensagens, gerando, falando, legenda, escuta, parcial, estado, aviso, setAviso, acaoAtual,
-    versaoDados, modoVoz, nivel, ocupado, enviar, microfone, parar, calarFala, lerEmVoz, novaConversa, abrirConversa, refazer, sentir, falante, aoComandar,
+    pendentes, setPendentes, versaoDados, modoVoz, nivel, ocupado, enviar, microfone, parar, calarFala, lerEmVoz, novaConversa, abrirConversa, refazer, sentir, falante, aoComandar,
   }
 }
 export type Ovi = ReturnType<typeof useOvi>

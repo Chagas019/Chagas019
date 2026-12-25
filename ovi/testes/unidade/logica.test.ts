@@ -159,3 +159,32 @@ test('mapa: limpa o endereço e avisa quando não acha', async () => {
     await assert.rejects(procurarLugar('nada'), /Não achei "nada"/)
   } finally { globalThis.fetch = original }
 })
+
+test('preço: lê formatos do Brasil e de fora sem confundir milhar com decimal', async () => {
+  const { lerValor, lerProduto } = await import('../../src/lib/servidor/pagina')
+  for (const [t, v] of [['R$ 1.299,90', 1299.9], ['1,299.90', 1299.9], ['1299.90', 1299.9], ['49,9', 49.9], ['1.299', 1299], ['R$ 0,00', null], ['', null], [12.5, 12.5]] as const) assert.equal(lerValor(t), v, String(t))
+  assert.equal(lerProduto('<p>R$ 10,00</p>'), null)
+  assert.equal(lerProduto('<meta property="product:price:amount" content="89.90"><title>Copo</title>')?.preco, 89.9)
+})
+test('rede: só endereços públicos', async () => {
+  const { ipPublico, conferirUrl } = await import('../../src/lib/servidor/rede')
+  for (const ip of ['127.0.0.1', '10.1.1.1', '169.254.169.254', '192.168.0.1', '172.20.0.1', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:127.0.0.1', '::ffff:8.8.8.8', '2002:7f00:1::', '64:ff9b::7f00:1']) assert.equal(ipPublico(ip), false, ip)
+  for (const ip of ['8.8.8.8', '2606:4700::1111']) assert.equal(ipPublico(ip), true, ip)
+  for (const u of ['http://localhost/', 'http://127.1/', 'http://0x7f000001/', 'http://2130706433/', 'http://[::1]/', 'file:///etc/passwd', 'https://a:b@loja.com/', 'https://loja.com:8080/', 'http://metadata.google.internal/']) assert.throws(() => conferirUrl(u), Error, u)
+  assert.equal(conferirUrl('https://loja.com.br/p?x=1').hostname, 'loja.com.br')
+})
+test('links: só o que foi escrito ou pesquisado, e parâmetros novos não passam', async () => {
+  const { Links } = await import('../../src/lib/servidor/links')
+  const l = new Links()
+  l.doTexto('vê loja.com/fone e (https://www.jornal.com/a?id=2).')
+  assert.ok(l.pode('https://loja.com/fone') && l.pode('https://jornal.com/a?id=2'))
+  assert.ok(!l.pode('https://loja.com/fone?d=segredo') && !l.pode('https://loja.com/outro') && !l.pode('https://jornal.com/a?id=3'))
+})
+test('rotina: próxima vez respeita dias e fuso', async () => {
+  const { proximaVez } = await import('../../src/lib/servidor/tempo')
+  const agora = new Date('2026-12-25T12:00:00Z') // sexta, 9h em São Paulo
+  assert.equal(proximaVez('10:00', '0123456', 'America/Sao_Paulo', agora)?.toISOString(), '2026-12-25T13:00:00.000Z')
+  assert.equal(proximaVez('08:00', '0123456', 'America/Sao_Paulo', agora)?.toISOString(), '2026-12-26T11:00:00.000Z')
+  assert.equal(proximaVez('08:00', '5', 'America/Sao_Paulo', agora)?.toISOString(), '2027-01-01T11:00:00.000Z')
+  assert.equal(proximaVez('08:00', '', 'America/Sao_Paulo', agora), null)
+})

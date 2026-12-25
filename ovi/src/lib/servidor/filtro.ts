@@ -2,7 +2,7 @@ import type { Humor } from '@/lib/tipos'
 
 /**
  * Separa, em tempo real, o que é fala do que é bastidor:
- *  - [feliz] [surpreso] [neutro] viram humor dos olhos
+ *  - [feliz] [surpreso] [triste] [curioso] [neutro] viram humor dos olhos
  *  - <think>...</think> (modelos locais que pensam em voz alta) é descartado
  */
 export class FiltroFala {
@@ -31,7 +31,7 @@ export class FiltroFala {
       if (i < 0) { texto += this.resto; this.resto = ''; break }
       texto += this.resto.slice(0, i)
       this.resto = this.resto.slice(i)
-      const marca = /^(?:\[(feliz|surpreso|neutro)\][ \t]?|<think>|<\/think>\s*)/i.exec(this.resto)
+      const marca = /^(?:\[(feliz|surpreso|triste|curioso|neutro)\][ \t]?|<think>|<\/think>\s*)/i.exec(this.resto)
       if (marca) {
         if (marca[1]) humores.push(marca[1].toLowerCase() as Humor)
         else if (marca[0][1] !== '/') this.pensando = true
@@ -39,7 +39,7 @@ export class FiltroFala {
         continue
       }
       const minusculo = this.resto.toLowerCase()
-      if (!fim && ['[feliz]', '[surpreso]', '[neutro]', '<think>', '</think>'].some((m) => m.startsWith(minusculo))) break
+      if (!fim && ['[feliz]', '[surpreso]', '[triste]', '[curioso]', '[neutro]', '<think>', '</think>'].some((m) => m.startsWith(minusculo))) break
       texto += this.resto[0]
       this.resto = this.resto.slice(1)
     }

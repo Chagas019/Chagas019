@@ -68,7 +68,7 @@ try {
   await foto(ana, 'codigo')
   const codigo = await guardar(ana)
   await pular(ana)
-  await ana.getByText('Quem administra este OVI precisa conectar').waitFor()
+  await ana.getByText('Quem administra este OVI ainda precisa conectar').waitFor()
   conferir('membro sem IA vê o aviso certo', (await ana.getByRole('button', { name: 'Conectar uma IA' }).count()) === 0)
   d = await abrir(ana, 'Configurações')
   conferir('membro não vê chaves nem pessoas', (await d.getByText('Pessoas').count()) === 0 && (await d.getByText('Chave de API').count()) === 0)

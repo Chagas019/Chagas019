@@ -82,7 +82,7 @@
 .aparelho {
   --w: min(90cqw, 31rem, 93cqh); position: relative; width: var(--w); height: calc(var(--w) * 1.03);
   transition: width 0.55s var(--ease-mola), height 0.55s var(--ease-mola); --fundo: calc(var(--w) * 0.17);
-  &[data-3d] { transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--fundo) * -0.5); transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+  &[data-3d] { transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--fundo) * -0.5); transform: rotateZ(var(--rz, 0deg)) rotateX(var(--rx)) rotateY(var(--ry)); }
   &[data-grande] { width: min(94cqw, 38rem); height: 98cqh; }
 }
 .carcaca, .vidro { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); }
@@ -90,7 +90,8 @@
   background: linear-gradient(150deg, var(--luz), var(--base) 22% 70%, var(--sombra));
   box-shadow: 0 1.4rem 2.2rem -0.9rem #ff5a1a59, 0 0 0 1px #ffb48a1f, 0 0.8rem 1.6rem -0.4rem #000c, inset 0 0 0 1px color-mix(in srgb, var(--luz), #fff 8%), inset 0 -0.6rem 1.2rem -0.5rem color-mix(in srgb, var(--luz), #fff 15%);
 }
-.frente { position: absolute; inset: 0; backface-visibility: hidden; }
+/* Sem a camada própria, com o aparelho inclinado o navegador erra o alvo dos toques. */
+.frente { isolation: isolate; position: absolute; inset: 0; backface-visibility: hidden; }
 .lado, .costas { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); display: none; }
 [data-3d] > .lado {
   display: block; background: linear-gradient(120deg, var(--luz), var(--base) 30% 70%, var(--sombra));
@@ -113,9 +114,55 @@
   background: linear-gradient(118deg, #ffffff24, #ffffff08 17%, transparent 26%);
   &::before { content: ''; position: absolute; left: 2.6%; top: 24%; width: 1.4%; bottom: 30%; border-radius: 99px; background: linear-gradient(#fff0, #ffffffc9 30% 70%, #fff0); filter: blur(1px); }
 }
-.botao-lateral { position: relative; width: 2.75rem; height: max(2.75rem, calc(var(--w) * 0.12));
-  &::before { content: ''; position: absolute; left: 0; top: 0.2rem; bottom: 0.2rem; width: 0.72rem; border-radius: 0.4rem 0 0 0.4rem; background: linear-gradient(90deg, var(--luz), var(--base)); transition: transform 0.1s; }
-  &:active::before { transform: translateX(3px); }
+/* Fumê: plástico translúcido. As camadas deixam ver a placa, a bateria e os parafusos por dentro. */
+.aparelho[data-capa='fume'] {
+  --fundo: calc(var(--w) * 0.26);
+  &[data-3d] .vidro::after { opacity: 0.4; }
+  .carcaca { background: linear-gradient(140deg, #ffffff3d, #ffffff0d 16% 78%, #ffffff2e), #0b0c0fb8; box-shadow: 0 0 0 1px #ffffff24, inset 0 0 0 1.5px #ffffff38, inset 0 0 calc(var(--w) * 0.03) #ffffff24, inset 0 -0.5rem 1rem -0.4rem #ffffff30; }
+  &:not([data-3d]) .carcaca { background: linear-gradient(150deg, #7a7c84, #17181c 22% 72%, #4a4c54); }
+  &[data-3d] > .lado { background: linear-gradient(135deg, #a4a7b0 0, #4a4c5470 24%, #191a1ea8 52%, #26272ca0 78%, #9b9ea6a0); box-shadow: inset 0 0 0 1px #ffffff12; }
+  /* Peças lá dentro: bateria, chips, flat e parafusos, só no meio da espessura e encostados na borda, onde dá para ver. */
+  &[data-3d] > .lado:nth-child(n + 5):nth-child(-n + 11) {
+    background:
+      linear-gradient(#030304, #0b0b0d) 0 38% / 12% 11% no-repeat, linear-gradient(#0d0e11, #050506) 0 61% / 12% 16% no-repeat, linear-gradient(#a7602f, #7d4a2a) 0 49% / 9% 1.4% no-repeat, linear-gradient(#c9ccd4, #6d7078) 0 72% / 9% 2.2% no-repeat,
+      linear-gradient(90deg, #030304, #0c0d10) 33% 100% / 13% 12% no-repeat, linear-gradient(90deg, #121317, #050506) 58% 100% / 20% 12% no-repeat, linear-gradient(#a7602f, #7d4a2a) 43% 100% / 1.4% 9% no-repeat, linear-gradient(#c9ccd4, #6d7078) 71% 100% / 2.2% 9% no-repeat,
+      linear-gradient(45deg, #0000 12%, #050506 12% 18%, #0000 18% 100%), linear-gradient(135deg, #8f929b80, #2023288c 34% 70%, #7a7d8680);
+  }
+  &[data-3d] > .lado:nth-child(-n + 2), &[data-3d] > .lado:nth-child(14) { box-shadow: inset 0 0 0 2px #ffffff3d, inset 0.6rem -0.5rem 1.2rem -0.4rem #ffffff59; }
+  .botao-lateral i { background: linear-gradient(90deg, #8d9099, #24252a 60%); }
+  .vidro::before { background: linear-gradient(#fff0, #ffffff85 30% 70%, #fff0); }
+}
+/* Sombra na mesa, fora do aparelho para não girar com ele. */
+.palco::before { content: ''; grid-area: 1 / 1; align-self: end; width: min(62cqw, 21rem); height: 2.4rem; margin-bottom: max(0rem, calc(50cqh - min(90cqw, 31rem, 93cqh) * 0.6)); border-radius: 50%; background: radial-gradient(closest-side, #000000b8, #0000); filter: blur(10px); pointer-events: none; }
+.palco:has([data-grande])::before { opacity: 0; }
+.palco > .aparelho { grid-area: 1 / 1; }
+
+/* Teclas vermelhas no canto da tela, como na referência. */
+.teclas { position: absolute; z-index: 2; inset: 0; pointer-events: none; color: #fff; animation: entrar 0.35s var(--ease-mola);
+  button { position: absolute; pointer-events: auto; transition: scale 0.12s; &:active { scale: 0.93; } &:focus-visible { outline-color: #fff; border-radius: 40%; } }
+}
+.onda { top: 10.5%; right: 9.5%; width: calc(var(--w) * 0.19); min-width: 3.25rem; aspect-ratio: 1;
+  svg { width: 100%; height: 100%; overflow: visible; }
+  path { fill: none; stroke: #f2304c; stroke-width: 37; stroke-linecap: round; transition: stroke 0.2s; }
+  rect { fill: #fff; transform-box: fill-box; transform-origin: center; }
+  &[aria-pressed='false']:not([data-falando]) { path { stroke: #4b1822; } rect { fill: #ffffff80; } }
+  &[data-falando] rect { animation: onda 0.55s calc(var(--i) * -0.13s) infinite alternate ease-in-out; }
+}
+@keyframes onda { from { scale: 1 0.45; } to { scale: 1 1.15; } }
+.mic { top: 33%; right: 5.5%; display: grid; place-items: center; width: max(2.75rem, calc(var(--w) * 0.125)); aspect-ratio: 1;
+  span { display: grid; place-items: center; width: 84%; aspect-ratio: 1; border-radius: 50%; background: #f2304c; transition: box-shadow 0.2s; }
+  svg { width: 50%; height: 50%; }
+  &[data-ouvindo] span { animation: gravando 1.2s infinite ease-in-out; }
+}
+.botao-lateral { position: relative; width: 2.75rem; height: max(2.75rem, calc(var(--w) * 0.12)); touch-action: none; -webkit-touch-callout: none; user-select: none;
+  i { position: absolute; left: 0; top: 0.2rem; bottom: 0.2rem; width: 0.72rem; border-radius: 0.4rem 0 0 0.4rem; background: linear-gradient(90deg, var(--luz), var(--base)); box-shadow: inset 0 0 0 1px #ffffff2e, -1px 2px 4px #0009; transition: transform 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), filter 0.15s; }
+  /* Área de toque maior que a peça, também para fora do aparelho. */
+  i::before { content: ''; position: absolute; inset: -0.2rem -1.3rem -0.2rem -1.1rem; }
+  /* Enquanto segura, uma luz sobe até a segunda função disparar. */
+  i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color-chama); box-shadow: 0 0 0.9rem var(--color-chama); transform: scaleY(0); transform-origin: bottom; }
+  &:hover i { filter: brightness(1.35); }
+  &[data-apertado] i { transform: translateX(0.36rem) scaleY(0.97); transition-duration: 0.05s; }
+  &[data-apertado] i::after { transform: none; transition: transform 0.4s 0.15s linear; }
 }
 .tela {
   position: absolute; inset: calc(var(--w) * 0.042); overflow: hidden; border-radius: calc(var(--w) * 0.27); background: #000; color: #fff;
@@ -124,18 +171,25 @@
   &[data-ouvindo] { box-shadow: inset 0 0 0 3px var(--color-chama), inset 0 0 2.5rem #ff6a2680; }
 }
 .camada { position: absolute; inset: 0; &[data-some] { visibility: hidden; } }
-.camada-olhos { display: grid; place-items: center; opacity: clamp(0, 1 - var(--p) * 2.2, 1); transform: translateY(calc(min(var(--p), 0) * 24%)) scale(calc(1 + min(var(--p), 0) * 0.56)); }
+.camada-olhos { display: grid; place-items: center; opacity: clamp(0, 1 - var(--p) * 2.2, 1); transform: translateY(calc(min(var(--p), 0) * 27%)) scale(calc(1 + min(var(--p), 0) * 0.61)); }
+/* O que era texto embaixo do aparelho agora aparece na tela, e os olhos abrem espaço. */
+.camada-olhos > [data-carinho] { transition: translate 0.4s var(--ease-mola), scale 0.4s var(--ease-mola); }
+.camada-olhos[data-recado] > [data-carinho] { translate: 0 -9%; scale: 0.84; }
+.camada-olhos:has(.recado > :is(button, [data-longo])) > [data-carinho] { translate: 0 -19%; scale: 0.64; }
+.recado { position: absolute; z-index: 1; bottom: calc(var(--w) * 0.115); left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: 0.4rem; width: 68%; text-align: center; text-wrap: balance; font-size: clamp(0.9375rem, calc(var(--w) * 0.042), 1.25rem); line-height: 1.25; font-weight: 600; animation: entrar 0.3s var(--ease-mola); p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } }
 .camada-conversa { opacity: clamp(0, var(--p) * 1.8 - 0.4, 1); transform: translateY(calc((var(--p) - 1) * 45%)); user-select: text; }
 .camada-atalhos { inset: auto 0 0; padding-bottom: calc(var(--w) * 0.055); opacity: clamp(0, var(--p) * -1.6, 1); transform: translateY(calc((var(--p) + 1) * 60%)); pointer-events: none; background: linear-gradient(transparent, #000 45%); }
 .tela[data-pos='-1'] .camada-atalhos { pointer-events: auto; }
 .trilho {
   display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; gap: 0.35rem 0.5rem; margin-top: 0.3rem; padding: 0.4rem calc(var(--w) * 0.14); overflow-x: auto; touch-action: pan-x; scrollbar-width: none;
   mask-image: linear-gradient(90deg, transparent 5%, #000 15% 85%, transparent 95%);
+  li { display: grid; justify-items: center; gap: 0.1rem; }
+  li > span { font-size: 0.6875rem; line-height: 1.2; color: #ffffffd9; white-space: nowrap; }
   li { transform: scale(0.3); opacity: 0; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s; }
 }
 .tela[data-pos='-1'] .trilho li { transform: none; opacity: 1; transition-delay: calc(min(var(--i), 4) * 60ms); }
 .bolha {
-  position: relative; display: grid; place-items: center; width: calc(var(--w) * 0.185); min-width: 3.25rem; aspect-ratio: 1; color: var(--color-chama); transition: transform 0.15s;
+  position: relative; display: grid; place-items: center; width: calc(var(--w) * 0.165); min-width: 3rem; aspect-ratio: 1; color: var(--color-chama); transition: transform 0.15s;
   > * { grid-area: 1 / 1; }
   > :first-child { width: 100%; height: 100%; transition: transform 0.5s var(--ease-mola); }
   > :last-child { color: #fff; z-index: 1; width: 48%; height: 48%; }

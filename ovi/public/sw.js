@@ -45,7 +45,18 @@ self.addEventListener('message', (e) => {
     if (r.ok) await (await caches.open(PAGINA)).put('/', r)
   })())
 })
+// Aviso vindo do servidor, com o OVI fechado. A marca evita repetir o que a tela aberta já mostrou.
+self.addEventListener('push', (e) => {
+  let d = {}
+  try { d = e.data.json() } catch { /* sem conteúdo legível */ }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'OVI', { body: d.texto || '', icon: '/icone-192.png', badge: '/icone-192.png', tag: d.marca, data: { tela: d.tela } }))
+})
 self.addEventListener('notificationclick', (e) => {
   e.notification.close()
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => (l[0] ? l[0].focus() : self.clients.openWindow('/'))))
+  const tela = e.notification.data?.tela
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => {
+    if (!l[0]) return self.clients.openWindow(tela ? `/#ir=${tela}` : '/')
+    if (tela) l[0].postMessage({ tipo: 'ir', tela })
+    return l[0].focus()
+  }))
 })

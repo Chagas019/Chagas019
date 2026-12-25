@@ -1,5 +1,6 @@
 import { db, novoId } from './db'
 import { ErroOvi } from './erros'
+import { agendar } from './fila'
 import type { Item, Memoria, TipoItem } from '@/lib/tipos'
 
 const CAMPOS = 'id, tipo, titulo, detalhes, lista, quando, concluido, avisado'
@@ -18,6 +19,7 @@ export async function criarItem(eu: string, i: { tipo: TipoItem; titulo: string;
     `insert into ovi_itens (id, tipo, titulo, detalhes, lista, quando, usuario_id) values ($1,$2,$3,$4,$5,$6,$7) returning ${CAMPOS}`,
     [novoId(), i.tipo, i.titulo, i.detalhes ?? '', i.lista ?? '', i.quando ?? null, eu],
   )
+  await agendar(rows[0].quando)
   return rows[0]
 }
 
@@ -27,10 +29,11 @@ export async function mudarItem(eu: string, id: string, m: Partial<Pick<Item, 't
   const nomes = (['titulo', 'detalhes', 'lista', 'quando', 'concluido', 'avisado'] as const).filter((n) => mudancas[n] !== undefined)
   if (!nomes.length) throw new ErroOvi('invalido', 'Nada para mudar.')
   const { rows } = await (await db()).query<Item>(
-    `update ovi_itens set ${nomes.map((n, i) => `${n}=$${i + 3}`).join(', ')} where id=$1 and usuario_id=$2 returning ${CAMPOS}`,
+    `update ovi_itens set ${nomes.map((n, i) => `${n}=$${i + 3}`).join(', ')}${m.quando !== undefined ? ', empurrado_em=null' : ''} where id=$1 and usuario_id=$2 returning ${CAMPOS}`,
     [id, eu, ...nomes.map((n) => mudancas[n])],
   )
   if (!rows[0]) throw new ErroOvi('nao_encontrado', 'Item não encontrado.', 404)
+  if (m.quando) await agendar(rows[0].quando)
   return rows[0]
 }
 

@@ -5,6 +5,8 @@ import { useState, type ReactNode } from 'react'
 import type { Ovi } from '@/ganchos/useOvi'
 import { api } from '@/lib/api'
 import type { Config, IdProvedor, RespostaConfig } from '@/lib/tipos'
+import { Avisos } from './Avisos'
+import { Google } from './Google'
 import { Campo, Chave, Secao, useAjustar } from './Controles'
 import type { Destino } from './Menu'
 import { Pessoas } from './Pessoas'
@@ -44,6 +46,8 @@ export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: Destino): void })
         </Campo>
         <Chave nome="Animações dos olhos" dica="Se o seu aparelho pede menos movimento, elas já ficam paradas." valor={c.animacoes} mudar={(v) => mudar({ animacoes: v })} />
       </Secao>
+      <Secao titulo="Notificações"><Avisos /></Secao>
+      {r.eu.papel !== 'dono' && <Secao titulo="Google"><Google dono={false} /></Secao>}
       {r.eu.papel === 'dono' ? <Servidor {...{ ovi, r, c, recado, setRecado, gravar, mudar, voz }} /> : (
         <Secao titulo="Inteligência"><p className="text-tinta-2">{r.ativo ? `As respostas vêm de ${r.provedores[0]?.nome ?? 'uma IA'}, escolhida por quem administra este OVI.` : 'Nenhuma IA conectada ainda. Quem administra este OVI precisa conectar uma.'}</p></Secao>
       )}
@@ -113,7 +117,15 @@ function Servidor({ ovi, r, c, recado, setRecado, gravar, mudar, voz }: Partes) 
         <button className="botao bg-laranja text-noite" disabled={testando || !r.ativo} onClick={testar}>{testando ? 'Testando...' : 'Testar conexão'}</button>
         <p role="status" className={`break-words text-sm font-medium empty:hidden ${recado?.ok ? 'text-tinta' : 'text-brasa'}`}>{recado?.texto}</p>
         <CampoChave nome="tavily" rotulo="Pesquisa na internet" r={r} salvar={salvarChave}
-          dica={r.ativo?.provedor === 'anthropic' ? 'O Claude já pesquisa sozinho; esta chave só é usada com os outros provedores.' : <>Chave da Tavily. {link('https://app.tavily.com', 'Criar chave')}</>} />
+          dica={r.ativo?.provedor === 'anthropic' ? 'O Claude já pesquisa sozinho; esta chave só é usada com os outros provedores.' : <>{r.pesquisa.disponivel ? `Já funciona pelo ${r.pesquisa.via}.` : 'Precisa de uma chave da Tavily ou do Gemini.'} Chave da Tavily (opcional). {link('https://app.tavily.com', 'Criar chave')}</>} />
+      </Secao>
+
+      <Secao titulo="Google">
+        <Google key={`${r.chaves.google_id?.definida}${r.chaves.google_segredo?.definida}`} dono chaves={<>
+          <CampoChave nome="google_id" rotulo="ID do cliente" r={r} salvar={salvarChave} />
+          <CampoChave nome="google_segredo" rotulo="Chave secreta do cliente" r={r} salvar={salvarChave} />
+          <p role="status" className="text-sm font-medium empty:hidden">{recado?.texto}</p>
+        </>} />
       </Secao>
 
       <Secao titulo="Voz pelo servidor">

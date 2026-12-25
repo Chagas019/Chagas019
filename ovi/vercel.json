@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": { "relogio": { "schedule": "*/30 * * * *", "path": "/api/relogio", "requestMethod": "GET" } },
+  "functions": { "src/app/api/despertador/route.ts": { "maxDuration": 300, "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "ovi-despertador" }] } }
+}

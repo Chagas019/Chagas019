@@ -2,8 +2,8 @@
 
 import type { Capa } from './capas'
 
-export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo' | 'processando' | 'erro'
-export type Humor = 'feliz' | 'surpreso' | 'neutro'
+export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo' | 'processando' | 'erro' | 'triste' | 'curioso'
+export type Humor = 'feliz' | 'surpreso' | 'triste' | 'curioso' | 'neutro'
 
 export interface Fonte { url: string; titulo: string }
 export interface AcaoFeita { nome: string; rotulo: string; ok: boolean }
@@ -40,7 +40,7 @@ export interface Item {
   avisado: boolean
 }
 
-export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'mapa', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'ajustes'] as const
+export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'mapa', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'precos', 'rotinas', 'atividade', 'ajustes'] as const
 export const SONS_AMBIENTE = ['chuva', 'mar', 'fogueira', 'vento'] as const
 /** O que a IA pode fazer no aparelho da pessoa. */
 export type Comando =
@@ -53,6 +53,12 @@ export type Comando =
   | { acao: 'volume'; volume: number }
   | { acao: 'dormir' }
 
+/** Algo que a IA preparou e que só acontece se a pessoa tocar no botão. */
+export interface Confirmacao { id: string; tipo: string; titulo: string; botao: string; linhas: [string, string][]; texto: string }
+export interface AcaoRegistrada { id: string; nome: string; resumo: string; ok: boolean; origem: string; criado_em: string }
+export interface Preco { id: string; nome: string; url: string; moeda: string; alvo: number | null; preco: number | null; historico: { em: string; preco: number }[]; erro: string; verificado_em: string | null }
+export interface Rotina { id: string; titulo: string; pedido: string; hora: string; dias: string; ativa: boolean; proxima: string; ultima: string | null; erro: string; conversa_id: string | null }
+
 /** Eventos enviados linha a linha (NDJSON) por /api/conversar. */
 export type EventoConversa =
   | { t: 'inicio'; conversaId: string; titulo: string }
@@ -60,6 +66,7 @@ export type EventoConversa =
   | { t: 'texto'; v: string }
   | { t: 'acao'; fase: 'inicio' | 'fim'; nome: string; rotulo: string; ok?: boolean }
   | { t: 'opcoes'; v: string[] }
+  | { t: 'confirmar'; v: Confirmacao }
   | { t: 'aparelho'; v: Comando }
   | { t: 'fonte'; url: string; titulo: string }
   | { t: 'fim'; mensagemId: string }

@@ -63,6 +63,44 @@ const arrastar = async (p, dy) => {
 await ajustar({ apresentado: true, aceitouVoz: true, tema: 'escuro' })
 
 const TESTES = {
+  async laterais() {
+    for (const [nome, op] of [['computador', { viewport: { width: 1100, height: 820 } }], ['celular', { viewport: { width: 390, height: 844 } }]]) {
+      const p = await abrir(op)
+      await p.waitForTimeout(1500)
+      const estado = () => p.locator('.aparelho [data-estado]').first().getAttribute('data-estado')
+      const apertar = async (n, ms) => { const r = await p.getByRole('button', { name: n, exact: true }).boundingBox(); await p.mouse.move(r.x + r.width * 0.3, r.y + r.height / 2); await p.mouse.down(); await p.waitForTimeout(ms); await p.mouse.up(); await p.waitForTimeout(250) }
+      // Inclinado em 3D, cada botão da tela precisa receber o toque no próprio centro.
+      const alvos = await p.evaluate(() => [...document.querySelectorAll('.frente button')].filter((e) => !e.closest('[inert]')).filter((e) => { const r = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) }).map((e) => e.ariaLabel))
+      conferir(`${nome}: nenhum botão do aparelho perde o toque`, !alvos.length, alvos.join())
+      await apertar('Diminuir volume', 60)
+      conferir(`${nome}: toque curto muda o volume e ensina o segurar`, (await p.locator('.recado').textContent()) === 'Segure para eu dormir' && await p.locator('.arco[data-ver]').count() === 1)
+      await apertar('Aumentar volume', 60)
+      await apertar('Diminuir volume', 800)
+      conferir(`${nome}: segurar o de baixo faz dormir`, (await estado()) === 'dormindo')
+      await apertar('Diminuir volume', 800)
+      conferir(`${nome}: segurar de novo acorda e não dorme outra vez`, (await estado()) !== 'dormindo')
+      await apertar('Aumentar volume', 800)
+      conferir(`${nome}: segurar o de cima acorda e começa a ouvir`, await p.waitForFunction(() => document.querySelector('[aria-label="Microfone ligado"]'), null, { timeout: 5000 }).then(() => true, () => false))
+      conferir(`${nome}: sem erros`, !p.problemas.length, p.problemas.join(' | '))
+      await p.context().close()
+    }
+  },
+  async cartao() {
+    const p = await abrir({ viewport: { width: 390, height: 844 } }), pedidos = []
+    // O servidor de verdade é testado em avancado.mjs; aqui interessa o cartão.
+    await p.route('**/api/acoes', (r) => r.fulfill({ json: { acoes: [], pendentes: [{ id: 'x1', tipo: 'enviar_email', titulo: 'Enviar este e-mail?', botao: 'Enviar', linhas: [['Para', 'ana@exemplo.com'], ['Assunto', 'Oi']], texto: '<b>texto</b>' }] } }))
+    await p.route('**/api/acoes/x1', (r) => { pedidos.push(r.request().postDataJSON()); return r.fulfill({ json: { texto: 'E-mail enviado.' } }) })
+    await p.reload()
+    const c = p.getByRole('region', { name: 'Enviar este e-mail?' })
+    await c.waitFor()
+    conferir('cartão mostra destinatário, assunto e texto sem virar HTML', (await c.textContent()).includes('ana@exemplo.com') && (await c.textContent()).includes('<b>texto</b>'))
+    await p.screenshot({ path: 'resultado/cartao.png' })
+    conferir('nada sai antes do toque', !pedidos.length)
+    await c.getByRole('button', { name: 'Enviar', exact: true }).click()
+    await p.getByText('E-mail enviado.').waitFor()
+    conferir('confirma uma vez e o cartão some', pedidos.length === 1 && pedidos[0].sim === true && !(await c.count()))
+    await p.context().close()
+  },
   async aparelho() {
     const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
     await p.waitForTimeout(400)
@@ -161,11 +199,12 @@ const TESTES = {
     await p.waitForTimeout(400)
     const r = await p.locator('.aparelho').boundingBox()
     const cx = r.x + r.width / 2, cy = r.y + r.height / 2
-    const lado = () => p.locator('.aparelho').evaluate((e) => (e.hasAttribute('data-virado') ? 'costas' : 'frente') + (e.hasAttribute('data-3d') ? ' 3d' : ''))
+    // De frente ele repousa inclinado (20 graus); de costas, reto.
+    const lado = () => p.locator('.aparelho').evaluate((e) => { const y = parseFloat(e.style.getPropertyValue('--ry')); return e.hasAttribute('data-virado') ? (Math.abs(y - 180) < 0.5 ? 'costas' : 'costas girando') : Math.abs(y - 20) < 0.5 ? 'frente' : 'frente girando' })
     // Devagar, pela tela, na horizontal: segue o dedo.
     await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 40, cy, { steps: 10 })
     await p.waitForTimeout(250)
-    conferir('arrastar de lado gira em 3D', (await lado()) === 'frente 3d')
+    conferir('arrastar de lado gira em 3D', (await lado()) === 'frente girando')
     await p.screenshot({ path: 'resultado/girando.png' })
     await p.mouse.up(); await p.waitForTimeout(1500)
     conferir('solto no meio, volta para a frente', (await lado()) === 'frente')
@@ -173,7 +212,7 @@ const TESTES = {
     await p.mouse.move(r.x + r.width / 2, r.y + 6); await p.mouse.down(); await p.mouse.move(cx + 230, r.y + 110, { steps: 14 }); await p.waitForTimeout(250)
     await p.screenshot({ path: 'resultado/inclinado.png' })
     await p.mouse.up(); await p.waitForTimeout(2200)
-    conferir('passou da metade, assenta de costas', (await lado()) === 'costas 3d', await lado())
+    conferir('passou da metade, assenta de costas', (await lado()) === 'costas', await lado())
     await p.screenshot({ path: 'resultado/costas.png' })
     const palpite = () => p.locator('.visor [role=status]').innerText()
     const um = await palpite()
@@ -181,11 +220,12 @@ const TESTES = {
     conferir('bola mágica responde e muda', um.length > 2 && (await palpite()) !== um, `${um} / ${await palpite()}`)
     await p.getByRole('button', { name: 'Virar de frente' }).click(); await p.waitForTimeout(1800)
     conferir('botão desvira', (await lado()) === 'frente')
-    await p.mouse.move(cx - 150, cy); await p.mouse.down(); await p.mouse.move(cx + 150, cy, { steps: 4 }); await p.mouse.up()
+    // Curto o bastante para soltar antes de virar: sem placa de vídeo, desenhar a virada atrasa os eventos do teste.
+    await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 50, cy, { steps: 2 }); await p.mouse.up()
     await p.waitForTimeout(500)
     conferir('girar com força deixa os olhos tontos', (await p.evaluate(() => window.estados)).includes('tonto'))
     await p.waitForTimeout(5000)
-    conferir('para sozinho numa das faces', /^(frente|costas 3d)$/.test(await lado()), await lado())
+    conferir('para sozinho numa das faces', /^(frente|costas)$/.test(await lado()), await lado())
     conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
   },
   async funcoes() {
@@ -285,7 +325,7 @@ const TESTES = {
     await p.waitForTimeout(2700)
     await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(500)
     for (let i = 0; i < 12; i++) { await p.mouse.move(x + (i % 2 ? 50 : -50), y, { steps: 4 }); await p.waitForTimeout(40) }
-    conferir('segurar e mexer é carinho, sem girar nem abrir nada', (await estado()) === 'mimado' && (await posicao(p)) === '0' && !(await p.locator('.aparelho[data-3d]').count()))
+    conferir('segurar e mexer é carinho, sem girar nem abrir nada', (await estado()) === 'mimado' && (await posicao(p)) === '0' && (await p.locator('.aparelho').evaluate((e) => e.style.getPropertyValue('--ry'))) === '20.00deg')
     await p.screenshot({ path: 'resultado/carinho.png' })
     await p.mouse.up(); await p.waitForTimeout(100)
     conferir('soltar deixa feliz', (await estado()) === 'feliz')
@@ -662,7 +702,7 @@ const TESTES = {
     try {
       await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
       const p = await abrir({ ...devices['iPhone 13'] })
-      await p.getByRole('button', { name: 'Viver uma história' }).last().click()
+      await atalho(p, 'Viver uma história')
       await respondeu(p); await p.waitForTimeout(700)
       await p.screenshot({ path: 'resultado/historia.png' })
       await p.getByRole('button', { name: 'Correr para o jardim' }).click()
@@ -774,7 +814,7 @@ const TESTES = {
     await j.waitFor({ state: 'detached' })
     const r = await api('/api/config')
     conferir('boas-vindas salvam nome, assistente e consentimento de memória', r.eu.nome === 'Pessoa Teste' && r.config.personalidade.nome === 'Olhão' && r.config.memoriaAutomatica && r.config.apresentado)
-    conferir('o nome aparece na tela', await p.getByRole('heading', { name: /Tô de olho, Pessoa/ }).isVisible())
+    conferir('o nome aparece na tela', await p.locator('.recado', { hasText: 'Oi, Pessoa' }).waitFor({ timeout: 6000 }).then(() => true, () => false))
     await p.reload(); await p.waitForTimeout(1500)
     conferir('não aparecem de novo', (await j.count()) === 0)
     await ajustar({ apresentado: false, personalidade: { ...r.config.personalidade, nome: 'OVI' } })

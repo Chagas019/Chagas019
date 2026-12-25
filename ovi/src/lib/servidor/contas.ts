@@ -4,6 +4,7 @@ import { configDoSistema } from './config'
 import { db, novoId } from './db'
 import { emailAtivo, enviarEmail, enderecoDoSite } from './email'
 import { ErroOvi } from './erros'
+import { desligarGoogle } from './google'
 import { chaveSecreta, limitar } from './limites'
 import { cifrarSenha, codigoNovo, confereSenha, limparCodigo, problemaDaSenha, resumir, tokenNovo } from './senhas'
 
@@ -133,7 +134,7 @@ export async function mandarLink(para: string) {
   await enviarEmail(para, 'Sua nova senha no OVI', `Oi, ${rows[0].nome}!\n\nPara criar uma nova senha, abra este link nos próximos 30 minutos:\n${enderecoDoSite()}/#redefinir=${token}\n\nSe não foi você, ignore este e-mail: nada muda.`)
 }
 
-const TABELAS = ['conversas', 'memorias', 'itens', 'habitos'] as const
+const TABELAS = ['conversas', 'memorias', 'itens', 'habitos', 'acoes', 'pendentes', 'precos', 'rotinas'] as const
 
 export async function exportar(eu: Usuario) {
   const banco = await db(), linhas = async (sql: string) => (await banco.query(sql, [eu.id])).rows
@@ -145,6 +146,10 @@ export async function exportar(eu: Usuario) {
     memorias: await linhas('select conteudo, categoria, criado_em from ovi_memorias where usuario_id=$1 order by criado_em'),
     agenda: await linhas('select tipo, titulo, detalhes, lista, quando, concluido, criado_em from ovi_itens where usuario_id=$1 order by criado_em'),
     habitos: await linhas('select h.nome, h.criado_em, array_agg(d.dia order by d.dia) filter (where d.dia is not null) as dias from ovi_habitos h left join ovi_habitos_dias d on d.habito_id=h.id where h.usuario_id=$1 group by h.id order by h.criado_em'),
+    precos: await linhas('select nome, url, moeda, alvo, preco, historico, criado_em from ovi_precos where usuario_id=$1 order by criado_em'),
+    rotinas: await linhas('select titulo, pedido, hora, dias, fuso, ativa, criado_em from ovi_rotinas where usuario_id=$1 order by criado_em'),
+    acoes: await linhas('select resumo, ok, origem, criado_em from ovi_acoes where usuario_id=$1 order by criado_em'),
+    conta_google: (await linhas('select email, criado_em from ovi_google where usuario_id=$1'))[0] ?? null,
     aparelhos_conectados: await linhas('select aparelho, criado_em, visto_em from ovi_sessoes where usuario_id=$1'),
   }
 }
@@ -157,10 +162,12 @@ export async function apagarDados(eu: Usuario) {
 export async function excluirConta(eu: Usuario) {
   comConta()
   const banco = await db()
+  await desligarGoogle(eu.id)
   if (eu.papel !== 'dono') return void (await banco.query('delete from ovi_usuarios where id=$1', [eu.id])) // o resto vai junto, em cascata
   if ((await banco.query(`select 1 from ovi_usuarios where papel<>'dono' limit 1`)).rows[0])
     throw new ErroOvi('tem_pessoas', 'Outras pessoas ainda têm conta aqui e dependem da sua. Remova-as em Configurações → Pessoas antes.', 409)
   await apagarDados(eu)
+  await banco.query('delete from ovi_push where usuario_id=$1', [eu.id])
   await banco.query('delete from ovi_segredos')
   await banco.query(`delete from ovi_config where chave='geral'`)
   await banco.query('delete from ovi_convites')

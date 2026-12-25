@@ -1,5 +1,6 @@
 /** Cores da carcaça: [nome, luz, base, sombra]. */
 export const CAPAS = {
+  fume: ['Fumê', '#6f7178', '#15161a', '#3a3c43'],
   preto: ['Preto', '#3a3a40', '#0b0b0d', '#26262b'],
   laranja: ['Laranja', '#ff9a6b', '#e8430f', '#a92c05'],
   azul: ['Azul', '#7cc8ff', '#0a7fe0', '#064b93'],

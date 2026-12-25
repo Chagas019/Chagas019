@@ -54,9 +54,16 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Viver uma história:** ele conta um trecho por vez e você escolhe o caminho pelos botões.
 - **Cobrinha:** deslize o dedo (ou use as setas). As bordas dão a volta; só morder o próprio rabo acaba o jogo.
 - **Hábitos:** um toque por dia, com sequência e recorde. Também vale contar na conversa: "treinei hoje".
-- **Cor da capa:** oito cores, ou peça "deixa o aparelho rosa".
+- **Cor da capa:** nove cores (a padrão é fumê, translúcida), ou peça "deixa o aparelho rosa".
 - **Jogo da velha** e **Repete comigo** (sequência de cores e notas, com recorde).
-- **Botões na lateral do aparelho:** volume da voz. Toque nos olhos: carinho.
+- **Botões na lateral do aparelho:** toque para mudar o volume. Segure o de cima para falar e o de baixo para ele dormir ou acordar.
+- **Teclas vermelhas na tela:** a curva liga e desliga as respostas faladas (e interrompe a fala); o microfone começa a conversa.
+- **Pesquisar, ler e comparar:** "resume esta página: ...", "notícias de tecnologia", "compara fones até R$ 300".
+- **Preços:** cole o link de um produto. Ele confere duas vezes por dia e avisa quando cair ou chegar no valor que você quer. Nunca compra.
+- **Rotinas:** pedidos que ele faz sozinho em dias e horas marcados, como um resumo toda manhã.
+- **Gmail e Google Agenda:** lê, resume e prepara. Enviar, criar ou apagar só acontece quando você toca no botão do cartão.
+- **Atividade:** o registro do que ele criou, mudou ou leu por você, e o que espera sua confirmação.
+- **Notificações:** ative em Configurações para receber lembretes, rotinas e preços com o OVI fechado. No iPhone, instale antes na tela de início.
 - **Pinball:** toque à esquerda ou à direita para as palhetas e segure a mola no canto direito para lançar. No teclado, as setas. Esc volta aos olhos.
 
 Voz: por padrão usa o reconhecimento e a voz do próprio navegador (Chrome, Edge ou Safari, de graça). Em Configurações o dono pode trocar pelo servidor (OpenAI, Groq ou outro compatível), que funciona também no Firefox e soa mais natural.
@@ -69,6 +76,18 @@ O navegador do celular só libera o microfone em HTTPS, então o caminho é publ
 - `DATABASE_URL`: um Postgres (Neon, Supabase...). Obrigatório na Vercel. Em servidor com disco próprio, basta um volume na pasta `dados/`.
 - `OVI_SEGREDO`: resultado de `openssl rand -hex 32`.
 - A chave de um provedor de IA (ou cole depois, em Configurações).
+
+- `CRON_SECRET`: resultado de `openssl rand -hex 32`. Protege o relógio que cuida de lembretes, rotinas e preços com o OVI fechado.
+
+Na Vercel, o `vercel.json` já agenda o relógio (a cada 30 minutos) e a fila que acorda na hora certa. Em outro lugar, o próprio servidor ligado faz esse papel.
+
+### Gmail e Google Agenda
+
+Em Configurações → Google há o passo a passo para criar o "ID do cliente OAuth" e onde colar (ou use `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`). O endereço de redirecionamento é `https://SEU-SITE/api/google/volta`. Enquanto o app estiver "em teste" no Google, só os usuários de teste entram e a permissão vence a cada 7 dias; para abrir a qualquer pessoa, o Google exige verificação.
+
+### Pesquisa na internet
+
+O Claude usa a pesquisa própria. Os outros usam a Tavily, se houver chave, ou a Pesquisa Google pela chave do Gemini, dentro da cota dela.
 
 Na Vercel, use `ovi` como *Root Directory*. Em servidor próprio, `npx next start -p $PORT` atrás de um proxy HTTPS que preserve o cabeçalho `Host`.
 
@@ -87,9 +106,11 @@ O banco se atualiza sozinho na primeira visita de uma versão nova, só acrescen
 
 ## Limites conhecidos
 
-- Lembretes tocam com o OVI aberto (aba ou app instalado). Com ele fechado, aparecem na próxima abertura.
+- Com o OVI fechado, os avisos dependem das notificações do sistema, que podem atrasar com economia de bateria. Sem ativá-las, aparecem na próxima abertura.
+- Preços: muitas lojas grandes bloqueiam leitura automática. O OVI só vigia quando consegue ler o preço declarado pela página, e avisa quando não consegue.
+- Ele não faz compras nem pagamentos.
 - A conversa por voz é por turnos: para interromper uma resposta, use o botão. Não é uma ligação simultânea.
-- A agenda é do próprio OVI; não sincroniza com o Google Agenda.
+- A agenda do OVI e o Google Agenda são separados: ele lê e cria nos dois, mas não copia um no outro.
 - PDF só com imagem (digitalizado) não é lido: não há reconhecimento de texto em imagem de PDF. Word e planilhas também não entram; salve como PDF.
 - Sem internet, abrem jogos, desenho, foco, sons e respiração. A conversa precisa de internet.
 
@@ -107,6 +128,8 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | `src/lib/servidor/ia/` | Provedores de IA. Um novo compatível com a OpenAI é uma linha em `catalogo.ts` e outra em `cofre.ts` |
 | `src/lib/servidor/ferramentas.ts` | O que a IA pode fazer: agenda, memória, contas, pesquisa |
 | `src/lib/servidor/acesso.ts`, `contas.ts`, `senhas.ts`, `limites.ts` | Sessão, contas, senhas e limites. Toda rota passa por `rota()` ou `rotaAberta()` |
+| `relogio.ts`, `fila.ts`, `rotinas.ts`, `precos.ts`, `push.ts` (em `src/lib/servidor/`) | Segundo plano e notificações |
+| `acoes.ts`, `google.ts`, `rede.ts`, `links.ts` (idem) | Confirmações e registro, Google, e a proteção ao abrir páginas |
 | `src/proxy.ts` | Política de conteúdo (CSP) |
 | `public/sw.js` | Abrir sem internet: guarda só arquivos do app |
 | `src/app/api/` | Rotas do backend |
@@ -114,6 +137,7 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 ```bash
 npm run typecheck && npm test      # tipos e lógica
 npm run build && npm run test:contas   # contas, isolamento e segurança da API
+npm run test:avancado               # ferramentas, confirmações, preços, rotinas, Google e notificações
 node testes/e2e.mjs                # navegador + IA de verdade (veja o topo do arquivo)
 ```
 
