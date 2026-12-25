@@ -51,16 +51,18 @@ export function useFoco(aoAcabar: (minutos: number) => void) {
   }, [fim, minutos])
 
   const ajustar = useCallback((m: number) => { setMinutos(m); setResta(m * 60) }, [])
-  const alternar = () => {
-    if (fim) { setFim(null); guardar(null, 0); return }
+  const iniciar = (m: number, segundos = m * 60) => {
     // O som só pode ser liberado dentro de um toque.
     som.current ??= new AudioContext()
     void som.current.resume()
-    const f = Date.now() + resta * 1000
+    const f = Date.now() + segundos * 1000
+    setMinutos(m)
+    setResta(segundos)
     setFim(f)
-    guardar(f, minutos)
+    guardar(f, m)
   }
+  const alternar = () => { if (fim) { setFim(null); guardar(null, 0) } else iniciar(minutos, resta) }
   const zerar = () => { setFim(null); setResta(minutos * 60); guardar(null, 0) }
-  return { minutos, resta, rodando: !!fim, ajustar, alternar, zerar }
+  return { minutos, resta, rodando: !!fim, ajustar, iniciar, alternar, zerar }
 }
 export type Foco = ReturnType<typeof useFoco>

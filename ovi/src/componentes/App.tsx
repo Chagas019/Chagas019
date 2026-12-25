@@ -2,18 +2,19 @@
 
 import { ArrowUp, BellRing, Mic, Square, SquarePen, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { atenuarSons, ronronar, volumeDosSons } from '@/ganchos/sons'
+import { atenuarSons, definirSons, ronronar, volumeDosSons } from '@/ganchos/sons'
 import { useFoco } from '@/ganchos/useFoco'
 import { useOvi } from '@/ganchos/useOvi'
 import { useSacudir } from '@/ganchos/useSacudir'
 import { api } from '@/lib/api'
-import type { EstadoOlhos, Item, RespostaConfig } from '@/lib/tipos'
+import type { Comando, EstadoOlhos, Item, RespostaConfig } from '@/lib/tipos'
 import { Agenda } from './Agenda'
 import { Ajustes } from './Ajustes'
 import { Aparelho, type Atalho, type Brinquedo, type Posicao } from './Aparelho'
 import { Conversas } from './Conversas'
 import { Memorias } from './Memorias'
 import { Mensagem } from './Mensagens'
+import { cidadeDoClima } from './Novidades'
 import { Olhos, type Piscadela } from './Olhos'
 import { Painel } from './Painel'
 
@@ -158,8 +159,24 @@ export function App() {
       try { new Notification('OVI: foco concluído', { body: `${minutos} minutos. Mandou bem!`, icon: '/icone-512.png' }) } catch { /* idem */ }
   })
   const fotografar = (f: string) => { setFoto(f); setBrinquedo(null); setPos(0); sentir('surpreso'); campo.current?.focus() }
+  const meuDia = () => {
+    if (ovi.gerando) return
+    colado.current = true
+    const cidade = cidadeDoClima()
+    void ovi.enviar(`Me conta como vai ser o meu dia: o que tem na agenda, o que está pendente e o clima${cidade ? ` em ${cidade}` : ''}.`)
+  }
+  const obedecer = (c: Comando) => {
+    if (c.acao === 'foco') foco.iniciar(c.minutos)
+    else if (c.acao === 'parar_foco') foco.zerar()
+    else if (c.acao === 'sons') definirSons(c.sons)
+    else if (c.acao === 'volume') mudarVolume(c.volume)
+    // Um instante para dar tempo de ler a resposta antes de a tela mudar.
+    else setTimeout(() => { if (c.acao === 'abrir') usarAtalho(c.tela); else if (c.acao === 'dormir') usarAtalho('dormir') }, 1600)
+  }
+  ovi.aoComandar.current = obedecer
   const usarAtalho = (a: Atalho) => {
     if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
+    else if (a === 'dia') meuDia()
     else if (a === 'dormir') { setPos(0); setBrinquedo(null); setTimeout(() => setDormindo(true), 60) }
     else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
     else if (a === 'agenda' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
@@ -223,6 +240,7 @@ export function App() {
                   <>
                     <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Tô de olho. O que vamos fazer?'}</h2>
                     <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
+                      <button className="botao flex-none bg-tinta px-4 text-sm text-creme" onClick={meuDia}>Meu dia</button>
                       {IDEIAS.map(([nome, inicio]) => (
                         <button key={nome} className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={() => {
                           setTexto(inicio)

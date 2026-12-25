@@ -43,6 +43,11 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Não pisque:** encare e toque só quando ele piscar de verdade. O recorde fica no aparelho.
 - **Música:** deslize para tocar; vários dedos fazem acorde.
 - **Dados:** dois dados em 3D.
+- **Mandar no aparelho:** peça falando ou escrevendo: "liga a chuva e marca 25 minutos de foco", "abre o pinball", "volume em 40%", "silêncio", "vai dormir".
+- **Meu dia:** um toque e ele resume agenda, pendências e clima.
+- **Clima:** previsão de verdade, da [Open-Meteo](https://open-meteo.com) (gratuita para uso não comercial, sem chave). Digite a cidade ou use a localização; só a cidade ou a posição arredondada (cerca de 1 km) sai do OVI.
+- **Papagaio:** grave até 10 segundos e ele repete como esquilo, monstro, robô ou eco. A gravação não sai do aparelho.
+- **Jogo da velha** e **Repete comigo** (sequência de cores e notas, com recorde).
 - **Botões na lateral do aparelho:** volume da voz. Toque nos olhos: carinho.
 - **Pinball:** toque à esquerda ou à direita para as palhetas e segure a mola no canto direito para lançar. No teclado, as setas. Esc volta aos olhos.
 
@@ -73,7 +78,7 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | Onde | O quê |
 |---|---|
 | `src/componentes/Olhos.tsx`, `desenho.ts` | Os olhos: vetor traçado da imagem original e suas animações |
-| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados |
+| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados; `Novidades.tsx` tem velha, genius, papagaio e clima |
 | `src/ganchos/useGiro.ts` | Física do giro em 3D |
 | `src/ganchos/useOvi.ts` | Estado da conversa; é dele que sai o estado dos olhos |
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |

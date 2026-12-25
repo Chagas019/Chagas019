@@ -90,6 +90,12 @@ export function alternarSom(som: Som): Som[] {
   })
   return [...tocando.keys()]
 }
+/** Deixa tocando só os da lista. */
+export function definirSons(lista: readonly Som[]) {
+  for (const s of ['chuva', 'mar', 'fogueira', 'vento'] as const) if (tocando.has(s) !== lista.includes(s)) alternarSom(s)
+}
+/** Dentro de um toque: depois disso, sons podem começar sozinhos (iPhone exige). */
+export function liberarSons() { void preparar().resume() }
 export const sonsTocando = () => [...tocando.keys()]
 export function volumeDosSons(v: number) { volume = v; acertar() }
 /** Abaixa enquanto o OVI fala e silencia enquanto ele escuta, para não atrapalhar o microfone. */
@@ -159,4 +165,47 @@ export function ronronar(ligado: boolean) {
   const a = camada(c, saida, 'lowpass', 210, 0.55)
   const fontes = [a.f, onda(c, a.g.gain, 24, 0.5), onda(c, a.filtro.frequency, 0.55, 70)]
   ronco = () => { saida.gain.setTargetAtTime(0, c.currentTime, 0.15); setTimeout(() => { fontes.forEach((f) => f.stop()); saida.disconnect() }, 1000) }
+}
+
+export type Efeito = 'esquilo' | 'monstro' | 'robo' | 'eco'
+export const lerGravacao = async (b: Blob) => preparar().decodeAudioData(await b.arrayBuffer())
+
+/** Repete uma gravação com efeito. Devolve como parar. */
+export function tocarVoz(gravacao: AudioBuffer, efeito: Efeito, aoFim: () => void): () => void {
+  const c = preparar()
+  void c.resume()
+  acertar()
+  const f = c.createBufferSource(), saida = c.createGain()
+  f.buffer = gravacao
+  f.playbackRate.value = { esquilo: 1.6, monstro: 0.68, robo: 1, eco: 1 }[efeito]
+  saida.gain.value = 1.5
+  saida.connect(geral)
+  let resto = 0
+  let osc: OscillatorNode | undefined
+  if (efeito === 'robo') {
+    // Modulação em anel: a voz multiplicada por um tom grave.
+    const anel = c.createGain()
+    anel.gain.value = 0
+    osc = c.createOscillator()
+    osc.type = 'square'
+    osc.frequency.value = 62
+    osc.connect(anel.gain)
+    osc.start()
+    f.connect(anel).connect(saida)
+  } else {
+    f.connect(saida)
+    if (efeito === 'eco') {
+      const atraso = c.createDelay(1), volta = c.createGain()
+      atraso.delayTime.value = 0.28
+      volta.gain.value = 0.5
+      f.connect(atraso).connect(volta).connect(atraso)
+      volta.connect(saida)
+      resto = 1600
+    }
+  }
+  let relogio: ReturnType<typeof setTimeout> | undefined
+  const limpar = () => { clearTimeout(relogio); osc?.stop(); osc = undefined; saida.disconnect() }
+  f.onended = () => { relogio = setTimeout(() => { limpar(); aoFim() }, resto) }
+  f.start()
+  return () => { f.onended = null; try { f.stop() } catch { /* já parou */ } limpar() }
 }

@@ -1,6 +1,7 @@
 import { z } from 'zod'
-import { CATEGORIAS_MEMORIA, type Config, type Item } from '@/lib/tipos'
+import { CATEGORIAS_MEMORIA, SONS_AMBIENTE, TELAS_APARELHO, type Comando, type Config, type Item } from '@/lib/tipos'
 import { calcular } from './calculo'
+import { climaEmTexto, climaNaCidade } from './clima'
 import { lerChave } from './cofre'
 import { db } from './db'
 import { ErroOvi } from './erros'
@@ -8,7 +9,7 @@ import type { Ferramenta, ResultadoFerramenta } from './ia/tipos'
 import * as itens from './itens'
 import { formatar, isoLocal, localParaData } from './tempo'
 
-export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void }
+export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void }
 interface Definicao<T extends z.ZodType = z.ZodType> extends Ferramenta {
   entrada: T
   rotulo: string
@@ -119,6 +120,33 @@ const TODAS: Definicao[] = [
     descricao: 'Calcula uma expressão com precisão. Aceita + - * / ^ %, sqrt, funções trigonométricas e unidades ("5 km to mile"). Use ponto decimal. Use para toda conta que não seja trivial.',
     entrada: z.object({ expressao: z.string().min(1).max(300) }),
     async executar(e) { return `${e.expressao} = ${calcular(e.expressao)}` },
+  }),
+  def({
+    nome: 'ver_clima', rotulo: 'Olhando o céu',
+    descricao: 'Previsão do tempo de verdade, agora e nos próximos 7 dias. Precisa da cidade: use a que a pessoa disser ou a que estiver na memória; se não souber, pergunte.',
+    entrada: z.object({ cidade: z.string().trim().min(2).max(100).describe('Cidade e, se souber, o estado: "Campinas, SP"') }),
+    async executar(e) { return climaEmTexto(await climaNaCidade(e.cidade)) },
+  }),
+  def({
+    nome: 'controlar_aparelho', rotulo: 'Mexendo no aparelho',
+    descricao: `Controla o aparelho do OVI na tela da pessoa. Uma ação por chamada; chame várias vezes se precisar.
+- abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito).
+- foco: começa a contagem de foco com "minutos". parar_foco: cancela.
+- sons: deixa tocando só os sons da lista "sons"; lista vazia silencia.
+- volume: de 0 a 100. dormir: você tira uma soneca.`,
+    entrada: z.object({
+      acao: z.enum(['abrir', 'foco', 'parar_foco', 'sons', 'volume', 'dormir']),
+      tela: z.enum(TELAS_APARELHO).optional(), minutos: z.number().int().min(1).max(60).optional(),
+      sons: z.array(z.enum(SONS_AMBIENTE)).max(4).optional(), volume: z.number().min(0).max(100).optional(),
+    }),
+    async executar({ acao, tela, minutos, sons, volume }, c) {
+      if (acao === 'abrir') { if (!tela) throw new Error('informe a tela'); c.aoComandar({ acao, tela }) }
+      else if (acao === 'foco') c.aoComandar({ acao, minutos: minutos ?? 25 })
+      else if (acao === 'sons') { if (!sons) throw new Error('informe os sons'); c.aoComandar({ acao, sons }) }
+      else if (acao === 'volume') { if (volume === undefined) throw new Error('informe o volume'); c.aoComandar({ acao, volume: volume / 100 }) }
+      else c.aoComandar({ acao })
+      return 'Pronto: acontece no aparelho assim que você terminar de responder. Responda em uma frase curta.'
+    },
   }),
 ]
 

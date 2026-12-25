@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, conversar, ErroApi } from '@/lib/api'
 import { Frases, paraFalar } from '@/lib/fala'
-import type { AcaoFeita, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig } from '@/lib/tipos'
+import type { AcaoFeita, Comando, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig } from '@/lib/tipos'
+import { liberarSons } from './sons'
 import { navegadorReconhece, ouvirNavegador, ouvirServidor, type Escuta } from './vozEntrada'
 import { Falante } from './vozSaida'
 
@@ -30,6 +31,7 @@ export function useOvi() {
   const [modoVoz, setModoVoz] = useState(false)
 
   const nivel = useRef(0)
+  const aoComandar = useRef<(c: Comando) => void>(() => {})
   const escutaRef = useRef<Escuta | null>(null)
   const pedido = useRef<AbortController | null>(null)
   const conversaRef = useRef<string | null>(null)
@@ -95,6 +97,8 @@ export function useOvi() {
     const controle = new AbortController()
     pedido.current = controle
     let deuErro = false
+    const comandos: Comando[] = []
+    liberarSons()
 
     try {
       const fluxo = conversar({
@@ -117,7 +121,8 @@ export function useOvi() {
             if (e.fase === 'fim') { setAcaoAtual(null); setVersaoDados((v) => v + 1) }
             mudar((m) => ({ ...m, acoes: [...m.acoes, a] }))
           }
-        } else if (e.t === 'fonte') {
+        } else if (e.t === 'aparelho') comandos.push(e.v)
+        else if (e.t === 'fonte') {
           const f: Fonte = { url: e.url, titulo: e.titulo }
           mudar((m) => ({ ...m, fontes: [...m.fontes, f] }))
         } else if (e.t === 'fim') { concluiu = true; mudar((m) => ({ ...m, id: e.mensagemId || m.id })) }
@@ -125,6 +130,7 @@ export function useOvi() {
       }
       if (!concluiu) throw new ErroApi('interrompido', 'A resposta foi cortada no meio. Tente de novo.')
       if (emVoz) frases.fechar().forEach((f) => boca.dizer(f))
+      comandos.forEach((c) => aoComandar.current(c))
     } catch (e) {
       if (controle.signal.aborted) {
         setMensagens((l) => (l.at(-1)?.papel === 'assistant' && !l.at(-1)!.texto && !l.at(-1)!.acoes.length ? l.slice(0, -1) : l))
@@ -176,6 +182,7 @@ export function useOvi() {
   const microfone = useCallback(() => {
     if (escutaRef.current) { if (escuta === 'ouvindo') escutaRef.current.parar(); return }
     falante().desbloquear()
+    liberarSons()
     mudarModoVoz(true)
     ouvir()
   }, [escuta, falante, mudarModoVoz, ouvir])
@@ -235,7 +242,7 @@ export function useOvi() {
 
   return {
     ajustes, setAjustes, carregarAjustes, conversaId, mensagens, gerando, falando, legenda, escuta, parcial, estado, aviso, setAviso, acaoAtual,
-    versaoDados, modoVoz, nivel, ocupado, enviar, microfone, parar, calarFala, lerEmVoz, novaConversa, abrirConversa, refazer, sentir, falante,
+    versaoDados, modoVoz, nivel, ocupado, enviar, microfone, parar, calarFala, lerEmVoz, novaConversa, abrirConversa, refazer, sentir, falante, aoComandar,
   }
 }
 export type Ovi = ReturnType<typeof useOvi>

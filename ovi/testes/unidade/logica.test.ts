@@ -5,6 +5,8 @@ import { calcular } from '../../src/lib/servidor/calculo'
 import { FiltroFala } from '../../src/lib/servidor/filtro'
 import { traduzirErro } from '../../src/lib/servidor/erros'
 import { isoLocal, localParaData } from '../../src/lib/servidor/tempo'
+import { jogadaDoOvi, linhaFeita, type Casa } from '../../src/lib/velha'
+import { climaNaCidade } from '../../src/lib/servidor/clima'
 import { ehLocal } from '../../src/lib/servidor/acesso'
 
 const filtrar = (pedacos: string[]) => {
@@ -51,4 +53,45 @@ test('erros: chave nunca vaza na mensagem', () => {
 test('acesso: só localhost dispensa senha', () => {
   assert.ok(ehLocal('localhost:3210') && ehLocal('127.0.0.1'))
   assert.ok(!ehLocal('ovi.vercel.app') && !ehLocal('localhost.evil.com') && !ehLocal('192.168.0.5:3210'))
+})
+
+test('velha: atento, o OVI nunca perde; distraído, dá para ganhar', () => {
+  const partidas = (sorte: () => number) => {
+    let derrotas = 0
+    const jogar = (t: Casa[], vez: 'X' | 'O'): void => {
+      const l = linhaFeita(t)
+      if (l) { if (t[l[0]] === 'X') derrotas++; return }
+      const livres = t.flatMap((c, i) => (c ? [] : [i]))
+      const por = (i: number, c: Casa) => t.map((x, k) => (k === i ? c : x))
+      if (!livres.length) return
+      if (vez === 'O') return jogar(por(jogadaDoOvi(t, sorte), 'O'), 'X')
+      livres.forEach((i) => jogar(por(i, 'X'), 'O'))
+    }
+    jogar(Array(9).fill(null), 'X')
+    jogar(Array(9).fill(null), 'O')
+    return derrotas
+  }
+  assert.equal(partidas(() => 0.9), 0)
+  assert.ok(partidas(() => 0) > 0)
+})
+
+test('clima: a sigla do estado escolhe a cidade certa', async () => {
+  const original = globalThis.fetch
+  const urls: string[] = []
+  globalThis.fetch = (async (u: string) => {
+    urls.push(u)
+    return Response.json(u.includes('geocoding') ? { results: [
+      { name: 'Santa Maria', admin1: 'Distrito Federal', country_code: 'BR', latitude: -16, longitude: -48 },
+      { name: 'Santa Maria', admin1: 'Rio Grande do Sul', country_code: 'BR', latitude: -29.68, longitude: -53.8 },
+    ] } : {
+      current: { temperature_2m: 21.6, apparent_temperature: 22.4, relative_humidity_2m: 70, wind_speed_10m: 8.2, weather_code: 3, is_day: 1 },
+      daily: { time: ['2026-12-25'], temperature_2m_max: [30.2], temperature_2m_min: [18.7], precipitation_probability_max: [null], weather_code: [61] },
+    })
+  }) as typeof fetch
+  try {
+    const c = await climaNaCidade('Santa Maria, RS')
+    assert.equal(c.lugar, 'Santa Maria, Rio Grande do Sul')
+    assert.ok(urls[1].includes('latitude=-29.68'))
+    assert.deepEqual([c.agora.temp, c.dias[0]], [22, { data: '2026-12-25', max: 30, min: 19, chuva: 0, codigo: 61 }])
+  } finally { globalThis.fetch = original }
 })

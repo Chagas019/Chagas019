@@ -185,3 +185,33 @@ dialog.painel[open]::backdrop { background: #17120e59; }
   &::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--f) * 100%); border-radius: inherit; background: linear-gradient(#fff, var(--color-azul) 18%, #0a62c400); opacity: min(1, var(--f) * 4); transition: height 0.12s, opacity 0.35s; }
   &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 }
+
+/* Jogo da velha */
+.velha { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--w) * 0.014); flex: none; width: calc(var(--w) * 0.47); aspect-ratio: 1;
+  button { display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 26%; background: #15202b; transition: background-color 0.2s, opacity 0.3s;
+    &:hover:not([aria-disabled='true']) { background: #1f3040; }
+    &[data-linha] { background: #26394a; }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  }
+  &[data-fim] button:not([data-linha]) { opacity: 0.45; }
+  svg { width: 100%; fill: none; stroke-width: 14; stroke-linecap: round; stroke: var(--color-azul); }
+  [data-casa='O'] svg { stroke: var(--color-laranja); }
+}
+/* Genius */
+.genius { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: calc(var(--w) * 0.02);
+  > button { background: var(--cor); opacity: 0.3; transition: opacity 0.12s; touch-action: none; &[data-acesa] { opacity: 1; } &:focus-visible { outline: 4px solid #fff; outline-offset: -8px; } }
+  &[data-genius='vez'] > button:not([data-acesa]) { opacity: 0.5; }
+}
+.miolo { position: absolute; inset: 0; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; width: 56%; aspect-ratio: 1; border-radius: 50%; background: #000; }
+/* Clima */
+.clima { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--w) * 0.022); padding: 7% 8% 9%; background: linear-gradient(#0b2c4d, #04101d);
+  &[data-ceu='limpo'][data-dia] { background: linear-gradient(#0a62c4, #063463); }
+  &[data-ceu='limpo']:not([data-dia]) { background: linear-gradient(#0c1440, #03040e); }
+  &[data-ceu='nuvens'], &[data-ceu='neblina'] { background: linear-gradient(#35506a, #14222f); }
+  &[data-ceu='trovoada'] { background: linear-gradient(#2a2350, #0a0818); }
+}
+.gotas { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  i { position: absolute; top: -12%; width: 2px; height: 9%; border-radius: 9px; background: linear-gradient(#fff0, #9fd6ff99); animation: gota 0.9s linear infinite; }
+  [data-ceu='neve'] & i { width: 6px; height: 6px; background: #fffc; animation-duration: 5s; }
+}
+@keyframes gota { to { transform: translateY(calc(var(--w) * 1.25)); } }

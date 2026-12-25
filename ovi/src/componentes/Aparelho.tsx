@@ -1,20 +1,21 @@
 'use client'
 
 import {
-  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, Dices, Eye, Fan, ListTodo, MessagesSquare, Moon, Music, Pencil, Rotate3d, Settings2, SquarePen, Timer, Wifi, WifiOff, Wind, type LucideIcon,
+  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, CloudSun, Dices, Eye, Fan, Hash, LayoutGrid, ListTodo, MessagesSquare, Moon, Music, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
 import { TelaDados, TelaDesenhar, TelaEncarar, TelaMusica } from './Brincadeiras'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
+import { TelaClima, TelaGenius, TelaPapagaio, TelaVelha } from './Novidades'
 import { Pinball } from './Pinball'
 import { Spinner } from './Spinner'
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | null
-export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dormir' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
+export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | null
+export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'dormir' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
 function ondulado(amplitude: number, giro: number) {
@@ -30,7 +31,12 @@ const FORMAS = [ondulado(0.17, 0.3), ondulado(0, 0), ondulado(0.13, Math.PI / 4)
 const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['camera', 'Câmera', IconeCamera],
   ['voz', 'Conversar por voz', AudioLines],
+  ['dia', 'Meu dia', Sunrise],
+  ['clima', 'Clima', CloudSun],
   ['desenhar', 'Desenhar', Pencil],
+  ['papagaio', 'Papagaio', Speech],
+  ['velha', 'Jogo da velha', Hash],
+  ['genius', 'Repete comigo', LayoutGrid],
   ['encarar', 'Não pisque', Eye],
   ['musica', 'Música', Music],
   ['dados', 'Dados', Dices],
@@ -252,6 +258,10 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
             {brinquedo === 'desenhar' && <TelaDesenhar aoDesenhar={aoDesenhar} />}
             {brinquedo === 'dados' && <TelaDados />}
             {brinquedo === 'musica' && <TelaMusica animar={animar} />}
+            {brinquedo === 'velha' && <TelaVelha animar={animar} />}
+            {brinquedo === 'genius' && <TelaGenius animar={animar} />}
+            {brinquedo === 'papagaio' && <TelaPapagaio animar={animar} />}
+            {brinquedo === 'clima' && <TelaClima animar={animar} />}
             {brinquedo === 'spinner' && <Spinner />}
             {brinquedo === 'pinball' && <Pinball />}
             {brinquedo === 'foco' && <TelaFoco foco={foco} />}

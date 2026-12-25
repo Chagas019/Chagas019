@@ -389,6 +389,126 @@ const TESTES = {
       duble.close()
     }
   },
+  /** Jogos, papagaio e clima. A previsão aqui é fixa; a de verdade depende da internet. */
+  async novidades() {
+    const p = await abrir({ ...devices['iPhone 13'] })
+    const voltar = async () => { await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(500) }
+    const abrirTela = async (n) => { await atalho(p, n); await p.waitForTimeout(500) }
+    const frase = () => p.locator('.entrar').getByRole('status').innerText()
+
+    await abrirTela('Jogo da velha')
+    const casas = () => p.locator('.velha button').evaluateAll((l) => l.map((b) => b.dataset.casa))
+    const caixa = await p.locator('.velha').boundingBox(), visor = await p.locator('.tela').boundingBox(), barra = await p.locator('.entrar .puxador').boundingBox()
+    conferir('velha: o tabuleiro cabe na tela', caixa.x > visor.x + 20 && caixa.y > visor.y + 40 && caixa.y + caixa.height < barra.y && caixa.width / 3 > 44, `${Math.round(caixa.width)} px`)
+    let certo = true
+    for (let jogo = 0; jogo < 2; jogo++) {
+      while (!(await p.locator('.velha[data-fim]').count())) {
+        await p.waitForFunction(() => document.querySelector('.velha[data-fim]') || [...document.querySelectorAll('.velha button')].some((b) => b.ariaDisabled === 'false'))
+        const i = (await casas()).findIndex((c) => !c)
+        if (i < 0 || (await p.locator('.velha[data-fim]').count())) break
+        await p.locator('.velha button').nth(i).click()
+        const n = (await casas()).filter((c) => c === 'X').length - (await casas()).filter((c) => c === 'O').length
+        certo &&= Math.abs(n) <= 1
+      }
+      if (!jogo) { await p.waitForTimeout(500); await p.screenshot({ path: 'resultado/velha.png' }) }
+      const b = await p.getByRole('button', { name: 'Jogar de novo' }).boundingBox()
+      certo &&= b.y + b.height <= barra.y + 14
+      certo &&= ['Ganhei! Eu vi tudo.', 'Ué, você ganhou!', 'Deu velha!'].includes(await frase())
+      await p.getByRole('button', { name: 'Jogar de novo' }).click()
+    }
+    conferir('velha: duas partidas até o fim, na ordem certa', certo)
+    await voltar()
+
+    await abrirTela('Repete comigo')
+    // Anota as cores que acendem e repete.
+    await p.evaluate(() => { const g = document.querySelector('.genius'); window.cores = []; new MutationObserver(() => { if (g.dataset.genius === 'mostrando' && g.dataset.acesa !== '-1') window.cores.push(Number(g.dataset.acesa)) }).observe(g, { attributes: true, attributeFilter: ['data-acesa'] }) })
+    await p.getByRole('button', { name: 'Começar' }).click()
+    const botao = (i) => p.locator('.genius > button').nth(i)
+    const cantos = [{ x: 45, y: 45 }, { x: 110, y: 45 }, { x: 45, y: 110 }, { x: 110, y: 110 }]
+    for (let r = 1; r <= 3; r++) {
+      await p.waitForSelector('.genius[data-genius=vez]')
+      const seq = await p.evaluate((n) => window.cores.splice(0).slice(-n), r)
+      conferir(`genius: rodada ${r} acende ${r}`, seq.length === r, seq.join(','))
+      for (const c of seq) { await botao(c).click({ position: cantos[c] }); await p.waitForTimeout(60) }
+      await p.evaluate(() => { window.cores = [] })
+    }
+    await p.waitForSelector('.genius[data-genius=vez]')
+    await p.screenshot({ path: 'resultado/genius.png' })
+    const certa = await p.evaluate(() => window.cores[0])
+    await botao((certa + 1) % 4).click({ position: cantos[(certa + 1) % 4] })
+    conferir('genius: errar encerra e guarda o recorde', (await frase()) === 'Errou! Chegou a 3' && (await p.evaluate(() => localStorage.getItem('ovi:genius'))) === '3', await frase())
+    await voltar()
+
+    await abrirTela('Papagaio')
+    await p.getByRole('button', { name: 'Gravar' }).click()
+    await p.waitForSelector('[data-papagaio=gravando]'); await p.waitForTimeout(1600)
+    await p.getByRole('button', { name: 'Pronto, repete' }).click()
+    await p.waitForSelector('[data-papagaio=repetindo]')
+    await p.screenshot({ path: 'resultado/papagaio.png' })
+    await p.waitForSelector('[data-papagaio=parado]', { timeout: 8000 })
+    let vozes = 0
+    for (const n of ['Monstro', 'Robô', 'Eco']) { await p.getByRole('button', { name: n }).click(); await p.waitForSelector('[data-papagaio=repetindo]'); await p.waitForSelector('[data-papagaio=parado]', { timeout: 9000 }); vozes++ }
+    conferir('papagaio: grava e repete nas quatro vozes', vozes === 3)
+    await voltar()
+
+    const pedidos = []
+    await p.route('**/api/clima?*', (r) => {
+      pedidos.push(new URL(r.request().url()).search)
+      return r.fulfill({ status: 200, json: { lugar: 'Campinas, São Paulo', agora: { temp: 23, sensacao: 24, umidade: 81, vento: 9, codigo: 63, dia: true }, dias: [63, 2, 0, 95].map((codigo, i) => ({ data: `2026-12-2${i + 5}`, max: 28 - i, min: 18, chuva: 80 - i * 20, codigo })) } })
+    })
+    await abrirTela('Clima')
+    await p.getByLabel('Cidade', { exact: true }).fill('Campinas, SP'); await p.keyboard.press('Enter')
+    await p.locator('.clima').waitFor(); await p.waitForTimeout(400)
+    conferir('clima: mostra a cidade pedida', (await frase()) === '23°' && pedidos[0].includes('Campinas'), pedidos[0])
+    await p.screenshot({ path: 'resultado/clima.png' })
+    await voltar(); await abrirTela('Clima')
+    conferir('clima: lembra a cidade', await p.locator('.clima').isVisible())
+    await voltar()
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  /** A IA aqui é um dublê que pede as ferramentas: confere que o aparelho obedece. */
+  async comandos() {
+    const { config } = await api('/api/config')
+    const pedidos = []
+    let chamadas = []
+    const duble = createServer((req, res) => {
+      let c = ''
+      req.on('data', (d) => (c += d)).on('end', () => {
+        const corpo = JSON.parse(c)
+        pedidos.push(corpo)
+        const fim = corpo.messages.at(-1).role === 'tool'
+        const delta = fim ? { content: '[feliz] Feito.' } : { tool_calls: chamadas.map((a, index) => ({ index, id: `c${index}`, type: 'function', function: { name: 'controlar_aparelho', arguments: JSON.stringify(a) } })) }
+        res.writeHead(200, { 'content-type': 'text/event-stream' })
+        res.end(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: fim ? 'stop' : 'tool_calls' }] })}\n\ndata: [DONE]\n\n`)
+      })
+    }).listen(0, '127.0.0.1')
+    await new Promise((ok) => duble.once('listening', ok))
+    try {
+      await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
+      const p = await abrir()
+      chamadas = [{ acao: 'foco', minutos: 12 }, { acao: 'sons', sons: ['chuva', 'mar'] }, { acao: 'abrir', tela: 'sons' }]
+      await enviar(p, 'Liga chuva com mar e 12 minutos de foco')
+      await p.locator('.som').first().waitFor()
+      conferir('a pedido, liga os sons e abre a tela', (await p.locator('.som[aria-pressed=true]').allInnerTexts()).join() === 'Chuva,Mar')
+      await p.waitForTimeout(1500)
+      conferir('o som sai de verdade', Number(await p.locator('[data-nivel]').getAttribute('data-nivel')) > 0.02)
+      await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click()
+      conferir('a pedido, começa o foco', /^1[12]:\d\d$/.test(await p.getByRole('button', { name: 'Abrir foco' }).innerText()))
+      chamadas = [{ acao: 'sons', sons: [] }, { acao: 'parar_foco' }, { acao: 'abrir' }]
+      await enviar(p, 'Para tudo')
+      await respondeu(p, 2); await p.waitForTimeout(300)
+      conferir('a pedido, para o foco', (await p.getByRole('button', { name: 'Abrir foco' }).count()) === 0)
+      conferir('pedido incompleto volta como erro para a IA', pedidos.at(-1).messages.at(-1).content.startsWith('Erro'), pedidos.at(-1).messages.at(-1).content)
+      chamadas = [{ acao: 'dormir' }]
+      await atalho(p, 'Meu dia')
+      await p.waitForFunction(() => document.querySelector('[data-estado=dormindo]'), null, { timeout: 9000 })
+      conferir('"Meu dia" envia o pedido e soneca funciona', pedidos.some((x) => JSON.stringify(x.messages).includes('como vai ser o meu dia')))
+      conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    } finally {
+      await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })
+      duble.close()
+    }
+  },
   async olhos() {
     const p = await abrir({ viewport: { width: 1200, height: 800 } })
     await p.mouse.move(20, 400); await p.waitForTimeout(700)
