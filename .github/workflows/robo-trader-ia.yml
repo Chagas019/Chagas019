@@ -1,0 +1,26 @@
+name: Robô Trader IA
+
+on:
+  push:
+    branches: [main]
+    paths: ['robo-trader-ia/**', '.github/workflows/robo-trader-ia.yml']
+  pull_request:
+    paths: ['robo-trader-ia/**', '.github/workflows/robo-trader-ia.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r robo-trader-ia/backend/requirements.txt
+      - run: python -m pytest
+        working-directory: robo-trader-ia/backend
+      - run: npm ci && npm run build
+        working-directory: robo-trader-ia/frontend
