@@ -26,7 +26,7 @@ export function Conversas({ atual, versao, abrir, apagou }: { atual: string | nu
         <input type="search" className="campo pl-10" placeholder="Buscar nas conversas" aria-label="Buscar nas conversas" value={texto} onChange={(e) => setTexto(e.target.value)} />
       </label>
       <Situacao carregando={!lista} erro={erro} tentar={carregar} vazio={lista?.length ? '' : busca ? 'Nada com esse termo.' : 'Nenhuma conversa ainda. Mande um oi!'} />
-      <ul className="mt-3 grid gap-1">
+      <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1">
         {lista?.map((c) => (
           <li key={c.id} className={`flex items-center rounded-2xl ${c.id === atual ? 'bg-creme-2' : ''}`}>
             {editando === c.id ? (

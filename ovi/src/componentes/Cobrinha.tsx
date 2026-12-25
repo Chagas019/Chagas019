@@ -69,7 +69,7 @@ export function TelaCobrinha({ animar }: { animar: boolean }) {
         {fase !== 'valendo' && (
           <div className="absolute inset-0 z-2 grid place-content-center justify-items-center gap-2 rounded-[inherit] bg-black/65 text-center">
             <p className="text-lg leading-tight font-semibold">{fase === 'pronto' ? 'Deslize o dedo para virar' : pontos > 0 && pontos >= recorde ? 'Recorde novo!' : 'Ai! Mordi meu rabo.'}</p>
-            <button className="botao bg-azul text-black" onClick={jogar}>{fase === 'pronto' ? 'Começar' : 'De novo'}</button>
+            <button className="botao bg-chama text-black" onClick={jogar}>{fase === 'pronto' ? 'Começar' : 'De novo'}</button>
           </div>
         )}
       </div>

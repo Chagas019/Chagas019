@@ -252,18 +252,18 @@ export function App() {
                 <p role="status" className={`text-sm font-medium text-tinta-2 ${vazio && !situacao ? 'hidden' : 'min-h-6'}`}>{ovi.acaoAtual ?? (situacao || reacao)}</p>
                 {vazio && !situacao && (semIa ? (
                   <>
-                    <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Olhos eu já tenho. Falta o cérebro.'}</h2>
+                    <h2 className="manchete">{reacao ?? 'Olhos eu já tenho. Falta o cérebro.'}</h2>
                     <p className="mx-auto mt-1 max-w-md text-tinta-2">Conecte uma inteligência artificial com a sua chave de API e a gente começa a conversar.</p>
-                    <button className="botao mt-3 bg-laranja text-tinta" onClick={abrirAjustes}>Conectar uma IA</button>
+                    <button className="botao mt-3 bg-laranja text-noite" onClick={abrirAjustes}>Conectar uma IA</button>
                   </>
                 ) : (
                   <>
-                    <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Tô de olho. O que vamos fazer?'}</h2>
+                    <h2 className="manchete">{reacao ?? 'Tô de olho. O que vamos fazer?'}</h2>
                     <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
                       <button className="botao flex-none bg-tinta px-4 text-sm text-creme" onClick={meuDia}>Meu dia</button>
-                      <button className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={historia}>Viver uma história</button>
+                      <button className="botao flex-none border border-linha bg-white/6 px-4 text-sm font-medium hover:bg-white/12" onClick={historia}>Viver uma história</button>
                       {IDEIAS.map(([nome, inicio]) => (
-                        <button key={nome} className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={() => {
+                        <button key={nome} className="botao flex-none border border-linha bg-white/6 px-4 text-sm font-medium hover:bg-white/12" onClick={() => {
                           setTexto(inicio)
                           requestAnimationFrame(() => { campo.current?.focus(); campo.current?.setSelectionRange(inicio.length, inicio.length) })
                         }}>{nome}</button>
@@ -280,7 +280,7 @@ export function App() {
 
       <footer className="mx-auto w-full max-w-2xl px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
         {vencidos.map((i) => (
-          <div key={i.id} role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-3xl bg-laranja p-2 pl-4">
+          <div key={i.id} role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-3xl bg-laranja p-2 pl-4 text-noite">
             <BellRing size={20} className="flex-none" /><p className="min-w-0 flex-1 font-semibold break-words">{i.titulo}</p>
             {i.tipo === 'lembrete' && <button className="botao" onClick={() => responderAviso(i, { quando: new Date(Date.now() + 600_000).toISOString() })}>+10 min</button>}
             <button className="botao bg-tinta text-creme" onClick={() => responderAviso(i, i.tipo === 'lembrete' ? { avisado: true, concluido: true } : { avisado: true })}>Ok</button>
@@ -298,7 +298,7 @@ export function App() {
             <button className="icone" aria-label="Descartar foto" onClick={() => setFoto(null)}><X size={18} /></button>
           </div>
         )}
-        <form className="flex items-end gap-1 rounded-[1.75rem] border border-linha bg-white p-1.5 shadow-[0_6px_28px_-12px_#5a2a1038] focus-within:border-tinta-2" onSubmit={(e) => { e.preventDefault(); enviar() }}>
+        <form className="flex items-end gap-1 rounded-[1.75rem] border border-linha bg-[#1c0d07e6] p-1.5 shadow-[0_10px_40px_-12px_#ff5a1a40] focus-within:border-tinta-2" onSubmit={(e) => { e.preventDefault(); enviar() }}>
           {ovi.escuta === 'nao' ? (
             <textarea ref={campo} rows={1} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Mensagem" placeholder="Fale com o OVI"
               className="max-h-[32vh] min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 leading-6 outline-none placeholder:text-tinta-2"
@@ -320,7 +320,7 @@ export function App() {
             <>
               <button type="button" disabled={!ajustes || ovi.escuta === 'transcrevendo'} aria-pressed={ovi.escuta === 'ouvindo'}
                 aria-label={ovi.escuta === 'ouvindo' ? 'Terminar e enviar' : 'Falar'} title={ovi.escuta === 'ouvindo' ? 'Terminar e enviar' : 'Falar'}
-                className="icone bg-laranja text-tinta hover:bg-laranja" onClick={() => { colado.current = true; setBrinquedo(null); setPos(0); ovi.microfone() }}>
+                className="icone bg-laranja text-noite hover:bg-laranja" onClick={() => { colado.current = true; setBrinquedo(null); setPos(0); ovi.microfone() }}>
                 {ovi.escuta === 'ouvindo' ? <ArrowUp size={21} /> : <Mic size={21} />}
               </button>
               {ovi.escuta === 'nao' && <button className="icone bg-tinta text-creme hover:bg-tinta" aria-label="Enviar" title="Enviar" disabled={!texto.trim() && !foto}><ArrowUp size={21} /></button>}

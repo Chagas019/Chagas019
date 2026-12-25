@@ -245,7 +245,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         <div className="camada camada-olhos" inert={pos === 1 || !!brinquedo} data-some={!!brinquedo || undefined}>
           {pos === 0 && <button className="puxador top-[calc(var(--w)*0.1)]" aria-label="Ver a conversa" title="Ver a conversa" onClick={() => aoMudarPos(1)}><i /></button>}
           {olhos}
-          {pos === 0 && foco.rodando && <button className="absolute bottom-10 z-2 rounded-full px-4 py-2 font-semibold text-azul tabular-nums" aria-label="Abrir foco" onClick={() => aoAtalho('foco')}>{mostrarTempo(Math.ceil(foco.resta))}</button>}
+          {pos === 0 && foco.rodando && <button className="absolute bottom-10 z-2 rounded-full px-4 py-2 font-semibold text-chama tabular-nums" aria-label="Abrir foco" onClick={() => aoAtalho('foco')}>{mostrarTempo(Math.ceil(foco.resta))}</button>}
           {pos === 0 && <button className="puxador bottom-1" aria-label="Atalhos" title="Atalhos" onClick={() => aoMudarPos(-1)}><i /></button>}
         </div>
 
@@ -294,8 +294,8 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
 
         <span className="camera" aria-hidden />
         <svg viewBox="0 0 100 100" className="arco" data-ver={verVolume || undefined} aria-hidden>
-          <path d="M14 78Q16 24 74 14" stroke="var(--color-azul)" strokeWidth="25" />
-          <path d="M14 78Q16 24 74 14" stroke="#cdebff" strokeWidth="9" pathLength={1} strokeDasharray={`${volume} 2`} opacity={volume ? 1 : 0} />
+          <path d="M14 78Q16 24 74 14" stroke="var(--color-chama)" strokeWidth="25" />
+          <path d="M14 78Q16 24 74 14" stroke="#ffe2d1" strokeWidth="9" pathLength={1} strokeDasharray={`${volume} 2`} opacity={volume ? 1 : 0} />
         </svg>
         <span role="status" className="sr-only">{verVolume ? `Volume em ${Math.round(volume * 100)}%` : ''}</span>
       </div>

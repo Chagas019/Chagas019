@@ -38,7 +38,7 @@ export function Camera({ aoFotografar }: { aoFotografar(foto: string): void }) {
     aoFotografar(c.toDataURL('image/jpeg', 0.82))
   }
   return (
-    <div className="absolute inset-0 grid place-items-center bg-[#0b0f14]">
+    <div className="absolute inset-0 grid place-items-center bg-[#0f0603]">
       <video ref={video} playsInline muted className={`absolute inset-0 size-full object-cover transition-opacity ${pronta ? '' : 'opacity-0'} ${frontal ? '-scale-x-100' : ''}`} />
       {erro && <p role="alert" className="relative max-w-[68%] pb-16 text-center">{erro}</p>}
       <div className="absolute inset-x-0 bottom-12 flex items-center justify-center gap-5">
@@ -50,7 +50,7 @@ export function Camera({ aoFotografar }: { aoFotografar(foto: string): void }) {
             try { const b = await createImageBitmap(f); reduzir(b, b.width, b.height) } catch { setErro('Não consegui abrir essa imagem. Tente JPG ou PNG.') }
           }} />
         </label>
-        <button className="size-16 rounded-full border-4 border-white bg-azul transition active:scale-90 disabled:opacity-30" disabled={!pronta} aria-label="Tirar foto" title="Tirar foto"
+        <button className="size-16 rounded-full border-4 border-white bg-chama transition active:scale-90 disabled:opacity-30" disabled={!pronta} aria-label="Tirar foto" title="Tirar foto"
           onClick={() => reduzir(video.current!, video.current!.videoWidth, video.current!.videoHeight)} />
         <button className="icone bg-black/50 text-white hover:bg-black/70" aria-label="Trocar de câmera" title="Trocar de câmera" onClick={() => setFrontal((f) => !f)}><SwitchCamera size={21} /></button>
       </div>
@@ -88,15 +88,15 @@ export function TelaFoco({ foco }: { foco: Foco }) {
         onPointerUp={() => { girando.current = false }} onPointerCancel={() => { girando.current = false }}>
         <circle r="98" fill="transparent" />
         {Array.from({ length: 60 }, (_, i) => <line key={i} y1={i % 5 ? -95 : -92} y2="-97" stroke="#fff" strokeWidth={i % 5 ? 0.8 : 1.6} opacity={i % 5 ? 0.35 : 0.8} transform={`rotate(${i * 6})`} />)}
-        <circle r="82" fill="none" stroke="#17232f" strokeWidth="13" />
-        <circle r="82" fill="none" stroke="var(--color-azul)" strokeWidth="13" strokeLinecap="round" strokeDasharray={`${VOLTA * fracao} ${VOLTA}`} transform="rotate(-90)" />
+        <circle r="82" fill="none" stroke="#2b170d" strokeWidth="13" />
+        <circle r="82" fill="none" stroke="var(--color-chama)" strokeWidth="13" strokeLinecap="round" strokeDasharray={`${VOLTA * fracao} ${VOLTA}`} transform="rotate(-90)" />
         {parado && <circle r="9" cy="-82" fill="#fff" transform={`rotate(${foco.minutos * 6})`} />}
       </svg>
       <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center gap-2">
         <span role="timer" className="text-5xl font-medium tabular-nums">{relogio(Math.ceil(foco.resta))}</span>
         <span className="text-sm text-white/70">{foco.rodando ? 'Foco total' : parado ? 'Gire o anel' : 'Pausado'}</span>
         <div className="pointer-events-auto flex gap-2">
-          <button className="icone bg-azul text-black hover:bg-azul" aria-label={foco.rodando ? 'Pausar foco' : 'Começar foco'} title={foco.rodando ? 'Pausar' : 'Começar'} onClick={foco.alternar}>{foco.rodando ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button>
+          <button className="icone bg-chama text-black hover:bg-chama" aria-label={foco.rodando ? 'Pausar foco' : 'Começar foco'} title={foco.rodando ? 'Pausar' : 'Começar'} onClick={foco.alternar}>{foco.rodando ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}</button>
           {!parado && <button className="icone bg-white/15 hover:bg-white/25" aria-label="Zerar foco" title="Zerar" onClick={foco.zerar}><RotateCcw size={19} /></button>}
         </div>
       </div>
@@ -124,7 +124,7 @@ export function TelaSons() {
         const on = ligados.includes(id)
         return (
           <button key={id} aria-pressed={on} onClick={() => setLigados(alternarSom(id))}
-            className={`som grid place-content-center justify-items-center gap-1.5 rounded-[2rem] font-semibold ${on ? 'bg-azul text-black' : 'bg-[#15202b] text-white hover:bg-[#1d2c3a]'}`}>
+            className={`som grid place-content-center justify-items-center gap-1.5 rounded-[2rem] font-semibold ${on ? 'bg-chama text-black' : 'bg-[#24130c] text-white hover:bg-[#38200f]'}`}>
             <Icone size={32} strokeWidth={1.8} />{nome}
           </button>
         )
@@ -145,7 +145,7 @@ export function TelaRespirar({ animar }: { animar: boolean }) {
   const [nome, segundos, escala] = fase < 0 ? (['Prepare-se', 0.9, 0.55] as const) : FASES[fase % 3]
   return (
     <div className="absolute inset-0 grid place-items-center">
-      <div className="absolute aspect-square w-[78%] rounded-full bg-[radial-gradient(circle,#0a9dff00_40%,#0a9dff8c)] transition-transform ease-in-out" style={{ transform: `scale(${escala})`, transitionDuration: `${segundos}s` }} />
+      <div className="absolute aspect-square w-[78%] rounded-full bg-[radial-gradient(circle,#ff6a2600_40%,#ff6a268c)] transition-transform ease-in-out" style={{ transform: `scale(${escala})`, transitionDuration: `${segundos}s` }} />
       <div className="grid h-[44%] place-items-center transition-transform ease-in-out" style={{ transform: `scale(${0.55 + escala * 0.45})`, transitionDuration: `${segundos}s` }}>
         <Olhos estado="inativo" animar={animar} className="h-full w-auto" />
       </div>
@@ -181,7 +181,7 @@ export function Costas({ virado, aoVirar }: { virado: boolean; aoVirar(): void }
     <div className="costas" inert={!virado}>
       <p className="font-titulo text-lg font-bold tracking-wide text-white/80">Pense numa pergunta</p>
       <button className="visor" aria-label="Outro palpite" title="Outro palpite" onClick={sortear}>
-        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden><path d="M50 87Q46 87 43 82L11 27Q7 18 17 17H83Q93 18 89 27L57 82Q54 87 50 87Z" fill="var(--color-azul-escuro)" className={resposta ? 'surge' : 'opacity-0'} /></svg>
+        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden><path d="M50 87Q46 87 43 82L11 27Q7 18 17 17H83Q93 18 89 27L57 82Q54 87 50 87Z" fill="var(--color-ferrugem)" className={resposta ? 'surge' : 'opacity-0'} /></svg>
         <span role="status" key={resposta} className={`relative -mt-[22%] block w-[52%] text-center text-[calc(var(--w)*0.037)] leading-tight font-bold ${resposta ? 'surge' : ''}`}>{resposta}</span>
       </button>
       <button className="botao bg-white/10 text-white hover:bg-white/20" onClick={aoVirar}>Virar de frente</button>

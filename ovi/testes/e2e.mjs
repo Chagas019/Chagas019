@@ -513,20 +513,21 @@ const TESTES = {
   async mapa() {
     const LUGARES = [['Cristo Redentor', 'Alto da Boa Vista, Rio de Janeiro', -22.9519, -43.2105], ['Cristo Redentor', 'Caxias do Sul, Rio Grande do Sul', -29.18, -51.17]].map(([nome, detalhe, lat, lon]) => ({ nome, detalhe, lat, lon, caixa: [[lat - 0.002, lon - 0.002], [lat + 0.002, lon + 0.002]] }))
     const p = await abrir({ ...devices['iPhone 13'], permissions: ['geolocation'], geolocation: { latitude: -23.55, longitude: -46.63 } })
-    const quadros = []
-    await p.route('https://tile.openstreetmap.org/**', (r) => {
-      quadros.push([r.request().url(), r.request().headers().referer])
-      const cor = quadros.length % 2 ? '#dfe9d8' : '#eef0e6'
-      return r.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="${cor}"/><path d="M0 90H256M150 0V256" stroke="#fff" stroke-width="14"/></svg>` })
+    let quadros = 0
+    await p.route('https://tiles.openfreemap.org/**', (r) => {
+      if (r.request().url().endsWith('/planet')) return r.fulfill({ json: { tilejson: '3.0.0', tiles: ['https://tiles.openfreemap.org/planet/{z}/{x}/{y}.pbf'], minzoom: 0, maxzoom: 14 } })
+      quadros++
+      return r.fulfill({ contentType: 'application/x-protobuf', body: '' })
     })
     await p.route('**/api/mapa?*', (r) => r.fulfill({ json: LUGARES }))
     await atalho(p, 'Mapa')
-    await p.locator('.leaflet-tile-loaded').first().waitFor()
-    conferir('mapa: os quadros carregam e dizem de que site vêm', quadros.every(([, r]) => r === `${new URL(URL_OVI).origin}/`), quadros[0][1])
+    await p.locator('.maplibregl-canvas').waitFor()
+    for (let i = 0; i < 40 && !quadros; i++) await p.waitForTimeout(200)
+    conferir('mapa: os quadros são pedidos ao OpenFreeMap', quadros > 0, `${quadros}`)
     await p.getByLabel('Procurar lugar').fill('Cristo Redentor'); await p.keyboard.press('Enter')
     await p.waitForTimeout(400); await p.screenshot({ path: 'resultado/mapa-busca.png' })
     await p.locator('.achados button').first().click()
-    await p.locator('.mapa[data-lugar="Cristo Redentor"]').waitFor(); await p.waitForTimeout(900)
+    await p.locator('.mapa[data-lugar="Cristo Redentor"]').waitFor(); await p.waitForTimeout(3600)
     const pino = await p.locator('.pino svg').boundingBox(), t = await p.locator('.tela').boundingBox()
     conferir('mapa: os olhos marcam o lugar no meio da tela', Math.abs(pino.x + pino.width / 2 - t.x - t.width / 2) < 12 && Math.abs(pino.y + pino.height - t.y - t.height / 2) < 20)
     conferir('mapa: a rota leva ao lugar certo', (await p.getByRole('link', { name: /Como chegar/ }).getAttribute('href')).endsWith('destination=-22.9519,-43.2105'))

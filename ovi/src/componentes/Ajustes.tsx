@@ -131,7 +131,7 @@ export function Ajustes({ ovi, irPara }: { ovi: Ovi; irPara(p: 'memoria' | 'conv
           <input className="campo" list="modelos" value={c.modelos[alvo] ?? ''} placeholder={info.modeloPadrao} onChange={(e) => mudar({ modelos: { ...c.modelos, [alvo]: e.target.value } })} />
           <datalist id="modelos">{modelos.map((m) => <option key={m} value={m} />)}</datalist>
         </Campo>
-        <button className="botao bg-laranja text-tinta" disabled={testando || !r.ativo} onClick={testar}>{testando ? 'Testando...' : 'Testar conexão'}</button>
+        <button className="botao bg-laranja text-noite" disabled={testando || !r.ativo} onClick={testar}>{testando ? 'Testando...' : 'Testar conexão'}</button>
         <p role="status" className={`break-words text-sm font-medium empty:hidden ${recado?.ok ? 'text-tinta' : 'text-brasa'}`}>{recado?.texto}</p>
         <CampoChave nome="tavily" rotulo="Pesquisa na internet" r={r} salvar={salvarChave}
           dica={r.ativo?.provedor === 'anthropic' ? 'O Claude já pesquisa sozinho; esta chave só é usada com os outros provedores.' : <>Chave da Tavily. {link('https://app.tavily.com', 'Criar chave')}</>} />

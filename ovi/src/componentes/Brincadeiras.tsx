@@ -89,12 +89,12 @@ export function TelaDesenhar({ aoDesenhar }: { aoDesenhar(imagem: string): void 
   }
   const soltar = (e: PointerEvent) => riscos.current.delete(e.pointerId)
   return (
-    <div className="absolute inset-0 bg-white text-tinta">
+    <div className="absolute inset-0 bg-white text-noite">
       <canvas ref={tela} className="absolute inset-0 size-full cursor-crosshair touch-none" aria-label="Lousa" data-vazia={vazia}
         onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); const p = ponto(e); riscos.current.set(e.pointerId, p); riscar(e.pointerId, p); setVazia(false) }}
         onPointerMove={(e) => (e.nativeEvent.getCoalescedEvents?.() ?? [e.nativeEvent]).forEach((x) => riscar(e.pointerId, ponto(x)))}
         onPointerUp={soltar} onPointerCancel={soltar} />
-      {vazia && <p className="pointer-events-none absolute inset-x-0 top-[38%] px-[18%] text-center text-xl font-semibold text-tinta-2">Desenhe algo e eu tento adivinhar</p>}
+      {vazia && <p className="pointer-events-none absolute inset-x-0 top-[38%] px-[18%] text-center text-xl font-semibold text-[#6b5c4f]">Desenhe algo e eu tento adivinhar</p>}
       <div className="pointer-events-none absolute inset-x-0 bottom-11 flex items-center justify-center gap-1 *:pointer-events-auto">
         {TINTAS.map(([nome, c]) => (
           <button key={c} className="icone" aria-label={nome} title={nome} aria-pressed={cor === c} onClick={() => setCor(c)}>
@@ -102,7 +102,7 @@ export function TelaDesenhar({ aoDesenhar }: { aoDesenhar(imagem: string): void 
           </button>
         ))}
         <button className="icone" aria-label="Apagar tudo" title="Apagar tudo" disabled={vazia} onClick={limpar}><Eraser size={21} /></button>
-        <button className="botao bg-tinta px-4 text-creme" disabled={vazia} onClick={() => aoDesenhar(tela.current!.toDataURL('image/jpeg', 0.85))}><Sparkles size={17} />Adivinha</button>
+        <button className="botao bg-noite px-4 text-white" disabled={vazia} onClick={() => aoDesenhar(tela.current!.toDataURL('image/jpeg', 0.85))}><Sparkles size={17} />Adivinha</button>
       </div>
     </div>
   )

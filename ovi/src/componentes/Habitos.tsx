@@ -30,14 +30,14 @@ export function Habitos({ versao, aoCumprir }: { versao: number; aoCumprir(): vo
         {lista?.map((h) => (
           <li key={h.id} className="flex items-center gap-3 border-b border-linha/70 py-3 last:border-0">
             <button aria-pressed={h.feitoHoje} aria-label={`${h.nome}: feito hoje`} onClick={() => void marcar(h)}
-              className={`grid size-12 flex-none place-items-center rounded-full transition active:scale-90 ${h.feitoHoje ? 'bg-laranja text-tinta' : 'border-2 border-linha bg-white text-transparent hover:text-linha'}`}><Check size={24} strokeWidth={3} /></button>
+              className={`grid size-12 flex-none place-items-center rounded-full transition active:scale-90 ${h.feitoHoje ? 'bg-laranja text-noite' : 'border-2 border-linha bg-transparent text-transparent hover:text-linha'}`}><Check size={24} strokeWidth={3} /></button>
             <div className="min-w-0 flex-1">
               <p className="font-semibold break-words">{h.nome}</p>
               <p className="flex items-center gap-1 text-sm text-tinta-2">
                 <Flame size={15} className={h.sequencia ? 'text-brasa' : ''} aria-hidden />{h.sequencia} {h.sequencia === 1 ? 'dia' : 'dias seguidos'}{h.recorde > h.sequencia && `, recorde ${h.recorde}`}
               </p>
               <div className="mt-1.5 flex gap-1.5" role="img" aria-label={`${h.semana.filter((d) => d.feito).length} dos últimos 7 dias`}>
-                {h.semana.map((d) => <span key={d.dia} className={`grid size-6 place-items-center rounded-full text-xs uppercase ${d.feito ? 'bg-laranja font-semibold text-tinta' : 'bg-creme-2 text-tinta-2'}`}>{letra(d.dia)}</span>)}
+                {h.semana.map((d) => <span key={d.dia} className={`grid size-6 place-items-center rounded-full text-xs uppercase ${d.feito ? 'bg-laranja font-semibold text-noite' : 'bg-creme-2 text-tinta-2'}`}>{letra(d.dia)}</span>)}
               </div>
             </div>
             <button className="icone text-tinta-2" aria-label={`Apagar: ${h.nome}`} onClick={() => { if (confirm(`Apagar "${h.nome}" e todo o histórico dele?`)) void fazer(`/api/habitos/${h.id}`, 'DELETE') }}><Trash2 size={17} /></button>

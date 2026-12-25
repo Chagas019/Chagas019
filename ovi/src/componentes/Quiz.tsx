@@ -45,7 +45,7 @@ export function TelaQuiz({ animar, temaInicial }: { animar: boolean; temaInicial
         <>
           <form className="flex w-full items-center gap-1 rounded-full bg-white/12 p-1 pl-4" onSubmit={(e) => { e.preventDefault(); const t = String(new FormData(e.currentTarget).get('tema')).trim(); if (t) void montar(t) }}>
             <input name="tema" aria-label="Tema do quiz" placeholder="Qualquer tema" maxLength={80} defaultValue={erro ? tema : ''} className="min-w-0 flex-1 bg-transparent text-base outline-none select-text placeholder:text-white/65" />
-            <button className="icone bg-azul text-black hover:bg-azul" aria-label="Montar quiz"><Sparkles size={19} /></button>
+            <button className="icone bg-chama text-black hover:bg-chama" aria-label="Montar quiz"><Sparkles size={19} /></button>
           </form>
           <div className="grid w-full grid-cols-3 gap-1.5">
             {TEMAS.map((t) => <button key={t} className="min-h-11 rounded-full bg-white/12 text-sm font-medium hover:bg-white/20" onClick={() => void montar(t)}>{t}</button>)}
@@ -60,7 +60,7 @@ export function TelaQuiz({ animar, temaInicial }: { animar: boolean; temaInicial
       <p role="status" className="text-2xl font-semibold">{certas} de {perguntas.length}</p>
       <p className="leading-tight text-white/80">{certas === perguntas.length ? 'Gabaritou! Tava olhando minha cola?' : certas >= perguntas.length / 2 ? 'Mandou bem demais!' : 'Foi aquecimento, né? Bora de novo.'}</p>
       <div className="mt-1 flex gap-2">
-        <button className="botao bg-azul text-black" onClick={() => { setPerguntas(null); void montar(tema) }}>Mais 5</button>
+        <button className="botao bg-chama text-black" onClick={() => { setPerguntas(null); void montar(tema) }}>Mais 5</button>
         <button className="botao bg-white/12" onClick={() => setPerguntas(null)}>Outro tema</button>
       </div>
       <p className="text-xs text-white/70">Perguntas feitas por IA: pode ter erro.</p>
@@ -88,7 +88,7 @@ export function TelaQuiz({ animar, temaInicial }: { animar: boolean; temaInicial
         ))}
       </div>
       <div className="grid min-h-11 place-items-center">
-        {respondeu && <button className="botao bg-azul py-1 text-black" autoFocus onClick={() => { setN(n + 1); setEscolha(null) }}>{n + 1 < perguntas.length ? 'Próxima' : 'Ver resultado'}<ArrowRight size={17} /></button>}
+        {respondeu && <button className="botao bg-chama py-1 text-black" autoFocus onClick={() => { setN(n + 1); setEscolha(null) }}>{n + 1 < perguntas.length ? 'Próxima' : 'Ver resultado'}<ArrowRight size={17} /></button>}
       </div>
     </div>
   )

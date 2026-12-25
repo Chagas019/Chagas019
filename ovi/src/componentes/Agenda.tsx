@@ -37,7 +37,7 @@ export function Agenda({ versao }: { versao: number }) {
       <div role="tablist" className="flex gap-1 rounded-full bg-creme-2 p-1">
         {ABAS.map((a) => (
           <button key={a.id} role="tab" aria-selected={aba === a.id} onClick={() => setAba(a.id)}
-            className={`min-h-10 flex-1 rounded-full px-2 text-sm font-semibold transition-colors ${aba === a.id ? 'bg-white' : 'text-tinta-2'}`}>
+            className={`min-h-10 flex-1 rounded-full px-2 text-sm font-semibold transition-colors ${aba === a.id ? 'bg-tinta text-noite' : 'text-tinta-2'}`}>
             {a.nome}
           </button>
         ))}

@@ -46,7 +46,7 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Mandar no aparelho:** peça falando ou escrevendo: "liga a chuva e marca 25 minutos de foco", "abre o pinball", "volume em 40%", "silêncio", "vai dormir".
 - **Meu dia:** um toque e ele resume agenda, pendências e clima.
 - **Clima:** previsão de verdade, da [Open-Meteo](https://open-meteo.com) (gratuita para uso não comercial, sem chave). Digite a cidade ou use a localização; só a cidade ou a posição arredondada (cerca de 1 km) sai do OVI.
-- **Mapa:** procure um lugar, toque na mira para ver onde você está ou peça "onde fica o Cristo Redentor?". A seta abre a rota no Google Maps. O mapa e a busca são do [OpenStreetMap](https://www.openstreetmap.org/copyright): ele recebe o que você procura e a região que está na tela.
+- **Mapa:** procure um lugar, toque na mira para ver onde você está ou peça "onde fica o Cristo Redentor?". A seta abre a rota no Google Maps. Dois dedos inclinam e giram, com prédios em 3D. O desenho vem do [OpenFreeMap](https://openfreemap.org) e a busca, do [OpenStreetMap](https://www.openstreetmap.org/copyright), ambos sem chave: o primeiro recebe a região que está na tela e o segundo, o que você procura.
 - **Papagaio:** grave até 10 segundos e ele repete como esquilo, monstro, robô ou eco. A gravação não sai do aparelho.
 - **Quiz:** cinco perguntas que a IA cria na hora sobre o tema que você quiser. Como é IA, alguma pode sair errada.
 - **Viver uma história:** ele conta um trecho por vez e você escolhe o caminho pelos botões.

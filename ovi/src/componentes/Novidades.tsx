@@ -52,7 +52,7 @@ export function TelaVelha({ animar }: { animar: boolean }) {
       </div>
       <div className="grid justify-items-center">
         <p role="status" className="text-lg font-semibold">{frase}</p>
-        {fim ? <button className="botao min-h-11 bg-azul py-1 text-black" onClick={denovo}>Jogar de novo</button> : <p className="grid min-h-11 place-items-center text-sm text-white/70">Você {placar.X}, OVI {placar.O}</p>}
+        {fim ? <button className="botao min-h-11 bg-chama py-1 text-black" onClick={denovo}>Jogar de novo</button> : <p className="grid min-h-11 place-items-center text-sm text-white/70">Você {placar.X}, OVI {placar.O}</p>}
       </div>
     </div>
   )
@@ -113,7 +113,7 @@ export function TelaGenius({ animar }: { animar: boolean }) {
         <Olhos estado={fase === 'errou' ? 'surpreso' : fase === 'vez' ? 'inativo' : 'respondendo'} animar={animar} className="h-[34%] w-auto" />
         <p role="status" className="px-3 text-center leading-tight font-semibold">{fase === 'pronto' ? 'Repete comigo?' : fase === 'errou' ? `Errou! Chegou a ${rodada - 1}` : fase === 'vez' ? 'Sua vez' : 'Olha bem...'}</p>
         {fase === 'pronto' || fase === 'errou'
-          ? <button className="botao min-h-11 bg-azul py-1 text-black" onClick={comecar}>{fase === 'errou' ? 'De novo' : 'Começar'}</button>
+          ? <button className="botao min-h-11 bg-chama py-1 text-black" onClick={comecar}>{fase === 'errou' ? 'De novo' : 'Começar'}</button>
           : <p className="text-sm text-white/70">Rodada {rodada}</p>}
         {(fase === 'pronto' || fase === 'errou') && recorde > 0 && <p className="text-xs text-white/70">Recorde: {recorde}</p>}
       </div>
@@ -202,7 +202,7 @@ export function TelaPapagaio({ animar }: { animar: boolean }) {
       <div className="flex gap-1" role="group" aria-label="Voz">
         {EFEITOS.map(([id, nome, Icone]) => (
           <button key={id} aria-pressed={efeito === id} disabled={fase === 'gravando' || fase === 'abrindo'} onClick={() => { setEfeito(id); repetir(id) }}
-            className={`grid min-h-13 min-w-15 justify-items-center gap-0.5 rounded-2xl px-1 py-1.5 text-xs font-medium disabled:opacity-40 ${efeito === id ? 'bg-azul text-black' : 'text-white hover:bg-white/10'}`}>
+            className={`grid min-h-13 min-w-15 justify-items-center gap-0.5 rounded-2xl px-1 py-1.5 text-xs font-medium disabled:opacity-40 ${efeito === id ? 'bg-chama text-black' : 'text-white hover:bg-white/10'}`}>
             <Icone size={21} strokeWidth={1.8} />{nome}
           </button>
         ))}
@@ -245,9 +245,9 @@ export function TelaClima({ animar }: { animar: boolean }) {
       <p role="status" className="text-center font-semibold">{erro || (buscando ? 'Olhando pela janela...' : 'Onde você está?')}</p>
       <form className="flex w-full items-center gap-1 rounded-full bg-white/12 p-1 pl-4" onSubmit={(e) => { e.preventDefault(); const c = String(new FormData(e.currentTarget).get('cidade')).trim(); if (c) void buscar(new URLSearchParams({ cidade: c }).toString()) }}>
         <input name="cidade" aria-label="Cidade" placeholder="Cidade, estado" autoComplete="address-level2" className="min-w-0 flex-1 bg-transparent text-base outline-none select-text placeholder:text-white/65" />
-        <button className="icone bg-azul text-black hover:bg-azul" aria-label="Buscar cidade" disabled={buscando}><Search size={19} /></button>
+        <button className="icone bg-chama text-black hover:bg-chama" aria-label="Buscar cidade" disabled={buscando}><Search size={19} /></button>
       </form>
-      <button className="botao text-azul" disabled={buscando} onClick={localizar}><LocateFixed size={18} />Usar minha localização</button>
+      <button className="botao text-chama" disabled={buscando} onClick={localizar}><LocateFixed size={18} />Usar minha localização</button>
     </div>
   )
   const { agora: a, dias } = clima

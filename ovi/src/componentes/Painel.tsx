@@ -16,7 +16,7 @@ export function Painel({ aberto, aoFechar, titulo, esquerda, acao, children }: {
     <dialog ref={ref} className={`painel ${esquerda ? 'esquerda' : ''}`} aria-label={titulo} onClose={aoFechar} onClick={(e) => { if (e.target === ref.current) aoFechar() }}>
       <div className="flex h-full flex-col">
         <header className="flex items-center gap-2 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
-          <h2 className="flex-1 text-2xl font-bold">{titulo}</h2>
+          <h2 className="flex-1 text-3xl font-medium uppercase">{titulo}</h2>
           {acao}
           <button className="icone" onClick={aoFechar} aria-label="Fechar"><X size={22} /></button>
         </header>
