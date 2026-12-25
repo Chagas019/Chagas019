@@ -365,7 +365,9 @@ export function App() {
   const [saudando, setSaudando] = useState(true)
   const querendo = bicho && pedido(bicho)
   const [pedindo, setPedindo] = useState(false)
-  useEffect(() => { if (!carregou) return; const t = setTimeout(() => setSaudando(false), 6000); return () => clearTimeout(t) }, [carregou])
+  // Na primeira vez, conta só depois das boas-vindas.
+  const chegou = carregou && ajustes?.config.apresentado !== false
+  useEffect(() => { if (!chegou) return; const t = setTimeout(() => setSaudando(false), 6000); return () => clearTimeout(t) }, [chegou])
   // Se falta algo, ele pede uma vez, com calma, e só insiste se passar para outra necessidade.
   useEffect(() => {
     if (saudando || !querendo) return

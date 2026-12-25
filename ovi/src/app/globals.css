@@ -77,13 +77,15 @@
 .prosa hr { border-color: var(--color-linha); }
 
 /* Aparelho: carcaça preta brilhante, tela arredondada, tudo medido pela largura --w */
+/* Com tipo, o navegador entrega a largura já em pixels para o corpo em 3D. */
+@property --w { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
-.palco { container-type: size; display: grid; place-items: center; perspective: 1100px; touch-action: none; cursor: grab; &:active { cursor: grabbing; } }
+.palco { position: relative; container-type: size; display: grid; place-items: center; perspective: 1100px; touch-action: none; cursor: grab; &:active { cursor: grabbing; } }
 .aparelho {
-  --w: min(90cqw, 31rem, 93cqh); position: relative; width: var(--w); height: calc(var(--w) * 1.03);
+  --w: min(88cqw, 31rem, 90cqh); position: relative; width: var(--w); height: calc(var(--w) * 1.03);
   transition: width 0.55s var(--ease-mola), height 0.55s var(--ease-mola); --fundo: calc(var(--w) * 0.17);
   &[data-3d] { transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--fundo) * -0.5); transform: rotateZ(var(--rz, 0deg)) rotateX(var(--rx)) rotateY(var(--ry)); }
-  &[data-grande] { width: min(94cqw, 38rem); height: 98cqh; }
+  &[data-grande] { width: min(88cqw, 38rem); height: 93cqh; }
 }
 .carcaca, .vidro { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); }
 .carcaca {
@@ -93,7 +95,7 @@
 /* Sem a camada própria, com o aparelho inclinado o navegador erra o alvo dos toques. */
 .frente { isolation: isolate; position: absolute; inset: 0; backface-visibility: hidden; }
 .lado, .costas { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); display: none; }
-[data-3d] > .lado {
+[data-forma='simples'][data-3d] > .lado {
   display: block; background: linear-gradient(120deg, var(--luz), var(--base) 30% 70%, var(--sombra));
   /* O miolo é um tiquinho maior que as faces: deixa a borda arredondada, como um seixo. */
   transform: translateZ(calc(var(--fundo) * var(--z) * -1)) scale(calc(1.022 - 0.09 * (var(--z) - 0.5) * (var(--z) - 0.5)));
@@ -132,8 +134,24 @@
   .botao-lateral i { background: linear-gradient(90deg, #8d9099, #24252a 60%); }
   .vidro::before { background: linear-gradient(#fff0, #ffffff85 30% 70%, #fff0); }
 }
+/* Corpo sólido em 3D: o HTML fica só com a tela, os textos e o reflexo do vidro. */
+.solido { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; pointer-events: none; }
+.aparelho[data-forma='solido'] {
+  --fundo: calc(var(--w) * 0.31) !important;
+  .carcaca { visibility: hidden; }
+  .vidro { inset: calc(var(--w) * 0.034); border-radius: calc(var(--w) * 0.277); &::before { display: none; } }
+  > .costas { background: none !important; box-shadow: none; }
+}
+.laterais { position: absolute; inset: 0; pointer-events: none; }
+.laterais:not([data-simples]) .botao-lateral { position: absolute; i { visibility: hidden; } }
+.laterais[data-simples] .botao-lateral { position: absolute; top: calc(50% - var(--w2) * 0.36); left: calc(50% - var(--w2) / 2 - 0.7rem); --w2: min(88cqw, 31rem, 90cqh);
+  &:nth-child(2) { top: calc(50% - var(--w2) * 0.2); }
+  &:nth-child(3) i { background: linear-gradient(90deg, #ff9a6b, #e8430f); }
+  &:nth-child(n + 3) { left: auto; right: calc(50% - var(--w2) / 2 - 0.7rem); rotate: 180deg; }
+  &:nth-child(4) { top: calc(50% - var(--w2) * 0.2); }
+}
 /* Sombra na mesa, fora do aparelho para não girar com ele. */
-.palco::before { content: ''; grid-area: 1 / 1; align-self: end; width: min(62cqw, 21rem); height: 2.4rem; margin-bottom: max(0rem, calc(50cqh - min(90cqw, 31rem, 93cqh) * 0.6)); border-radius: 50%; background: radial-gradient(closest-side, #000000b8, #0000); filter: blur(10px); pointer-events: none; }
+.palco::before { content: ''; grid-area: 1 / 1; align-self: end; width: min(62cqw, 21rem); height: 2.4rem; margin-bottom: max(0rem, calc(50cqh - min(88cqw, 31rem, 90cqh) * 0.6)); border-radius: 50%; background: radial-gradient(closest-side, #000000b8, #0000); filter: blur(10px); pointer-events: none; }
 .palco:has([data-grande])::before { opacity: 0; }
 .palco > .aparelho { grid-area: 1 / 1; }
 
@@ -154,7 +172,7 @@
   svg { width: 50%; height: 50%; }
   &[data-ouvindo] span { animation: gravando 1.2s infinite ease-in-out; }
 }
-.botao-lateral { position: relative; width: 2.75rem; height: max(2.75rem, calc(var(--w) * 0.12)); touch-action: none; -webkit-touch-callout: none; user-select: none;
+.botao-lateral { pointer-events: auto; position: relative; width: 2.75rem; height: max(2.75rem, calc(var(--w) * 0.12)); touch-action: none; -webkit-touch-callout: none; user-select: none;
   i { position: absolute; left: 0; top: 0.2rem; bottom: 0.2rem; width: 0.72rem; border-radius: 0.4rem 0 0 0.4rem; background: linear-gradient(90deg, var(--luz), var(--base)); box-shadow: inset 0 0 0 1px #ffffff2e, -1px 2px 4px #0009; transition: transform 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), filter 0.15s; }
   /* Área de toque maior que a peça, também para fora do aparelho. */
   i::before { content: ''; position: absolute; inset: -0.2rem -1.3rem -0.2rem -1.1rem; }

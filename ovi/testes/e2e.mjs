@@ -40,6 +40,8 @@ async function abrir(op = {}, preparo) {
   if (preparo) await p.addInitScript(preparo)
   await p.goto(URL_OVI)
   await p.waitForFunction(() => !document.querySelector('[aria-label="Falar"]')?.disabled)
+  // O corpo em 3D carrega logo depois da tela.
+  await p.waitForFunction(() => document.querySelector('.aparelho')?.dataset.forma !== 'esperando').catch(() => {})
   return p
 }
 const enviar = async (p, t) => { await p.getByLabel('Mensagem', { exact: true }).fill(t); await p.getByRole('button', { name: 'Enviar', exact: true }).click() }
@@ -163,6 +165,27 @@ const TESTES = {
       conferir(`${nome}: segurar de novo acorda e não dorme outra vez`, (await estado()) !== 'dormindo')
       await apertar('Aumentar volume', 800)
       conferir(`${nome}: segurar o de cima acorda e começa a ouvir`, await p.waitForFunction(() => document.querySelector('[aria-label="Microfone ligado"]'), null, { timeout: 5000 }).then(() => true, () => false))
+      await p.getByRole('button', { name: 'Terminar de falar' }).first().click().catch(() => {}); await p.waitForTimeout(300)
+      conferir(`${nome}: o corpo é o sólido em 3D, sem camadas`, await p.locator('.aparelho[data-forma=solido]').count() === 1 && await p.locator('.lado:visible').count() === 0)
+      const pos = () => p.locator('.tela').getAttribute('data-pos')
+      await apertar('Botão de início', 60); await p.waitForTimeout(500)
+      const abriu = await pos()
+      await apertar('Botão de início', 60); await p.waitForTimeout(500)
+      conferir(`${nome}: botão de início abre os atalhos e volta`, abriu === '-1' && (await pos()) === '0')
+      await atalho(p, 'Cor da capa'); await apertar('Botão de início', 60); await p.waitForTimeout(500)
+      conferir(`${nome}: botão de início sai de qualquer tela`, (await p.locator('.entrar').count()) === 0)
+      await apertar('Botão laranja', 800); await p.waitForTimeout(500)
+      conferir(`${nome}: segurar o laranja abre a câmera`, await p.locator('.entrar video').count() === 1)
+      await apertar('Botão de início', 60); await p.waitForTimeout(1200)
+      await apertar('Botão de início', 800); await p.waitForTimeout(2500)
+      conferir(`${nome}: segurar o de início vira o aparelho`, await p.locator('.aparelho[data-virado]').count() === 1)
+      await apertar('Botão de início', 60); await p.waitForTimeout(2500)
+      conferir(`${nome}: e um toque nele desvira`, await p.locator('.aparelho[data-virado]').count() === 0)
+      await p.evaluate(() => { document.querySelector('.solido').dataset.velho = ''; document.querySelector('.solido').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext() })
+      conferir(`${nome}: se o sistema descarta o 3D, ele se remonta`, await p.waitForFunction(() => document.querySelector('.solido:not([data-velho])') && document.querySelector('.aparelho').dataset.forma === 'solido', null, { timeout: 5000 }).then(() => true, () => false))
+      await p.waitForTimeout(400)
+      const area = await p.locator('.laterais button').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) }))
+      conferir(`${nome}: áreas de toque de 44 px dentro da janela`, area.length === 4 && area.every((x) => x >= 43.5), area.map(Math.round).join())
       conferir(`${nome}: sem erros`, !p.problemas.length, p.problemas.join(' | '))
       await p.context().close()
     }
@@ -219,7 +242,7 @@ const TESTES = {
     await p.getByRole('button', { name: 'Voltar aos olhos' }).click()
 
     await atalho(p, 'Pinball'); await p.waitForTimeout(500)
-    const bola = async () => (await p.locator('canvas').getAttribute('data-bola')).split(',').map(Number)
+    const bola = async () => (await p.locator('.entrar canvas').getAttribute('data-bola')).split(',').map(Number)
     let maior = 0, saiu = false, voltou = false
     for (let i = 0; i < 4; i++) {
       await p.keyboard.down('ArrowDown'); await p.waitForTimeout(450 + i * 90); await p.keyboard.up('ArrowDown')
@@ -236,7 +259,7 @@ const TESTES = {
     }
     conferir('pinball lança, pontua e repõe a bola', saiu && maior > 0, `melhor ${maior}, bola reposta: ${voltou}`)
     await p.keyboard.press('Escape')
-    conferir('Esc volta aos olhos', (await p.locator('canvas').count()) === 0 && (await posicao(p)) === '0')
+    conferir('Esc volta aos olhos', (await p.locator('.entrar canvas').count()) === 0 && (await posicao(p)) === '0')
     conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
   },
   async conversa() {
@@ -254,7 +277,7 @@ const TESTES = {
     conferir('copiar funciona', (await p.evaluate(() => navigator.clipboard.readText())).trim().includes('56'))
     await enviar(p, 'Some 4 a esse resultado. Responda só com o número.')
     await respondeu(p, 2)
-    conferir('resposta escrita abre os cartões', (await posicao(p)) === '1')
+    conferir('resposta escrita abre os cartões', await p.waitForFunction(() => document.querySelector('.tela').dataset.pos === '1', null, { timeout: 3000 }).then(() => true, () => false))
     conferir('manteve o contexto', (await p.locator('.prosa').last().innerText()).includes('60'))
     await p.screenshot({ path: 'resultado/conversa.png' })
     await p.reload()
@@ -277,33 +300,35 @@ const TESTES = {
     conferir('olhos voltam ao repouso', (await p.locator('[data-estado]').getAttribute('data-estado')) === 'inativo')
   },
   async girar() {
-    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const p = await abrir({ viewport: { width: 1100, height: 820 } })
     await p.waitForTimeout(400)
     const r = await p.locator('.aparelho').boundingBox()
     const cx = r.x + r.width / 2, cy = r.y + r.height / 2
-    // De frente ele repousa inclinado (20 graus); de costas, reto.
-    const lado = () => p.locator('.aparelho').evaluate((e) => { const y = parseFloat(e.style.getPropertyValue('--ry')); return e.hasAttribute('data-virado') ? (Math.abs(y - 180) < 0.5 ? 'costas' : 'costas girando') : Math.abs(y - 20) < 0.5 ? 'frente' : 'frente girando' })
+    // De frente ele repousa inclinado (22 graus); de costas, reto.
+    const lado = () => p.locator('.aparelho').evaluate((e) => { const y = parseFloat(e.style.getPropertyValue('--ry')); return e.hasAttribute('data-virado') ? (Math.abs(y - 180) < 0.5 ? 'costas' : 'costas girando') : Math.abs(y - 22) < 0.5 ? 'frente' : 'frente girando' })
+    // Sem placa de vídeo os quadros demoram; espera assentar em vez de contar o tempo.
+    const assentar = async (onde) => { for (let i = 0; i < 40 && (await lado()) !== onde; i++) await p.waitForTimeout(150); return (await lado()) === onde }
     // Devagar, pela tela, na horizontal: segue o dedo.
     await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 40, cy, { steps: 10 })
     await p.waitForTimeout(250)
     conferir('arrastar de lado gira em 3D', (await lado()) === 'frente girando')
     await p.screenshot({ path: 'resultado/girando.png' })
-    await p.mouse.up(); await p.waitForTimeout(1500)
-    conferir('solto no meio, volta para a frente', (await lado()) === 'frente')
+    await p.mouse.up()
+    conferir('solto no meio, volta para a frente', await assentar('frente'))
     // Pela borda, com inclinação.
     await p.mouse.move(r.x + r.width / 2, r.y + 6); await p.mouse.down(); await p.mouse.move(cx + 230, r.y + 110, { steps: 14 }); await p.waitForTimeout(250)
     await p.screenshot({ path: 'resultado/inclinado.png' })
-    await p.mouse.up(); await p.waitForTimeout(2200)
-    conferir('passou da metade, assenta de costas', (await lado()) === 'costas', await lado())
+    await p.mouse.up()
+    conferir('passou da metade, assenta de costas', await assentar('costas'), await lado())
     await p.screenshot({ path: 'resultado/costas.png' })
     const palpite = () => p.locator('.visor [role=status]').innerText()
     const um = await palpite()
     await p.getByRole('button', { name: 'Outro palpite' }).click(); await p.waitForTimeout(1000)
     conferir('bola mágica responde e muda', um.length > 2 && (await palpite()) !== um, `${um} / ${await palpite()}`)
-    await p.getByRole('button', { name: 'Virar de frente' }).click(); await p.waitForTimeout(1800)
-    conferir('botão desvira', (await lado()) === 'frente')
+    await p.getByRole('button', { name: 'Virar de frente' }).click()
+    conferir('botão desvira', await assentar('frente'))
     // Curto o bastante para soltar antes de virar: sem placa de vídeo, desenhar a virada atrasa os eventos do teste.
-    await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 50, cy, { steps: 2 }); await p.mouse.up()
+    await p.mouse.move(cx - 80, cy); await p.mouse.down(); await p.mouse.move(cx + 80, cy); await p.mouse.up()
     await p.waitForTimeout(500)
     conferir('girar com força deixa os olhos tontos', (await p.evaluate(() => window.estados)).includes('tonto'))
     await p.waitForTimeout(5000)
@@ -386,7 +411,7 @@ const TESTES = {
     }
   },
   async toque() {
-    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const p = await abrir({ viewport: { width: 1100, height: 820 } })
     const olhos = p.getByRole('button', { name: 'Fazer carinho no OVI' }), r = await olhos.boundingBox()
     const x = r.x + r.width / 2, y = r.y + r.height / 2
     const estado = () => p.locator('.camada-olhos [data-estado]').getAttribute('data-estado')
@@ -407,7 +432,7 @@ const TESTES = {
     await p.waitForTimeout(2700)
     await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(500)
     for (let i = 0; i < 12; i++) { await p.mouse.move(x + (i % 2 ? 50 : -50), y, { steps: 4 }); await p.waitForTimeout(40) }
-    conferir('segurar e mexer é carinho, sem girar nem abrir nada', (await estado()) === 'mimado' && (await posicao(p)) === '0' && (await p.locator('.aparelho').evaluate((e) => e.style.getPropertyValue('--ry'))) === '20.00deg')
+    conferir('segurar e mexer é carinho, sem girar nem abrir nada', (await estado()) === 'mimado' && (await posicao(p)) === '0' && (await p.locator('.aparelho').evaluate((e) => e.style.getPropertyValue('--ry'))) === '22.00deg')
     await p.screenshot({ path: 'resultado/carinho.png' })
     await p.mouse.up(); await p.waitForTimeout(100)
     conferir('soltar deixa feliz', (await estado()) === 'feliz')
@@ -427,7 +452,7 @@ const TESTES = {
     conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
   },
   async brincadeiras() {
-    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const p = await abrir({ viewport: { width: 1100, height: 820 } })
     const voltar = async () => { await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(500) }
     await atalho(p, 'Não pisque')
     const jogo = p.locator('[data-fase]')
@@ -500,7 +525,7 @@ const TESTES = {
       const r = await p.getByLabel('Lousa').boundingBox(), X = r.x + r.width / 2, Y = r.y + r.height * 0.42
       const roda = async (cx, cy, raio) => { await p.mouse.move(cx + raio, cy); await p.mouse.down(); for (let a = 0; a <= 6.4; a += 0.3) await p.mouse.move(cx + Math.cos(a) * raio, cy + Math.sin(a) * raio); await p.mouse.up() }
       await roda(X, Y, 90)
-      await p.getByRole('button', { name: 'Laranja' }).click()
+      await p.getByRole('button', { name: 'Laranja', exact: true }).click()
       await roda(X - 32, Y - 22, 10); await roda(X + 32, Y - 22, 10)
       await p.screenshot({ path: 'resultado/desenhar.png' })
       await p.getByRole('button', { name: 'Adivinha', exact: true }).click()
@@ -523,8 +548,8 @@ const TESTES = {
 
     await abrirTela('Jogo da velha')
     const casas = () => p.locator('.velha button').evaluateAll((l) => l.map((b) => b.dataset.casa))
-    const caixa = await p.locator('.velha').boundingBox(), visor = await p.locator('.tela').boundingBox(), barra = await p.locator('.entrar .puxador').boundingBox()
-    conferir('velha: o tabuleiro cabe na tela', caixa.x > visor.x + 20 && caixa.y > visor.y + 40 && caixa.y + caixa.height < barra.y && caixa.width / 3 > 44, `${Math.round(caixa.width)} px`)
+    const lente = await p.locator('.tela .camera').boundingBox(), caixa = await p.locator('.velha').boundingBox(), visor = await p.locator('.tela').boundingBox(), barra = await p.locator('.entrar .puxador').boundingBox()
+    conferir('velha: o tabuleiro cabe na tela', caixa.x > visor.x + 20 && caixa.y >= lente.y + lente.height && caixa.y + caixa.height < barra.y && caixa.width / 3 > 44, `${Math.round(caixa.width)} px`)
     let certo = true
     for (let jogo = 0; jogo < 2; jogo++) {
       while (!(await p.locator('.velha[data-fim]').count())) {

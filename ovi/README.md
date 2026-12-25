@@ -59,7 +59,10 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Cenário:** neve, estrelas, vaga-lumes, aquário ou fogos atrás dos olhos, ou peça "põe neve".
 - **Cor da capa:** nove cores (a padrão é fumê, translúcida), ou peça "deixa o aparelho rosa".
 - **Jogo da velha** e **Repete comigo** (sequência de cores e notas, com recorde).
-- **Botões na lateral do aparelho:** toque para mudar o volume. Segure o de cima para falar e o de baixo para ele dormir ou acordar.
+- **Botões na lateral do aparelho:** afundam, estalam e vibram (onde o celular permite).
+  - Laranja: toque para falar, segure para abrir a câmera. Acende enquanto ele ouve.
+  - Volume + e −: toque para mudar. Segure o + para falar e o − para ele dormir ou acordar.
+  - Início, do outro lado: abre os atalhos ou volta para os olhos de qualquer tela. Segure para virar o aparelho.
 - **Teclas vermelhas na tela:** a curva liga e desliga as respostas faladas (e interrompe a fala); o microfone começa a conversa.
 - **Pesquisar, ler e comparar:** "resume esta página: ...", "notícias de tecnologia", "compara fones até R$ 300".
 - **Preços:** cole o link de um produto. Ele confere duas vezes por dia e avisa quando cair ou chegar no valor que você quer. Nunca compra.
@@ -126,6 +129,7 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | `src/componentes/Olhos.tsx`, `desenho.ts` | Os olhos: vetor traçado da imagem original e suas animações |
 | `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados; `Novidades.tsx` tem velha, genius, papagaio e clima; `Quiz.tsx`, `Cobrinha.tsx`, `Mapa.tsx`, `TelaCapa.tsx` e `Habitos.tsx` |
 | `src/ganchos/useGiro.ts` | Física do giro em 3D |
+| `src/componentes/Solido.tsx` | Corpo do aparelho em 3D (three.js): plástico, peças de dentro e botões. Sem WebGL, fica o desenho simples em CSS |
 | `src/ganchos/useOvi.ts` | Estado da conversa; é dele que sai o estado dos olhos |
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |
 | `src/lib/servidor/ia/` | Provedores de IA. Um novo compatível com a OpenAI é uma linha em `catalogo.ts` e outra em `cofre.ts` |

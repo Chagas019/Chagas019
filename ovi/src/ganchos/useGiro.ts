@@ -2,17 +2,17 @@
 
 import { useCallback, useEffect, useRef, type RefObject } from 'react'
 
-const POSE = { x: 11, y: 20, z: -4 }
+const POSE = { x: 9, y: 22, z: -5 }
 
 /**
  * Física do aparelho girando: segue o dedo, continua no embalo e assenta na face mais próxima.
  * Parado de frente, fica de leve de lado, como um objeto em cima da mesa: a lateral aparece e a tela continua legível.
  * Escreve direto no elemento, sem passar pelo React a cada quadro.
  */
-export function useGiro(alvo: RefObject<HTMLElement | null>, aoVirar: (costas: boolean) => void, aoTontear: () => void, repousar: boolean) {
+export function useGiro(alvo: RefObject<HTMLElement | null>, aoVirar: (costas: boolean) => void, aoTontear: () => void, repousar: boolean, aoDesenhar: (rx: number, ry: number, rz: number) => void) {
   const g = useRef({ y: 0, x: 0, vy: 0, vx: 0, px: 0, py: 0, em: 0, segurando: false, destino: null as number | null, costas: false, tonto: false, quadro: 0, antes: 0, pose: 0, repousar, rastro: [] as { x: number; t: number }[] })
-  const avisos = useRef({ aoVirar, aoTontear })
-  avisos.current = { aoVirar, aoTontear }
+  const avisos = useRef({ aoVirar, aoTontear, aoDesenhar })
+  avisos.current = { aoVirar, aoTontear, aoDesenhar }
 
   const desenhar = useCallback(() => {
     const el = alvo.current
@@ -25,13 +25,14 @@ export function useGiro(alvo: RefObject<HTMLElement | null>, aoVirar: (costas: b
     el.style.setProperty('--rx', `${x.toFixed(2)}deg`)
     el.style.setProperty('--rz', `${(POSE.z * frente).toFixed(2)}deg`)
     el.style.setProperty('--brilho', `${(50 + Math.sin((y * Math.PI) / 180) * 50 + x * 0.6).toFixed(1)}%`)
+    avisos.current.aoDesenhar(x, y, POSE.z * frente)
     const costas = Math.cos((y * Math.PI) / 180) < 0
     if (costas !== g.current.costas) { g.current.costas = costas; avisos.current.aoVirar(costas) }
   }, [alvo])
 
   const passo = useCallback((agora: number) => {
     const s = g.current
-    const dt = Math.min(0.032, (agora - s.antes) / 1000)
+    const dt = Math.min(0.06, (agora - s.antes) / 1000)
     s.antes = agora
     const alvoPose = s.repousar ? 1 : 0
     s.pose += (alvoPose - s.pose) * Math.min(1, dt * 7)

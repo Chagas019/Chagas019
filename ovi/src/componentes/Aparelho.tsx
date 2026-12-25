@@ -11,13 +11,14 @@ import type { Cenario as NomeCenario } from '@/lib/cenarios'
 import type { Lugar } from '@/lib/tipos'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
+import type { Controle } from './Solido'
 import { BotaoLateral } from './BotaoLateral'
 import { Cenario } from './Cenario'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 
 // Cada brinquedo só é baixado quando precisa; a tela inicial abre mais leve.
 const pecas = {
-  brincadeiras: () => import('./Brincadeiras'), cuidar: () => import('./Cuidar'), cobrinha: () => import('./Cobrinha'), mapa: () => import('./Mapa'), novidades: () => import('./Novidades'),
+  solido: () => import('./Solido'), brincadeiras: () => import('./Brincadeiras'), cuidar: () => import('./Cuidar'), cobrinha: () => import('./Cobrinha'), mapa: () => import('./Mapa'), novidades: () => import('./Novidades'),
   pinball: () => import('./Pinball'), quiz: () => import('./Quiz'), spinner: () => import('./Spinner'), capa: () => import('./TelaCapa'),
 }
 /** Com a tela já pronta, adianta os downloads: tudo abre na hora e continua abrindo sem internet. */
@@ -25,6 +26,7 @@ export const adiantarPecas = () => Promise.allSettled(Object.values(pecas).map((
 const TelaCuidar = dynamic(() => pecas.cuidar().then((m) => m.TelaCuidar), { loading: () => null })
 const TelaCenario = dynamic(() => pecas.cuidar().then((m) => m.TelaCenario), { loading: () => null })
 const TelaDancar = dynamic(() => pecas.cuidar().then((m) => m.TelaDancar), { loading: () => null })
+const Solido = dynamic(() => pecas.solido().then((m) => m.Solido), { ssr: false, loading: () => null })
 const TelaDados = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDados), { loading: () => null })
 const TelaDesenhar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDesenhar), { loading: () => null })
 const TelaEncarar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaEncarar), { loading: () => null })
@@ -182,8 +184,19 @@ interface Props {
 export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, cenario, aoCenario, bicho, aoGanhar, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, recado, aoDormir, falando, vozLigada, aoVoz, aoMicrofone, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
+  const solido = useRef<Controle>(null)
+  const toques = useRef<HTMLDivElement>(null)
+  /** O corpo em 3D entra quando carrega; sem placa de vídeo, fica o desenho simples. */
+  const [forma, setForma] = useState<'esperando' | 'solido' | 'simples'>('esperando')
+  /** O celular pode descartar o 3D em segundo plano: monta outro, sem insistir para sempre. */
+  const [vez, setVez] = useState(0)
+  const perdeu = () => {
+    if (vez >= 8) return setForma('simples')
+    setForma('esperando')
+    setVez(vez + 1)
+  }
   const [virado, setVirado] = useState(false)
-  const giro = useGiro(corpo, setVirado, aoTontear, pos === 0 && !brinquedo)
+  const giro = useGiro(corpo, setVirado, aoTontear, pos === 0 && !brinquedo, useCallback((...p: [number, number, number]) => solido.current?.pose(...p), []))
   const rolando = useRef<{ x: number; inicio: number; el: Element } | null>(null)
   const tela = useRef<HTMLDivElement>(null)
   const gesto = useRef<{ x: number; y: number; em: number; p: number; arrastando: boolean } | null>(null)
@@ -267,6 +280,12 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
     if (nova !== pos) aoMudarPos(nova)
   }
 
+  /** Como o botão de início de um celular: volta para os olhos; se já está neles, abre os atalhos. */
+  const inicio = () => {
+    if (virado) giro.virar()
+    else if (brinquedo) aoSairDoBrinquedo()
+    else aoMudarPos(pos === 0 ? -1 : 0)
+  }
   const [, luz, base, sombra] = CAPAS[capa]
   const aberta = pos === 1 && !brinquedo
   return (
@@ -278,15 +297,12 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         giro.pegar(e)
       }}
       onPointerMove={giro.mover} onPointerUp={giro.soltar} onPointerCancel={giro.soltar}>
-    <div ref={corpo} className="aparelho" style={{ '--luz': luz, '--base': base, '--sombra': sombra } as React.CSSProperties} data-capa={capa} data-grande={aberta || undefined} data-virado={virado || undefined}>
+    {forma !== 'simples' && <Solido key={vez} aoPerder={perdeu} aparelho={corpo} capa={capa} ouvindo={ouvindo} controle={solido} toques={toques} aoFicarPronto={() => setForma('solido')} aoFalhar={() => setForma('simples')} />}
+    <div ref={corpo} className="aparelho" data-forma={forma} style={{ '--luz': luz, '--base': base, '--sombra': sombra } as React.CSSProperties} data-capa={capa} data-grande={aberta || undefined} data-virado={virado || undefined}>
       {Array.from({ length: CAMADAS }, (_, i) => <div key={i} className="lado" aria-hidden style={{ '--z': (i + 1) / (CAMADAS + 1) } as React.CSSProperties} />)}
       <Costas virado={virado} aoVirar={giro.virar} />
       <div className="frente" inert={virado}>
       <div className="carcaca" aria-hidden />
-      <div className="absolute top-[15%] -left-[0.7rem] z-10 grid -rotate-[4deg]">
-        <BotaoLateral nome="Aumentar volume" dica="Segure para falar comigo" aoTocar={() => mudarVolume(0.1)} aoSegurar={aoMicrofone} mostrar={mostrarDica} />
-        <BotaoLateral nome="Diminuir volume" dica="Segure para eu dormir" aoTocar={() => mudarVolume(-0.1)} aoSegurar={aoDormir} mostrar={mostrarDica} />
-      </div>
 
       <div ref={tela} className="tela" data-pos={pos} data-ouvindo={ouvindo || undefined} style={{ '--p': pos } as React.CSSProperties}
         onPointerDown={descer} onPointerMove={mover} onPointerUp={soltar} onPointerCancel={soltar}
@@ -370,6 +386,12 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
       </div>
       <div className="vidro" aria-hidden />
       </div>
+    </div>
+    <div ref={toques} className="laterais" style={{ '--luz': luz, '--base': base } as React.CSSProperties} data-simples={forma === 'simples' || undefined}>
+      <BotaoLateral nome="Aumentar volume" dica="Segure para falar comigo" aoTocar={() => mudarVolume(0.1)} aoSegurar={aoMicrofone} aoApertar={(s) => solido.current?.apertar(0, s)} mostrar={mostrarDica} />
+      <BotaoLateral nome="Diminuir volume" dica="Segure para eu dormir" aoTocar={() => mudarVolume(-0.1)} aoSegurar={aoDormir} aoApertar={(s) => solido.current?.apertar(1, s)} mostrar={mostrarDica} />
+      <BotaoLateral nome="Botão laranja" dica="Segure para abrir a câmera" aoTocar={aoMicrofone} aoSegurar={() => aoAtalho('camera')} aoApertar={(s) => solido.current?.apertar(2, s)} mostrar={mostrarDica} />
+      <BotaoLateral nome="Botão de início" dica="Segure para me virar" aoTocar={inicio} aoSegurar={giro.virar} aoApertar={(s) => solido.current?.apertar(3, s)} mostrar={mostrarDica} />
     </div>
     </div>
   )
