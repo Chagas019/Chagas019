@@ -11,6 +11,7 @@ from .analysis.explainer import analyze
 from .analysis.indicators import compute
 from .analysis.ml import MLFilter, train
 from .analysis.validation import verdict
+from .assist import Assist
 from .brokers.base import real_mode_gates
 from .brokers.iqoption import IQOptionAdapter
 from .brokers.simulator import SimulatedBroker
@@ -39,6 +40,7 @@ class Engine:
             log.warning("configuração salva inválida; usando a padrão")
             self.settings = Settings()
         self.risk = RiskManager(db, tz)
+        self.assist = Assist(db, self.risk)
         self.broker = SimulatedBroker(db)
         self.real_broker = IQOptionAdapter()
         self._factory = source_factory or (lambda sid: LIVE_SOURCES[sid]())
@@ -123,6 +125,7 @@ class Engine:
     async def stop(self) -> None:
         async with self._lock:
             self.robot, self.feed_on = "parado", False
+            self.assist.alerts = []
             n = self._open_count()
             self.db.event("aviso", "Tudo parado" + (f"; {n} operação(ões) simulada(s) serão liquidadas na expiração" if n else ""))
         self.wake()
@@ -153,7 +156,8 @@ class Engine:
                 raise Conflict(f"Ativo indisponível nessa fonte: {', '.join(unknown)}")
             if structural:
                 self._require_idle()
-            pnl = self.risk.status(self.account, old, self.source.now())["pnl_today"]
+            now = self.source.now()
+            pnl = min(self.risk.status(self.account, old, now)["pnl_today"], self.assist.status(old, now)["pnl_today"])
             if why := RiskManager.refuse_loosening(old, new, pnl):
                 raise Conflict(why)
             self.settings = new
@@ -309,6 +313,7 @@ class Engine:
                 sig.update(action="bloqueada", action_note="Operação duplicada")
                 return
             self.db.event("info", f"[SIMULAÇÃO] {asset} {sig['direction']} aberta: {s.stake:.2f}, {sig['score']:.0f} pontos")
+            self.assist.offer(cur.lastrowid, sig, s, now)
 
     # ------------------------------------------------------------------ análise
     def _ml_key(self, source: str, asset: str, timeframe: str) -> tuple:
@@ -398,7 +403,7 @@ class Engine:
             "broker": {"id": self.real_broker.id, "name": self.real_broker.name, "connected": False,
                        "limitation": self.real_broker.limitation},
             "stats": self.stats(), "risk": self.risk.status(self.account, s, src.now()),
-            "watch": self.watch, "settings": s.model_dump(),
+            "watch": self.watch, "assist": self.assist.status(s, int(time.time() * 1000)), "settings": s.model_dump(),
         }
 
     def subscribe(self) -> asyncio.Queue:

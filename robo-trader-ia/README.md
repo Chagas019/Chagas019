@@ -43,6 +43,17 @@ Para desenvolver o painel com recarga automática, deixe o backend rodando e use
 | MODO DEMONSTRAÇÃO | Escolhe a origem dos preços e reinicia a conta simulada |
 | ANÁLISE DO MERCADO | Leitura imediata de todos os ativos, sem registrar nem operar |
 
+## Modo assistido (usar com a IQ Option)
+
+O robô avisa e **você** opera na corretora. Ele não acessa sua conta.
+
+1. Em **Configuração**, prefira Kraken com EUR/USD ou GBP/USD e velas de 5 minutos, que dão mais tempo para agir.
+2. Clique em **MODO ASSISTIDO**, permita as notificações e clique em **INICIAR ROBÔ**.
+3. No aviso (som, notificação e cartão com contagem regressiva), abra a IQ Option e faça a entrada, de preferência na conta de treinamento.
+4. Clique em **Entrei** e depois informe o resultado em *Minhas entradas*. Os limites diários valem para essas entradas: ao atingi-los, os avisos param.
+
+Os avisos só existem com preços reais ao vivo. **Não use em ativos OTC**: os preços deles são da própria corretora e o sinal não vale. O painel precisa ficar aberto para tocar o som.
+
 ## Fontes de preço
 
 Somente APIs públicas e documentadas, sem chave: **Binance** (padrão), **Kraken** (inclui EUR/USD e GBP/USD) e **Coinbase** (só histórico, porque suas velas chegam com minutos de atraso). Os preços diferem dos da IQ Option, sobretudo em ativos OTC. O painel sempre mostra se os dados são reais ao vivo, históricos ou sintéticos.

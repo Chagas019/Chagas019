@@ -166,3 +166,12 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width
   .config { grid-template-columns: 1fr; } .ohlc { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .fill { transition: width .2s ease-out; } }
+
+.assist { padding: 12px 20px; background: var(--raised); border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.assist .note { margin: 0; } .assist .note button { font-size: 12px; padding: 0; }
+.assist article { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 14px 16px; border-radius: 8px; }
+.assist article.call { background: #0d3029; } .assist article.put { background: #43210f; }
+.assist-main { display: flex; align-items: baseline; gap: 14px; font-size: 24px; }
+.assist .facts { margin: 0; flex: 1; } .assist .facts dt { color: #c9d3d7; }
+.assist-act, .answers { display: flex; flex-wrap: wrap; gap: 8px; } .answers button { padding: 4px 10px; font-size: 12.5px; }
+a.btn { color: var(--ink); text-decoration: none; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-weight: 600; }

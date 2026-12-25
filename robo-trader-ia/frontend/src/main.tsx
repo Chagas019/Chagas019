@@ -1,6 +1,7 @@
 import '@fontsource-variable/archivo'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { AssistPanel, ManualTab, useAssist } from './Assist'
 import { MarketChart } from './Chart'
 import { Decision, Dir, SignalDetail } from './Decision'
 import { api, clock, dateOf, money, pct, price, stamp, useFetch, useLiveState } from './lib'
@@ -8,7 +9,7 @@ import { BacktestTab, Config, DemoDialog, Events, Integration, Modal, Performanc
 import type { ChartData, Meta, ScanResult, State } from './types'
 import './styles.css'
 
-const TABS = { Operações: Trades, Sinais: Signals, Backtest: BacktestTab, Desempenho: PerformanceTab, Configuração: Config, Integração: Integration, Eventos: Events }
+const TABS = { Operações: Trades, Sinais: Signals, 'Minhas entradas': ManualTab, Backtest: BacktestTab, Desempenho: PerformanceTab, Configuração: Config, Integração: Integration, Eventos: Events }
 const ROBOT = { rodando: 'Rodando', pausado: 'Pausado', parado: 'Parado' }
 const CONN: Record<string, string> = { online: 'Online', instavel: 'Instável', offline: 'Offline', desligada: 'Desligada', conectando: 'Conectando' }
 
@@ -26,6 +27,8 @@ function App() {
     setToast({ text, bad }); clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), bad ? 8000 : 4000)
   }, [])
   useEffect(() => () => clearTimeout(timer.current), [])
+
+  const assist = useAssist(state, setState, notify)
 
   const asset = state ? (state.assets.includes(picked) ? picked : state.assets[0]) : ''
   const w = state?.watch[asset]
@@ -52,12 +55,13 @@ function App() {
           <li className={`robot-${state.robot}`}><span>Robô</span><b>{ROBOT[state.robot]}</b></li>
           <li className={`conn-${linked ? state.connection.status : 'offline'}`} title={state.connection.last_ok ? `Última resposta: ${stamp(state.connection.last_ok)}` : ''}>
             <span>Dados</span><b>{linked ? CONN[state.connection.status] : 'Painel desconectado'}</b></li>
-          <li><span>IQ Option</span><b>Sem integração</b></li>
+          <li><span>IQ Option</span><b>{state.assist.enabled ? 'Você opera' : 'Sem integração'}</b></li>
         </ul>
         <div className="controls">
           <button className="primary" disabled={!!busy || state.robot === 'rodando'} onClick={() => command('start')}>INICIAR ROBÔ</button>
           <button disabled={!!busy || state.robot !== 'rodando'} onClick={() => command('pause')}>PAUSAR ROBÔ</button>
           <button className="danger" disabled={busy === 'stop'} onClick={() => command('stop')}>PARAR TUDO</button>
+          <button aria-pressed={state.assist.enabled} onClick={assist.toggle}>{state.assist.enabled ? 'DESLIGAR AVISOS' : 'MODO ASSISTIDO'}</button>
           <button onClick={() => setDemo(true)}>MODO DEMONSTRAÇÃO</button>
           <button disabled={!!busy} onClick={analyze}>{busy === 'scan' ? 'ANALISANDO…' : 'ANÁLISE DO MERCADO'}</button>
         </div>
@@ -69,6 +73,7 @@ function App() {
       </div>
       {risk.blocked && <div className="blocked" role="alert">{risk.reason}</div>}
 
+      {state.assist.enabled && <AssistPanel state={state} assist={assist} />}
       <main>
         <section className="kpis" aria-label="Resumo da conta de simulação">
           <div><span>Saldo simulado</span><b className="num">{money(risk.balance)}</b><small>IQ Option: indisponível</small></div>

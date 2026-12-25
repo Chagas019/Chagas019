@@ -31,8 +31,12 @@ export interface State {
     pnl_today: number; trades_today: number; exposure: number; open_trades: number; headroom: number; balance: number
     available: number; last_trade_at: number | null; locked: boolean; blocked: boolean; reason: string | null
   }
+  assist: Assist
   watch: Record<string, Watch>; settings: Settings
 }
+export interface Alert { signal_id: number; asset: string; direction: Direction; score: number; expiry_minutes: number; stake: number; price: number; valid_until: number }
+export interface Assist { enabled: boolean; blocked: string | null; pnl_today: number; entries_today: number; pending: number; alerts: Alert[] }
+export interface ManualEntry { id: number; signal_id: number; created_at: number; asset: string; direction: Direction; stake: number; payout: number; result: string | null; pnl: number | null }
 export interface Trade {
   id: number; asset: string; timeframe: string; strategy: string; direction: Direction; score: number; opened_at: number
   expires_at: number; stake: number; entry_price: number; exit_price: number | null; status: string; pnl: number | null

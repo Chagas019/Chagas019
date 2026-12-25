@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS trades(
 CREATE UNIQUE INDEX IF NOT EXISTS one_open_per_asset ON trades(account, asset) WHERE status='aberta';
 CREATE INDEX IF NOT EXISTS trades_closed ON trades(account, closed_at);
 CREATE TABLE IF NOT EXISTS risk_locks(account TEXT, day TEXT, reason TEXT, created_at INTEGER, PRIMARY KEY(account, day));
+CREATE TABLE IF NOT EXISTS manual_entries(
+  id INTEGER PRIMARY KEY, signal_id INTEGER NOT NULL UNIQUE REFERENCES signals(id), created_at INTEGER NOT NULL,
+  asset TEXT NOT NULL, direction TEXT NOT NULL, stake REAL NOT NULL, payout REAL NOT NULL, result TEXT, pnl REAL);
 CREATE TABLE IF NOT EXISTS kv(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, at INTEGER NOT NULL, level TEXT NOT NULL, message TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, created_at INTEGER NOT NULL, payload TEXT NOT NULL);

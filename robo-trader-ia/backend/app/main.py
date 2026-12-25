@@ -54,6 +54,19 @@ class MLRequest(BaseModel):
     timeframe: Timeframe
 
 
+class AssistRequest(BaseModel):
+    enabled: bool
+
+
+class ManualRequest(BaseModel):
+    signal_id: int
+    took: bool = True
+
+
+class ResultRequest(BaseModel):
+    result: str
+
+
 class ModeRequest(BaseModel):
     mode: str
     confirmation: str = ""
@@ -163,6 +176,34 @@ def create_app(db_path: str | None = None, source_factory=None, run_loop: bool =
     @app.post("/api/demo/reset")
     async def demo_reset():
         await eng().reset_demo()
+        return eng().snapshot()
+
+    # ------------------------------------------------------------- modo assistido
+    @app.post("/api/assist")
+    async def assist(body: AssistRequest):
+        eng().assist.set_enabled(body.enabled)
+        eng().publish()
+        return eng().snapshot()
+
+    @app.get("/api/manual")
+    async def manual():
+        return eng().assist.entries()
+
+    @app.post("/api/manual")
+    async def manual_register(body: ManualRequest):
+        if body.took:
+            eng().assist.register(body.signal_id, eng().settings, eng().source.now())
+        else:
+            eng().assist.dismiss(body.signal_id)
+        eng().rev += 1
+        eng().publish()
+        return eng().snapshot()
+
+    @app.post("/api/manual/{entry_id}/result")
+    async def manual_result(entry_id: int, body: ResultRequest):
+        eng().assist.finish(entry_id, body.result)
+        eng().rev += 1
+        eng().publish()
         return eng().snapshot()
 
     # ------------------------------------------------------------- consultas
