@@ -140,7 +140,7 @@ const TESTES = {
     await p.reload()
     conferir('página nova começa vazia', (await p.locator('.prosa').count()) === 0)
     await atalho(p, 'Conversas')
-    await p.getByRole('button', { name: /^Responda só com o resultado/ }).first().click()
+    await p.getByRole('dialog', { name: 'Histórico' }).getByRole('button', { name: /^Responda só com o resultado/ }).first().click()
     await p.locator('.prosa').nth(1).waitFor()
     conferir('histórico reabre a conversa inteira', (await p.locator('.prosa').count()) === 2)
     conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
