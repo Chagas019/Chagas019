@@ -54,6 +54,9 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Viver uma história:** ele conta um trecho por vez e você escolhe o caminho pelos botões.
 - **Cobrinha:** deslize o dedo (ou use as setas). As bordas dão a volta; só morder o próprio rabo acaba o jogo.
 - **Hábitos:** um toque por dia, com sequência e recorde. Também vale contar na conversa: "treinei hoje".
+- **Cuidar:** fome, energia e alegria que mudam com o relógio, mesmo com o app fechado. Arraste a comida até ele (ou toque nela), faça carinho e ponha para dormir. Jogar também alegra. Fica guardado neste navegador e ele nunca morre.
+- **Dançar:** ele ouve a música do ambiente pelo microfone, acha a batida e dança. A análise é toda no aparelho.
+- **Cenário:** neve, estrelas, vaga-lumes, aquário ou fogos atrás dos olhos, ou peça "põe neve".
 - **Cor da capa:** nove cores (a padrão é fumê, translúcida), ou peça "deixa o aparelho rosa".
 - **Jogo da velha** e **Repete comigo** (sequência de cores e notas, com recorde).
 - **Botões na lateral do aparelho:** toque para mudar o volume. Segure o de cima para falar e o de baixo para ele dormir ou acordar.

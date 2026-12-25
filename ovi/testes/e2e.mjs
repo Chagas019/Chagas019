@@ -2,7 +2,7 @@
 //   OVI_URL=http://localhost:3210 node testes/e2e.mjs
 //   Voz pelo servidor: OVI_TESTE_VOZ=http://127.0.0.1:8090/v1 OVI_TESTE_WAV=fala.wav (o que o microfone "ouve")
 // ATENÇÃO: cria conversas, tarefas e memórias. Use uma pasta OVI_DADOS só para teste.
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 
@@ -62,7 +62,89 @@ const arrastar = async (p, dy) => {
 
 await ajustar({ apresentado: true, aceitouVoz: true, tema: 'escuro' })
 
+/** 8 s de bumbo a 120 batidas por minuto, para o microfone falso "ouvir". */
+function musica(arquivo) {
+  const hz = 48000, n = hz * 8, b = Buffer.alloc(44 + n * 2)
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(hz, 24); b.writeUInt32LE(hz * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40)
+  for (let i = 0; i < n; i++) { const t = (i / hz) % 0.5; b.writeInt16LE(Math.round(26000 * Math.exp(-t * 14) * Math.sin(2 * Math.PI * 85 * t)), 44 + i * 2) }
+  writeFileSync(arquivo, b)
+}
+
 const TESTES = {
+  async bichinho() {
+    const guardado = (b) => `localStorage.getItem('ovi:bicho') || localStorage.setItem('ovi:bicho', JSON.stringify(${JSON.stringify(b)}))`
+    const agora = Date.now()
+    const p = await abrir({ ...devices['iPhone 13'] }, guardado({ comida: 50, energia: 60, alegria: 50, em: agora - 8 * 3_600_000, desde: agora - 3 * 86_400_000 }))
+    await p.getByText('Tô com fome...').waitFor()
+    conferir('oito horas fechado: ele abre com fome e pede', (await p.locator('.camada-olhos [data-estado]').getAttribute('data-estado')) === 'triste')
+    const valor = async (n) => Number(await p.getByRole('meter', { name: n }).getAttribute('aria-valuenow'))
+    await atalho(p, 'Cuidar do OVI'); await p.waitForTimeout(600)
+    const visor = await p.locator('.tela').boundingBox(), barra = await p.locator('.entrar .puxador').boundingBox()
+    const cama = await p.getByRole('button', { name: 'Colocar para dormir' }).boundingBox(), maca = await p.getByRole('button', { name: 'Dar maçã' }).boundingBox()
+    conferir('cuidar: tudo cabe na tela', maca.x > visor.x + 12 && cama.x + cama.width < visor.x + visor.width - 12 && cama.y + cama.height <= barra.y + 14)
+    conferir('cuidar: a energia voltou com ele descansando', (await valor('Energia')) === 100 && (await p.locator('[data-cuidar]').innerText()).includes('Tô com fome'))
+    await p.screenshot({ path: 'resultado/cuidar.png' })
+    const antes = await valor('Comida')
+    const olhos = await p.getByRole('button', { name: 'Fazer carinho', exact: true }).boundingBox()
+    await p.mouse.move(maca.x + 20, maca.y + 20); await p.mouse.down(); await p.mouse.move(olhos.x + olhos.width / 2, olhos.y + olhos.height / 2, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(700)
+    conferir('arrastar a maçã até ele alimenta uma vez', (await valor('Comida')) === antes + 18, `${antes} > ${await valor('Comida')}`)
+    await p.mouse.move(maca.x + 20, maca.y + 20); await p.mouse.down(); await p.mouse.move(maca.x + 60, maca.y - 40, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(600)
+    conferir('soltar no meio devolve a comida', (await valor('Comida')) === antes + 18)
+    for (let i = 0; i < 4; i++) { await p.getByRole('button', { name: 'Dar pizza' }).click(); await p.waitForTimeout(400) }
+    conferir('cheio, ele recusa', (await valor('Comida')) === 100 && await p.getByText('Não cabe mais nada!').isVisible())
+    await p.getByRole('button', { name: 'Colocar para dormir' }).click(); await p.waitForTimeout(500)
+    conferir('soneca pela tela de cuidar', (await p.locator('.camada-olhos [data-estado]').getAttribute('data-estado')) === 'dormindo')
+    await p.reload(); await p.waitForTimeout(500)
+    conferir('fica guardado', (await p.evaluate(() => JSON.parse(localStorage.getItem('ovi:bicho')).comida)) > 99)
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    await p.context().close()
+  },
+  async cenarios() {
+    const p = await abrir({ ...devices['iPhone 13'] })
+    await atalho(p, 'Cenário'); await p.waitForTimeout(500)
+    const quadro = (onde) => p.locator(`${onde} canvas.cenario`).evaluate((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 97) h = (h * 31 + d[i]) | 0; return h })
+    for (const n of ['Neve', 'Estrelas', 'Vaga-lumes', 'Aquário', 'Fogos']) {
+      await p.getByRole('button', { name: n, exact: true }).click(); await p.waitForTimeout(900)
+      const a = await quadro('.entrar'); await p.waitForTimeout(300)
+      conferir(`cenário ${n} se mexe`, a !== (await quadro('.entrar')))
+      await p.screenshot({ path: `resultado/cenario-${n.toLowerCase()}.png` })
+    }
+    await p.getByRole('button', { name: 'Neve', exact: true }).click()
+    await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(900)
+    await p.screenshot({ path: 'resultado/cenario.png' })
+    await p.reload()
+    conferir('cenário fica atrás dos olhos e volta depois de recarregar', await p.locator('.camada-olhos canvas[data-cenario=neve]').waitFor().then(() => true, () => false))
+    await p.getByRole('button', { name: 'Atalhos', exact: true }).click(); await p.waitForTimeout(500)
+    const a = await quadro('.camada-olhos'); await p.waitForTimeout(300)
+    conferir('fora da tela dos olhos o cenário para', a === (await quadro('.camada-olhos')))
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    await p.context().close()
+  },
+  async danca() {
+    musica('resultado/bumbo.wav')
+    const outro = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${process.cwd()}/resultado/bumbo.wav`, '--autoplay-policy=no-user-gesture-required'] })
+    try {
+      const p = await (await outro.newContext({ viewport: { width: 1100, height: 820 }, permissions: ['microphone'] })).newPage(), pedidos = [], erros = []
+      p.setDefaultTimeout(15_000)
+      p.on('pageerror', (e) => erros.push(e.message))
+      await p.addInitScript(() => { const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); navigator.mediaDevices.getUserMedia = async (o) => (window.fluxo = await g(o)) })
+      await p.goto(URL_OVI); await p.waitForTimeout(1200)
+      await atalho(p, 'Dançar')
+      conferir('dança: só liga o microfone depois do toque', !(await p.evaluate(() => window.fluxo)))
+      p.on('request', (r) => { if (r.method() !== 'GET') pedidos.push(r.url()) })
+      await p.getByRole('button', { name: 'Ouvir a música' }).click()
+      await p.getByText(/Cerca de \d+ batidas/).waitFor()
+      const bpm = Number((await p.getByText(/Cerca de/).innerText()).match(/\d+/)[0])
+      conferir('dança: acha o ritmo da música', Math.abs(bpm - 120) <= 6, `${bpm}`)
+      const pose = () => p.locator('[data-dancar] > div').first().evaluate((e) => e.style.transform)
+      const a = await pose(); await p.waitForTimeout(230)
+      conferir('dança: o corpo mexe', a !== (await pose()) && a.includes('rotate'))
+      await p.screenshot({ path: 'resultado/danca.png' })
+      await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(300)
+      conferir('dança: sair desliga o microfone e nada foi enviado', (await p.evaluate(() => window.fluxo.getTracks().every((t) => t.readyState === 'ended'))) && !pedidos.length, pedidos.join())
+      conferir('dança: sem erros', !erros.length, erros.join('; '))
+    } finally { await outro.close() }
+  },
   async laterais() {
     for (const [nome, op] of [['computador', { viewport: { width: 1100, height: 820 } }], ['celular', { viewport: { width: 390, height: 844 } }]]) {
       const p = await abrir(op)

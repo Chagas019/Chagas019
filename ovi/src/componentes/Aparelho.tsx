@@ -1,24 +1,30 @@
 'use client'
 
 import {
-  Activity, CalendarCheck, Clapperboard, FolderKanban, Lightbulb, Link2, Mic, Repeat, Scale, Tag, AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
+  Activity, CalendarCheck, HeartHandshake, Image as IconeCenario, PartyPopper, Clapperboard, FolderKanban, Lightbulb, Link2, Mic, Repeat, Scale, Tag, AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import type { Bicho } from '@/lib/bicho'
 import { CAPAS, type Capa } from '@/lib/capas'
+import type { Cenario as NomeCenario } from '@/lib/cenarios'
 import type { Lugar } from '@/lib/tipos'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
 import { BotaoLateral } from './BotaoLateral'
+import { Cenario } from './Cenario'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 
 // Cada brinquedo só é baixado quando precisa; a tela inicial abre mais leve.
 const pecas = {
-  brincadeiras: () => import('./Brincadeiras'), cobrinha: () => import('./Cobrinha'), mapa: () => import('./Mapa'), novidades: () => import('./Novidades'),
+  brincadeiras: () => import('./Brincadeiras'), cuidar: () => import('./Cuidar'), cobrinha: () => import('./Cobrinha'), mapa: () => import('./Mapa'), novidades: () => import('./Novidades'),
   pinball: () => import('./Pinball'), quiz: () => import('./Quiz'), spinner: () => import('./Spinner'), capa: () => import('./TelaCapa'),
 }
 /** Com a tela já pronta, adianta os downloads: tudo abre na hora e continua abrindo sem internet. */
 export const adiantarPecas = () => Promise.allSettled(Object.values(pecas).map((f) => f()))
+const TelaCuidar = dynamic(() => pecas.cuidar().then((m) => m.TelaCuidar), { loading: () => null })
+const TelaCenario = dynamic(() => pecas.cuidar().then((m) => m.TelaCenario), { loading: () => null })
+const TelaDancar = dynamic(() => pecas.cuidar().then((m) => m.TelaDancar), { loading: () => null })
 const TelaDados = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDados), { loading: () => null })
 const TelaDesenhar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaDesenhar), { loading: () => null })
 const TelaEncarar = dynamic(() => pecas.brincadeiras().then((m) => m.TelaEncarar), { loading: () => null })
@@ -36,7 +42,7 @@ const TelaCapa = dynamic(() => pecas.capa().then((m) => m.TelaCapa), { loading: 
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | 'mapa' | null
+export type Brinquedo = 'cuidar' | 'dancar' | 'cenario' | 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | 'mapa' | null
 export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'historia' | 'dormir' | 'agenda' | 'habitos' | 'memoria' | 'conversas' | 'precos' | 'rotinas' | 'atividade' | 'nova' | 'organizar' | 'roteiro' | 'ideias' | 'pagina' | 'comparar' | 'projeto' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
@@ -51,6 +57,8 @@ function ondulado(amplitude: number, giro: number) {
 const FORMAS = [ondulado(0.17, 0.3), ondulado(0, 0), ondulado(0.13, Math.PI / 4)]
 
 const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
+  ['cuidar', 'Cuidar do OVI', HeartHandshake],
+  ['dancar', 'Dançar', PartyPopper],
   ['camera', 'Câmera', IconeCamera],
   ['voz', 'Conversar por voz', AudioLines],
   ['dia', 'Meu dia', Sunrise],
@@ -80,6 +88,7 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['respirar', 'Respirar', Wind],
   ['dormir', 'Soneca', Moon],
   ['capa', 'Cor da capa', Palette],
+  ['cenario', 'Cenário', IconeCenario],
   ['virar', 'Virar o aparelho', Rotate3d],
   ['agenda', 'Agenda', ListTodo],
   ['memoria', 'Memória', Brain],
@@ -91,7 +100,7 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['ajustes', 'Configurações', Settings2],
 ]
 /** Embaixo dos botões cabem poucas letras. */
-const NOME_CURTO: Partial<Record<Atalho | 'virar', string>> = { voz: 'Conversar', historia: 'História', organizar: 'Organizar', pagina: 'Resumir', comparar: 'Comparar', roteiro: 'Roteiro', ideias: 'Ideias', projeto: 'Projeto', velha: 'Velha', capa: 'Capa', virar: 'Virar', nova: 'Nova', ajustes: 'Ajustes' }
+const NOME_CURTO: Partial<Record<Atalho | 'virar', string>> = { cuidar: 'Cuidar', voz: 'Conversar', historia: 'História', organizar: 'Organizar', pagina: 'Resumir', comparar: 'Comparar', roteiro: 'Roteiro', ideias: 'Ideias', projeto: 'Projeto', velha: 'Velha', capa: 'Capa', virar: 'Virar', nova: 'Nova', ajustes: 'Ajustes' }
 const CAMADAS = 14
 /** Barrinhas da tecla de voz, ao longo da curva: x, y, altura e giro. */
 const BARRAS = [[25, 18, 8, 8], [36, 21, 15, 18], [47, 26.5, 21, 30], [57.5, 35, 24, 42], [66, 45.5, 21, 54], [73, 57.5, 15, 66], [78, 70, 8, 76]] as const
@@ -149,6 +158,10 @@ interface Props {
   foco: Foco
   capa: Capa
   aoCapa(c: Capa): void
+  cenario: NomeCenario
+  aoCenario(c: NomeCenario): void
+  bicho: Bicho | null
+  aoGanhar(g: Partial<Pick<Bicho, 'comida' | 'energia' | 'alegria'>>): void
   temaDoQuiz?: string
   lugarDoMapa?: Lugar
   aoFotografar(foto: string): void
@@ -166,7 +179,7 @@ interface Props {
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, recado, aoDormir, falando, vozLigada, aoVoz, aoMicrofone, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, cenario, aoCenario, bicho, aoGanhar, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, recado, aoDormir, falando, vozLigada, aoVoz, aoMicrofone, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
@@ -285,6 +298,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         }}>
 
         <div className="camada camada-olhos" inert={pos === 1 || !!brinquedo} data-some={!!brinquedo || undefined} data-recado={(pos === 0 && !!(dica || recado)) || undefined}>
+          <Cenario nome={cenario} ativo={pos === 0 && !brinquedo && !virado} animar={animar} />
           {pos === 0 && <button className="puxador top-[calc(var(--w)*0.1)]" aria-label="Ver a conversa" title="Ver a conversa" onClick={() => aoMudarPos(1)}><i /></button>}
           {olhos}
           {pos === 0 && (dica || recado) && <div className="recado">{dica ? <p>{dica}</p> : recado}</div>}
@@ -314,6 +328,9 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
 
         {brinquedo && (
           <div className="camada entrar">
+            {brinquedo === 'cuidar' && bicho && <TelaCuidar bicho={bicho} animar={animar} aoGanhar={aoGanhar} aoDormir={aoDormir} />}
+            {brinquedo === 'dancar' && <TelaDancar animar={animar} aoDancar={() => aoGanhar({ alegria: 15 })} />}
+            {brinquedo === 'cenario' && <TelaCenario cenario={cenario} aoCenario={aoCenario} animar={animar} />}
             {brinquedo === 'camera' && <Camera aoFotografar={aoFotografar} />}
             {brinquedo === 'encarar' && <TelaEncarar animar={animar} />}
             {brinquedo === 'desenhar' && <TelaDesenhar aoDesenhar={aoDesenhar} />}

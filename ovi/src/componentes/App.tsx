@@ -4,11 +4,14 @@ import { ArrowUp, BellRing, FileText, Menu as IconeMenu, Mic, Paperclip, Share, 
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { atenuarSons, definirSons, ronronar, volumeDosSons } from '@/ganchos/sons'
+import { useBicho } from '@/ganchos/useBicho'
 import { useFoco } from '@/ganchos/useFoco'
 import { useOvi } from '@/ganchos/useOvi'
 import { useSacudir } from '@/ganchos/useSacudir'
 import { api } from '@/lib/api'
+import { pedido } from '@/lib/bicho'
 import { CAPAS, type Capa } from '@/lib/capas'
+import { CENARIOS, type Cenario } from '@/lib/cenarios'
 import { copiarTexto } from '@/lib/copiar'
 import { ACEITA, lerDocumento, lerImagem, type Documento } from '@/lib/documentos'
 import { notificar } from '@/lib/notificar'
@@ -55,6 +58,7 @@ const IDEIAS: Partial<Record<Atalho, string>> = {
 const SITUACAO: Partial<Record<EstadoOlhos, string>> = { ouvindo: 'Ouvindo você', pensando: 'Pensando', processando: 'Trabalhando nisso', respondendo: 'Respondendo' }
 const REACAO: Partial<Record<EstadoOlhos, string>> = { tonto: 'Eita, rodou tudo', bravo: 'Ei, isso é o meu olho!', mimado: 'Hmm... aí mesmo', dormindo: 'Zzz... toque para me acordar', erro: 'Opa, tropecei aqui' }
 const SONO = 90_000
+const DIVERTE: readonly Brinquedo[] = ['spinner', 'pinball', 'encarar', 'desenhar', 'dados', 'musica', 'velha', 'genius', 'papagaio', 'quiz', 'cobrinha']
 
 export function App() {
   const ovi = useOvi()
@@ -66,6 +70,9 @@ export function App() {
   const [capa, setCapa] = useState<Capa>('fume')
   useEffect(() => { const c = localStorage.getItem('ovi:capa'); if (c && c in CAPAS) setCapa(c as Capa) }, [])
   const mudarCapa = (c: Capa) => { setCapa(c); try { localStorage.setItem('ovi:capa', c) } catch { /* sem armazenamento */ } }
+  const [cenario, setCenario] = useState<Cenario>('nenhum')
+  useEffect(() => { const c = localStorage.getItem('ovi:cenario'); if (c && c in CENARIOS) setCenario(c as Cenario) }, [])
+  const mudarCenario = (c: Cenario) => { setCenario(c); try { localStorage.setItem('ovi:cenario', c) } catch { /* sem armazenamento */ } }
   const [foto, setFoto] = useState<string | null>(null)
   const [volume, setVolume] = useState(1)
   const [texto, setTexto] = useState('')
@@ -178,6 +185,8 @@ export function App() {
   useEffect(() => { atenuarSons(ovi.escuta === 'ouvindo' ? 0 : ovi.falando ? 0.2 : 1) }, [ovi.escuta, ovi.falando])
   const [mimado, setMimado] = useState(false)
   const [dormindo, setDormindo] = useState(false)
+  const { bicho, ganhar } = useBicho(dormindo)
+  useEffect(() => { if (DIVERTE.includes(brinquedo)) ganhar({ alegria: 12, energia: -3 }) }, [brinquedo, ganhar])
   const piscadela = useRef<Piscadela | null>(null)
   const cutucoes = useRef<number[]>([])
   const acordouEm = useRef(-1e9)
@@ -185,7 +194,7 @@ export function App() {
     setMimado(sim)
     ronronar(sim)
     try { navigator.vibrate?.(sim ? Array.from({ length: 60 }, () => [25, 55]).flat() : 0) } catch { /* sem vibração */ }
-    if (!sim) sentir('feliz')
+    if (!sim) { sentir('feliz'); ganhar({ alegria: 8 }) }
   }
   useEffect(() => () => ronronar(false), [])
   const cutucar = (e: React.MouseEvent) => {
@@ -242,6 +251,7 @@ export function App() {
     else if (c.acao === 'parar_foco') foco.zerar()
     else if (c.acao === 'sons') definirSons(c.sons)
     else if (c.acao === 'capa') mudarCapa(c.capa)
+    else if (c.acao === 'cenario') mudarCenario(c.cenario)
     else if (c.acao === 'volume') mudarVolume(c.volume)
     else if (c.acao === 'mapa') setTimeout(() => { usarAtalho('mapa'); setLugarDoMapa(c.lugar) }, 1600)
     // Um instante para dar tempo de ler a resposta antes de a tela mudar.
@@ -262,7 +272,11 @@ export function App() {
       setPos(0)
       setTexto(inicio)
       requestAnimationFrame(() => { campo.current?.focus(); campo.current?.setSelectionRange(inicio.length, inicio.length) })
-    } else setBrinquedo(a as Brinquedo)
+    } else {
+      // Dois usos do microfone ao mesmo tempo se atrapalham.
+      if (a === 'dancar' && ovi.escuta !== 'nao') ovi.parar()
+      setBrinquedo(a as Brinquedo)
+    }
   }
 
   /** Nada é ouvido antes de a pessoa saber para onde vai o áudio e concordar. */
@@ -349,9 +363,19 @@ export function App() {
   const situacao = ovi.escuta === 'transcrevendo' ? 'Entendendo o que você disse' : ovi.falando && ovi.estado !== 'pensando' ? 'Falando' : SITUACAO[ovi.estado] ?? ''
   // Cumprimenta ao abrir e depois deixa só os olhos.
   const [saudando, setSaudando] = useState(true)
+  const querendo = bicho && pedido(bicho)
+  const [pedindo, setPedindo] = useState(false)
   useEffect(() => { if (!carregou) return; const t = setTimeout(() => setSaudando(false), 6000); return () => clearTimeout(t) }, [carregou])
+  // Se falta algo, ele pede uma vez, com calma, e só insiste se passar para outra necessidade.
+  useEffect(() => {
+    if (saudando || !querendo) return
+    setPedindo(true)
+    sentir('triste')
+    const t = setTimeout(() => setPedindo(false), 7000)
+    return () => clearTimeout(t)
+  }, [saudando, querendo, sentir])
   const primeiroNome = ajustes?.eu.nome.split(' ')[0]
-  const frase = ovi.legenda || ovi.acaoAtual || situacao || reacao || (saudando && !semIa && ajustes ? `Oi${primeiroNome ? `, ${primeiroNome}` : ''}!` : '')
+  const frase = ovi.legenda || ovi.acaoAtual || situacao || reacao || (saudando && !semIa && ajustes ? `Oi${primeiroNome ? `, ${primeiroNome}` : ''}!` : pedindo && querendo && !semIa ? querendo : '')
   const recado = semIa && !frase ? (
     ajustes.eu.papel === 'membro' ? <p data-longo>Quem administra este OVI ainda precisa conectar uma inteligência artificial.</p>
       : <><p>Olhos eu já tenho. Falta o cérebro.</p><button className="botao bg-laranja text-noite" onClick={abrirAjustes}>Conectar uma IA</button></>
@@ -374,7 +398,7 @@ export function App() {
       <main className="flex min-h-0 flex-1 flex-col">
           <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
-            animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} temaDoQuiz={temaDoQuiz} lugarDoMapa={lugarDoMapa} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
+            animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} cenario={cenario} aoCenario={mudarCenario} bicho={bicho} aoGanhar={ganhar} temaDoQuiz={temaDoQuiz} lugarDoMapa={lugarDoMapa} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
             aoDesenhar={(d) => { colado.current = true; void ovi.enviar('Adivinha o que eu desenhei!', { imagem: d }) }}
             recado={recado} aoDormir={() => { if (performance.now() - acordouEm.current > 1500) usarAtalho('dormir') }} falando={ovi.falando} vozLigada={ajustes?.config.voz.responderEmVoz ?? false} aoVoz={trocarVoz} aoMicrofone={falarComigo}
             olhos={

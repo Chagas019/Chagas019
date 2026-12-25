@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { NOMES_CENARIOS } from '@/lib/cenarios'
 import { CATEGORIAS_MEMORIA, SONS_AMBIENTE, TELAS_APARELHO, type Comando, type Config, type Confirmacao, type Item } from '@/lib/tipos'
 import { NOMES_CAPAS } from '@/lib/capas'
 import type { Habito } from '@/lib/habitos'
@@ -172,19 +173,21 @@ const TODAS: Definicao[] = [
   def({
     nome: 'controlar_aparelho', rotulo: 'Mexendo no aparelho',
     descricao: `Controla o aparelho do OVI na tela da pessoa. É o único jeito de abrir uma tela ou jogo, ligar som ou começar o foco: "abre o jogo da velha", "bora jogar pinball", "faz um quiz de dinossauros" e "quero desenhar" pedem esta ferramenta. Não faça o quiz por texto: abra a tela. Uma ação por chamada; chame várias vezes se precisar.
-- abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito; quiz = perguntas de múltipla escolha, com "tema" se a pessoa disser um; cobrinha = jogo da cobrinha; capa = escolher a cor).
+- abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito; quiz = perguntas de múltipla escolha, com "tema" se a pessoa disser um; cobrinha = jogo da cobrinha; cuidar = dar comida e carinho a você; dancar = você ouve a música do ambiente e dança; cenario = escolher o fundo; capa = escolher a cor).
 - capa: troca a cor do aparelho pela "cor".
+- cenario: troca o fundo atrás dos seus olhos pelo "cenario" (nenhum tira).
 - foco: começa a contagem de foco com "minutos". parar_foco: cancela.
 - sons: deixa tocando só os sons da lista "sons"; lista vazia silencia.
 - volume: de 0 a 100. dormir: você tira uma soneca.`,
     entrada: z.object({
-      acao: z.enum(['abrir', 'capa', 'foco', 'parar_foco', 'sons', 'volume', 'dormir']),
-      tela: z.enum(TELAS_APARELHO).optional(), tema: z.string().trim().max(80).optional(), cor: z.enum(NOMES_CAPAS).optional(), minutos: z.number().int().min(1).max(60).optional(),
+      acao: z.enum(['abrir', 'capa', 'cenario', 'foco', 'parar_foco', 'sons', 'volume', 'dormir']),
+      tela: z.enum(TELAS_APARELHO).optional(), tema: z.string().trim().max(80).optional(), cor: z.enum(NOMES_CAPAS).optional(), cenario: z.enum(NOMES_CENARIOS).optional(), minutos: z.number().int().min(1).max(60).optional(),
       sons: z.array(z.enum(SONS_AMBIENTE)).max(4).optional(), volume: z.number().min(0).max(100).optional(),
     }),
-    async executar({ acao, tela, tema, cor, minutos, sons, volume }, c) {
+    async executar({ acao, tela, tema, cor, cenario, minutos, sons, volume }, c) {
       if (acao === 'abrir') { if (!tela) throw new Error('informe a tela'); c.aoComandar({ acao, tela, ...(tema ? { tema } : {}) }) }
       else if (acao === 'capa') { if (!cor) throw new Error('informe a cor'); c.aoComandar({ acao, capa: cor }) }
+      else if (acao === 'cenario') { if (!cenario) throw new Error('informe o cenário'); c.aoComandar({ acao, cenario }) }
       else if (acao === 'foco') c.aoComandar({ acao, minutos: minutos ?? 25 })
       else if (acao === 'sons') { if (!sons) throw new Error('informe os sons'); c.aoComandar({ acao, sons }) }
       else if (acao === 'volume') { if (volume === undefined) throw new Error('informe o volume'); c.aoComandar({ acao, volume: volume / 100 }) }

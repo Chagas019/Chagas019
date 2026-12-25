@@ -1,5 +1,6 @@
 // Tipos compartilhados entre o navegador e o servidor.
 
+import type { Cenario } from './cenarios'
 import type { Capa } from './capas'
 
 export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto' | 'bravo' | 'mimado' | 'dormindo' | 'processando' | 'erro' | 'triste' | 'curioso'
@@ -40,13 +41,14 @@ export interface Item {
   avisado: boolean
 }
 
-export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'mapa', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'precos', 'rotinas', 'atividade', 'ajustes'] as const
+export const TELAS_APARELHO = ['cuidar', 'dancar', 'cenario', 'camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'mapa', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'precos', 'rotinas', 'atividade', 'ajustes'] as const
 export const SONS_AMBIENTE = ['chuva', 'mar', 'fogueira', 'vento'] as const
 /** O que a IA pode fazer no aparelho da pessoa. */
 export type Comando =
   | { acao: 'abrir'; tela: (typeof TELAS_APARELHO)[number]; tema?: string }
   | { acao: 'mapa'; lugar: Lugar }
   | { acao: 'capa'; capa: Capa }
+  | { acao: 'cenario'; cenario: Cenario }
   | { acao: 'foco'; minutos: number }
   | { acao: 'parar_foco' }
   | { acao: 'sons'; sons: (typeof SONS_AMBIENTE)[number][] }

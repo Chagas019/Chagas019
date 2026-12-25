@@ -25,6 +25,8 @@ const Pedido = z.object({
   documento: z.object({ nome: z.string().trim().min(1).max(120), texto: z.string().trim().min(1).max(120_000) }).optional(),
   porVoz: z.boolean().default(false),
   fuso: z.string().max(60).optional(),
+  /** Barras do bichinho virtual, guardadas no aparelho da pessoa. */
+  bicho: z.object({ comida: z.number().min(0).max(100), energia: z.number().min(0).max(100), alegria: z.number().min(0).max(100) }).optional(),
   /** Refaz a última resposta sem repetir a mensagem da pessoa. */
   refazer: z.boolean().default(false),
 })
@@ -123,7 +125,8 @@ export const POST = rota(async (req, _ctx, eu) => {
         const eventos = ia.ia.conversar({
           modelo: ia.modelo, chave: ia.chave, baseUrl: ia.baseUrl,
           sistemaFixo: promptFixo(config, eu.nome, p.porVoz, pode),
-          sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(eu.id), fuso),
+          sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(eu.id), fuso)
+            + (p.bicho ? `\n\nBrincadeira do bichinho virtual: na tela Cuidar você tem barras de comida ${Math.round(p.bicho.comida)}/100, energia ${Math.round(p.bicho.energia)}/100 e alegria ${Math.round(p.bicho.alegria)}/100. Só comente se perguntarem como você está ou se tem fome ou sono; para comer, a pessoa abre a tela cuidar.` : ''),
           historico: await historico(conversaId),
           imagem: p.imagem?.slice(p.imagem.indexOf(',') + 1),
           ferramentas: lista,

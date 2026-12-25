@@ -188,3 +188,28 @@ test('rotina: próxima vez respeita dias e fuso', async () => {
   assert.equal(proximaVez('08:00', '5', 'America/Sao_Paulo', agora)?.toISOString(), '2027-01-01T11:00:00.000Z')
   assert.equal(proximaVez('08:00', '', 'America/Sao_Paulo', agora), null)
 })
+
+test('bichinho: o tempo passa certo, a comida enche e ele recusa quando está cheio', async () => {
+  const { nascer, evoluir, somar, aceita, pedido, diasJuntos, COMIDAS } = await import('../../src/lib/bicho')
+  const h = 3_600_000, b = nascer(0)
+  const fora = evoluir(b, 10 * h, 'fora')
+  assert.deepEqual([fora.comida, fora.alegria, fora.energia], [10, 30, 100])
+  assert.equal(pedido(fora), 'Tô com fome...')
+  const comeu = somar(somar(fora, COMIDAS.pizza[1]), COMIDAS.pizza[1])
+  assert.equal(comeu.comida, 74)
+  assert.equal(pedido(comeu), null)
+  assert.equal(aceita(somar(comeu, { comida: 90 }), 'maca'), false)
+  assert.equal(evoluir(b, 1000 * h, 'fora').comida, 0)
+  assert.equal(evoluir({ ...b, energia: 10 }, 30_000, 'soneca').energia, 40)
+  assert.equal(evoluir(b, -5 * h, 'fora').comida, 60)
+  assert.equal(diasJuntos(b, 49 * h), 3)
+})
+test('dança: acha 120 batidas por minuto e ignora silêncio e som contínuo', async () => {
+  const { Batida } = await import('../../src/lib/batida')
+  const rodar = (som: (t: number) => number) => { const b = new Batida(); let n = 0; for (let t = 0; t < 12_000; t += 16.7) if (b.empurrar(som(t), t)) n++; return { n, bpm: b.bpm() } }
+  const musica = rodar((t) => 0.25 + 0.6 * Math.exp(-(t % 500) / 70))
+  assert.ok(musica.n >= 20 && musica.n <= 25, String(musica.n))
+  assert.ok(Math.abs(musica.bpm! - 120) <= 3, String(musica.bpm))
+  assert.equal(rodar(() => 0.02).n, 0)
+  assert.equal(rodar(() => 0.6).n, 0)
+})

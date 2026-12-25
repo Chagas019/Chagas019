@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, conversar, ErroApi } from '@/lib/api'
+import { ler as lerBicho } from '@/lib/bicho'
 import { Frases, paraFalar } from '@/lib/fala'
 import type { AcaoFeita, Comando, Confirmacao, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig } from '@/lib/tipos'
 import { liberarSons } from './sons'
@@ -12,6 +13,9 @@ export interface MensagemTela extends Omit<Mensagem, 'criado_em'> { erro?: { cod
 type FaseEscuta = 'nao' | 'ouvindo' | 'transcrevendo'
 
 const nova = (papel: 'user' | 'assistant', texto = ''): MensagemTela => ({ id: `tmp-${Math.random()}`, papel, texto, acoes: [], fontes: [] })
+
+/** Para a resposta combinar com o que as barras da tela mostram. */
+const resumoDoBicho = () => { const b = lerBicho(Date.now()); return { comida: Math.round(b.comida), energia: Math.round(b.energia), alegria: Math.round(b.alegria) } }
 
 export function useOvi() {
   const [ajustes, setAjustes] = useState<RespostaConfig | null>(null)
@@ -113,7 +117,7 @@ export function useOvi() {
     try {
       const fluxo = conversar({
         conversaId: conversaRef.current, texto, imagem: op.imagem, documento: op.documento, porVoz: !!op.porVoz, refazer: !!op.refazer,
-        fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        fuso: Intl.DateTimeFormat().resolvedOptions().timeZone, bicho: resumoDoBicho(),
       }, controle.signal)
       let concluiu = false
       for await (const e of fluxo) {
