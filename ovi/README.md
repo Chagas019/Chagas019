@@ -37,6 +37,12 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Foco:** gire o anel para escolher de 1 a 60 minutos. O aviso toca com o OVI aberto.
 - **Sons:** chuva, mar, fogueira e vento, que dá para misturar. Silenciam sozinhos enquanto ele escuta.
 - **Respirar:** ciclos de 4, 4 e 6 segundos junto com os olhos.
+- **Tocar nos olhos:** um toque dá uma piscadela; cutucar demais irrita; segurar e mexer é carinho, e ele ronrona. Depois de 90 segundos parado ele dorme (ou use **Soneca**), e qualquer toque acorda.
+- **Sacudir o celular:** ele fica tonto e, na tela dos dados, rola os dados. No iPhone, abra **Dados** e toque uma vez para liberar o sensor.
+- **Desenhar:** o desenho vai para a IA adivinhar. Precisa de um modelo que enxergue imagens; o desenho não fica guardado.
+- **Não pisque:** encare e toque só quando ele piscar de verdade. O recorde fica no aparelho.
+- **Música:** deslize para tocar; vários dedos fazem acorde.
+- **Dados:** dois dados em 3D.
 - **Botões na lateral do aparelho:** volume da voz. Toque nos olhos: carinho.
 - **Pinball:** toque à esquerda ou à direita para as palhetas e segure a mola no canto direito para lançar. No teclado, as setas. Esc volta aos olhos.
 
@@ -67,7 +73,7 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | Onde | O quê |
 |---|---|
 | `src/componentes/Olhos.tsx`, `desenho.ts` | Os olhos: vetor traçado da imagem original e suas animações |
-| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas |
+| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados |
 | `src/ganchos/useGiro.ts` | Física do giro em 3D |
 | `src/ganchos/useOvi.ts` | Estado da conversa; é dele que sai o estado dos olhos |
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |

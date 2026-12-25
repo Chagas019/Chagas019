@@ -174,3 +174,14 @@ dialog.painel[open]::backdrop { background: #17120e59; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Dados e música */
+.dado { --d: calc(var(--w) * 0.24); position: relative; width: var(--d); height: var(--d); transform-style: preserve-3d; transition: transform 1.05s cubic-bezier(0.2, 0.75, 0.25, 1);
+  > span { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13%; border-radius: 20%; background: #fff; box-shadow: inset 0 0 0 calc(var(--d) * 0.045) var(--color-laranja); backface-visibility: hidden; }
+  i { place-self: center; width: 68%; height: 68%; border-radius: 50%; }
+}
+.corda { position: relative; flex: 1; border-radius: 99px; pointer-events: none;
+  background: linear-gradient(transparent, #0a9dff22 50%, transparent);
+  &::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--f) * 100%); border-radius: inherit; background: linear-gradient(#fff, var(--color-azul) 18%, #0a62c400); opacity: min(1, var(--f) * 4); transition: height 0.12s, opacity 0.35s; }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+}

@@ -101,3 +101,62 @@ export function nivelDosSons() {
   medidor.getByteTimeDomainData(d)
   return Math.max(...d.map((x) => Math.abs(x - 128))) / 128
 }
+
+/** Escala pentatônica: qualquer combinação soa bem. */
+export const NOTAS = [
+  ['Dó', 261.63], ['Ré', 293.66], ['Mi', 329.63], ['Sol', 392], ['Lá', 440],
+  ['Dó agudo', 523.25], ['Ré agudo', 587.33], ['Mi agudo', 659.25], ['Sol agudo', 783.99], ['Lá agudo', 880],
+] as const
+const vozes = new Map<number, { osc: OscillatorNode[]; g: GainNode }>()
+
+export function tocarNota(id: number, nota: number, forca: number) {
+  const c = preparar()
+  void c.resume()
+  acertar()
+  const hz = NOTAS[nota][1]
+  let v = vozes.get(id)
+  if (!v) {
+    const g = c.createGain()
+    g.gain.value = 0
+    g.connect(geral)
+    const osc = [1, 2].map((m) => {
+      const o = c.createOscillator(), og = c.createGain()
+      o.type = m === 1 ? 'triangle' : 'sine'
+      o.frequency.value = hz * m
+      og.gain.value = m === 1 ? 1 : 0.25
+      o.connect(og).connect(g)
+      o.start()
+      return o
+    })
+    v = { osc, g }
+    vozes.set(id, v)
+  }
+  v.osc.forEach((o, i) => o.frequency.setTargetAtTime(hz * (i + 1), c.currentTime, 0.02))
+  v.g.gain.setTargetAtTime(forca * 0.28, c.currentTime, 0.02)
+}
+export function calarNota(id?: number) {
+  for (const k of id === undefined ? [...vozes.keys()] : [id]) {
+    const v = vozes.get(k)
+    if (!v || !ctx) continue
+    vozes.delete(k)
+    v.g.gain.setTargetAtTime(0, ctx.currentTime, 0.12)
+    v.osc.forEach((o) => o.stop(ctx!.currentTime + 0.9))
+  }
+}
+
+let ronco: (() => void) | undefined
+/** Ronronado enquanto recebe carinho. */
+export function ronronar(ligado: boolean) {
+  if (!ligado) { ronco?.(); ronco = undefined; return }
+  if (ronco) return
+  const c = preparar()
+  void c.resume()
+  acertar()
+  const saida = c.createGain()
+  saida.gain.value = 0
+  saida.gain.setTargetAtTime(1, c.currentTime, 0.2)
+  saida.connect(geral)
+  const a = camada(c, saida, 'lowpass', 210, 0.55)
+  const fontes = [a.f, onda(c, a.g.gain, 24, 0.5), onda(c, a.filtro.frequency, 0.55, 70)]
+  ronco = () => { saida.gain.setTargetAtTime(0, c.currentTime, 0.15); setTimeout(() => { fontes.forEach((f) => f.stop()); saida.disconnect() }, 1000) }
+}

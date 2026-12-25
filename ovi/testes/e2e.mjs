@@ -78,8 +78,9 @@ const TESTES = {
     await p.getByRole('button', { name: antes > 0.5 ? 'Diminuir volume' : 'Aumentar volume' }).click()
     await p.waitForTimeout(300)
     await p.screenshot({ path: 'resultado/volume.png' })
-    await p.waitForTimeout(700)
-    conferir('botão lateral muda e guarda o volume', Math.abs((await api('/api/config')).config.voz.volume - antes) > 0.05)
+    let mudou = false
+    for (let i = 0; i < 20 && !mudou; i++) { await p.waitForTimeout(200); mudou = Math.abs((await api('/api/config')).config.voz.volume - antes) > 0.05 }
+    conferir('botão lateral muda e guarda o volume', mudou)
     await ajustar({ voz: { volume: antes } })
 
     await atalho(p, 'Spinner'); await p.waitForTimeout(400)
@@ -253,6 +254,135 @@ const TESTES = {
       const bytes = Buffer.from(url.split(',')[1] ?? '', 'base64')
       conferir('a foto chega à IA como JPEG inteiro', bytes[0] === 0xff && bytes[1] === 0xd8 && bytes.at(-1) === 0xd9 && bytes.length > 5000, `${bytes.length} bytes`)
       conferir('foto aparece na conversa', await p.getByAltText('Foto enviada').isVisible())
+      conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    } finally {
+      await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })
+      duble.close()
+    }
+  },
+  async toque() {
+    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const olhos = p.getByRole('button', { name: 'Fazer carinho no OVI' }), r = await olhos.boundingBox()
+    const x = r.x + r.width / 2, y = r.y + r.height / 2
+    const estado = () => p.locator('.camada-olhos [data-estado]').getAttribute('data-estado')
+    await p.mouse.click(x - 50, y)
+    const lado = await p.evaluate(() => new Promise((ok) => {
+      const m = [0, 0], fim = performance.now() + 500
+      const f = () => {
+        document.querySelectorAll('.camada-olhos g[clip-path] g[clip-path] path').forEach((e, i) => (m[i] = Math.max(m[i], parseFloat(e.getAttribute('transform')?.split(' ')[1] ?? 0))))
+        performance.now() > fim ? ok(m) : requestAnimationFrame(f)
+      }
+      f()
+    }))
+    conferir('toque dá piscadela só do lado tocado', lado[0] > 400 && lado[1] === 0, lado.join(' / '))
+    for (let i = 0; i < 4; i++) await p.mouse.click(x + 40, y)
+    await p.waitForTimeout(250)
+    conferir('cutucar demais irrita', (await estado()) === 'bravo')
+    await p.screenshot({ path: 'resultado/bravo.png' })
+    await p.waitForTimeout(2700)
+    await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(500)
+    for (let i = 0; i < 12; i++) { await p.mouse.move(x + (i % 2 ? 50 : -50), y, { steps: 4 }); await p.waitForTimeout(40) }
+    conferir('segurar e mexer é carinho, sem girar nem abrir nada', (await estado()) === 'mimado' && (await posicao(p)) === '0' && !(await p.locator('.aparelho[data-3d]').count()))
+    await p.screenshot({ path: 'resultado/carinho.png' })
+    await p.mouse.up(); await p.waitForTimeout(100)
+    conferir('soltar deixa feliz', (await estado()) === 'feliz')
+    await p.waitForTimeout(2500)
+    await p.evaluate(async () => { for (let i = 0; i < 4; i++) { dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x: i % 2 ? 24 : -24, y: 0, z: 0 } })); await new Promise((k) => setTimeout(k, 110)) } })
+    await p.waitForTimeout(100)
+    conferir('sacudir deixa tonto', (await estado()) === 'tonto')
+    await atalho(p, 'Soneca'); await p.waitForTimeout(3200)
+    conferir('soneca', (await estado()) === 'dormindo')
+    await p.screenshot({ path: 'resultado/dormindo.png' })
+    await p.mouse.click(x, y); await p.waitForTimeout(120)
+    conferir('toque acorda assustado', (await estado()) === 'surpreso')
+    await p.waitForTimeout(1800)
+    await p.evaluate(() => { const d = Date.now; Date.now = () => d() + 95_000 })
+    await p.waitForTimeout(3500)
+    conferir('dorme sozinho depois de 90 s parado', (await estado()) === 'dormindo')
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  async brincadeiras() {
+    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const voltar = async () => { await p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(500) }
+    await atalho(p, 'Não pisque')
+    const jogo = p.locator('[data-fase]')
+    await jogo.click(); await p.waitForTimeout(400); await jogo.click()
+    conferir('tocar antes da hora perde', (await jogo.getAttribute('data-fase')) === 'perdeu', await jogo.getByRole('status').innerText())
+    await jogo.click()
+    // Joga de verdade: vigia a pálpebra e toca quando ela fecha inteira.
+    await p.evaluate(() => new Promise((ok) => {
+      const l = document.querySelector('[data-fase] [data-palpebra=cima]')
+      const f = () => { if (parseFloat(l.getAttribute('transform')?.split(' ')[1] ?? 0) > 450) { document.querySelector('[data-fase]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); ok() } else requestAnimationFrame(f) }
+      f()
+    }))
+    await p.waitForTimeout(200)
+    conferir('pegar a piscada ganha e guarda o recorde', (await jogo.getAttribute('data-fase')) === 'ganhou' && (await p.evaluate(() => Number(localStorage.getItem('ovi:encarar')))) > 0, await jogo.getByRole('status').innerText())
+    await p.screenshot({ path: 'resultado/encarar.png' })
+    await jogo.click(); await p.waitForFunction(() => document.querySelector('[data-fase]').dataset.fase === 'perdeu', null, { timeout: 9000 })
+    conferir('deixar passar perde', true)
+    await voltar()
+
+    await atalho(p, 'Dados')
+    let certo = true
+    for (let i = 0; i < 6; i++) {
+      await p.getByRole('button', { name: 'Rolar os dados' }).click(); await p.waitForTimeout(1250)
+      const v = await p.locator('.dado').evaluateAll((l) => l.map((d) => {
+        // A face de frente é a que tem a maior área na tela.
+        const n = [...d.children].map((f, k) => { const m = new DOMMatrix(getComputedStyle(d).transform).multiply(new DOMMatrix(getComputedStyle(f).transform)); return [m.m33, k + 1] })
+        return [Number(d.dataset.valor), n.sort((a, b) => b[0] - a[0])[0][1]]
+      }))
+      const soma = v[0][0] + v[1][0], frase = await p.locator('.entrar').getByRole('status').innerText()
+      certo &&= v.every(([a, b]) => a === b) && (v[0][0] === v[1][0] ? frase === `Dupla de ${v[0][0]}!` : frase === `Deu ${soma}`)
+    }
+    conferir('dados mostram a face e a soma certas em 6 jogadas', certo)
+    await p.screenshot({ path: 'resultado/dados.png' })
+    const voltas = () => p.locator('.dado').first().getAttribute('style')
+    const antes = await voltas()
+    await p.evaluate(async () => { for (let i = 0; i < 4; i++) { dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x: 0, y: i % 2 ? 24 : -24, z: 0 } })); await new Promise((k) => setTimeout(k, 110)) } })
+    conferir('sacudir rola os dados', antes !== (await voltas()))
+    await voltar()
+
+    await p.evaluate(() => { const o = AudioParam.prototype.setTargetAtTime; window.notas = []; AudioParam.prototype.setTargetAtTime = function (v, ...r) { if (v > 200) window.notas.push(Math.round(v)); return o.call(this, v, ...r) } })
+    await atalho(p, 'Música'); await p.waitForTimeout(500)
+    const m = await p.locator('[data-tocando]').boundingBox()
+    await p.mouse.move(m.x + 15, m.y + m.height * 0.6); await p.mouse.down(); await p.mouse.move(m.x + m.width - 15, m.y + m.height * 0.3, { steps: 24 })
+    await p.waitForTimeout(200)
+    conferir('deslizar toca da nota grave à aguda', (await p.evaluate(() => window.notas.includes(262) && window.notas.includes(880))) && (await p.locator('[data-tocando]').getAttribute('data-tocando')) === '9')
+    await p.screenshot({ path: 'resultado/musica.png' })
+    await p.mouse.up(); await p.waitForTimeout(50)
+    conferir('soltar para a nota', (await p.locator('[data-tocando]').getAttribute('data-tocando')) === '')
+    await voltar()
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  /** A IA aqui é um dublê: confere só que o desenho chega inteiro. */
+  async desenhar() {
+    const { config } = await api('/api/config')
+    let recebido
+    const duble = createServer((req, res) => {
+      let c = ''
+      req.on('data', (d) => (c += d)).on('end', () => {
+        recebido = JSON.parse(c).messages.at(-1).content
+        res.writeHead(200, { 'content-type': 'text/event-stream' })
+        res.end(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: '[feliz] Recebi o desenho.' }, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`)
+      })
+    }).listen(0, '127.0.0.1')
+    await new Promise((ok) => duble.once('listening', ok))
+    try {
+      await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
+      const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+      await atalho(p, 'Desenhar'); await p.waitForTimeout(500)
+      conferir('lousa vazia não envia', await p.getByRole('button', { name: 'Adivinha' }).isDisabled())
+      const r = await p.getByLabel('Lousa').boundingBox(), X = r.x + r.width / 2, Y = r.y + r.height * 0.42
+      const roda = async (cx, cy, raio) => { await p.mouse.move(cx + raio, cy); await p.mouse.down(); for (let a = 0; a <= 6.4; a += 0.3) await p.mouse.move(cx + Math.cos(a) * raio, cy + Math.sin(a) * raio); await p.mouse.up() }
+      await roda(X, Y, 90)
+      await p.getByRole('button', { name: 'Laranja' }).click()
+      await roda(X - 32, Y - 22, 10); await roda(X + 32, Y - 22, 10)
+      await p.screenshot({ path: 'resultado/desenhar.png' })
+      await p.getByRole('button', { name: 'Adivinha' }).click()
+      await respondeu(p)
+      const bytes = Buffer.from((recebido?.find?.((x) => x.type === 'image_url')?.image_url.url ?? '').split(',')[1] ?? '', 'base64')
+      conferir('o desenho chega à IA como JPEG inteiro', bytes[0] === 0xff && bytes.at(-1) === 0xd9 && bytes.length > 5000, `${bytes.length} bytes`)
+      conferir('a resposta aparece na conversa', await p.getByText('Recebi o desenho.').isVisible())
       conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
     } finally {
       await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })

@@ -1,19 +1,20 @@
 'use client'
 
 import {
-  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, Fan, ListTodo, MessagesSquare, Rotate3d, Settings2, SquarePen, Timer, Wifi, WifiOff, Wind, type LucideIcon,
+  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, Dices, Eye, Fan, ListTodo, MessagesSquare, Moon, Music, Pencil, Rotate3d, Settings2, SquarePen, Timer, Wifi, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
+import { TelaDados, TelaDesenhar, TelaEncarar, TelaMusica } from './Brincadeiras'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 import { Pinball } from './Pinball'
 import { Spinner } from './Spinner'
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | null
-export type Atalho = NonNullable<Brinquedo> | 'voz' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
+export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | null
+export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dormir' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
 function ondulado(amplitude: number, giro: number) {
@@ -29,11 +30,16 @@ const FORMAS = [ondulado(0.17, 0.3), ondulado(0, 0), ondulado(0.13, Math.PI / 4)
 const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['camera', 'Câmera', IconeCamera],
   ['voz', 'Conversar por voz', AudioLines],
+  ['desenhar', 'Desenhar', Pencil],
+  ['encarar', 'Não pisque', Eye],
+  ['musica', 'Música', Music],
+  ['dados', 'Dados', Dices],
   ['spinner', 'Spinner', Fan],
   ['foco', 'Foco', Timer],
   ['pinball', 'Pinball', CircleDot],
   ['sons', 'Sons', CloudRain],
   ['respirar', 'Respirar', Wind],
+  ['dormir', 'Soneca', Moon],
   ['virar', 'Virar o aparelho', Rotate3d],
   ['agenda', 'Agenda', ListTodo],
   ['memoria', 'Memória', Brain],
@@ -95,12 +101,14 @@ interface Props {
   animar: boolean
   foco: Foco
   aoFotografar(foto: string): void
+  aoDesenhar(desenho: string): void
   aoTontear(): void
+  aoMimar(sim: boolean): void
   olhos: ReactNode
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, aoFotografar, aoTontear, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
@@ -109,10 +117,11 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
   const tela = useRef<HTMLDivElement>(null)
   const gesto = useRef<{ x: number; y: number; em: number; p: number; arrastando: boolean } | null>(null)
   const engolirClique = useRef(false)
+  const mimo = useRef<{ relogio?: ReturnType<typeof setTimeout>; ativo: boolean }>({ ativo: false })
   const rodaEm = useRef(0)
   const [verVolume, setVerVolume] = useState(false)
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(relogio.current), [])
+  useEffect(() => () => { clearTimeout(relogio.current); clearTimeout(mimo.current.relogio) }, [])
 
   const mudarVolume = useCallback((d: number) => {
     aoVolume(Math.round(Math.max(0, Math.min(1, volume + d)) * 10) / 10)
@@ -125,6 +134,18 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
     engolirClique.current = false
     if (brinquedo || e.button || (e.target as Element).closest('[data-rola]')) return
     gesto.current = { x: e.clientX, y: e.clientY, em: e.timeStamp, p: pos, arrastando: false }
+    // Segurar o dedo nos olhos vira carinho; daí em diante, mexer não arrasta mais nada.
+    if (pos === 0 && (e.target as Element).closest('[data-carinho]')) {
+      const el = tela.current!, id = e.pointerId
+      clearTimeout(mimo.current.relogio)
+      mimo.current.relogio = setTimeout(() => {
+        if (!gesto.current || gesto.current.arrastando) return
+        gesto.current = null
+        mimo.current.ativo = true
+        try { el.setPointerCapture(id) } catch { /* já soltou */ }
+        aoMimar(true)
+      }, 380)
+    }
   }
   const mover = (e: PointerEvent) => {
     const g = gesto.current
@@ -154,6 +175,8 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
     const g = gesto.current
     const el = tela.current!
     gesto.current = null
+    clearTimeout(mimo.current.relogio)
+    if (mimo.current.ativo) { mimo.current.ativo = false; engolirClique.current = true; aoMimar(false); return }
     if (rolando.current) { rolando.current = null; engolirClique.current = true; return }
     if (!g?.arrastando) return
     engolirClique.current = true
@@ -225,6 +248,10 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         {brinquedo && (
           <div className="camada entrar">
             {brinquedo === 'camera' && <Camera aoFotografar={aoFotografar} />}
+            {brinquedo === 'encarar' && <TelaEncarar animar={animar} />}
+            {brinquedo === 'desenhar' && <TelaDesenhar aoDesenhar={aoDesenhar} />}
+            {brinquedo === 'dados' && <TelaDados />}
+            {brinquedo === 'musica' && <TelaMusica animar={animar} />}
             {brinquedo === 'spinner' && <Spinner />}
             {brinquedo === 'pinball' && <Pinball />}
             {brinquedo === 'foco' && <TelaFoco foco={foco} />}

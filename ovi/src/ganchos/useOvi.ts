@@ -22,7 +22,7 @@ export function useOvi() {
   const [legenda, setLegenda] = useState('')
   const [escuta, setEscuta] = useState<FaseEscuta>('nao')
   const [parcial, setParcial] = useState('')
-  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | null>(null)
+  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | 'bravo' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [acaoAtual, setAcaoAtual] = useState<string | null>(null)
   /** Muda quando a IA mexe em agenda ou memória, para as telas abertas recarregarem. */
@@ -42,10 +42,10 @@ export function useOvi() {
   conversaRef.current = conversaId
 
   const mudarModoVoz = useCallback((v: boolean) => { modoVozRef.current = v; setModoVoz(v) }, [])
-  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto') => {
+  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto' | 'bravo') => {
     clearTimeout(relogioHumor.current)
     setHumor(h)
-    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800 }[h])
+    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800, bravo: 1900 }[h])
   }, [])
 
   /** Conversa contínua: assim que o OVI termina de falar, volta a ouvir. */
@@ -228,6 +228,7 @@ export function useOvi() {
     if (humor === 'tonto') return 'tonto'
     if (escuta === 'transcrevendo' || (gerando && !escrevendo)) return 'pensando'
     if (humor === 'feliz') return 'feliz'
+    if (humor === 'bravo') return 'bravo'
     if (escrevendo || falando) return 'respondendo'
     return 'inativo'
   }, [humor, escuta, gerando, escrevendo, falando])

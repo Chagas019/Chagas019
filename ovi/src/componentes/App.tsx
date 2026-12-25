@@ -2,18 +2,19 @@
 
 import { ArrowUp, BellRing, Mic, Square, SquarePen, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { atenuarSons, volumeDosSons } from '@/ganchos/sons'
+import { atenuarSons, ronronar, volumeDosSons } from '@/ganchos/sons'
 import { useFoco } from '@/ganchos/useFoco'
 import { useOvi } from '@/ganchos/useOvi'
+import { useSacudir } from '@/ganchos/useSacudir'
 import { api } from '@/lib/api'
-import type { Item, RespostaConfig } from '@/lib/tipos'
+import type { EstadoOlhos, Item, RespostaConfig } from '@/lib/tipos'
 import { Agenda } from './Agenda'
 import { Ajustes } from './Ajustes'
 import { Aparelho, type Atalho, type Brinquedo, type Posicao } from './Aparelho'
 import { Conversas } from './Conversas'
 import { Memorias } from './Memorias'
 import { Mensagem } from './Mensagens'
-import { Olhos } from './Olhos'
+import { Olhos, type Piscadela } from './Olhos'
 import { Painel } from './Painel'
 
 type Tela = 'conversas' | 'agenda' | 'memoria' | 'ajustes' | null
@@ -26,7 +27,9 @@ const IDEIAS = [
   ['Planejar um projeto', 'Quero planejar um projeto em etapas, com tarefas. O projeto é: '],
 ] as const
 
-const SITUACAO = { ouvindo: 'Ouvindo você', pensando: 'Pensando', respondendo: 'Respondendo', feliz: '', surpreso: '', tonto: 'Eita, rodou tudo', inativo: '' }
+const SITUACAO: Partial<Record<EstadoOlhos, string>> = { ouvindo: 'Ouvindo você', pensando: 'Pensando', respondendo: 'Respondendo' }
+const REACAO: Partial<Record<EstadoOlhos, string>> = { tonto: 'Eita, rodou tudo', bravo: 'Ei, isso é o meu olho!', mimado: 'Hmm... aí mesmo', dormindo: 'Zzz... toque para me acordar' }
+const SONO = 90_000
 
 export function App() {
   const ovi = useOvi()
@@ -102,6 +105,50 @@ export function App() {
   }, [ajustes, falante, setAjustes, setAviso])
   useEffect(() => { volumeDosSons(volume) }, [volume])
   useEffect(() => { atenuarSons(ovi.escuta === 'ouvindo' ? 0 : ovi.falando ? 0.2 : 1) }, [ovi.escuta, ovi.falando])
+  const [mimado, setMimado] = useState(false)
+  const [dormindo, setDormindo] = useState(false)
+  const piscadela = useRef<Piscadela | null>(null)
+  const cutucoes = useRef<number[]>([])
+  const acordouEm = useRef(-1e9)
+  const mimar = (sim: boolean) => {
+    setMimado(sim)
+    ronronar(sim)
+    try { navigator.vibrate?.(sim ? Array.from({ length: 60 }, () => [25, 55]).flat() : 0) } catch { /* sem vibração */ }
+    if (!sim) sentir('feliz')
+  }
+  useEffect(() => () => ronronar(false), [])
+  const cutucar = (e: React.MouseEvent) => {
+    const agora = performance.now()
+    if (agora - acordouEm.current < 500) return
+    const r = e.currentTarget.getBoundingClientRect()
+    const esquerdo = e.detail ? e.clientX < r.x + r.width / 2 : Math.random() < 0.5
+    piscadela.current = { lado: esquerdo ? 'esq' : 'dir', em: agora }
+    cutucoes.current = [...cutucoes.current.filter((t) => agora - t < 2600), agora]
+    if (cutucoes.current.length >= 4) sentir('bravo'); else sentir('feliz')
+  }
+  useSacudir(() => { if (!brinquedo) sentir('tonto') })
+  // Sem ninguém por perto, ele cochila; qualquer toque ou tecla acorda.
+  const livre = !brinquedo && !ovi.ocupado && pos === 0 && !tela
+  useEffect(() => { if (!livre) setDormindo(false) }, [livre])
+  useEffect(() => {
+    if (!livre || dormindo) return
+    let ultimo = Date.now()
+    const mexeu = () => { ultimo = Date.now() }
+    const nomes = ['pointerdown', 'pointermove', 'keydown'] as const
+    nomes.forEach((n) => addEventListener(n, mexeu, { passive: true }))
+    const t = setInterval(() => { if (Date.now() - ultimo > SONO) setDormindo(true) }, 3000)
+    return () => { clearInterval(t); nomes.forEach((n) => removeEventListener(n, mexeu)) }
+  }, [livre, dormindo])
+  useEffect(() => {
+    if (!dormindo) return
+    const acordar = () => { acordouEm.current = performance.now(); setDormindo(false); sentir('surpreso') }
+    addEventListener('pointerdown', acordar)
+    addEventListener('keydown', acordar)
+    return () => { removeEventListener('pointerdown', acordar); removeEventListener('keydown', acordar) }
+  }, [dormindo, sentir])
+  const calmo = ovi.estado === 'inativo' || ovi.estado === 'feliz' || ovi.estado === 'bravo'
+  const estado: EstadoOlhos = mimado && calmo ? 'mimado' : dormindo && ovi.estado === 'inativo' ? 'dormindo' : ovi.estado
+  const reacao = REACAO[estado]
   const foco = useFoco((minutos) => {
     sentir('feliz')
     setBrinquedo(null)
@@ -113,6 +160,7 @@ export function App() {
   const fotografar = (f: string) => { setFoto(f); setBrinquedo(null); setPos(0); sentir('surpreso'); campo.current?.focus() }
   const usarAtalho = (a: Atalho) => {
     if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
+    else if (a === 'dormir') { setPos(0); setBrinquedo(null); setTimeout(() => setDormindo(true), 60) }
     else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
     else if (a === 'agenda' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
     else setBrinquedo(a)
@@ -132,7 +180,7 @@ export function App() {
   const abrirAjustes = useCallback(() => setTela('ajustes'), [])
   const fechar = useCallback(() => setTela(null), [])
   const semIa = ajustes && !ajustes.ativo
-  const situacao = ovi.escuta === 'transcrevendo' ? 'Entendendo o que você disse' : ovi.falando && ovi.estado !== 'pensando' ? 'Falando' : SITUACAO[ovi.estado]
+  const situacao = ovi.escuta === 'transcrevendo' ? 'Entendendo o que você disse' : ovi.falando && ovi.estado !== 'pensando' ? 'Falando' : SITUACAO[ovi.estado] ?? ''
 
   return (
     <div className="flex h-dvh flex-col">
@@ -140,10 +188,11 @@ export function App() {
         <h1 className="sr-only">OVI</h1>
           <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
-            animar={ajustes?.config.animacoes ?? true} foco={foco} aoFotografar={fotografar} aoTontear={() => sentir('tonto')}
+            animar={ajustes?.config.animacoes ?? true} foco={foco} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
+            aoDesenhar={(d) => { colado.current = true; void ovi.enviar('Adivinha o que eu desenhei!', { imagem: d }) }}
             olhos={
-              <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" onClick={() => sentir('feliz')}>
-                <Olhos estado={ovi.estado} animar={ajustes?.config.animacoes ?? true} nivel={ovi.nivel} className="h-full w-auto max-w-full" />
+              <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" data-carinho onContextMenu={(e) => e.preventDefault()} onClick={cutucar}>
+                <Olhos estado={estado} piscadela={piscadela} animar={ajustes?.config.animacoes ?? true} nivel={ovi.nivel} className="h-full w-auto max-w-full" />
               </button>
             }
             conversa={
@@ -163,16 +212,16 @@ export function App() {
           <div className={`flex-none px-5 pt-3 pb-3 text-center ${brinquedo ? 'invisible' : ''}`}>
             {ovi.legenda ? <p className="mx-auto line-clamp-3 max-w-xl text-lg font-semibold" aria-hidden>{ovi.legenda}</p> : (
               <>
-                <p role="status" className={`text-sm font-medium text-tinta-2 ${vazio && !situacao ? 'hidden' : 'min-h-6'}`}>{ovi.acaoAtual ?? situacao}</p>
+                <p role="status" className={`text-sm font-medium text-tinta-2 ${vazio && !situacao ? 'hidden' : 'min-h-6'}`}>{ovi.acaoAtual ?? (situacao || reacao)}</p>
                 {vazio && !situacao && (semIa ? (
                   <>
-                    <h2 className="text-xl font-bold sm:text-2xl">Olhos eu já tenho. Falta o cérebro.</h2>
+                    <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Olhos eu já tenho. Falta o cérebro.'}</h2>
                     <p className="mx-auto mt-1 max-w-md text-tinta-2">Conecte uma inteligência artificial com a sua chave de API e a gente começa a conversar.</p>
                     <button className="botao mt-3 bg-laranja text-tinta" onClick={abrirAjustes}>Conectar uma IA</button>
                   </>
                 ) : (
                   <>
-                    <h2 className="text-xl font-bold sm:text-2xl">Tô de olho. O que vamos fazer?</h2>
+                    <h2 className="text-xl font-bold sm:text-2xl">{reacao ?? 'Tô de olho. O que vamos fazer?'}</h2>
                     <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
                       {IDEIAS.map(([nome, inicio]) => (
                         <button key={nome} className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={() => {
