@@ -57,6 +57,7 @@ jobs:
           npm run build
           nohup npm start > /tmp/ovi.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:3210/api/saude && break; sleep 1; done
+          curl -s -m 20 -w ' %{http_code}\n' -H 'content-type: application/json' -d '{"email":"x"}' localhost:3210/api/sessao
       - run: brew install xcodegen
       - name: Monta e testa no simulador
         working-directory: ovi/lojas/ios
@@ -69,6 +70,9 @@ jobs:
           xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100
           set -o pipefail
           xcodebuild test -project OVI.xcodeproj -scheme OVI -destination "id=$ID" -resultBundlePath resultado.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|Test (Case|Suite)|XCTAssert|\*\* "
+      - name: Registro do servidor de teste
+        if: always()
+        run: tail -50 /tmp/ovi.log
       - name: Fotos da tela
         if: always()
         working-directory: ovi/lojas/ios

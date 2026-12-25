@@ -71,5 +71,5 @@ targets:
 schemes:
   OVI:
     build: { targets: { OVI: all } }
-    test: { config: Debug, targets: [OVITestes, OVITestesTela] }
+    test: { config: Debug, targets: [OVITestesTela, OVITestes] }
     archive: { config: Release }
