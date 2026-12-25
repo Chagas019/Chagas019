@@ -7,6 +7,7 @@ import { traduzirErro } from '../../src/lib/servidor/erros'
 import { isoLocal, localParaData } from '../../src/lib/servidor/tempo'
 import { andar, comecar, type Ponto } from '../../src/lib/cobrinha'
 import { resumoDosDias } from '../../src/lib/habitos'
+import { pedidoClaro } from '../../src/lib/servidor/pedidos'
 import { lerPerguntas } from '../../src/lib/servidor/quiz'
 import { jogadaDoOvi, linhaFeita, type Casa } from '../../src/lib/velha'
 import { climaNaCidade } from '../../src/lib/servidor/clima'
@@ -130,4 +131,17 @@ test('cobrinha: come, dá a volta na borda, não vira para trás e bate em si me
   assert.deepEqual(p.corpo[0], [0, 6])
   const volta = { corpo: [[2, 2], [2, 3], [3, 3], [3, 2], [3, 1]] as Ponto[], rumo: [0, -1] as Ponto, comida: [9, 9] as Ponto, fim: false }
   assert.equal(andar(volta, [1, 0]).fim, true)
+})
+
+test('erros: limite por minuto, cota do dia e falta de crédito são coisas diferentes', () => {
+  const google = 'You exceeded your current quota, please check your plan and billing details. '.padEnd(400, '.')
+  assert.equal(traduzirErro({ status: 429, message: `${google} "quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier"` }).codigo, 'limite')
+  assert.equal(traduzirErro({ status: 429, message: `${google} "quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"` }).codigo, 'cota_do_dia')
+  assert.equal(traduzirErro({ status: 429, message: 'insufficient_quota: check your billing' }).codigo, 'sem_credito')
+})
+
+test('pedido claro de jogo é reconhecido; conversa comum, não', () => {
+  assert.deepEqual(pedidoClaro('Faz um quiz de dinossauros!'), { acao: 'abrir', tela: 'quiz', tema: 'dinossauros' })
+  assert.deepEqual(pedidoClaro('Abre a cobrinha'), { acao: 'abrir', tela: 'cobrinha' })
+  for (const t of ['Quem inventou o pinball?', 'Quero um roteiro de vídeo', 'Meu quiz de ontem foi ótimo', 'Faz um resumo']) assert.equal(pedidoClaro(t), null)
 })

@@ -152,7 +152,7 @@ const TODAS: Definicao[] = [
   }),
   def({
     nome: 'controlar_aparelho', rotulo: 'Mexendo no aparelho',
-    descricao: `Controla o aparelho do OVI na tela da pessoa. É o único jeito de abrir uma tela ou jogo, ligar som ou começar o foco: "abre o jogo da velha", "bora jogar pinball" e "quero desenhar" pedem esta ferramenta. Uma ação por chamada; chame várias vezes se precisar.
+    descricao: `Controla o aparelho do OVI na tela da pessoa. É o único jeito de abrir uma tela ou jogo, ligar som ou começar o foco: "abre o jogo da velha", "bora jogar pinball", "faz um quiz de dinossauros" e "quero desenhar" pedem esta ferramenta. Não faça o quiz por texto: abra a tela. Uma ação por chamada; chame várias vezes se precisar.
 - abrir: abre a "tela" pedida (encarar = jogo não pisque; velha = jogo da velha contra você; genius = repetir a sequência; papagaio = repete a voz com efeito; quiz = perguntas de múltipla escolha, com "tema" se a pessoa disser um; cobrinha = jogo da cobrinha; capa = escolher a cor).
 - capa: troca a cor do aparelho pela "cor".
 - foco: começa a contagem de foco com "minutos". parar_foco: cancela.

@@ -9,6 +9,7 @@ import { FiltroFala } from '@/lib/servidor/filtro'
 import { iaAtiva } from '@/lib/servidor/ia'
 import { listarMemorias } from '@/lib/servidor/itens'
 import { promptFixo } from '@/lib/servidor/personalidade'
+import { pedidoClaro } from '@/lib/servidor/pedidos'
 import { fusoValido } from '@/lib/servidor/tempo'
 import type { AcaoFeita, EventoConversa, Fonte } from '@/lib/tipos'
 
@@ -136,6 +137,8 @@ export const POST = rota(async (req) => {
         }
         falar(filtro.fechar())
         if (!resposta.trim() && !parar.signal.aborted) throw new ErroOvi('vazio', 'A IA não devolveu nenhum texto. Tente de novo.', 502)
+        const esquecido = acoes.length || parar.signal.aborted ? null : pedidoClaro(p.texto)
+        if (esquecido) enviar({ t: 'aparelho', v: esquecido })
         enviar({ t: 'fim', mensagemId: await gravar() })
       } catch (e) {
         falar(filtro.fechar())

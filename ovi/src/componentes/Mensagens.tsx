@@ -48,7 +48,7 @@ export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refa
         <div role="alert" className="mt-2 rounded-2xl bg-white/70 p-4">
           <p>{m.erro.mensagem}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {/^(sem_ia|chave_invalida|modelo_invalido|sem_credito|sem_permissao)$/.test(m.erro.codigo) && <button onClick={ajustes} className="botao bg-azul-escuro text-white">Abrir Ajustes</button>}
+            {/^(sem_ia|chave_invalida|modelo_invalido|sem_credito|cota_do_dia|sem_permissao)$/.test(m.erro.codigo) && <button onClick={ajustes} className="botao bg-azul-escuro text-white">Abrir Ajustes</button>}
             <button onClick={refazer} className="botao bg-white"><RotateCcw size={17} />Tentar de novo</button>
           </div>
         </div>

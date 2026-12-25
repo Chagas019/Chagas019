@@ -24,11 +24,16 @@ export function traduzirErro(e: unknown, servico = 'provedor de IA'): ErroOvi {
   if (/timed out/i.test(detalhe))
     return new ErroOvi('demorou', `O ${servico} não começou a responder. Tente de novo ou escolha outro modelo em Ajustes.`, 504)
   if (s === 401) return new ErroOvi('chave_invalida', `O ${servico} recusou a chave de API. Confira em Ajustes.`, 401)
+  // Conta gratuita do Google: o motivo de verdade (por minuto ou por dia) vem no fim de uma mensagem longa.
+  if (s === 429 && !/insufficient_quota/i.test(err?.message ?? '')) {
+    if (/per ?day|requests per day|\bRPD\b/i.test(err?.message ?? ''))
+      return new ErroOvi('cota_do_dia', `Acabou a cota gratuita de hoje no ${servico}. Ela volta amanhã; para usar agora, escolha outro modelo ou outra IA em Ajustes.`, 429)
+    return new ErroOvi('limite', `Falamos rápido demais para o limite do ${servico}. Espere um minutinho e tente de novo.`, 429)
+  }
   if (s === 402 || /credit|billing|quota|customer_verification/i.test(detalhe))
     return new ErroOvi('sem_credito', `O ${servico} diz que falta crédito ou cobrança na conta. (${detalhe})`, 402)
   if (s === 403) return new ErroOvi('sem_permissao', `O ${servico} não autorizou este uso. (${detalhe})`, 403)
   if (s === 404) return new ErroOvi('modelo_invalido', `Modelo ou endereço não encontrado no ${servico}. (${detalhe})`, 404)
-  if (s === 429) return new ErroOvi('limite', `O ${servico} pediu para ir mais devagar. Espere um pouco e tente de novo.`, 429)
   if (s && s >= 500) return new ErroOvi('instavel', `O ${servico} está instável agora (erro ${s}). Tente de novo.`, 502)
   if (causa(e) || err?.name === 'APIConnectionError' || /fetch failed|Connection error/i.test(detalhe))
     return new ErroOvi('sem_conexao', `Não consegui conectar ao ${servico}. Confira a internet e o endereço em Ajustes.`, 502)
