@@ -239,7 +239,10 @@ dialog.painel[open]::backdrop { background: #17120e59; }
 }
 @keyframes pulsar { from { scale: 0.65; } to { scale: 0.95; } }
 /* Mapa */
-.mapa { position: absolute; inset: 0; background: #d5e3ea; .leaflet-container { background: #d5e3ea; font: inherit; } }
+.mapa { position: absolute; inset: 0; background: #d5e3ea; .leaflet-container { background: #d5e3ea; font: inherit; }
+  /* Um ponto a mais em cada quadro cobre a emenda entre eles. */
+  .leaflet-container .leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal; }
+}
 .pino { filter: drop-shadow(0 0.35rem 0.3rem #0008); > div { display: grid; place-items: center; height: 100%; } }
 .busca, .rodape, .achados { position: absolute; z-index: 1; left: 50%; translate: -50% 0; background: #000d; color: #fff; }
 .busca { top: calc(var(--w) * 0.105); display: flex; align-items: center; gap: 0.15rem; width: 74%; padding: 0.2rem 0.2rem 0.2rem 1rem; border-radius: 99px; }

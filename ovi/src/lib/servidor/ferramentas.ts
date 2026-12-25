@@ -147,12 +147,12 @@ const TODAS: Definicao[] = [
   }),
   def({
     nome: 'mostrar_no_mapa', rotulo: 'Abrindo o mapa',
-    descricao: 'Procura um lugar de verdade (cidade, endereço, ponto turístico, igreja, loja) e mostra no mapa do aparelho. Use quando perguntarem onde fica algo ou pedirem para ver no mapa. Inclua a cidade quando souber. Você não sabe a localização atual da pessoa: para "onde estou", abra a tela mapa com controlar_aparelho e diga para tocar no botão de localização.',
-    entrada: z.object({ lugar: z.string().trim().min(2).max(150) }),
+    descricao: 'Procura um lugar de verdade (cidade, endereço, ponto turístico, igreja, loja) e mostra no mapa do aparelho. Use quando perguntarem onde fica algo ou pedirem para ver no mapa. Você não sabe a localização atual da pessoa: para "onde estou", abra a tela mapa com controlar_aparelho e diga para tocar no botão de localização.',
+    entrada: z.object({ lugar: z.string().trim().min(2).max(110).describe('Nome oficial do lugar ou endereço'), cidade: z.string().trim().max(60).optional().describe('Cidade do lugar; preencha sempre que souber, mesmo que já esteja no nome. Deixe vazio se o lugar já é uma cidade, um estado ou um país') }),
     async executar(e, c) {
-      const [l] = await procurarLugar(e.lugar)
+      const [l, ...outros] = await procurarLugar(e.cidade && e.cidade.toLowerCase() !== e.lugar.toLowerCase() ? `${e.lugar}, ${e.cidade}` : e.lugar)
       c.aoComandar({ acao: 'mapa', lugar: l })
-      return `Achei e vou mostrar no mapa: ${l.nome}, ${l.detalhe} (${l.lat}, ${l.lon}). Responda em uma ou duas frases.`
+      return `Achei e vou mostrar no mapa: ${l.nome}, ${l.detalhe} (${l.lat}, ${l.lon}).${outros.length ? ` Outros achados: ${outros.map((o) => `${o.nome} (${o.detalhe})`).join('; ')}.` : ''} Confira se é o lugar pedido; se não for, chame de novo com o nome oficial e a cidade. Responda em uma ou duas frases.`
     },
   }),
   def({

@@ -19,12 +19,14 @@ export function procurarLugar(busca: string): Promise<Lugar[]> {
 }
 
 async function pedir(busca: string): Promise<Lugar[]> {
-  type Achado = { name?: string; display_name: string; lat: string; lon: string; boundingbox: [string, string, string, string] }
+  type Achado = { name?: string; display_name: string; lat: string; lon: string; importance?: number; boundingbox: [string, string, string, string] }
   const q = new URLSearchParams({ q: busca, format: 'jsonv2', limit: '5', 'accept-language': 'pt-BR' })
   const r = await fetch(`https://nominatim.openstreetmap.org/search?${q}`, { headers: { 'user-agent': 'OVI-assistente/1.0' }, signal: AbortSignal.timeout(10_000) }).catch(() => null)
   if (!r?.ok) throw new ErroOvi('mapa', 'A busca de lugares não respondeu. Tente de novo daqui a pouco.', 502)
   const achados = (await r.json()) as Achado[]
   if (!achados.length) throw new ErroOvi('lugar', `Não achei "${busca}" no mapa. Tente com a cidade junto.`, 404)
+  // Sem isto, um ponto de ônibus chamado "Catedral" passa na frente da catedral.
+  achados.sort((a, b) => (b.importance ?? 0) - (a.importance ?? 0))
   return achados.map((a) => {
     const partes = a.display_name.split(', ')
     const [sul, norte, oeste, leste] = a.boundingbox.map(Number)

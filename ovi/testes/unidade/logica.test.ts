@@ -149,11 +149,11 @@ test('pedido claro de jogo é reconhecido; conversa comum, não', () => {
 
 test('mapa: limpa o endereço e avisa quando não acha', async () => {
   const original = globalThis.fetch
-  const respostas = [[{ name: 'Masp', display_name: 'Masp, Avenida Paulista, São Paulo, Região Sudeste, 01310-200, Brasil', lat: '-23.56', lon: '-46.65', boundingbox: ['-23.57', '-23.55', '-46.66', '-46.64'] }], []]
+  const respostas = [[{ name: 'Masp', display_name: 'Masp, Ponto de ônibus', lat: '0', lon: '0', importance: 0, boundingbox: ['0', '0', '0', '0'] }, { name: 'Masp', display_name: 'Masp, Avenida Paulista, São Paulo, Região Sudeste, 01310-200, Brasil', lat: '-23.56', lon: '-46.65', importance: 0.5, boundingbox: ['-23.57', '-23.55', '-46.66', '-46.64'] }], []]
   let pedidos = 0
   globalThis.fetch = (async () => { pedidos++; return Response.json(respostas.shift()) }) as typeof fetch
   try {
-    assert.deepEqual(await procurarLugar('masp'), [{ nome: 'Masp', detalhe: 'Avenida Paulista, São Paulo', lat: -23.56, lon: -46.65, caixa: [[-23.57, -46.66], [-23.55, -46.64]] }])
+    assert.deepEqual((await procurarLugar('masp')).slice(0, 1), [{ nome: 'Masp', detalhe: 'Avenida Paulista, São Paulo', lat: -23.56, lon: -46.65, caixa: [[-23.57, -46.66], [-23.55, -46.64]] }])
     await procurarLugar('MASP')
     assert.equal(pedidos, 1)
     await assert.rejects(procurarLugar('nada'), /Não achei "nada"/)
