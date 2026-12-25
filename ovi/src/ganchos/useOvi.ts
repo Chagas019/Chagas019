@@ -7,7 +7,7 @@ import type { AcaoFeita, Conversa, EstadoOlhos, Fonte, Mensagem, RespostaConfig 
 import { navegadorReconhece, ouvirNavegador, ouvirServidor, type Escuta } from './vozEntrada'
 import { Falante } from './vozSaida'
 
-export interface MensagemTela extends Omit<Mensagem, 'criado_em'> { erro?: { codigo: string; mensagem: string }; parcial?: boolean }
+export interface MensagemTela extends Omit<Mensagem, 'criado_em'> { erro?: { codigo: string; mensagem: string }; parcial?: boolean; imagem?: string }
 type FaseEscuta = 'nao' | 'ouvindo' | 'transcrevendo'
 
 const nova = (papel: 'user' | 'assistant', texto = ''): MensagemTela => ({ id: `tmp-${Math.random()}`, papel, texto, acoes: [], fontes: [] })
@@ -22,7 +22,7 @@ export function useOvi() {
   const [legenda, setLegenda] = useState('')
   const [escuta, setEscuta] = useState<FaseEscuta>('nao')
   const [parcial, setParcial] = useState('')
-  const [humor, setHumor] = useState<'feliz' | 'surpreso' | null>(null)
+  const [humor, setHumor] = useState<'feliz' | 'surpreso' | 'tonto' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [acaoAtual, setAcaoAtual] = useState<string | null>(null)
   /** Muda quando a IA mexe em agenda ou memória, para as telas abertas recarregarem. */
@@ -42,10 +42,10 @@ export function useOvi() {
   conversaRef.current = conversaId
 
   const mudarModoVoz = useCallback((v: boolean) => { modoVozRef.current = v; setModoVoz(v) }, [])
-  const sentir = useCallback((h: 'feliz' | 'surpreso') => {
+  const sentir = useCallback((h: 'feliz' | 'surpreso' | 'tonto') => {
     clearTimeout(relogioHumor.current)
     setHumor(h)
-    relogioHumor.current = setTimeout(() => setHumor(null), h === 'feliz' ? 2400 : 1500)
+    relogioHumor.current = setTimeout(() => setHumor(null), { feliz: 2400, surpreso: 1500, tonto: 2800 }[h])
   }, [])
 
   /** Conversa contínua: assim que o OVI termina de falar, volta a ouvir. */
@@ -73,7 +73,7 @@ export function useOvi() {
   useEffect(() => { if (ajustes) falanteRef.current?.volume(ajustes.config.voz.volume) }, [ajustes])
   useEffect(() => () => { pedido.current?.abort(); escutaRef.current?.cancelar(); falanteRef.current?.parar() }, [])
 
-  const enviar = useCallback(async (texto: string, op: { porVoz?: boolean; refazer?: boolean } = {}) => {
+  const enviar = useCallback(async (texto: string, op: { porVoz?: boolean; refazer?: boolean; imagem?: string } = {}) => {
     if (gerandoRef.current || !texto.trim()) return
     const voz = ajustesRef.current?.config.voz
     const emVoz = op.porVoz || !!voz?.responderEmVoz
@@ -86,7 +86,7 @@ export function useOvi() {
     setEscrevendo(false)
     setAviso(null)
     setMensagens((m) => {
-      if (!op.refazer) return [...m, nova('user', texto), { ...nova('assistant'), parcial: true }]
+      if (!op.refazer) return [...m, { ...nova('user', texto), imagem: op.imagem }, { ...nova('assistant'), parcial: true }]
       const ultima = m.findLastIndex((x) => x.papel === 'user')
       return [...m.slice(0, ultima + 1), { ...nova('assistant'), parcial: true }]
     })
@@ -98,7 +98,7 @@ export function useOvi() {
 
     try {
       const fluxo = conversar({
-        conversaId: conversaRef.current, texto, porVoz: !!op.porVoz, refazer: !!op.refazer,
+        conversaId: conversaRef.current, texto, imagem: op.imagem, porVoz: !!op.porVoz, refazer: !!op.refazer,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
       }, controle.signal)
       let concluiu = false
@@ -217,14 +217,15 @@ export function useOvi() {
     const u = mensagens.findLast((m) => m.papel === 'user')
     // Se o servidor nem chegou a criar a conversa, é um envio novo.
     if (!u) return
-    if (conversaRef.current) void enviar(u.texto, { refazer: true })
-    else { setMensagens([]); void enviar(u.texto) }
+    if (conversaRef.current) void enviar(u.texto, { refazer: true, imagem: u.imagem })
+    else { setMensagens([]); void enviar(u.texto, { imagem: u.imagem }) }
   }, [enviar, mensagens])
 
   const ocupado = gerando || falando || escuta !== 'nao'
   const estado: EstadoOlhos = useMemo(() => {
     if (humor === 'surpreso') return 'surpreso'
     if (escuta === 'ouvindo') return 'ouvindo'
+    if (humor === 'tonto') return 'tonto'
     if (escuta === 'transcrevendo' || (gerando && !escrevendo)) return 'pensando'
     if (humor === 'feliz') return 'feliz'
     if (escrevendo || falando) return 'respondendo'

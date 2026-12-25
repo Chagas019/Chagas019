@@ -1,6 +1,6 @@
 // Tipos compartilhados entre o navegador e o servidor.
 
-export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso'
+export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso' | 'tonto'
 export type Humor = 'feliz' | 'surpreso' | 'neutro'
 
 export interface Fonte { url: string; titulo: string }

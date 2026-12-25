@@ -1,16 +1,19 @@
 'use client'
 
 import {
-  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, CircleDot, Fan, ListTodo, MessagesSquare, Settings2, SquarePen, Wifi, WifiOff, type LucideIcon,
+  AudioLines, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CloudRain, Fan, ListTodo, MessagesSquare, Rotate3d, Settings2, SquarePen, Timer, Wifi, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
+import { useGiro } from '@/ganchos/useGiro'
+import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
 import { Pinball } from './Pinball'
 import { Spinner } from './Spinner'
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'spinner' | 'pinball' | null
-export type Atalho = 'voz' | 'spinner' | 'pinball' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
+export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | null
+export type Atalho = NonNullable<Brinquedo> | 'voz' | 'agenda' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
 function ondulado(amplitude: number, giro: number) {
@@ -23,16 +26,22 @@ function ondulado(amplitude: number, giro: number) {
 }
 const FORMAS = [ondulado(0.17, 0.3), ondulado(0, 0), ondulado(0.13, Math.PI / 4)]
 
-const ATALHOS: [Atalho, string, LucideIcon][] = [
-  ['agenda', 'Agenda', ListTodo],
+const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
+  ['camera', 'Câmera', IconeCamera],
   ['voz', 'Conversar por voz', AudioLines],
   ['spinner', 'Spinner', Fan],
+  ['foco', 'Foco', Timer],
   ['pinball', 'Pinball', CircleDot],
+  ['sons', 'Sons', CloudRain],
+  ['respirar', 'Respirar', Wind],
+  ['virar', 'Virar o aparelho', Rotate3d],
+  ['agenda', 'Agenda', ListTodo],
   ['memoria', 'Memória', Brain],
   ['conversas', 'Conversas', MessagesSquare],
   ['nova', 'Nova conversa', SquarePen],
   ['ajustes', 'Ajustes', Settings2],
 ]
+const CAMADAS = 14
 
 interface Bateria extends EventTarget { level: number; charging: boolean }
 
@@ -83,11 +92,20 @@ interface Props {
   volume: number
   aoVolume(v: number): void
   ouvindo: boolean
+  animar: boolean
+  foco: Foco
+  aoFotografar(foto: string): void
+  aoTontear(): void
   olhos: ReactNode
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, aoFotografar, aoTontear, olhos, conversa }: Props) {
+  const palco = useRef<HTMLDivElement>(null)
+  const corpo = useRef<HTMLDivElement>(null)
+  const [virado, setVirado] = useState(false)
+  const giro = useGiro(corpo, setVirado, aoTontear)
+  const rolando = useRef<{ x: number; inicio: number; el: Element } | null>(null)
   const tela = useRef<HTMLDivElement>(null)
   const gesto = useRef<{ x: number; y: number; em: number; p: number; arrastando: boolean } | null>(null)
   const engolirClique = useRef(false)
@@ -111,11 +129,19 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
   const mover = (e: PointerEvent) => {
     const g = gesto.current
     const el = tela.current!
+    if (rolando.current) { rolando.current.el.scrollLeft = rolando.current.inicio - (e.clientX - rolando.current.x); return }
     if (!g) return
     const dx = e.clientX - g.x, dy = e.clientY - g.y
     if (!g.arrastando) {
       if (Math.hypot(dx, dy) < 8) return
-      if (Math.abs(dx) > Math.abs(dy)) { gesto.current = null; return }
+      if (Math.abs(dx) > Math.abs(dy)) {
+        gesto.current = null
+        const trilho = (e.target as Element).closest('.trilho')
+        // Nos atalhos, arrastar de lado passa os botões (no toque o navegador já faz isso). No resto, gira o aparelho.
+        if (trilho) { rolando.current = { x: e.clientX, inicio: trilho.scrollLeft, el: trilho }; el.setPointerCapture(e.pointerId) }
+        else { palco.current!.setPointerCapture(e.pointerId); giro.pegar(e) }
+        return
+      }
       g.arrastando = true
       el.setPointerCapture(e.pointerId)
       el.dataset.arrastando = ''
@@ -128,6 +154,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
     const g = gesto.current
     const el = tela.current!
     gesto.current = null
+    if (rolando.current) { rolando.current = null; engolirClique.current = true; return }
     if (!g?.arrastando) return
     engolirClique.current = true
     delete el.dataset.arrastando
@@ -141,7 +168,18 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
 
   const aberta = pos === 1 && !brinquedo
   return (
-    <div className="aparelho" data-grande={aberta || undefined}>
+    <div ref={palco} className="palco min-h-0 flex-1"
+      onPointerDown={(e) => {
+        // Pela borda ou pelas costas, o aparelho gira nos dois eixos.
+        if (e.button || (e.target as Element).closest('.tela, button')) return
+        e.currentTarget.setPointerCapture(e.pointerId)
+        giro.pegar(e)
+      }}
+      onPointerMove={giro.mover} onPointerUp={giro.soltar} onPointerCancel={giro.soltar}>
+    <div ref={corpo} className="aparelho" data-grande={aberta || undefined} data-virado={virado || undefined}>
+      {Array.from({ length: CAMADAS }, (_, i) => <div key={i} className="lado" aria-hidden style={{ '--z': (i + 1) / (CAMADAS + 1) } as React.CSSProperties} />)}
+      <Costas virado={virado} aoVirar={giro.virar} />
+      <div className="frente" inert={virado}>
       <div className="carcaca" aria-hidden />
       <div className="absolute top-[15%] -left-[0.7rem] z-10 grid -rotate-[4deg]">
         {([['Aumentar volume', 0.1], ['Diminuir volume', -0.1]] as const).map(([nome, d]) => (
@@ -161,6 +199,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         <div className="camada camada-olhos" inert={pos === 1 || !!brinquedo} data-some={!!brinquedo || undefined}>
           {pos === 0 && <button className="puxador top-[calc(var(--w)*0.1)]" aria-label="Ver a conversa" title="Ver a conversa" onClick={() => aoMudarPos(1)}><i /></button>}
           {olhos}
+          {pos === 0 && foco.rodando && <button className="absolute bottom-10 z-2 rounded-full px-4 py-2 font-semibold text-azul tabular-nums" aria-label="Abrir foco" onClick={() => aoAtalho('foco')}>{mostrarTempo(Math.ceil(foco.resta))}</button>}
           {pos === 0 && <button className="puxador bottom-1" aria-label="Atalhos" title="Atalhos" onClick={() => aoMudarPos(-1)}><i /></button>}
         </div>
 
@@ -169,7 +208,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
           <ul className="trilho">
             {ATALHOS.map(([id, nome, Icone], i) => (
               <li key={id} style={{ '--i': i } as React.CSSProperties}>
-                <button className="bolha" aria-label={nome} title={nome} onClick={() => aoAtalho(id)}>
+                <button className="bolha" aria-label={nome} title={nome} onClick={() => (id === 'virar' ? giro.virar() : aoAtalho(id))}>
                   <svg viewBox="0 0 100 100" aria-hidden><path d={FORMAS[i % 3]} fill="currentColor" /></svg>
                   <Icone strokeWidth={1.9} />
                 </button>
@@ -185,7 +224,12 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
 
         {brinquedo && (
           <div className="camada entrar">
-            {brinquedo === 'spinner' ? <Spinner /> : <Pinball />}
+            {brinquedo === 'camera' && <Camera aoFotografar={aoFotografar} />}
+            {brinquedo === 'spinner' && <Spinner />}
+            {brinquedo === 'pinball' && <Pinball />}
+            {brinquedo === 'foco' && <TelaFoco foco={foco} />}
+            {brinquedo === 'sons' && <TelaSons />}
+            {brinquedo === 'respirar' && <TelaRespirar animar={animar} />}
             <button className="puxador bottom-1" aria-label="Voltar aos olhos" title="Voltar aos olhos" onClick={aoSairDoBrinquedo}><i /></button>
           </div>
         )}
@@ -198,6 +242,8 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
         <span role="status" className="sr-only">{verVolume ? `Volume em ${Math.round(volume * 100)}%` : ''}</span>
       </div>
       <div className="vidro" aria-hidden />
+      </div>
+    </div>
     </div>
   )
 }

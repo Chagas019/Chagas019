@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useId, useRef, type RefObject } from 'react'
 import type { EstadoOlhos } from '@/lib/tipos'
 import { BRANCO, CONTORNO, COR, PUPILA_DIR, PUPILA_ESQ } from './desenho'
 
@@ -16,6 +16,7 @@ const ALVO: Record<EstadoOlhos, Vetor> = {
   respondendo: { x: -0.2, y: 0.22 },
   feliz: { x: -0.1, y: -0.35 },
   surpreso: { x: -0.32, y: 0.3 },
+  tonto: { x: 0, y: 0 },
 }
 
 /** Direção do olhar (-1 a 1) → deslocamento de cada pupila, sem passar da borda do olho. */
@@ -36,6 +37,7 @@ interface Props {
 }
 
 export function Olhos({ estado, animar, nivel, className }: Props) {
+  const recorte = useId()
   const conjunto = useRef<SVGGElement>(null)
   const esq = useRef<SVGGElement>(null)
   const dir = useRef<SVGGElement>(null)
@@ -120,11 +122,15 @@ export function Olhos({ estado, animar, nivel, className }: Props) {
       } else if (e === 'respondendo') {
         alvo.x += Math.sin(t * 2.1) * 0.28 + Math.sin(t * 5.3) * 0.07
         alvo.y += Math.sin(t * 2.9) * 0.14
+      } else if (e === 'tonto') {
+        const forca = Math.max(0, 1 - t / 2.8)
+        alvo.x = Math.cos(t * 11) * forca - 0.1
+        alvo.y = Math.sin(t * 11) * forca * 0.9 - 0.1
       } else if (e === 'surpreso' && t < 0.7) {
         alvo.x += Math.sin(t * 38) * 0.4 * (1 - t / 0.7)
       }
 
-      const rigidez = e === 'surpreso' ? 420 : e === 'inativo' ? 90 : 150
+      const rigidez = e === 'surpreso' || e === 'tonto' ? 420 : e === 'inativo' ? 90 : 150
       const atrito = 2 * Math.sqrt(rigidez) * 0.82
       olhar.vx += ((alvo.x - olhar.x) * rigidez - olhar.vx * atrito) * dt
       olhar.vy += ((alvo.y - olhar.y) * rigidez - olhar.vy * atrito) * dt
@@ -149,7 +155,7 @@ export function Olhos({ estado, animar, nivel, className }: Props) {
 
       const pulo = e === 'feliz' ? -Math.abs(Math.sin(t * 7)) * 26 * Math.max(0.25, 1 - t / 2.2) : Math.sin(agora / 1300) * 3
       // Falando, balança como quem conversa; parado, só respira.
-      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
+      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'tonto' ? Math.sin(t * 6) * 7 * Math.max(0, 1 - t / 2.8) : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
       desenhar(fecha, pulo, giro)
     }
     quadro = requestAnimationFrame(passo)
@@ -164,12 +170,12 @@ export function Olhos({ estado, animar, nivel, className }: Props) {
   return (
     <svg ref={svg} viewBox="255 380 568 585" className={className} role="img" aria-label={`OVI: ${estado}`} data-estado={estado} overflow="visible">
       <defs>
-        <clipPath id="ovi-branco"><path d={BRANCO} /></clipPath>
+        <clipPath id={recorte}><path d={BRANCO} /></clipPath>
       </defs>
       <g ref={conjunto}>
         <path d={CONTORNO} fill={COR.laranja} />
         <path d={BRANCO} fill={COR.branco} />
-        <g clipPath="url(#ovi-branco)">
+        <g clipPath={`url(#${recorte})`}>
           <g ref={esq} data-pupila="esq"><path d={PUPILA_ESQ} fill={COR.preto} /></g>
           <g ref={dir} data-pupila="dir"><path d={PUPILA_DIR} fill={COR.preto} /></g>
           <path ref={cima} d="M280 -100H800V400Q540 470 280 400Z" fill={COR.laranja} data-palpebra="cima" />

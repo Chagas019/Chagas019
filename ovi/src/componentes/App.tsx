@@ -2,6 +2,8 @@
 
 import { ArrowUp, BellRing, Mic, Square, SquarePen, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { atenuarSons, volumeDosSons } from '@/ganchos/sons'
+import { useFoco } from '@/ganchos/useFoco'
 import { useOvi } from '@/ganchos/useOvi'
 import { api } from '@/lib/api'
 import type { Item, RespostaConfig } from '@/lib/tipos'
@@ -24,13 +26,14 @@ const IDEIAS = [
   ['Planejar um projeto', 'Quero planejar um projeto em etapas, com tarefas. O projeto é: '],
 ] as const
 
-const SITUACAO = { ouvindo: 'Ouvindo você', pensando: 'Pensando', respondendo: 'Respondendo', feliz: '', surpreso: '', inativo: '' }
+const SITUACAO = { ouvindo: 'Ouvindo você', pensando: 'Pensando', respondendo: 'Respondendo', feliz: '', surpreso: '', tonto: 'Eita, rodou tudo', inativo: '' }
 
 export function App() {
   const ovi = useOvi()
   const [tela, setTela] = useState<Tela>(null)
   const [pos, setPos] = useState<Posicao>(0)
   const [brinquedo, setBrinquedo] = useState<Brinquedo>(null)
+  const [foto, setFoto] = useState<string | null>(null)
   const [volume, setVolume] = useState(1)
   const [texto, setTexto] = useState('')
   const [vencidos, setVencidos] = useState<Item[]>([])
@@ -97,18 +100,30 @@ export function App() {
       api<RespostaConfig>('/api/config', 'PUT', { config: { ...ajustes.config, voz: { ...ajustes.config.voz, volume: v } } }).then(setAjustes, (e: Error) => setAviso(e.message))
     }, 400)
   }, [ajustes, falante, setAjustes, setAviso])
+  useEffect(() => { volumeDosSons(volume) }, [volume])
+  useEffect(() => { atenuarSons(ovi.escuta === 'ouvindo' ? 0 : ovi.falando ? 0.2 : 1) }, [ovi.escuta, ovi.falando])
+  const foco = useFoco((minutos) => {
+    sentir('feliz')
+    setBrinquedo(null)
+    setPos(0)
+    ovi.setAviso(`Acabaram os ${minutos} min de foco. Respira, estica e me conta como foi!`)
+    if ('Notification' in window && Notification.permission === 'granted')
+      try { new Notification('OVI: foco concluído', { body: `${minutos} minutos. Mandou bem!`, icon: '/icone-512.png' }) } catch { /* idem */ }
+  })
+  const fotografar = (f: string) => { setFoto(f); setBrinquedo(null); setPos(0); sentir('surpreso'); campo.current?.focus() }
   const usarAtalho = (a: Atalho) => {
     if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
-    else if (a === 'spinner' || a === 'pinball') setBrinquedo(a)
     else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
-    else setTela(a)
+    else if (a === 'agenda' || a === 'memoria' || a === 'conversas' || a === 'ajustes') setTela(a)
+    else setBrinquedo(a)
   }
 
   const enviar = () => {
-    if (!texto.trim() || ovi.gerando) return
+    if ((!texto.trim() && !foto) || ovi.gerando) return
     colado.current = true
-    void ovi.enviar(texto)
+    void ovi.enviar(texto.trim() || 'O que você vê nesta foto?', { imagem: foto ?? undefined })
     setTexto('')
+    setFoto(null)
   }
   const responderAviso = async (i: Item, m: object) => {
     setVencidos((v) => v.filter((x) => x.id !== i.id))
@@ -123,9 +138,9 @@ export function App() {
     <div className="flex h-dvh flex-col">
       <main className="flex min-h-0 flex-1 flex-col pt-[max(0.75rem,env(safe-area-inset-top))]">
         <h1 className="sr-only">OVI</h1>
-        <div className="palco min-h-0 flex-1">
           <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
+            animar={ajustes?.config.animacoes ?? true} foco={foco} aoFotografar={fotografar} aoTontear={() => sentir('tonto')}
             olhos={
               <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" onClick={() => sentir('feliz')}>
                 <Olhos estado={ovi.estado} animar={ajustes?.config.animacoes ?? true} nivel={ovi.nivel} className="h-full w-auto max-w-full" />
@@ -143,7 +158,6 @@ export function App() {
                 </ol>
               </div>
             } />
-        </div>
 
         {pos !== 1 && (
           <div className={`flex-none px-5 pt-3 pb-3 text-center ${brinquedo ? 'invisible' : ''}`}>
@@ -189,6 +203,13 @@ export function App() {
             <p className="flex-1">{ovi.aviso}</p><button className="icone" aria-label="Dispensar aviso" onClick={() => ovi.setAviso(null)}><X size={17} /></button>
           </div>
         )}
+        {foto && (
+          <div className="mb-2 flex items-center gap-3 rounded-3xl bg-creme-2 p-2">
+            <img src={foto} alt="Foto para enviar" className="size-16 rounded-2xl object-cover" />
+            <p className="flex-1 text-sm">Pergunte algo sobre a foto ou só envie.</p>
+            <button className="icone" aria-label="Descartar foto" onClick={() => setFoto(null)}><X size={18} /></button>
+          </div>
+        )}
         <form className="flex items-end gap-1 rounded-[1.75rem] border border-linha bg-white p-1.5 shadow-[0_6px_28px_-12px_#5a2a1038] focus-within:border-tinta-2" onSubmit={(e) => { e.preventDefault(); enviar() }}>
           {ovi.escuta === 'nao' ? (
             <textarea ref={campo} rows={1} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Mensagem" placeholder="Fale com o OVI"
@@ -214,7 +235,7 @@ export function App() {
                 className="icone bg-laranja text-tinta hover:bg-laranja" onClick={() => { colado.current = true; setBrinquedo(null); setPos(0); ovi.microfone() }}>
                 {ovi.escuta === 'ouvindo' ? <ArrowUp size={21} /> : <Mic size={21} />}
               </button>
-              {ovi.escuta === 'nao' && <button className="icone bg-tinta text-creme hover:bg-tinta" aria-label="Enviar" title="Enviar" disabled={!texto.trim()}><ArrowUp size={21} /></button>}
+              {ovi.escuta === 'nao' && <button className="icone bg-tinta text-creme hover:bg-tinta" aria-label="Enviar" title="Enviar" disabled={!texto.trim() && !foto}><ArrowUp size={21} /></button>}
             </>
           )}
         </form>

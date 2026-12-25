@@ -64,10 +64,11 @@
 
 /* Aparelho: carcaça preta brilhante, tela arredondada, tudo medido pela largura --w */
 @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
-.palco { container-type: size; display: grid; place-items: center; }
+.palco { container-type: size; display: grid; place-items: center; perspective: 1100px; touch-action: none; cursor: grab; &:active { cursor: grabbing; } }
 .aparelho {
   --w: min(90cqw, 31rem, 93cqh); position: relative; width: var(--w); height: calc(var(--w) * 1.03);
-  transition: width 0.55s var(--ease-mola), height 0.55s var(--ease-mola);
+  transition: width 0.55s var(--ease-mola), height 0.55s var(--ease-mola); --fundo: calc(var(--w) * 0.17);
+  &[data-3d] { transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--fundo) * -0.5); transform: rotateX(var(--rx)) rotateY(var(--ry)); }
   &[data-grande] { width: min(94cqw, 38rem); height: 98cqh; }
 }
 .carcaca, .vidro { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); }
@@ -75,6 +76,24 @@
   background: linear-gradient(150deg, #3a3a40, #0b0b0d 22% 70%, #26262b);
   box-shadow: 0 2.2rem 3.2rem -1.4rem #5a2a1080, 0 0.5rem 1rem -0.4rem #17120e66, inset 0 0 0 1px #4a4a52, inset 0 -0.6rem 1.2rem -0.5rem #55555f;
 }
+.frente { position: absolute; inset: 0; backface-visibility: hidden; }
+.lado, .costas { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.31); display: none; }
+[data-3d] > .lado {
+  display: block; background: linear-gradient(120deg, #4b4b54, #131316 30% 70%, #3d3d45);
+  /* O miolo é um tiquinho maior que as faces: deixa a borda arredondada, como um seixo. */
+  transform: translateZ(calc(var(--fundo) * var(--z) * -1)) scale(calc(1.022 - 0.09 * (var(--z) - 0.5) * (var(--z) - 0.5)));
+}
+[data-3d] .vidro::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 40%, #ffffff3d 50%, transparent 60%) calc(var(--brilho) - 25%) 0 / 300% 100%; }
+[data-3d] > .costas {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--w) * 0.035); color: #fff; user-select: none;
+  backface-visibility: hidden; transform: translateZ(calc(var(--fundo) * -1)) rotateY(180deg);
+  background: linear-gradient(105deg, transparent 40%, #ffffff30 50%, transparent 60%) var(--brilho) 0 / 300% 100%, linear-gradient(160deg, #303036, #0c0c0f 35% 70%, #232328);
+  box-shadow: inset 0 0 0 1px #4a4a52;
+}
+.visor { position: relative; display: grid; place-items: center; width: calc(var(--w) * 0.52); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #10233a, #04070c 70%); box-shadow: inset 0 0.4rem 1.4rem #000, 0 0 0 0.4rem #1b1b20, 0 0 0 0.47rem #45454d; &:active { transform: scale(0.98); } }
+.surge { animation: surge 0.9s var(--ease-mola) both; transform-origin: 50% 45%; }
+@keyframes surge { from { opacity: 0; transform: scale(0.6) rotate(-14deg); filter: blur(6px); } }
+.som { transition: background-color 0.2s, transform 0.12s; &[aria-pressed='true'] { box-shadow: 0 0 calc(2.6rem * var(--nivel)) #0a9dff; } &:active { transform: scale(0.96); } }
 .vidro {
   pointer-events: none;
   background: linear-gradient(118deg, #ffffff24, #ffffff08 17%, transparent 26%);

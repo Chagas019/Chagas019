@@ -22,7 +22,7 @@ interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; le
 export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes }: Props) {
   const [copiou, setCopiou] = useState<boolean | null>(null)
   if (m.papel === 'user')
-    return <li className="cartao meu">{m.texto}</li>
+    return <li className="cartao meu">{m.imagem && <img src={m.imagem} alt="Foto enviada" className="mx-auto mb-3 max-h-64 rounded-2xl" />}{m.texto}</li>
   const acoes = [...new Map(m.acoes.map((a) => [a.nome + a.ok, a])).values()]
   return (
     <li className={`cartao ${m.texto.length < 180 && !m.texto.includes("\n") ? "curto" : ""}`}>

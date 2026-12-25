@@ -31,7 +31,12 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Falar:** toque no microfone e fale. Ele percebe quando você termina, responde falando e volta a ouvir. O X, o Esc ou o botão de som cortado interrompem.
 - **Pedir coisas:** "me lembra daqui a 20 minutos de...", "marca dentista sexta às 15h", "cria uma lista de compras com...", "quanto é 15% de 830?", "guarda que eu prefiro...".
 - **Arrastar para baixo** (ou tocar na barrinha azul de cima): a conversa em cartões. Resposta escrita abre os cartões sozinha; por voz, os olhos ficam na tela com legenda.
-- **Arrastar para cima** (ou tocar na barrinha de baixo): relógio e atalhos para agenda, voz, spinner, pinball, memória, conversas, nova conversa e ajustes.
+- **Arrastar para cima** (ou tocar na barrinha de baixo): relógio e atalhos (passe para o lado para ver todos).
+- **Girar:** arraste de lado na tela, ou por qualquer borda, e solte. Com força, os olhos ficam tontos. Nas costas mora a bola mágica: pense numa pergunta e vire.
+- **Câmera:** tire ou envie uma foto e pergunte sobre ela. Precisa de um modelo que enxergue imagens (Claude, GPT e Gemini enxergam). A foto vai só naquela mensagem e não fica guardada.
+- **Foco:** gire o anel para escolher de 1 a 60 minutos. O aviso toca com o OVI aberto.
+- **Sons:** chuva, mar, fogueira e vento, que dá para misturar. Silenciam sozinhos enquanto ele escuta.
+- **Respirar:** ciclos de 4, 4 e 6 segundos junto com os olhos.
 - **Botões na lateral do aparelho:** volume da voz. Toque nos olhos: carinho.
 - **Pinball:** toque à esquerda ou à direita para as palhetas e segure a mola no canto direito para lançar. No teclado, as setas. Esc volta aos olhos.
 
@@ -62,7 +67,8 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | Onde | O quê |
 |---|---|
 | `src/componentes/Olhos.tsx`, `desenho.ts` | Os olhos: vetor traçado da imagem original e suas animações |
-| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos |
+| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas |
+| `src/ganchos/useGiro.ts` | Física do giro em 3D |
 | `src/ganchos/useOvi.ts` | Estado da conversa; é dele que sai o estado dos olhos |
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |
 | `src/lib/servidor/ia/` | Provedores de IA. Um novo compatível com a OpenAI é uma linha em `catalogo.ts` e outra em `cofre.ts` |

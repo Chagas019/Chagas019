@@ -17,6 +17,8 @@ export const maxDuration = 300
 const Pedido = z.object({
   conversaId: z.string().max(60).nullish(),
   texto: z.string().trim().min(1).max(100_000),
+  /** Foto da câmera. Vai para a IA nesta mensagem e não fica guardada. */
+  imagem: z.string().max(4_000_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/).optional(),
   porVoz: z.boolean().default(false),
   fuso: z.string().max(60).optional(),
   /** Refaz a última resposta sem repetir a mensagem da pessoa. */
@@ -111,6 +113,7 @@ export const POST = rota(async (req) => {
           sistemaFixo: promptFixo(config, p.porVoz, podePesquisar),
           sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(), fuso),
           historico: await historico(conversaId),
+          imagem: p.imagem?.slice(p.imagem.indexOf(',') + 1),
           ferramentas: lista,
           sinal: parar.signal,
           async executar(nome, entrada) {
@@ -139,7 +142,7 @@ export const POST = rota(async (req) => {
         await gravar().catch((x) => console.error('[ovi] ao gravar', x))
         if (!parar.signal.aborted) {
           const erro = traduzirErro(e, ia.nome)
-          enviar({ t: 'erro', codigo: erro.codigo, mensagem: erro.message })
+          enviar({ t: 'erro', codigo: erro.codigo, mensagem: erro.message + (p.imagem && /^(recusado|modelo_invalido)$/.test(erro.codigo) ? ' Pode ser que este modelo não enxergue fotos: escolha outro em Ajustes.' : '') })
         }
       }
       try { saida.close() } catch { /* já fechado */ }

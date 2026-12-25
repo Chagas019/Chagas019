@@ -31,15 +31,15 @@ export class FiltroFala {
       if (i < 0) { texto += this.resto; this.resto = ''; break }
       texto += this.resto.slice(0, i)
       this.resto = this.resto.slice(i)
-      const marca = /^(?:\[(feliz|surpreso|neutro)\][ \t]?|<think>)/i.exec(this.resto)
+      const marca = /^(?:\[(feliz|surpreso|neutro)\][ \t]?|<think>|<\/think>\s*)/i.exec(this.resto)
       if (marca) {
         if (marca[1]) humores.push(marca[1].toLowerCase() as Humor)
-        else this.pensando = true
+        else if (marca[0][1] !== '/') this.pensando = true
         this.resto = this.resto.slice(marca[0].length)
         continue
       }
       const minusculo = this.resto.toLowerCase()
-      if (!fim && ['[feliz]', '[surpreso]', '[neutro]', '<think>'].some((m) => m.startsWith(minusculo))) break
+      if (!fim && ['[feliz]', '[surpreso]', '[neutro]', '<think>', '</think>'].some((m) => m.startsWith(minusculo))) break
       texto += this.resto[0]
       this.resto = this.resto.slice(1)
     }

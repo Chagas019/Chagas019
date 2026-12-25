@@ -3,6 +3,7 @@
 //   Voz pelo servidor: OVI_TESTE_VOZ=http://127.0.0.1:8090/v1 OVI_TESTE_WAV=fala.wav (o que o microfone "ouve")
 // ATENÇÃO: cria conversas, tarefas e memórias. Use uma pasta OVI_DADOS só para teste.
 import { mkdirSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright')
@@ -21,7 +22,7 @@ const navegador = await chromium.launch({
   args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required', ...(WAV ? [`--use-file-for-fake-audio-capture=${WAV}%noloop`] : [])],
 })
 async function abrir(op = {}, preparo) {
-  const ctx = await navegador.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', permissions: ['microphone', 'clipboard-read', 'clipboard-write'], ...op })
+  const ctx = await navegador.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', permissions: ['microphone', 'camera', 'clipboard-read', 'clipboard-write'], ...op })
   const p = await ctx.newPage()
   p.problemas = []
   p.on('pageerror', (e) => p.problemas.push(e.message))
@@ -150,6 +151,113 @@ const TESTES = {
     await p.waitForTimeout(1500)
     conferir('parar interrompe e mantém o texto', a.length > 10 && a === (await p.locator('.prosa').innerText()))
     conferir('olhos voltam ao repouso', (await p.locator('[data-estado]').getAttribute('data-estado')) === 'inativo')
+  },
+  async girar() {
+    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    await p.waitForTimeout(400)
+    const r = await p.locator('.aparelho').boundingBox()
+    const cx = r.x + r.width / 2, cy = r.y + r.height / 2
+    const lado = () => p.locator('.aparelho').evaluate((e) => (e.hasAttribute('data-virado') ? 'costas' : 'frente') + (e.hasAttribute('data-3d') ? ' 3d' : ''))
+    // Devagar, pela tela, na horizontal: segue o dedo.
+    await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 40, cy, { steps: 10 })
+    await p.waitForTimeout(250)
+    conferir('arrastar de lado gira em 3D', (await lado()) === 'frente 3d')
+    await p.screenshot({ path: 'resultado/girando.png' })
+    await p.mouse.up(); await p.waitForTimeout(1500)
+    conferir('solto no meio, volta para a frente', (await lado()) === 'frente')
+    // Pela borda, com inclinação.
+    await p.mouse.move(r.x + r.width / 2, r.y + 6); await p.mouse.down(); await p.mouse.move(cx + 230, r.y + 110, { steps: 14 }); await p.waitForTimeout(250)
+    await p.screenshot({ path: 'resultado/inclinado.png' })
+    await p.mouse.up(); await p.waitForTimeout(2200)
+    conferir('passou da metade, assenta de costas', (await lado()) === 'costas 3d', await lado())
+    await p.screenshot({ path: 'resultado/costas.png' })
+    const palpite = () => p.locator('.visor [role=status]').innerText()
+    const um = await palpite()
+    await p.getByRole('button', { name: 'Outro palpite' }).click(); await p.waitForTimeout(1000)
+    conferir('bola mágica responde e muda', um.length > 2 && (await palpite()) !== um, `${um} / ${await palpite()}`)
+    await p.getByRole('button', { name: 'Virar de frente' }).click(); await p.waitForTimeout(1800)
+    conferir('botão desvira', (await lado()) === 'frente')
+    await p.mouse.move(cx - 150, cy); await p.mouse.down(); await p.mouse.move(cx + 150, cy, { steps: 4 }); await p.mouse.up()
+    await p.waitForTimeout(500)
+    conferir('girar com força deixa os olhos tontos', (await p.evaluate(() => window.estados)).includes('tonto'))
+    await p.waitForTimeout(5000)
+    conferir('para sozinho numa das faces', /^(frente|costas 3d)$/.test(await lado()), await lado())
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  async funcoes() {
+    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    const voltar = () => p.locator('.entrar').getByRole('button', { name: 'Voltar aos olhos' }).click()
+    await atalho(p, 'Foco'); await p.waitForTimeout(500)
+    const anel = p.getByRole('slider', { name: 'Minutos de foco' }), r = await anel.boundingBox()
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height * 0.09); await p.mouse.down(); await p.mouse.move(r.x + r.width * 0.91, r.y + r.height / 2, { steps: 6 }); await p.mouse.up()
+    conferir('anel do foco escolhe os minutos', Math.abs(Number(await anel.getAttribute('aria-valuenow')) - 15) <= 1, await anel.getAttribute('aria-valuenow'))
+    await p.screenshot({ path: 'resultado/foco.png' })
+    await p.getByRole('button', { name: 'Começar foco' }).click(); await p.waitForTimeout(1600)
+    await voltar()
+    conferir('foco segue contando nos olhos', /^14:5\d$/.test(await p.getByRole('button', { name: 'Abrir foco' }).innerText()))
+    await p.evaluate(() => localStorage.setItem('ovi:foco', JSON.stringify({ fim: Date.now() + 3500, minutos: 15 })))
+    await p.reload()
+    await p.getByRole('alert').filter({ hasText: '15 min de foco' }).waitFor({ timeout: 9000 })
+    conferir('foco sobrevive a recarregar e avisa no fim', true)
+
+    await atalho(p, 'Sons'); await p.waitForTimeout(400)
+    const nivel = () => p.locator('[data-nivel]').getAttribute('data-nivel').then(Number)
+    const niveis = {}
+    for (const nome of ['Chuva', 'Mar', 'Fogueira', 'Vento']) {
+      const b = p.getByRole('button', { name: nome })
+      await b.click()
+      let maior = 0
+      for (let i = 0; i < 14; i++) { await p.waitForTimeout(120); maior = Math.max(maior, await nivel()) }
+      niveis[nome] = maior
+      if (nome === 'Mar') await p.screenshot({ path: 'resultado/sons.png' })
+      await b.click(); await p.waitForTimeout(1300)
+    }
+    conferir('os quatro sons saem de verdade', Object.values(niveis).every((n) => n > 0.02), JSON.stringify(niveis))
+    conferir('e param', (await nivel()) < 0.02, String(await nivel()))
+    await voltar()
+
+    await atalho(p, 'Respirar')
+    await p.getByText('Inspire').waitFor(); await p.waitForTimeout(3000)
+    await p.screenshot({ path: 'resultado/respirar.png' })
+    await p.getByText('Segure').waitFor(); await p.getByText('Solte').waitFor()
+    conferir('respiração passa pelas fases', true)
+    await voltar()
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  /** A foto vem da câmera simulada do navegador. A IA aqui é um dublê que só confere o que recebeu. */
+  async camera() {
+    const { config } = await api('/api/config')
+    let recebido
+    const duble = createServer((req, res) => {
+      let c = ''
+      req.on('data', (d) => (c += d)).on('end', () => {
+        recebido = JSON.parse(c).messages.at(-1).content
+        res.writeHead(200, { 'content-type': 'text/event-stream' })
+        res.end(`data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: '[feliz] Recebi a foto.' }, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`)
+      })
+    }).listen(0, '127.0.0.1')
+    await new Promise((ok) => duble.once('listening', ok))
+    try {
+      await ajustar({ provedor: 'local', urlLocal: `http://127.0.0.1:${duble.address().port}/v1` })
+      const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+      await atalho(p, 'Câmera')
+      await p.locator('button[aria-label="Tirar foto"]:enabled').waitFor()
+      await p.waitForTimeout(500)
+      await p.screenshot({ path: 'resultado/camera.png' })
+      await p.getByRole('button', { name: 'Tirar foto' }).click()
+      await p.getByAltText('Foto para enviar').waitFor()
+      conferir('câmera desliga depois da foto', (await p.locator('video').count()) === 0)
+      await p.getByRole('button', { name: 'Enviar', exact: true }).click()
+      await respondeu(p)
+      const url = recebido?.find?.((x) => x.type === 'image_url')?.image_url.url ?? ''
+      const bytes = Buffer.from(url.split(',')[1] ?? '', 'base64')
+      conferir('a foto chega à IA como JPEG inteiro', bytes[0] === 0xff && bytes[1] === 0xd8 && bytes.at(-1) === 0xd9 && bytes.length > 5000, `${bytes.length} bytes`)
+      conferir('foto aparece na conversa', await p.getByAltText('Foto enviada').isVisible())
+      conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    } finally {
+      await ajustar({ provedor: config.provedor, urlLocal: config.urlLocal })
+      duble.close()
+    }
   },
   async olhos() {
     const p = await abrir({ viewport: { width: 1200, height: 800 } })

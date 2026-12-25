@@ -21,6 +21,8 @@ export interface PedidoIA {
   /** Data, memórias e o que muda a cada mensagem. */
   sistemaVariavel: string
   historico: { papel: 'user' | 'assistant'; texto: string }[]
+  /** Foto JPEG em base64 que acompanha a última mensagem da pessoa. */
+  imagem?: string
   ferramentas: Ferramenta[]
   executar(nome: string, entrada: unknown): Promise<ResultadoFerramenta>
   sinal: AbortSignal

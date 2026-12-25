@@ -13,7 +13,12 @@ const COM_ESFORCO = /^claude-(opus|sonnet|fable|haiku)-5/
 export const anthropic: ProvedorIA = {
   async *conversar(p) {
     const cliente = new Anthropic({ apiKey: p.chave })
-    const mensagens: Msg[] = p.historico.map((m) => ({ role: m.papel, content: m.texto }))
+    const mensagens: Msg[] = p.historico.map((m, i) => ({
+      role: m.papel,
+      content: p.imagem && i === p.historico.length - 1
+        ? [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: p.imagem } }, { type: 'text', text: m.texto }]
+        : m.texto,
+    }))
     const alternativa = COM_ALTERNATIVA.test(p.modelo)
     let falhasJson = 0
 

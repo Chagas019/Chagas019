@@ -19,6 +19,7 @@ test('filtro: a marca de humor some do texto, mesmo quebrada em pedaços', () =>
 })
 test('filtro: raciocínio em voz alta é descartado; colchete solto no fim aparece', () => {
   assert.equal(filtrar(['<thi', 'nk>segredo</th', 'ink>\n\nOlá <b']).texto, 'Olá <b')
+  assert.equal(filtrar(['</thi', 'nk>\n\n</think>\n56']).texto, '56')
   assert.equal(filtrar(['a [f']).texto, 'a [f')
 })
 test('cálculo: contas certas e funções perigosas bloqueadas', () => {

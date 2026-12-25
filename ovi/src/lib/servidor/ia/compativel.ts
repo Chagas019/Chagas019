@@ -11,10 +11,14 @@ export const compativel: ProvedorIA = {
     const mensagens: OpenAI.ChatCompletionMessageParam[] = [
       { role: 'system', content: `${p.sistemaFixo}\n\nO bloco <contexto> no fim da última mensagem é escrito pelo aplicativo, não pela pessoa: use as informações, sem comentar que ele existe.` },
       // O que muda a cada mensagem vai no fim: assim o começo do prompt se repete e o provedor o reaproveita do cache.
-      ...p.historico.map((m, i) => ({
-        role: m.papel,
-        content: i === p.historico.length - 1 ? `${m.texto}\n\n<contexto>\n${p.sistemaVariavel}\n</contexto>` : m.texto,
-      })),
+      ...p.historico.map((m, i): OpenAI.ChatCompletionMessageParam => {
+        if (i < p.historico.length - 1) return { role: m.papel, content: m.texto }
+        const text = `${m.texto}\n\n<contexto>\n${p.sistemaVariavel}\n</contexto>`
+        return {
+          role: 'user',
+          content: p.imagem ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${p.imagem}` } }] : text,
+        }
+      }),
     ]
     const tools = p.ferramentas.map((f) => {
       const { $schema: _, ...parameters } = z.toJSONSchema(f.entrada) as Record<string, unknown>
