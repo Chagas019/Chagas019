@@ -11,7 +11,7 @@ import { cifrarSenha, codigoNovo, confereSenha, limparCodigo, problemaDaSenha, r
 const email = z.string().trim().toLowerCase().max(200).pipe(z.email('não parece um e-mail'))
 const senha = z.string().min(1).max(200)
 export const nomeDaPessoa = z.string().trim().min(1).max(60)
-export const Cadastro = z.object({ nome: nomeDaPessoa, email, senha, aceite: z.literal(true, 'é preciso aceitar'), convite: z.string().max(80).optional(), codigoDono: z.string().max(200).optional() })
+export const Cadastro = z.object({ nome: nomeDaPessoa, email, senha, aceite: z.literal(true, 'é preciso aceitar'), aceiteIa: z.literal(true, 'é preciso autorizar'), convite: z.string().max(80).optional(), codigoDono: z.string().max(200).optional() })
 export const Entrada = z.object({ email, senha })
 export const Redefinir = z.object({ email: email.optional(), codigo: z.string().max(80).optional(), token: z.string().max(100).optional(), nova: senha })
 export const PedidoEmail = z.object({ email })
@@ -134,7 +134,7 @@ export async function mandarLink(para: string) {
   await enviarEmail(para, 'Sua nova senha no OVI', `Oi, ${rows[0].nome}!\n\nPara criar uma nova senha, abra este link nos próximos 30 minutos:\n${enderecoDoSite()}/#redefinir=${token}\n\nSe não foi você, ignore este e-mail: nada muda.`)
 }
 
-const TABELAS = ['conversas', 'memorias', 'itens', 'habitos', 'acoes', 'pendentes', 'precos', 'rotinas'] as const
+const TABELAS = ['conversas', 'memorias', 'itens', 'habitos', 'acoes', 'pendentes', 'precos', 'rotinas', 'denuncias'] as const
 
 export async function exportar(eu: Usuario) {
   const banco = await db(), linhas = async (sql: string) => (await banco.query(sql, [eu.id])).rows
@@ -149,6 +149,7 @@ export async function exportar(eu: Usuario) {
     precos: await linhas('select nome, url, moeda, alvo, preco, historico, criado_em from ovi_precos where usuario_id=$1 order by criado_em'),
     rotinas: await linhas('select titulo, pedido, hora, dias, fuso, ativa, criado_em from ovi_rotinas where usuario_id=$1 order by criado_em'),
     acoes: await linhas('select resumo, ok, origem, criado_em from ovi_acoes where usuario_id=$1 order by criado_em'),
+    denuncias: await linhas('select motivo, detalhe, texto, criado_em from ovi_denuncias where usuario_id=$1 order by criado_em'),
     conta_google: (await linhas('select email, criado_em from ovi_google where usuario_id=$1'))[0] ?? null,
     aparelhos_conectados: await linhas('select aparelho, criado_em, visto_em from ovi_sessoes where usuario_id=$1'),
   }

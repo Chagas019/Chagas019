@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="agenda" android:enabled="true" android:icon="@mipmap/icone" android:shortcutShortLabel="@string/agenda">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.chagas019.ovi" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://ovi-assistente.vercel.app/#ir=agenda" />
+    </shortcut>
+</shortcuts>

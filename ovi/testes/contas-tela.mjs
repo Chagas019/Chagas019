@@ -31,7 +31,7 @@ const preencher = async (p, nome) => {
   await p.getByLabel('Como quer ser chamado').fill(nome)
   await p.getByLabel('E-mail').fill(`${nome.toLowerCase()}@exemplo.com`)
   await p.getByLabel('Crie uma senha').fill(`frase boa de ${nome}`)
-  await p.getByRole('checkbox').check()
+  for (const c of await p.getByRole('checkbox').all()) await c.check()
   await p.getByRole('button', { name: 'Criar conta' }).click()
 }
 const pular = (p) => p.getByRole('button', { name: 'Pular apresentação' }).click()

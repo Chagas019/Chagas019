@@ -13,7 +13,7 @@ const Linha = ({ rotulo, dica, ...p }: { rotulo: string; dica?: string } & React
   <label className="grid gap-1.5 text-left"><span className="font-medium">{rotulo}</span><input className="campo" required {...p} />{dica && <span className="text-sm text-tinta-2">{dica}</span>}</label>
 )
 
-export function Entrada({ situacao, cadastro, porEmail }: { situacao: Situacao; cadastro: 'convite' | 'aberto' | 'fechado'; porEmail: boolean }) {
+export function Entrada({ situacao, cadastro, porEmail, ia }: { situacao: Situacao; cadastro: 'convite' | 'aberto' | 'fechado'; porEmail: boolean; ia: string }) {
   const dono = situacao === 'criar_dono'
   const [vista, setVista] = useState<Vista>(dono ? 'criar' : 'entrar')
   const [erro, setErro] = useState('')
@@ -42,7 +42,7 @@ export function Entrada({ situacao, cadastro, porEmail }: { situacao: Situacao; 
     setIndo(false)
   }
   const criar = enviar(async (d) => {
-    const r = await api<{ codigo: string }>('/api/conta', 'POST', { nome: d.nome, email: d.email, senha: d.senha, aceite: d.aceite === 'on', ...(dono ? { codigoDono: d.codigoDono } : { convite: d.convite }) })
+    const r = await api<{ codigo: string }>('/api/conta', 'POST', { nome: d.nome, email: d.email, senha: d.senha, aceite: d.aceite === 'on', aceiteIa: d.aceiteIa === 'on', ...(dono ? { codigoDono: d.codigoDono } : { convite: d.convite }) })
     setCodigo(r.codigo)
   })
   const entrar = enviar(async (d) => { await api('/api/sessao', 'POST', d); location.reload() })
@@ -83,6 +83,10 @@ export function Entrada({ situacao, cadastro, porEmail }: { situacao: Situacao; 
             <label className="flex items-start gap-3 text-left text-sm">
               <input type="checkbox" name="aceite" required className="mt-0.5 size-5 flex-none accent-laranja" />
               <span>Li e aceito como o OVI <a href="/privacidade" target="_blank" className="font-semibold text-brasa underline underline-offset-3">usa e protege meus dados</a>.</span>
+            </label>
+            <label className="flex items-start gap-3 text-left text-sm">
+              <input type="checkbox" name="aceiteIa" required className="mt-0.5 size-5 flex-none accent-laranja" />
+              <span>Autorizo enviar minhas mensagens, anexos, memórias e meu nome à inteligência artificial <strong>{ia}</strong>, para ela me responder.</span>
             </label>
             {rodape('Criar conta')}
             {!dono && troca('entrar', 'Já tenho conta')}

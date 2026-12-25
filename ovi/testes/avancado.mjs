@@ -103,10 +103,10 @@ const usar = (p, nome, args, antes = '') => falar(p, `${antes} USE ${nome} ${JSO
 try {
   await ate(async () => { try { return (await fetch(`${URL_OVI}/api/saude`)).ok } catch { return false } }, 20000)
   const dono = pessoa(), ana = pessoa(), ninguem = pessoa()
-  await dono('/api/conta', 'POST', { nome: 'Dona', email: 'dona@exemplo.com', senha: 'uma frase bem boa', aceite: true, codigoDono: SENHA })
+  await dono('/api/conta', 'POST', { nome: 'Dona', email: 'dona@exemplo.com', senha: 'uma frase bem boa', aceite: true, aceiteIa: true, codigoDono: SENHA })
   const { config } = (await dono('/api/config')).j
   await dono('/api/config', 'PUT', { config: { ...config, provedor: 'local', urlLocal: `${ia.url}/v1`, limiteDiario: 500 } })
-  await ana('/api/conta', 'POST', { nome: 'Ana', email: 'ana@exemplo.com', senha: 'frase boa da ana', aceite: true, convite: (await dono('/api/convites', 'POST')).j.link.split('=')[1] })
+  await ana('/api/conta', 'POST', { nome: 'Ana', email: 'ana@exemplo.com', senha: 'frase boa da ana', aceite: true, aceiteIa: true, convite: (await dono('/api/convites', 'POST')).j.link.split('=')[1] })
   // Marcada já no começo, para vencer enquanto o resto do teste roda.
   const hora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' }).format(new Date(Date.now() + 60_000))
   const rotina = (await dono('/api/rotinas', 'POST', { titulo: 'Bom dia', pedido: `USE apagar_item {"id":"x"}`, hora, dias: '0123456', fuso: FUSO })).j

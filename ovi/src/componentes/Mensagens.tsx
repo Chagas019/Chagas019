@@ -1,16 +1,18 @@
 'use client'
 
-import { Check, Copy, FileText, Pencil, RotateCcw, SendHorizontal, TriangleAlert, Volume2 } from 'lucide-react'
+import { Check, Copy, FileText, Flag, Pencil, RotateCcw, SendHorizontal, TriangleAlert, Volume2 } from 'lucide-react'
 import { memo, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { MensagemTela } from '@/ganchos/useOvi'
 import { copiarTexto } from '@/lib/copiar'
+import { Denunciar } from './Denunciar'
 
 interface Props { m: MensagemTela; acaoAtual: string | null; ultima: boolean; ler(t: string): void; refazer(): void; ajustes(): void; escolher?(t: string): void; reenviar?(t: string): void; editar(t: string): void }
 
 export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refazer, ajustes, escolher, reenviar, editar }: Props) {
   const [copiou, setCopiou] = useState<boolean | null>(null)
+  const [denunciando, setDenunciando] = useState(false)
   const copiar = async () => { setCopiou(await copiarTexto(m.texto)); setTimeout(() => setCopiou(null), 1600) }
   const copiado = <span role="status" className="self-center text-sm empty:hidden">{copiou === true ? 'Copiado' : copiou === false ? 'Não consegui copiar' : ''}</span>
   if (m.papel === 'user')
@@ -72,9 +74,11 @@ export const Mensagem = memo(function Mensagem({ m, acaoAtual, ultima, ler, refa
           </button>
           <button className="icone hover:bg-white/10" aria-label="Ouvir resposta" title="Ouvir" onClick={() => ler(m.texto)}><Volume2 size={18} /></button>
           {ultima && !m.erro && <button className="icone hover:bg-white/10" aria-label="Refazer resposta" title="Refazer" onClick={refazer}><RotateCcw size={17} /></button>}
+          <button className="icone hover:bg-white/10" aria-label="Denunciar resposta" title="Denunciar" onClick={() => setDenunciando(true)}><Flag size={17} /></button>
           {copiado}
         </div>
       )}
+      {denunciando && <Denunciar mensagemId={m.id} fechar={() => setDenunciando(false)} />}
     </li>
   )
 })

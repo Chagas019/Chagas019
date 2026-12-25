@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome">OVI</string>
+    <string name="agenda">Agenda</string>
+    <color name="fundo">#0F0603</color>
+    <style name="Ovi" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

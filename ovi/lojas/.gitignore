@@ -1,0 +1,11 @@
+*.xcodeproj
+Info.plist
+.gradle
+build
+local.properties
+*.keystore
+*.jks
+*.p8
+*.aab
+*.apk
+*.ipa

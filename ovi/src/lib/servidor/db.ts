@@ -90,9 +90,14 @@ const ESQUEMA = [
      email text not null, renovar text not null, acesso text not null, expira_em timestamptz not null, criado_em timestamptz not null default now())`,
   `create table if not exists ovi_ligacoes (
      estado text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade, verificador text not null, expira_em timestamptz not null)`,
-  `insert into ovi_config (chave, valor) values ('versao', '3') on conflict (chave) do update set valor=excluded.valor`,
+  // Versão 4: denúncias de respostas. Só acrescenta.
+  `create table if not exists ovi_denuncias (
+     id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
+     mensagem_id text not null, motivo text not null, detalhe text not null default '', texto text not null,
+     criado_em timestamptz not null default now(), unique (usuario_id, mensagem_id))`,
+  `insert into ovi_config (chave, valor) values ('versao', '4') on conflict (chave) do update set valor=excluded.valor`,
 ]
-const VERSAO = 3
+const VERSAO = 4
 
 function travar(pasta: string) {
   // Dois processos no mesmo PGlite corrompem os dados; o segundo é recusado.

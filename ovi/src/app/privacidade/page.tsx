@@ -21,6 +21,7 @@ export default async function Privacidade() {
           <li>Suas conversas, com o texto dos documentos que você anexar, suas memórias, agenda, hábitos, rotinas, produtos vigiados e preferências.</li>
           <li>Um registro do que o OVI fez por você, por 90 dias, e o que espera sua confirmação, por 24 horas.</li>
           <li>Se você conectar o Google: o e-mail da conta e a permissão de acesso, cifrada. As mensagens do Gmail não são copiadas para cá, mas o que o OVI responder sobre elas fica na conversa. Se ativar notificações: o endereço de entrega do seu navegador.</li>
+          <li>Se você denunciar uma resposta: uma cópia dela, o motivo e seu nome, por até 180 dias.</li>
           <li>Os aparelhos conectados (por exemplo, "Chrome no Android") e quando foram usados.</li>
           <li>Contadores de uso contra abuso. O endereço de rede entra neles embaralhado e some em até um dia.</li>
         </ul>
@@ -36,10 +37,10 @@ export default async function Privacidade() {
           <li><strong>Clima e mapa:</strong> a cidade ou a posição arredondada vai para a Open-Meteo; o lugar procurado, para o OpenStreetMap; a região na tela, para o OpenFreeMap.</li>
           <li><strong>Gmail e Google Agenda:</strong> só se você conectar, e só quando você pede ou marca numa rotina. O que for lido vai para a inteligência artificial. Enviar ou criar algo depende do seu toque. Dá para desconectar em Configurações.</li>
           <li><strong>Pesquisas, notícias, páginas e preços:</strong> o que você procura vai para o Google ou a Tavily; a loja ou o site aberto recebe só o pedido da página, sem nada seu.</li>
-          <li><strong>Notificações:</strong> passam cifradas pelo serviço do seu navegador (Google, Apple, Mozilla ou Microsoft).</li>
+          <li><strong>Notificações:</strong> passam cifradas pelo serviço do seu navegador (Google, Apple, Mozilla ou Microsoft). No app do iPhone, os lembretes ficam marcados no próprio aparelho.</li>
           <li><strong>Hospedagem e banco de dados:</strong> guardam e entregam tudo isso, e podem ficar fora do Brasil.</li>
         </ul>
-        <p>Quem administra este OVI vê seu nome, e-mail e quantas mensagens você usou no dia. O app não mostra suas conversas a mais ninguém, mas quem administra o banco de dados tem acesso técnico a ele.</p>
+        <p>Quem administra este OVI vê seu nome, e-mail, quantas mensagens você usou no dia e as respostas que você denunciar. O app não mostra suas conversas a mais ninguém, mas quem administra o banco de dados tem acesso técnico a ele.</p>
       </Parte>
       <Parte t="Seus direitos">
         <p>Pela Lei Geral de Proteção de Dados (LGPD) você pode, sozinho e quando quiser:</p>
@@ -47,7 +48,7 @@ export default async function Privacidade() {
           <li>ver, corrigir e apagar memórias, conversas e perfil;</li>
           <li>baixar tudo o que é seu, em Perfil → Baixar tudo o que é meu;</li>
           <li>desligar a memória automática, em Assistente;</li>
-          <li>excluir a conta, em Perfil. Ela some na hora, com tudo dentro. Cópias de segurança da hospedagem podem levar algum tempo para expirar.</li>
+          <li><a href="/excluir-conta">excluir a conta</a>, em Perfil. Ela some na hora, com tudo dentro. Cópias de segurança da hospedagem podem levar algum tempo para expirar.</li>
         </ul>
         <p>Seus dados ficam guardados enquanto a conta existir. {contato ? <>Dúvidas ou pedidos: <strong>{contato}</strong>.</> : 'Para dúvidas ou outros pedidos, fale com quem criou seu acesso.'}</p>
       </Parte>

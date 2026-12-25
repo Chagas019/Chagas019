@@ -61,6 +61,16 @@ export interface AcaoRegistrada { id: string; nome: string; resumo: string; ok: 
 export interface Preco { id: string; nome: string; url: string; moeda: string; alvo: number | null; preco: number | null; historico: { em: string; preco: number }[]; erro: string; verificado_em: string | null }
 export interface Rotina { id: string; titulo: string; pedido: string; hora: string; dias: string; ativa: boolean; proxima: string; ultima: string | null; erro: string; conversa_id: string | null }
 
+export const MOTIVOS_DENUNCIA = {
+  ofensivo: 'Ofensa, ódio ou assédio',
+  perigoso: 'Perigoso ou ilegal',
+  sexual: 'Conteúdo sexual',
+  errado: 'Informação errada ou enganosa',
+  privacidade: 'Expõe dados de alguém',
+  outro: 'Outro motivo',
+} as const
+export interface Denuncia { id: string; motivo: keyof typeof MOTIVOS_DENUNCIA; detalhe: string; texto: string; criado_em: string; nome: string }
+
 /** Eventos enviados linha a linha (NDJSON) por /api/conversar. */
 export type EventoConversa =
   | { t: 'inicio'; conversaId: string; titulo: string }

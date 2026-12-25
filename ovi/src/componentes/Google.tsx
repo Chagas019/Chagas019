@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import { noAppDoIphone } from '@/lib/nativo'
 
 interface Situacao { configurado: boolean; email: string | null; volta: string }
 export function Google({ dono, chaves }: { dono: boolean; chaves?: React.ReactNode }) {
@@ -22,7 +23,7 @@ export function Google({ dono, chaves }: { dono: boolean; chaves?: React.ReactNo
       ) : s.configurado ? (
         <>
           <p className="text-tinta-2">Conecte para o OVI ler e resumir seus e-mails, preparar respostas e cuidar do Google Agenda. O que ele ler vai para a IA conectada.</p>
-          <button className="botao justify-self-start bg-laranja text-noite" onClick={() => fazer(async () => { location.href = (await api<{ url: string }>('/api/google', 'POST')).url })}>Conectar Gmail e Agenda</button>
+          {noAppDoIphone() ? <p className="text-sm">O Google não deixa entrar por dentro de apps. Abra <strong className="select-all">{location.host}</strong> no Safari e conecte por lá: depois já funciona aqui também.</p> : <button className="botao justify-self-start bg-laranja text-noite" onClick={() => fazer(async () => { location.href = (await api<{ url: string }>('/api/google', 'POST')).url })}>Conectar Gmail e Agenda</button>}
         </>
       ) : <p className="text-tinta-2">{dono ? 'Gmail e Google Agenda precisam de uma autorização criada na sua conta do Google. É feito uma vez só.' : 'Quem administra este OVI ainda não ativou o Gmail e o Google Agenda.'}</p>}
       {dono && (

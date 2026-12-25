@@ -14,6 +14,7 @@ import { CAPAS, type Capa } from '@/lib/capas'
 import { CENARIOS, type Cenario } from '@/lib/cenarios'
 import { copiarTexto } from '@/lib/copiar'
 import { ACEITA, lerDocumento, lerImagem, type Documento } from '@/lib/documentos'
+import { marcarLembretes, noAppDoIphone, pedir } from '@/lib/nativo'
 import { notificar } from '@/lib/notificar'
 import { guardarOffline } from '@/lib/offline'
 import type { Comando, EstadoOlhos, Item, Lugar, RespostaConfig } from '@/lib/tipos'
@@ -140,6 +141,17 @@ export function App() {
     document.addEventListener('visibilitychange', voltou)
     return () => { vivo = false; clearTimeout(t); document.removeEventListener('visibilitychange', voltou) }
   }, [sentir, ovi.versaoDados, tela])
+
+  // App do iPhone: os próximos lembretes ficam marcados no próprio aparelho.
+  useEffect(() => {
+    if (!noAppDoIphone()) return
+    const marcar = () => void api<Item[]>('/api/itens').then(marcarLembretes).catch(() => { /* sem rede, valem os que já estão marcados */ })
+    const voltou = () => { if (!document.hidden) marcar() }
+    marcar()
+    addEventListener('ovi:lembretes', marcar)
+    document.addEventListener('visibilitychange', voltou)
+    return () => { removeEventListener('ovi:lembretes', marcar); document.removeEventListener('visibilitychange', voltou) }
+  }, [ovi.versaoDados, tela])
 
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { parar(); setBrinquedo(null); setPos(0) } }
@@ -343,6 +355,17 @@ export function App() {
     navigator.serviceWorker?.addEventListener('message', chegou)
     return () => { removeEventListener('hashchange', ver); navigator.serviceWorker?.removeEventListener('message', chegou) }
   }, [carregou, sentir, setAviso])
+  // Widget e Siri, no app do iPhone. Só o app consegue mandar isto: nenhum link liga o microfone.
+  const atalhoRef = useRef<(a: Atalho) => void>(() => {})
+  atalhoRef.current = (a) => usarAtalho(a)
+  useEffect(() => {
+    if (!carregou || !noAppDoIphone()) return
+    const ir = (a: unknown) => { if (a === 'voz' || a === 'agenda' || a === 'dia') atalhoRef.current(a) }
+    const chegou = (e: Event) => ir((e as CustomEvent).detail)
+    addEventListener('ovi:nativo', chegou)
+    void pedir('pronto').then(ir, () => {})
+    return () => removeEventListener('ovi:nativo', chegou)
+  }, [carregou])
 
   const enviar = () => {
     if ((!texto.trim() && !foto && !documento) || ovi.gerando || semRede) return

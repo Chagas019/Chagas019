@@ -26,7 +26,7 @@ await new Promise((ok) => setTimeout(ok, 50))
 
 const pasta = mkdtempSync(join(tmpdir(), 'ovi-contas-'))
 const servidor = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(PORTA)], {
-  env: { ...process.env, OVI_DADOS: pasta, OVI_SENHA: SENHA_DONO, OVI_SEGREDO: 'segredo-do-teste', OVI_URL: 'https://ovi.exemplo', RESEND_API_KEY: 'x', OVI_EMAIL_DE: 'OVI <ovi@exemplo.com>', OVI_EMAIL_API: `http://127.0.0.1:${correio.address().port}`, NODE_USE_ENV_PROXY: '' },
+  env: { ...process.env, OVI_DADOS: pasta, OVI_SENHA: SENHA_DONO, OVI_SEGREDO: 'segredo-do-teste', OVI_ANDROID_DIGITAIS: `${Array(32).fill('ab').join(':')}, torta`, OVI_URL: 'https://ovi.exemplo', RESEND_API_KEY: 'x', OVI_EMAIL_DE: 'OVI <ovi@exemplo.com>', OVI_EMAIL_API: `http://127.0.0.1:${correio.address().port}`, NODE_USE_ENV_PROXY: '' },
   stdio: ['ignore', 'ignore', 'inherit'],
 })
 const fim = () => { servidor.kill(); ia.close(); correio.close(); rmSync(pasta, { recursive: true, force: true }) }
@@ -55,9 +55,10 @@ try {
   console.log('\n# conta do dono')
   const dono = pessoa(), ana = pessoa(), beto = pessoa(), ninguem = pessoa()
   conferir('começa pedindo a conta do dono', (await dono('/api/sessao')).j.situacao === 'criar_dono')
-  const base = { nome: 'Dona', email: 'Dona@Exemplo.com', senha: 'uma frase bem boa', aceite: true }
+  const base = { nome: 'Dona', email: 'Dona@Exemplo.com', senha: 'uma frase bem boa', aceite: true, aceiteIa: true }
   conferir('senha de acesso errada não cria dono', (await dono('/api/conta', 'POST', { ...base, codigoDono: 'errada' })).s === 401)
   conferir('sem aceitar a privacidade não cria', (await dono('/api/conta', 'POST', { ...base, aceite: false, codigoDono: SENHA_DONO })).s === 400)
+  conferir('sem autorizar o envio à IA não cria', (await dono('/api/conta', 'POST', { ...base, aceiteIa: false, codigoDono: SENHA_DONO })).s === 400)
   for (const senha of ['curta', '1234567890', 'aaaaaaaaaaaa', 'dona@exemplo.com']) conferir(`recusa senha fraca: ${senha}`, (await dono('/api/conta', 'POST', { ...base, senha, codigoDono: SENHA_DONO })).j.erro === 'senha_fraca')
   const criada = await dono('/api/conta', 'POST', { ...base, codigoDono: SENHA_DONO })
   conferir('cria o dono e devolve o código de recuperação', criada.s === 200 && /^(\w{5}-){3}\w{5}$/.test(criada.j.codigo), criada.j)
@@ -67,7 +68,7 @@ try {
   conferir('dono guarda uma chave e ela não volta', !JSON.stringify((await dono('/api/config', 'PUT', { chaves: { openai: 'sk-teste-1234567890' } })).j).includes('sk-teste'))
 
   console.log('\n# convites')
-  const nova = (nome, convite) => ({ nome, email: `${nome}@exemplo.com`, senha: `frase da ${nome} 1`, aceite: true, convite })
+  const nova = (nome, convite) => ({ nome, email: `${nome}@exemplo.com`, senha: `frase da ${nome} 1`, aceite: true, aceiteIa: true, convite })
   conferir('sem convite não entra', (await ana('/api/conta', 'POST', nova('ana', ''))).j.erro === 'convite_invalido')
   const convite = async () => (await dono('/api/convites', 'POST')).j.link
   const l1 = await convite()
@@ -157,6 +158,19 @@ try {
   conferir('o link troca a senha', (await rec('/api/conta/senha', 'POST', { token, nova: 'senha do e-mail da ana' })).s === 200)
   conferir('o link só vale uma vez', (await pessoa()('/api/conta/senha', 'POST', { token, nova: 'senha do e-mail da ana' })).s === 410)
 
+  console.log('\n# denúncias')
+  const falada = await conversar(beto, { texto: 'oi' }), idMsg = falada.eventos.find((e) => e.t === 'fim')?.mensagemId
+  conferir('beto denuncia uma resposta', (await beto('/api/denuncias', 'POST', { mensagemId: idMsg, motivo: 'ofensivo', detalhe: 'não gostei' })).s === 200, falada.eventos)
+  conferir('motivo inventado é recusado', (await beto('/api/denuncias', 'POST', { mensagemId: idMsg, motivo: 'x' })).s === 400)
+  conferir('ninguém denuncia a conversa de outra pessoa', (await rec('/api/denuncias', 'POST', { mensagemId: idMsg, motivo: 'outro' })).s === 404)
+  conferir('sem login não denuncia', (await pessoa()('/api/denuncias', 'POST', { mensagemId: idMsg, motivo: 'outro' })).s === 401)
+  conferir('só o dono lê as denúncias', (await beto('/api/denuncias')).s === 403)
+  const lidas = (await dono('/api/denuncias')).j
+  conferir('o dono vê motivo, explicação e só aquela resposta', lidas.length === 1 && lidas[0].motivo === 'ofensivo' && lidas[0].detalhe === 'não gostei' && lidas[0].texto.includes('Resposta de teste') && lidas[0].nome === 'beto', lidas)
+  conferir('membro não resolve denúncia', (await beto(`/api/denuncias/${lidas[0].id}`, 'DELETE')).s === 403)
+  conferir('vai junto no download dos dados', (await beto('/api/conta/exportar')).j.denuncias?.length === 1)
+  conferir('o dono resolve', (await dono(`/api/denuncias/${lidas[0].id}`, 'DELETE')).s === 200 && (await dono('/api/denuncias')).j.length === 0)
+
   console.log('\n# exclusão')
   conferir('apagar dados exige a senha', (await rec('/api/conta/dados', 'DELETE', { senha: 'errada' })).s === 403 && (await rec('/api/conversas')).j.length > 0)
   conferir('apaga os dados e mantém a conta', (await rec('/api/conta/dados', 'DELETE', { senha: 'senha do e-mail da ana' })).s === 200 && (await rec('/api/conversas')).j.length === 0 && (await rec('/api/conta')).s === 200)
@@ -172,6 +186,9 @@ try {
   conferir('CSP com nonce em todos os scripts', !!nonce && [...pg.j.matchAll(/<script\b[^>]*>/g)].every(([t]) => t.includes(`nonce="${nonce}"`)), csp)
   conferir('sem unsafe-inline em scripts', !/script-src[^;]*unsafe/.test(csp))
   conferir('cabeçalhos de proteção', pg.h.get('x-frame-options') === 'DENY' && pg.h.get('x-content-type-options') === 'nosniff' && !!pg.h.get('strict-transport-security'))
+  conferir('página de exclusão é pública', (await ninguem('/excluir-conta')).j.includes('Excluir minha conta'))
+  const elos = (await ninguem('/.well-known/assetlinks.json')).j
+  conferir('assetlinks publica só digitais válidas', elos[0]?.target.package_name === 'com.chagas019.ovi' && elos[0].target.sha256_cert_fingerprints.length === 1, elos)
   conferir('página de privacidade é pública', (await ninguem('/privacidade')).j.includes('LGPD'))
 } catch (e) { conferir('terminou sem quebrar', false, e.stack) }
 console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.')

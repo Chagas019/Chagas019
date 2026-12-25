@@ -4,7 +4,7 @@ import { Copy, Trash2, UserPlus } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 import { copiarTexto } from '@/lib/copiar'
-import type { Config } from '@/lib/tipos'
+import { MOTIVOS_DENUNCIA, type Config, type Denuncia } from '@/lib/tipos'
 import { Aviso, Campo, Secao, type Recado } from './Controles'
 
 interface Lista { pessoas: { id: string; nome: string; email: string; papel: string; visto_em: string | null; hoje: number }[]; convites: number }
@@ -12,9 +12,12 @@ interface Lista { pessoas: { id: string; nome: string; email: string; papel: str
 /** Só para quem administra: quem entra, quanto usa e quem sai. */
 export function Pessoas({ c, mudar }: { c: Config; mudar(m: Partial<Config>): void }) {
   const [l, setL] = useState<Lista | null>(null)
+  const [denuncias, setDenuncias] = useState<Denuncia[]>([])
   const [link, setLink] = useState('')
   const [recado, setRecado] = useState<Recado | null>(null)
-  const carregar = useCallback(() => api<Lista>('/api/pessoas').then(setL, (e: Error) => setRecado({ ok: false, texto: e.message })), [])
+  const carregar = useCallback(async () => {
+    try { const [p, d] = await Promise.all([api<Lista>('/api/pessoas'), api<Denuncia[]>('/api/denuncias')]); setL(p); setDenuncias(d) } catch (e) { setRecado({ ok: false, texto: (e as Error).message }) }
+  }, [])
   useEffect(() => { void carregar() }, [carregar])
   const tentar = async (f: () => Promise<string>) => { try { const texto = await f(); setRecado(texto ? { ok: true, texto } : null); void carregar() } catch (e) { setRecado({ ok: false, texto: (e as Error).message }) } }
   return (
@@ -44,6 +47,18 @@ export function Pessoas({ c, mudar }: { c: Config; mudar(m: Partial<Config>): vo
           <li key={p.id} className="flex items-center gap-2">
             <div className="min-w-0 flex-1 py-1.5"><p className="truncate font-medium">{p.nome}{p.papel === 'dono' && ' (você)'}</p><p className="truncate text-sm text-tinta-2">{p.email} · {p.hoje} hoje</p></div>
             {p.papel !== 'dono' && <button className="icone text-tinta-2" aria-label={`Remover ${p.nome}`} onClick={() => confirm(`Remover ${p.nome}? A conta e todos os dados dessa pessoa serão apagados.`) && tentar(async () => { await api(`/api/pessoas/${p.id}`, 'DELETE'); return 'Conta removida.' })}><Trash2 size={17} /></button>}
+          </li>
+        ))}
+      </ul>
+      {l && <h4 className="font-bold">Respostas denunciadas</h4>}
+      {l && !denuncias.length && <p className="text-sm text-tinta-2">Nenhuma denúncia.</p>}
+      <ul className="grid gap-3">
+        {denuncias.map((d) => (
+          <li key={d.id} data-denuncia className="grid gap-2 rounded-2xl border border-linha p-3">
+            <p className="font-medium">{MOTIVOS_DENUNCIA[d.motivo]}<span className="block text-sm font-normal text-tinta-2">{d.nome || 'Você'} · {new Date(d.criado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span></p>
+            {d.detalhe && <p className="text-sm">“{d.detalhe}”</p>}
+            <details><summary className="min-h-11 py-2 text-sm font-medium">Ver a resposta</summary><p className="max-h-60 overflow-y-auto text-sm whitespace-pre-wrap">{d.texto}</p></details>
+            <button className="botao justify-self-start bg-creme-2" onClick={() => tentar(async () => { await api(`/api/denuncias/${d.id}`, 'DELETE'); return 'Denúncia resolvida.' })}>Já resolvi</button>
           </li>
         ))}
       </ul>
