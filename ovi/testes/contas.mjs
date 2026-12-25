@@ -69,6 +69,10 @@ try {
 
   console.log('\n# convites')
   const nova = (nome, convite) => ({ nome, email: `${nome}@exemplo.com`, senha: `frase da ${nome} 1`, aceite: true, aceiteIa: true, convite })
+  conferir('cadastro aberto: entra sem convite', (await pessoa()('/api/conta', 'POST', nova('livre'))).s === 200)
+  await dono(`/api/pessoas/${(await dono('/api/pessoas')).j.pessoas.find((x) => x.nome === 'livre').id}`, 'DELETE')
+  const geral = (await dono('/api/config')).j.config
+  await dono('/api/config', 'PUT', { config: { ...geral, cadastro: 'convite' } })
   conferir('sem convite não entra', (await ana('/api/conta', 'POST', nova('ana', ''))).j.erro === 'convite_invalido')
   const convite = async () => (await dono('/api/convites', 'POST')).j.link
   const l1 = await convite()

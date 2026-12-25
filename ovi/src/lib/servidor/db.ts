@@ -95,9 +95,12 @@ const ESQUEMA = [
      id text primary key, usuario_id text not null references ovi_usuarios(id) on delete cascade,
      mensagem_id text not null, motivo text not null, detalhe text not null default '', texto text not null,
      criado_em timestamptz not null default now(), unique (usuario_id, mensagem_id))`,
-  `insert into ovi_config (chave, valor) values ('versao', '4') on conflict (chave) do update set valor=excluded.valor`,
+  // Versão 5: o cadastro passa a ser aberto. Só nesta passagem: depois vale o que o dono escolher.
+  `update ovi_config set valor = jsonb_set(valor, '{cadastro}', '"aberto"')
+     where chave='geral' and valor->>'cadastro' = 'convite' and coalesce((select v.valor::text::int from ovi_config v where v.chave='versao'), 0) < 5`,
+  `insert into ovi_config (chave, valor) values ('versao', '5') on conflict (chave) do update set valor=excluded.valor`,
 ]
-const VERSAO = 4
+const VERSAO = 5
 
 function travar(pasta: string) {
   // Dois processos no mesmo PGlite corrompem os dados; o segundo é recusado.

@@ -46,7 +46,7 @@ export const esquemaConfig = z.object({
   /** Já leu para onde vai o áudio e aceitou usar o microfone. */
   aceitouVoz: z.boolean().default(false),
   /** Quem pode criar conta. */
-  cadastro: z.enum(['convite', 'aberto', 'fechado']).default('convite'),
+  cadastro: z.enum(['convite', 'aberto', 'fechado']).default('aberto'),
   limiteDiario: z.number().int().min(1).max(2000).default(50),
 })
 
