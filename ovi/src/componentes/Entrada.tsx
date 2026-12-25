@@ -1,12 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 import { Olhos } from './Olhos'
 
 export function Entrada({ semSenha }: { semSenha: boolean }) {
   const [erro, setErro] = useState('')
   const [indo, setIndo] = useState(false)
+  // Antes de o JavaScript assumir, o navegador enviaria a senha no endereço da página. O botão espera, e o formulário nunca usa GET.
+  const [pronto, setPronto] = useState(false)
+  useEffect(() => setPronto(true), [])
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const senha = String(new FormData(e.currentTarget).get('senha'))
@@ -23,10 +26,10 @@ export function Entrada({ semSenha }: { semSenha: boolean }) {
             <p className="mt-3 text-tinta-2">Para usar o OVI fora do computador onde ele roda, defina a variável <code className="font-semibold text-tinta">OVI_SENHA</code> no servidor e reinicie.</p>
           </>
         ) : (
-          <form onSubmit={enviar} className="mt-6 grid gap-3">
+          <form method="post" onSubmit={enviar} className="mt-6 grid gap-3">
             <h1 className="text-2xl font-bold">Quem é você mesmo?</h1>
             <input name="senha" type="password" required autoFocus autoComplete="current-password" aria-label="Senha" placeholder="Senha" className="campo text-center" />
-            <button disabled={indo} className="botao bg-tinta text-creme">Entrar</button>
+            <button disabled={indo || !pronto} className="botao bg-tinta text-creme">Entrar</button>
             <p role="alert" className="min-h-6 text-sm text-brasa">{erro}</p>
           </form>
         )}
