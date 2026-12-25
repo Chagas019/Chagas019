@@ -38,11 +38,12 @@ export interface Item {
   avisado: boolean
 }
 
-export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'ajustes'] as const
+export const TELAS_APARELHO = ['camera', 'desenhar', 'encarar', 'quiz', 'cobrinha', 'velha', 'genius', 'papagaio', 'clima', 'mapa', 'musica', 'dados', 'spinner', 'pinball', 'foco', 'sons', 'respirar', 'capa', 'agenda', 'habitos', 'memoria', 'conversas', 'ajustes'] as const
 export const SONS_AMBIENTE = ['chuva', 'mar', 'fogueira', 'vento'] as const
 /** O que a IA pode fazer no aparelho da pessoa. */
 export type Comando =
   | { acao: 'abrir'; tela: (typeof TELAS_APARELHO)[number]; tema?: string }
+  | { acao: 'mapa'; lugar: Lugar }
   | { acao: 'capa'; capa: Capa }
   | { acao: 'foco'; minutos: number }
   | { acao: 'parar_foco' }
@@ -62,6 +63,8 @@ export type EventoConversa =
   | { t: 'fim'; mensagemId: string }
   | { t: 'erro'; codigo: string; mensagem: string }
 
+/** caixa: [[sul, oeste], [norte, leste]] */
+export interface Lugar { nome: string; detalhe: string; lat: number; lon: number; caixa: [[number, number], [number, number]] }
 export interface Pergunta { pergunta: string; opcoes: string[]; certa: number; comentario: string }
 
 export type IdProvedor = 'anthropic' | 'openai' | 'gemini' | 'groq' | 'openrouter' | 'vercel' | 'local'

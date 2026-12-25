@@ -10,6 +10,7 @@ import { ErroOvi } from './erros'
 import * as habitos from './habitos'
 import type { Ferramenta, ResultadoFerramenta } from './ia/tipos'
 import * as itens from './itens'
+import { procurarLugar } from './mapa'
 import { formatar, isoLocal, localParaData } from './tempo'
 
 export interface Contexto { fuso: string; conversaId: string; aoAcharFonte(url: string, titulo: string): void; aoComandar(c: Comando): void; aoOferecer(opcoes: string[]): void }
@@ -142,6 +143,16 @@ const TODAS: Definicao[] = [
       const h = await habitos.acharHabito(nome, c.fuso)
       if (acao === 'apagar') { await habitos.apagarHabito(h.id); return `Apagado: ${h.nome}` }
       return ver(await habitos.marcarHabito(h.id, acao === 'marcar', c.fuso))
+    },
+  }),
+  def({
+    nome: 'mostrar_no_mapa', rotulo: 'Abrindo o mapa',
+    descricao: 'Procura um lugar de verdade (cidade, endereço, ponto turístico, igreja, loja) e mostra no mapa do aparelho. Use quando perguntarem onde fica algo ou pedirem para ver no mapa. Inclua a cidade quando souber. Você não sabe a localização atual da pessoa: para "onde estou", abra a tela mapa com controlar_aparelho e diga para tocar no botão de localização.',
+    entrada: z.object({ lugar: z.string().trim().min(2).max(150) }),
+    async executar(e, c) {
+      const [l] = await procurarLugar(e.lugar)
+      c.aoComandar({ acao: 'mapa', lugar: l })
+      return `Achei e vou mostrar no mapa: ${l.nome}, ${l.detalhe} (${l.lat}, ${l.lon}). Responda em uma ou duas frases.`
     },
   }),
   def({

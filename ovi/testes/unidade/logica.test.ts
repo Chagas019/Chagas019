@@ -11,6 +11,7 @@ import { pedidoClaro } from '../../src/lib/servidor/pedidos'
 import { lerPerguntas } from '../../src/lib/servidor/quiz'
 import { jogadaDoOvi, linhaFeita, type Casa } from '../../src/lib/velha'
 import { climaNaCidade } from '../../src/lib/servidor/clima'
+import { procurarLugar } from '../../src/lib/servidor/mapa'
 import { ehLocal } from '../../src/lib/servidor/acesso'
 
 const filtrar = (pedacos: string[]) => {
@@ -144,4 +145,17 @@ test('pedido claro de jogo é reconhecido; conversa comum, não', () => {
   assert.deepEqual(pedidoClaro('Faz um quiz de dinossauros!'), { acao: 'abrir', tela: 'quiz', tema: 'dinossauros' })
   assert.deepEqual(pedidoClaro('Abre a cobrinha'), { acao: 'abrir', tela: 'cobrinha' })
   for (const t of ['Quem inventou o pinball?', 'Quero um roteiro de vídeo', 'Meu quiz de ontem foi ótimo', 'Faz um resumo']) assert.equal(pedidoClaro(t), null)
+})
+
+test('mapa: limpa o endereço e avisa quando não acha', async () => {
+  const original = globalThis.fetch
+  const respostas = [[{ name: 'Masp', display_name: 'Masp, Avenida Paulista, São Paulo, Região Sudeste, 01310-200, Brasil', lat: '-23.56', lon: '-46.65', boundingbox: ['-23.57', '-23.55', '-46.66', '-46.64'] }], []]
+  let pedidos = 0
+  globalThis.fetch = (async () => { pedidos++; return Response.json(respostas.shift()) }) as typeof fetch
+  try {
+    assert.deepEqual(await procurarLugar('masp'), [{ nome: 'Masp', detalhe: 'Avenida Paulista, São Paulo', lat: -23.56, lon: -46.65, caixa: [[-23.57, -46.66], [-23.55, -46.64]] }])
+    await procurarLugar('MASP')
+    assert.equal(pedidos, 1)
+    await assert.rejects(procurarLugar('nada'), /Não achei "nada"/)
+  } finally { globalThis.fetch = original }
 })

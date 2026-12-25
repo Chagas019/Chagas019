@@ -46,6 +46,7 @@ A chave fica cifrada no servidor e nunca volta para o navegador. Quem preferir p
 - **Mandar no aparelho:** peça falando ou escrevendo: "liga a chuva e marca 25 minutos de foco", "abre o pinball", "volume em 40%", "silêncio", "vai dormir".
 - **Meu dia:** um toque e ele resume agenda, pendências e clima.
 - **Clima:** previsão de verdade, da [Open-Meteo](https://open-meteo.com) (gratuita para uso não comercial, sem chave). Digite a cidade ou use a localização; só a cidade ou a posição arredondada (cerca de 1 km) sai do OVI.
+- **Mapa:** procure um lugar, toque na mira para ver onde você está ou peça "onde fica o Cristo Redentor?". A seta abre a rota no Google Maps. O mapa e a busca são do [OpenStreetMap](https://www.openstreetmap.org/copyright): ele recebe o que você procura e a região que está na tela.
 - **Papagaio:** grave até 10 segundos e ele repete como esquilo, monstro, robô ou eco. A gravação não sai do aparelho.
 - **Quiz:** cinco perguntas que a IA cria na hora sobre o tema que você quiser. Como é IA, alguma pode sair errada.
 - **Viver uma história:** ele conta um trecho por vez e você escolhe o caminho pelos botões.
@@ -83,7 +84,7 @@ Next.js + TypeScript + Tailwind, com Postgres (embutido via PGlite em `dados/`, 
 | Onde | O quê |
 |---|---|
 | `src/componentes/Olhos.tsx`, `desenho.ts` | Os olhos: vetor traçado da imagem original e suas animações |
-| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados; `Novidades.tsx` tem velha, genius, papagaio e clima; `Quiz.tsx`, `Cobrinha.tsx`, `TelaCapa.tsx` e `Habitos.tsx` |
+| `src/componentes/Aparelho.tsx` | O aparelho: gestos, atalhos, volume. `Spinner.tsx` e `Pinball.tsx` são os brinquedos; `Funcoes.tsx` tem câmera, foco, sons, respiração e as costas; `Brincadeiras.tsx` tem desenho, não pisque, música e dados; `Novidades.tsx` tem velha, genius, papagaio e clima; `Quiz.tsx`, `Cobrinha.tsx`, `Mapa.tsx`, `TelaCapa.tsx` e `Habitos.tsx` |
 | `src/ganchos/useGiro.ts` | Física do giro em 3D |
 | `src/ganchos/useOvi.ts` | Estado da conversa; é dele que sai o estado dos olhos |
 | `src/ganchos/vozEntrada.ts`, `vozSaida.ts` | Microfone, detecção de silêncio e fila de fala |

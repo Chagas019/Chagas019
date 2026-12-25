@@ -1,15 +1,17 @@
 'use client'
 
 import {
-  AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
+  AudioLines, BookOpen, BatteryCharging, BatteryFull, BatteryLow, BatteryMedium, Brain, Camera as IconeCamera, CircleDot, CircleHelp, CloudRain, CloudSun, Dices, Eye, Fan, Flame, Hash, LayoutGrid, ListTodo, Map as IconeMapa, MessagesSquare, Moon, Music, Palette, Pencil, Rotate3d, Settings2, Speech, SquarePen, Sunrise, Timer, Wifi, Worm, WifiOff, Wind, type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { CAPAS, type Capa } from '@/lib/capas'
+import type { Lugar } from '@/lib/tipos'
 import { relogio as mostrarTempo, type Foco } from '@/ganchos/useFoco'
 import { useGiro } from '@/ganchos/useGiro'
 import { TelaDados, TelaDesenhar, TelaEncarar, TelaMusica } from './Brincadeiras'
 import { TelaCobrinha } from './Cobrinha'
 import { Camera, Costas, TelaFoco, TelaRespirar, TelaSons } from './Funcoes'
+import { TelaMapa } from './Mapa'
 import { TelaClima, TelaGenius, TelaPapagaio, TelaVelha } from './Novidades'
 import { Pinball } from './Pinball'
 import { TelaQuiz } from './Quiz'
@@ -18,7 +20,7 @@ import { TelaCapa } from './TelaCapa'
 
 /** -1 atalhos (arrastar para cima), 0 olhos, 1 conversa (arrastar para baixo). */
 export type Posicao = -1 | 0 | 1
-export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | null
+export type Brinquedo = 'camera' | 'spinner' | 'pinball' | 'foco' | 'sons' | 'respirar' | 'encarar' | 'desenhar' | 'dados' | 'musica' | 'velha' | 'genius' | 'papagaio' | 'clima' | 'quiz' | 'cobrinha' | 'capa' | 'mapa' | null
 export type Atalho = NonNullable<Brinquedo> | 'voz' | 'dia' | 'historia' | 'dormir' | 'agenda' | 'habitos' | 'memoria' | 'conversas' | 'nova' | 'ajustes'
 
 /** Contorno ondulado dos botões azuis. */
@@ -37,6 +39,7 @@ const ATALHOS: [Atalho | 'virar', string, LucideIcon][] = [
   ['voz', 'Conversar por voz', AudioLines],
   ['dia', 'Meu dia', Sunrise],
   ['clima', 'Clima', CloudSun],
+  ['mapa', 'Mapa', IconeMapa],
   ['habitos', 'Hábitos', Flame],
   ['historia', 'Viver uma história', BookOpen],
   ['quiz', 'Quiz', CircleHelp],
@@ -118,6 +121,7 @@ interface Props {
   capa: Capa
   aoCapa(c: Capa): void
   temaDoQuiz?: string
+  lugarDoMapa?: Lugar
   aoFotografar(foto: string): void
   aoDesenhar(desenho: string): void
   aoTontear(): void
@@ -126,7 +130,7 @@ interface Props {
   conversa: ReactNode
 }
 
-export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
+export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtalho, volume, aoVolume, ouvindo, animar, foco, capa, aoCapa, temaDoQuiz, lugarDoMapa, aoFotografar, aoDesenhar, aoTontear, aoMimar, olhos, conversa }: Props) {
   const palco = useRef<HTMLDivElement>(null)
   const corpo = useRef<HTMLDivElement>(null)
   const [virado, setVirado] = useState(false)
@@ -272,6 +276,7 @@ export function Aparelho({ pos, aoMudarPos, brinquedo, aoSairDoBrinquedo, aoAtal
             {brinquedo === 'dados' && <TelaDados />}
             {brinquedo === 'musica' && <TelaMusica animar={animar} />}
             {brinquedo === 'quiz' && <TelaQuiz animar={animar} temaInicial={temaDoQuiz} />}
+            {brinquedo === 'mapa' && <TelaMapa animar={animar} lugarInicial={lugarDoMapa} />}
             {brinquedo === 'cobrinha' && <TelaCobrinha animar={animar} />}
             {brinquedo === 'capa' && <TelaCapa capa={capa} aoCapa={aoCapa} animar={animar} />}
             {brinquedo === 'velha' && <TelaVelha animar={animar} />}

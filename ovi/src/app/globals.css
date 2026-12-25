@@ -238,3 +238,16 @@ dialog.painel[open]::backdrop { background: #17120e59; }
   > span { z-index: 1; display: grid; place-items: center; scale: 1.85; }
 }
 @keyframes pulsar { from { scale: 0.65; } to { scale: 0.95; } }
+/* Mapa */
+.mapa { position: absolute; inset: 0; background: #d5e3ea; .leaflet-container { background: #d5e3ea; font: inherit; } }
+.pino { filter: drop-shadow(0 0.35rem 0.3rem #0008); > div { display: grid; place-items: center; height: 100%; } }
+.busca, .rodape, .achados { position: absolute; z-index: 1; left: 50%; translate: -50% 0; background: #000d; color: #fff; }
+.busca { top: calc(var(--w) * 0.105); display: flex; align-items: center; gap: 0.15rem; width: 74%; padding: 0.2rem 0.2rem 0.2rem 1rem; border-radius: 99px; }
+.rodape { bottom: calc(var(--w) * 0.115); display: flex; align-items: center; gap: 0.5rem; max-width: 72%; border-radius: 1.7rem; font-size: 0.875rem; line-height: 1.25;
+  &:has(p:not(.hidden)) { min-width: 50%; padding: 0.3rem 0.3rem 0.3rem 1.1rem; min-height: 3.2rem; }
+}
+.achados { z-index: 2; top: calc(var(--w) * 0.105 + 3.4rem); width: 74%; max-height: 48%; overflow-y: auto; border-radius: 1.3rem; padding: 0.3rem; touch-action: pan-y; scrollbar-width: none;
+  button { display: block; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.8rem; border-radius: 1rem; text-align: left; line-height: 1.2; font-size: 0.875rem; &:hover { background: #ffffff1f; } &:focus-visible { outline-color: #fff; outline-offset: -2px; } }
+  span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: #ffffffbf; }
+}
+.credito { position: absolute; z-index: 3; bottom: 0.35rem; left: 50%; translate: -50% 0; padding: 0.05rem 0.4rem; border-radius: 99px; background: #fffc; color: #17120e; font-size: 0.625rem; }

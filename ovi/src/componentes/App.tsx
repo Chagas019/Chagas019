@@ -8,7 +8,7 @@ import { useOvi } from '@/ganchos/useOvi'
 import { useSacudir } from '@/ganchos/useSacudir'
 import { api } from '@/lib/api'
 import { CAPAS, type Capa } from '@/lib/capas'
-import type { Comando, EstadoOlhos, Item, RespostaConfig } from '@/lib/tipos'
+import type { Comando, EstadoOlhos, Item, Lugar, RespostaConfig } from '@/lib/tipos'
 import { Agenda } from './Agenda'
 import { Ajustes } from './Ajustes'
 import { Aparelho, type Atalho, type Brinquedo, type Posicao } from './Aparelho'
@@ -40,6 +40,7 @@ export function App() {
   const [pos, setPos] = useState<Posicao>(0)
   const [brinquedo, setBrinquedo] = useState<Brinquedo>(null)
   const [temaDoQuiz, setTemaDoQuiz] = useState<string>()
+  const [lugarDoMapa, setLugarDoMapa] = useState<Lugar>()
   const [capa, setCapa] = useState<Capa>('preto')
   useEffect(() => { const c = localStorage.getItem('ovi:capa'); if (c && c in CAPAS) setCapa(c as Capa) }, [])
   const mudarCapa = (c: Capa) => { setCapa(c); try { localStorage.setItem('ovi:capa', c) } catch { /* sem armazenamento */ } }
@@ -185,12 +186,14 @@ export function App() {
     else if (c.acao === 'sons') definirSons(c.sons)
     else if (c.acao === 'capa') mudarCapa(c.capa)
     else if (c.acao === 'volume') mudarVolume(c.volume)
+    else if (c.acao === 'mapa') setTimeout(() => { usarAtalho('mapa'); setLugarDoMapa(c.lugar) }, 1600)
     // Um instante para dar tempo de ler a resposta antes de a tela mudar.
     else setTimeout(() => { if (c.acao === 'abrir') { usarAtalho(c.tela); if (c.tela === 'quiz') setTemaDoQuiz(c.tema) } else if (c.acao === 'dormir') usarAtalho('dormir') }, 1600)
   }
   ovi.aoComandar.current = obedecer
   const usarAtalho = (a: Atalho) => {
     setTemaDoQuiz(undefined)
+    setLugarDoMapa(undefined)
     if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
     else if (a === 'dia') meuDia()
     else if (a === 'historia') historia()
@@ -222,7 +225,7 @@ export function App() {
         <h1 className="sr-only">OVI</h1>
           <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
             volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
-            animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} temaDoQuiz={temaDoQuiz} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
+            animar={ajustes?.config.animacoes ?? true} foco={foco} capa={capa} aoCapa={mudarCapa} temaDoQuiz={temaDoQuiz} lugarDoMapa={lugarDoMapa} aoFotografar={fotografar} aoTontear={() => sentir('tonto')} aoMimar={mimar}
             aoDesenhar={(d) => { colado.current = true; void ovi.enviar('Adivinha o que eu desenhei!', { imagem: d }) }}
             olhos={
               <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" data-carinho onContextMenu={(e) => e.preventDefault()} onClick={cutucar}>
