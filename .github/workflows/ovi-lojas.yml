@@ -81,6 +81,7 @@ jobs:
         if: always()
         with: { name: iphone-fotos, path: ovi/lojas/ios/fotos }
       - name: Versão final compila
+        if: ${{ !cancelled() }}
         working-directory: ovi/lojas/ios
         run: |
           set -o pipefail

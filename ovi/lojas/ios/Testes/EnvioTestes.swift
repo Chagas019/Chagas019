@@ -27,16 +27,16 @@ final class EnvioTestes: XCTestCase {
         let status = try await enviar(tela.web, "app")
         XCTAssertEqual(status, 400)
     }
-    @MainActor func testNavegadorPuroNoMesmoSite() async throws {
-        let web = WKWebView(frame: .init(x: 0, y: 0, width: 400, height: 800))
-        web.load(URLRequest(url: Site.endereco))
-        let status = try await enviar(web, "puro")
+    /// Como na loja: site real, com a navegação presa a ele.
+    @MainActor func testComoNaLoja() async throws {
+        let antes = Site.endereco
+        Site.endereco = Site.real
+        defer { Site.endereco = antes }
+        let tela = Navegador()
+        tela.loadViewIfNeeded()
+        let status = try await enviar(tela.web, "loja")
         XCTAssertEqual(status, 400)
-    }
-    @MainActor func testNavegadorPuroNoSiteReal() async throws {
-        let web = WKWebView(frame: .init(x: 0, y: 0, width: 400, height: 800))
-        web.load(URLRequest(url: URL(string: "https://ovi-assistente.vercel.app")!))
-        let status = try await enviar(web, "real")
-        XCTAssertEqual(status, 400)
+        let ponte = try await tela.web.callAsyncJavaScript("return typeof window.webkitSpeechRecognition === 'function' && await webkit.messageHandlers.ovi.postMessage({ nome: 'avisos' })", arguments: [:], in: nil, contentWorld: .page) as? String
+        XCTAssertEqual(ponte, "desligado")
     }
 }

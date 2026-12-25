@@ -13,7 +13,7 @@ Nome interno dos apps: `com.chagas019.ovi`. **Depois da primeira publicação el
 ## Antes de enviar
 
 1. Escolher um e-mail de contato público e colocar em `OVI_CONTATO`, na Vercel.
-2. Em Configurações → Pessoas, decidir quem pode criar conta. Para qualquer pessoa usar o app da loja, precisa ser "Qualquer pessoa". O limite diário protege a chave de IA.
+2. O cadastro é aberto: qualquer pessoa cria conta. Para mudar: Configurações → Pessoas. O limite diário por pessoa protege a chave de IA.
 3. Criar uma conta comum só para os revisores, com e-mail e senha para informar às lojas. Nunca a conta de quem administra.
 4. No plano gratuito do Gemini, o Google pode usar as conversas. Para o público, use uma chave com pagamento ativo.
 

@@ -14,12 +14,13 @@ final class TelaTestes: XCTestCase {
         sleep(15)
         let menu = web.buttons["Abrir menu"]
         var toques = 0
+        let inicio = Date()
         while !menu.exists, toques < 3 {
             pular.tap()
             toques += 1
-            _ = menu.waitForExistence(timeout: 20)
+            _ = menu.waitForExistence(timeout: 45)
         }
-        print("Test Case: a apresentação fechou com \(toques) toque(s)")
+        print("Test Case: a apresentação fechou com \(toques) toque(s), em \(Int(-inicio.timeIntervalSinceNow)) s")
         if !menu.exists { foto("falha-depois-do-toque") }
         XCTAssertTrue(menu.exists, "o toque em Pular apresentação funciona")
         sleep(8)

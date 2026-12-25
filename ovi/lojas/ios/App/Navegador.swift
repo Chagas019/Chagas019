@@ -3,11 +3,13 @@ import UIKit
 import WebKit
 
 enum Site {
-    static let endereco: URL = {
+    static let real = URL(string: "https://ovi-assistente.vercel.app")!
+    /// Só os testes trocam.
+    static var endereco: URL = {
         #if DEBUG
         if let outro = ProcessInfo.processInfo.environment["OVI_SITE"], let url = URL(string: outro) { return url }
         #endif
-        return URL(string: "https://ovi-assistente.vercel.app")!
+        return real
     }()
     static func eh(_ url: URL?) -> Bool { url?.scheme == endereco.scheme && url?.host() == endereco.host() && url?.port == endereco.port }
     static func eh(_ origem: WKSecurityOrigin) -> Bool {
