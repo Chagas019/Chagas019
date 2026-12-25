@@ -3,6 +3,7 @@ name: OVI — apps das lojas
 on:
   push:
     paths: ['ovi/lojas/**', '.github/workflows/ovi-lojas.yml']
+    branches: ['**']
     # Enviar à Apple: crie a etiqueta ovi-ios-1, ovi-ios-2... (precisa dos segredos descritos em ovi/lojas/README.md)
     tags: ['ovi-ios-*']
 
