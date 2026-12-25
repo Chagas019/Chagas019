@@ -1,8 +1,8 @@
 node_modules
 .next
-dados
+/dados
 .env*
 !.env.example
 next-env.d.ts
 *.tsbuildinfo
-resultado
+/resultado
