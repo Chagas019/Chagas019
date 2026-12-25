@@ -1,0 +1,232 @@
+'use client'
+
+import { ArrowUp, BellRing, Mic, Square, SquarePen, VolumeX, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useOvi } from '@/ganchos/useOvi'
+import { api } from '@/lib/api'
+import type { Item, RespostaConfig } from '@/lib/tipos'
+import { Agenda } from './Agenda'
+import { Ajustes } from './Ajustes'
+import { Aparelho, type Atalho, type Brinquedo, type Posicao } from './Aparelho'
+import { Conversas } from './Conversas'
+import { Memorias } from './Memorias'
+import { Mensagem } from './Mensagens'
+import { Olhos } from './Olhos'
+import { Painel } from './Painel'
+
+type Tela = 'conversas' | 'agenda' | 'memoria' | 'ajustes' | null
+
+const IDEIAS = [
+  ['Organizar meu dia', 'Me ajuda a organizar meu dia. Hoje eu preciso: '],
+  ['Roteiro de vídeo', 'Escreve um roteiro de vídeo curto, com gancho, cenas e falas, sobre: '],
+  ['Ideias de conteúdo', 'Me dá 10 ideias de conteúdo sobre: '],
+  ['Resumir um texto', 'Resume isto em poucos pontos:\n\n'],
+  ['Planejar um projeto', 'Quero planejar um projeto em etapas, com tarefas. O projeto é: '],
+] as const
+
+const SITUACAO = { ouvindo: 'Ouvindo você', pensando: 'Pensando', respondendo: 'Respondendo', feliz: '', surpreso: '', inativo: '' }
+
+export function App() {
+  const ovi = useOvi()
+  const [tela, setTela] = useState<Tela>(null)
+  const [pos, setPos] = useState<Posicao>(0)
+  const [brinquedo, setBrinquedo] = useState<Brinquedo>(null)
+  const [volume, setVolume] = useState(1)
+  const [texto, setTexto] = useState('')
+  const [vencidos, setVencidos] = useState<Item[]>([])
+  const campo = useRef<HTMLTextAreaElement>(null)
+  const rolagem = useRef<HTMLDivElement>(null)
+  const colado = useRef(true)
+  const vistos = useRef(new Set<string>())
+  const { sentir, parar, ajustes } = ovi
+  const vazio = ovi.mensagens.length === 0
+
+  useEffect(() => { const f = () => location.reload(); addEventListener('ovi:senha', f); return () => removeEventListener('ovi:senha', f) }, [])
+
+  // Lembretes e compromissos: confere a cada 15 s enquanto o app está aberto.
+  useEffect(() => {
+    const ver = async () => {
+      const v = await api<Item[]>('/api/itens/vencidos').catch(() => null)
+      if (!v) return
+      setVencidos(v)
+      const novos = v.filter((i) => !vistos.current.has(i.id + i.quando))
+      if (!novos.length) return
+      sentir('surpreso')
+      for (const i of novos) {
+        vistos.current.add(i.id + i.quando)
+        if ('Notification' in window && Notification.permission === 'granted')
+          try { new Notification(i.tipo === 'lembrete' ? 'OVI: lembrete' : 'OVI: compromisso', { body: i.titulo, icon: '/icone-512.png' }) } catch { /* no Android só via service worker; o aviso na tela cobre */ }
+      }
+    }
+    void ver()
+    const t = setInterval(ver, 15_000)
+    return () => clearInterval(t)
+  }, [sentir, ovi.versaoDados])
+
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { parar(); setBrinquedo(null); setPos(0) } }
+    addEventListener('keydown', f)
+    return () => removeEventListener('keydown', f)
+  }, [parar])
+
+  useEffect(() => { const r = rolagem.current; if (r && colado.current) r.scrollTop = r.scrollHeight }, [ovi.mensagens, ovi.acaoAtual, ovi.parcial, vazio])
+  useEffect(() => {
+    const c = campo.current!
+    c.style.height = 'auto'
+    c.style.height = `${Math.min(c.scrollHeight, innerHeight * 0.32)}px`
+  }, [texto])
+
+  // Pensando, mostra os olhos; quando a resposta escrita chega, a conversa desce. Por voz, os olhos ficam.
+  const ultima = ovi.mensagens.at(-1)
+  const porVoz = ovi.modoVoz || !!ajustes?.config.voz.responderEmVoz
+  const temResposta = ovi.gerando && !!ultima?.texto
+  const temErro = !!ultima?.erro
+  useEffect(() => { if (ovi.gerando) { setBrinquedo(null); setPos(0) } }, [ovi.gerando])
+  useEffect(() => { if ((temResposta && !porVoz) || temErro) setPos(1) }, [temResposta, temErro, porVoz])
+
+  const salvo = ajustes?.config.voz.volume
+  useEffect(() => { if (salvo !== undefined) setVolume(salvo) }, [salvo])
+  const relogioVolume = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const { setAviso, setAjustes, falante } = ovi
+  const mudarVolume = useCallback((v: number) => {
+    setVolume(v)
+    if (!ajustes) return
+    falante().volume(v)
+    clearTimeout(relogioVolume.current)
+    relogioVolume.current = setTimeout(() => {
+      api<RespostaConfig>('/api/config', 'PUT', { config: { ...ajustes.config, voz: { ...ajustes.config.voz, volume: v } } }).then(setAjustes, (e: Error) => setAviso(e.message))
+    }, 400)
+  }, [ajustes, falante, setAjustes, setAviso])
+  const usarAtalho = (a: Atalho) => {
+    if (a === 'voz') { setPos(0); if (ovi.escuta === 'nao' && !ovi.gerando) ovi.microfone() }
+    else if (a === 'spinner' || a === 'pinball') setBrinquedo(a)
+    else if (a === 'nova') { ovi.novaConversa(); setPos(0); campo.current?.focus() }
+    else setTela(a)
+  }
+
+  const enviar = () => {
+    if (!texto.trim() || ovi.gerando) return
+    colado.current = true
+    void ovi.enviar(texto)
+    setTexto('')
+  }
+  const responderAviso = async (i: Item, m: object) => {
+    setVencidos((v) => v.filter((x) => x.id !== i.id))
+    try { await api(`/api/itens/${i.id}`, 'PATCH', m) } catch (e) { ovi.setAviso((e as Error).message) }
+  }
+  const abrirAjustes = useCallback(() => setTela('ajustes'), [])
+  const fechar = useCallback(() => setTela(null), [])
+  const semIa = ajustes && !ajustes.ativo
+  const situacao = ovi.escuta === 'transcrevendo' ? 'Entendendo o que você disse' : ovi.falando && ovi.estado !== 'pensando' ? 'Falando' : SITUACAO[ovi.estado]
+
+  return (
+    <div className="flex h-dvh flex-col">
+      <main className="flex min-h-0 flex-1 flex-col pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <h1 className="sr-only">OVI</h1>
+        <div className="palco min-h-0 flex-1">
+          <Aparelho pos={pos} aoMudarPos={setPos} brinquedo={brinquedo} aoSairDoBrinquedo={() => { setBrinquedo(null); setPos(0) }} aoAtalho={usarAtalho}
+            volume={volume} aoVolume={mudarVolume} ouvindo={ovi.escuta === 'ouvindo'}
+            olhos={
+              <button className="grid h-[62%] w-[64%] place-items-center rounded-full focus-visible:outline-white" aria-label="Fazer carinho no OVI" onClick={() => sentir('feliz')}>
+                <Olhos estado={ovi.estado} animar={ajustes?.config.animacoes ?? true} nivel={ovi.nivel} className="h-full w-auto max-w-full" />
+              </button>
+            }
+            conversa={
+              <div ref={rolagem} data-rola className="h-full touch-pan-y overflow-y-auto overscroll-contain [scrollbar-width:none]"
+                onScroll={(e) => { const r = e.currentTarget; colado.current = r.scrollHeight - r.scrollTop - r.clientHeight < 80 }}>
+                <ol className="mx-auto grid min-h-full max-w-xl grid-cols-[minmax(0,1fr)] content-center gap-2.5 px-[max(1rem,calc(var(--w)*0.05))] pt-[calc(var(--w)*0.1)] pb-14">
+                  {ovi.mensagens.map((m, i) => (
+                    <Mensagem key={i} m={m} ultima={i === ovi.mensagens.length - 1} acaoAtual={i === ovi.mensagens.length - 1 ? ovi.acaoAtual : null}
+                      ler={ovi.lerEmVoz} refazer={ovi.refazer} ajustes={abrirAjustes} />
+                  ))}
+                  {vazio && <li className="cartao text-center">Ainda não conversamos por aqui. Manda um oi!</li>}
+                </ol>
+              </div>
+            } />
+        </div>
+
+        {pos !== 1 && (
+          <div className={`flex-none px-5 pt-3 pb-3 text-center ${brinquedo ? 'invisible' : ''}`}>
+            {ovi.legenda ? <p className="mx-auto line-clamp-3 max-w-xl text-lg font-semibold" aria-hidden>{ovi.legenda}</p> : (
+              <>
+                <p role="status" className={`text-sm font-medium text-tinta-2 ${vazio && !situacao ? 'hidden' : 'min-h-6'}`}>{ovi.acaoAtual ?? situacao}</p>
+                {vazio && !situacao && (semIa ? (
+                  <>
+                    <h2 className="text-xl font-bold sm:text-2xl">Olhos eu já tenho. Falta o cérebro.</h2>
+                    <p className="mx-auto mt-1 max-w-md text-tinta-2">Conecte uma inteligência artificial com a sua chave de API e a gente começa a conversar.</p>
+                    <button className="botao mt-3 bg-laranja text-tinta" onClick={abrirAjustes}>Conectar uma IA</button>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-xl font-bold sm:text-2xl">Tô de olho. O que vamos fazer?</h2>
+                    <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap sm:justify-center">
+                      {IDEIAS.map(([nome, inicio]) => (
+                        <button key={nome} className="botao flex-none border border-linha bg-white/60 px-4 text-sm font-medium hover:bg-white" onClick={() => {
+                          setTexto(inicio)
+                          requestAnimationFrame(() => { campo.current?.focus(); campo.current?.setSelectionRange(inicio.length, inicio.length) })
+                        }}>{nome}</button>
+                      ))}
+                    </div>
+                  </>
+                ))}
+              </>
+            )}
+          </div>
+        )}
+        {pos === 1 && <div className="h-3 flex-none" />}
+      </main>
+
+      <footer className="mx-auto w-full max-w-2xl px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
+        {vencidos.map((i) => (
+          <div key={i.id} role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-3xl bg-laranja p-2 pl-4">
+            <BellRing size={20} className="flex-none" /><p className="min-w-0 flex-1 font-semibold break-words">{i.titulo}</p>
+            {i.tipo === 'lembrete' && <button className="botao" onClick={() => responderAviso(i, { quando: new Date(Date.now() + 600_000).toISOString() })}>+10 min</button>}
+            <button className="botao bg-tinta text-creme" onClick={() => responderAviso(i, i.tipo === 'lembrete' ? { avisado: true, concluido: true } : { avisado: true })}>Ok</button>
+          </div>
+        ))}
+        {ovi.aviso && (
+          <div role="alert" className="mb-2 flex items-center gap-2 rounded-2xl bg-creme-2 py-1 pr-1 pl-4 text-sm">
+            <p className="flex-1">{ovi.aviso}</p><button className="icone" aria-label="Dispensar aviso" onClick={() => ovi.setAviso(null)}><X size={17} /></button>
+          </div>
+        )}
+        <form className="flex items-end gap-1 rounded-[1.75rem] border border-linha bg-white p-1.5 shadow-[0_6px_28px_-12px_#5a2a1038] focus-within:border-tinta-2" onSubmit={(e) => { e.preventDefault(); enviar() }}>
+          {ovi.escuta === 'nao' ? (
+            <textarea ref={campo} rows={1} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Mensagem" placeholder="Fale com o OVI"
+              className="max-h-[32vh] min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 leading-6 outline-none placeholder:text-tinta-2"
+              onKeyDown={(e) => {
+                // No celular, Enter quebra linha; no computador, envia.
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); enviar() }
+              }} />
+          ) : (
+            <>
+              <textarea ref={campo} hidden readOnly value={texto} />
+              <p className="min-h-11 min-w-0 flex-1 px-3 py-2.5 text-tinta-2" aria-live="polite">{ovi.parcial || (ovi.escuta === 'ouvindo' ? 'Pode falar...' : 'Só um instante...')}</p>
+              <button type="button" className="icone" aria-label="Cancelar" title="Cancelar" onClick={ovi.parar}><X size={21} /></button>
+            </>
+          )}
+          {ovi.falando && <button type="button" className="icone" aria-label="Interromper a fala" title="Interromper a fala" onClick={ovi.calarFala}><VolumeX size={21} /></button>}
+          {ovi.gerando ? (
+            <button type="button" className="icone bg-tinta text-creme hover:bg-tinta" aria-label="Parar" title="Parar" onClick={ovi.parar}><Square size={16} fill="currentColor" /></button>
+          ) : (
+            <>
+              <button type="button" disabled={!ajustes || ovi.escuta === 'transcrevendo'} aria-pressed={ovi.escuta === 'ouvindo'}
+                aria-label={ovi.escuta === 'ouvindo' ? 'Terminar e enviar' : 'Falar'} title={ovi.escuta === 'ouvindo' ? 'Terminar e enviar' : 'Falar'}
+                className="icone bg-laranja text-tinta hover:bg-laranja" onClick={() => { colado.current = true; setBrinquedo(null); setPos(0); ovi.microfone() }}>
+                {ovi.escuta === 'ouvindo' ? <ArrowUp size={21} /> : <Mic size={21} />}
+              </button>
+              {ovi.escuta === 'nao' && <button className="icone bg-tinta text-creme hover:bg-tinta" aria-label="Enviar" title="Enviar" disabled={!texto.trim()}><ArrowUp size={21} /></button>}
+            </>
+          )}
+        </form>
+      </footer>
+
+      <Painel esquerda titulo="Conversas" aberto={tela === 'conversas'} aoFechar={fechar}
+        acao={<button className="icone" aria-label="Começar nova conversa" onClick={() => { ovi.novaConversa(); setPos(0); fechar() }}><SquarePen size={20} /></button>}>
+        <Conversas atual={ovi.conversaId} versao={ovi.versaoDados} abrir={(id) => { colado.current = true; void ovi.abrirConversa(id); setBrinquedo(null); setPos(1); fechar() }} apagou={(id) => { if (id === ovi.conversaId) ovi.novaConversa() }} />
+      </Painel>
+      <Painel titulo="Agenda" aberto={tela === 'agenda'} aoFechar={fechar}><Agenda versao={ovi.versaoDados} /></Painel>
+      <Painel titulo="Memória" aberto={tela === 'memoria'} aoFechar={fechar}><Memorias versao={ovi.versaoDados} /></Painel>
+      <Painel titulo="Ajustes" aberto={tela === 'ajustes'} aoFechar={fechar}><Ajustes ovi={ovi} irPara={setTela} /></Painel>
+    </div>
+  )
+}

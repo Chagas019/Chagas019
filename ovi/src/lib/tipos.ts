@@ -1,0 +1,88 @@
+// Tipos compartilhados entre o navegador e o servidor.
+
+export type EstadoOlhos = 'inativo' | 'ouvindo' | 'pensando' | 'respondendo' | 'feliz' | 'surpreso'
+export type Humor = 'feliz' | 'surpreso' | 'neutro'
+
+export interface Fonte { url: string; titulo: string }
+export interface AcaoFeita { nome: string; rotulo: string; ok: boolean }
+
+export interface Mensagem {
+  id: string
+  papel: 'user' | 'assistant'
+  texto: string
+  acoes: AcaoFeita[]
+  fontes: Fonte[]
+  criado_em: string
+}
+export interface Conversa { id: string; titulo: string; atualizado_em: string }
+
+export const CATEGORIAS_MEMORIA = ['pessoal', 'preferencia', 'projeto', 'tarefa', 'contexto', 'outro'] as const
+export interface Memoria {
+  id: string
+  conteudo: string
+  categoria: (typeof CATEGORIAS_MEMORIA)[number]
+  criado_em: string
+}
+
+export type TipoItem = 'tarefa' | 'compromisso' | 'lembrete'
+export interface Item {
+  id: string
+  tipo: TipoItem
+  titulo: string
+  detalhes: string
+  lista: string
+  quando: string | null
+  concluido: boolean
+  avisado: boolean
+}
+
+/** Eventos enviados linha a linha (NDJSON) por /api/conversar. */
+export type EventoConversa =
+  | { t: 'inicio'; conversaId: string; titulo: string }
+  | { t: 'humor'; v: Humor }
+  | { t: 'texto'; v: string }
+  | { t: 'acao'; fase: 'inicio' | 'fim'; nome: string; rotulo: string; ok?: boolean }
+  | { t: 'fonte'; url: string; titulo: string }
+  | { t: 'fim'; mensagemId: string }
+  | { t: 'erro'; codigo: string; mensagem: string }
+
+export type IdProvedor = 'anthropic' | 'openai' | 'gemini' | 'groq' | 'openrouter' | 'vercel' | 'local'
+export type IdVozServidor = 'openai' | 'groq' | 'personalizado'
+
+export interface Config {
+  provedor: IdProvedor | 'auto'
+  modelos: Partial<Record<IdProvedor, string>>
+  urlLocal: string
+  personalidade: {
+    nome: string
+    humor: 'serio' | 'equilibrado' | 'brincalhao'
+    tamanho: 'curto' | 'medio' | 'detalhado'
+    instrucoes: string
+  }
+  voz: {
+    ouvir: 'navegador' | 'servidor'
+    falar: 'navegador' | 'servidor'
+    responderEmVoz: boolean
+    conversaContinua: boolean
+    volume: number
+    velocidade: number
+    vozNavegador: string
+    provedor: IdVozServidor
+    urlPersonalizada: string
+    modeloOuvir: string
+    modeloFalar: string
+    vozServidor: string
+  }
+  animacoes: boolean
+  memoriaAutomatica: boolean
+}
+
+export interface SituacaoChave { definida: boolean; origem: 'app' | 'ambiente' | null; final: string }
+export interface RespostaConfig {
+  config: Config
+  chaves: Record<string, SituacaoChave>
+  ativo: { provedor: IdProvedor; modelo: string } | null
+  provedores: { id: IdProvedor; nome: string; modeloPadrao: string; ondePegar: string; env: string }[]
+  pesquisa: { disponivel: boolean; via: string }
+  protegidoPorSenha: boolean
+}

@@ -1,0 +1,184 @@
+'use client'
+
+import { useEffect, useRef, type RefObject } from 'react'
+import type { EstadoOlhos } from '@/lib/tipos'
+import { BRANCO, CONTORNO, COR, PUPILA_DIR, PUPILA_ESQ } from './desenho'
+
+// O desenho nunca muda: só movemos as pupilas, fechamos as pálpebras (na cor do próprio contorno)
+// e mexemos de leve no conjunto. (0,0) é exatamente a pose da imagem original.
+
+type Vetor = { x: number; y: number }
+
+const ALVO: Record<EstadoOlhos, Vetor> = {
+  inativo: { x: 0, y: 0 },
+  ouvindo: { x: -0.32, y: 0.34 },
+  pensando: { x: 0.25, y: -1 },
+  respondendo: { x: -0.2, y: 0.22 },
+  feliz: { x: -0.1, y: -0.35 },
+  surpreso: { x: -0.32, y: 0.3 },
+}
+
+/** Direção do olhar (-1 a 1) → deslocamento de cada pupila, sem passar da borda do olho. */
+function deslocar(g: Vetor) {
+  const y = g.y < 0 ? g.y * 34 : g.y * 120
+  return {
+    esq: { x: g.x < 0 ? g.x * 72 : g.x * 6, y },
+    dir: { x: g.x < 0 ? g.x * 30 : g.x * 26, y: y * 0.92 },
+  }
+}
+
+interface Props {
+  estado: EstadoOlhos
+  animar: boolean
+  /** Volume do microfone ou da fala (0 a 1), lido a cada quadro. */
+  nivel?: RefObject<number>
+  className?: string
+}
+
+export function Olhos({ estado, animar, nivel, className }: Props) {
+  const conjunto = useRef<SVGGElement>(null)
+  const esq = useRef<SVGGElement>(null)
+  const dir = useRef<SVGGElement>(null)
+  const cima = useRef<SVGPathElement>(null)
+  const baixo = useRef<SVGGElement>(null)
+  const svg = useRef<SVGSVGElement>(null)
+  const estadoRef = useRef(estado)
+  const mudouEm = useRef(0)
+
+  useEffect(() => {
+    estadoRef.current = estado
+    mudouEm.current = performance.now()
+  }, [estado])
+
+  useEffect(() => {
+    const reduzido = matchMedia('(prefers-reduced-motion: reduce)')
+    const ponteiro = { x: 0, y: 0, em: -1e9 }
+    const mover = (e: PointerEvent) => {
+      const r = svg.current!.getBoundingClientRect()
+      ponteiro.x = Math.max(-1, Math.min(1, (e.clientX - r.x - r.width / 2) / (innerWidth * 0.4)))
+      ponteiro.y = Math.max(-1, Math.min(1, (e.clientY - r.y - r.height / 2) / (innerHeight * 0.5)))
+      ponteiro.em = performance.now()
+    }
+    // Enquanto a pessoa digita, os olhos acompanham o texto.
+    const digitar = (e: Event) => {
+      const n = (e.target as HTMLTextAreaElement).value?.length ?? 0
+      Object.assign(ponteiro, { x: ((n % 44) / 44) * 1.5 - 0.75, y: 0.8, em: performance.now() })
+    }
+    addEventListener('input', digitar)
+    addEventListener('pointermove', mover, { passive: true })
+    addEventListener('pointerdown', mover, { passive: true })
+
+    const olhar = { x: 0, y: 0, vx: 0, vy: 0 }
+    let escala = 1, vEscala = 0, pupila = 1, sorriso = 0, volume = 0
+    let piscaEm = performance.now() + 1800, piscaInicio = -1e9
+    let passeio: Vetor = { x: 0, y: 0 }, passeioAte = 0
+    let antes = performance.now(), quadro = 0
+
+    const desenhar = (fecha: number, y: number, giro: number) => {
+      const d = deslocar(olhar)
+      const p = (v: Vetor, cx: number, cy: number) =>
+        `translate(${v.x.toFixed(2)} ${v.y.toFixed(2)}) translate(${cx} ${cy}) scale(${pupila.toFixed(3)}) translate(${-cx} ${-cy})`
+      esq.current?.setAttribute('transform', p(d.esq, 477, 610))
+      dir.current?.setAttribute('transform', p(d.dir, 653, 639))
+      cima.current?.setAttribute('transform', `translate(0 ${(fecha * 500).toFixed(1)})`)
+      baixo.current?.setAttribute('transform', `translate(0 ${((1 - sorriso) * 190).toFixed(1)})`)
+      const sy = escala * (1 - fecha * 0.05) * (1 + (escala - 1) * 0.5)
+      conjunto.current?.setAttribute(
+        'transform',
+        `translate(539 ${675 + y}) rotate(${giro.toFixed(2)}) scale(${(escala * (1 + fecha * 0.02)).toFixed(4)} ${sy.toFixed(4)}) translate(-539 -675)`,
+      )
+    }
+
+    const passo = (agora: number) => {
+      quadro = requestAnimationFrame(passo)
+      const dt = Math.min(0.05, (agora - antes) / 1000)
+      antes = agora
+      const e = estadoRef.current
+      const t = (agora - mudouEm.current) / 1000
+      const parado = !animar || reduzido.matches
+      const alvo = { ...ALVO[e] }
+
+      if (parado) {
+        // Sem animação, o estado ainda aparece na direção do olhar.
+        Object.assign(olhar, alvo, { vx: 0, vy: 0 })
+        escala = 1; pupila = 1; sorriso = e === 'feliz' ? 0.8 : 0
+        return desenhar(0, 0, 0)
+      }
+
+      if (e === 'inativo') {
+        if (agora - ponteiro.em < 2500) Object.assign(alvo, { x: ponteiro.x, y: ponteiro.y })
+        else {
+          if (agora > passeioAte) {
+            // Olhadas para os lados, voltando sempre à pose original.
+            passeio = Math.random() < 0.5 ? { x: 0, y: 0 } : { x: Math.random() * 2 - 1, y: Math.random() * 1.1 - 0.5 }
+            passeioAte = agora + 1200 + Math.random() * 2600
+          }
+          Object.assign(alvo, passeio)
+        }
+      } else if (e === 'pensando') {
+        alvo.x += Math.sin(t * 1.5) * 0.75
+      } else if (e === 'respondendo') {
+        alvo.x += Math.sin(t * 2.1) * 0.28 + Math.sin(t * 5.3) * 0.07
+        alvo.y += Math.sin(t * 2.9) * 0.14
+      } else if (e === 'surpreso' && t < 0.7) {
+        alvo.x += Math.sin(t * 38) * 0.4 * (1 - t / 0.7)
+      }
+
+      const rigidez = e === 'surpreso' ? 420 : e === 'inativo' ? 90 : 150
+      const atrito = 2 * Math.sqrt(rigidez) * 0.82
+      olhar.vx += ((alvo.x - olhar.x) * rigidez - olhar.vx * atrito) * dt
+      olhar.vy += ((alvo.y - olhar.y) * rigidez - olhar.vy * atrito) * dt
+      olhar.x += olhar.vx * dt
+      olhar.y += olhar.vy * dt
+
+      volume += ((nivel?.current ?? 0) - volume) * Math.min(1, dt * 14)
+      const comSom = e === 'ouvindo' || e === 'respondendo' ? volume : 0
+      const escalaAlvo = (e === 'surpreso' ? 1.09 : e === 'ouvindo' ? 1.035 : 1) + comSom * 0.1
+      vEscala += ((escalaAlvo - escala) * 260 - vEscala * 17) * dt
+      escala += vEscala * dt
+      pupila += ((e === 'surpreso' ? 0.8 : e === 'ouvindo' ? 1.06 : 1) - pupila) * Math.min(1, dt * 12)
+      sorriso += ((e === 'feliz' ? 1 : 0) - sorriso) * Math.min(1, dt * 10)
+
+      if (agora > piscaEm && e !== 'surpreso') {
+        piscaInicio = agora
+        // Às vezes pisca duas vezes seguidas, como gente. Ouvindo, pisca menos.
+        piscaEm = agora + (Math.random() < 0.18 ? 260 : (e === 'ouvindo' ? 4500 : 2400) + Math.random() * 3600)
+      }
+      const b = (agora - piscaInicio) / 190
+      const fecha = b < 1 ? Math.sin(Math.PI * Math.min(1, Math.max(0, b))) ** 0.7 : 0
+
+      const pulo = e === 'feliz' ? -Math.abs(Math.sin(t * 7)) * 26 * Math.max(0.25, 1 - t / 2.2) : Math.sin(agora / 1300) * 3
+      // Falando, balança como quem conversa; parado, só respira.
+      const giro = e === 'feliz' ? Math.sin(t * 7) * 2.6 * Math.max(0.2, 1 - t / 2.2) : e === 'respondendo' ? Math.sin(t * 2.4) * 2.2 : Math.sin(agora / 1900) * 0.7
+      desenhar(fecha, pulo, giro)
+    }
+    quadro = requestAnimationFrame(passo)
+    return () => {
+      cancelAnimationFrame(quadro)
+      removeEventListener('input', digitar)
+      removeEventListener('pointermove', mover)
+      removeEventListener('pointerdown', mover)
+    }
+  }, [animar, nivel])
+
+  return (
+    <svg ref={svg} viewBox="255 380 568 585" className={className} role="img" aria-label={`OVI: ${estado}`} data-estado={estado} overflow="visible">
+      <defs>
+        <clipPath id="ovi-branco"><path d={BRANCO} /></clipPath>
+      </defs>
+      <g ref={conjunto}>
+        <path d={CONTORNO} fill={COR.laranja} />
+        <path d={BRANCO} fill={COR.branco} />
+        <g clipPath="url(#ovi-branco)">
+          <g ref={esq} data-pupila="esq"><path d={PUPILA_ESQ} fill={COR.preto} /></g>
+          <g ref={dir} data-pupila="dir"><path d={PUPILA_DIR} fill={COR.preto} /></g>
+          <path ref={cima} d="M280 -100H800V400Q540 470 280 400Z" fill={COR.laranja} data-palpebra="cima" />
+          <g ref={baixo} transform="translate(0 190)">
+            <ellipse cx="462" cy="905" rx="150" ry="130" fill={COR.laranja} transform="rotate(8 462 905)" />
+            <ellipse cx="668" cy="925" rx="140" ry="130" fill={COR.laranja} transform="rotate(8 668 925)" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  )
+}

@@ -1,0 +1,152 @@
+import { z } from 'zod'
+import { corpo, rota } from '@/lib/servidor/acesso'
+import { lerChave } from '@/lib/servidor/cofre'
+import { lerConfig } from '@/lib/servidor/config'
+import { db, novoId } from '@/lib/servidor/db'
+import { ErroOvi, traduzirErro } from '@/lib/servidor/erros'
+import { executar, ferramentasDisponiveis, memoriaNoPrompt, rotuloDe } from '@/lib/servidor/ferramentas'
+import { FiltroFala } from '@/lib/servidor/filtro'
+import { iaAtiva } from '@/lib/servidor/ia'
+import { listarMemorias } from '@/lib/servidor/itens'
+import { promptFixo } from '@/lib/servidor/personalidade'
+import { fusoValido } from '@/lib/servidor/tempo'
+import type { AcaoFeita, EventoConversa, Fonte } from '@/lib/tipos'
+
+export const maxDuration = 300
+
+const Pedido = z.object({
+  conversaId: z.string().max(60).nullish(),
+  texto: z.string().trim().min(1).max(100_000),
+  porVoz: z.boolean().default(false),
+  fuso: z.string().max(60).optional(),
+  /** Refaz a última resposta sem repetir a mensagem da pessoa. */
+  refazer: z.boolean().default(false),
+})
+
+const MAX_MENSAGENS = 60
+const MAX_LETRAS = 200_000
+
+async function historico(conversaId: string) {
+  const { rows } = await (await db()).query<{ papel: 'user' | 'assistant'; texto: string }>(
+    'select papel, texto from ovi_mensagens where conversa_id=$1 order by ordem desc limit $2', [conversaId, MAX_MENSAGENS])
+  const saida: typeof rows = []
+  let letras = 0
+  for (const m of rows) {
+    letras += m.texto.length
+    if (saida.length && letras > MAX_LETRAS) break
+    // Duas mensagens seguidas do mesmo lado (ex.: resposta que falhou) viram uma só.
+    if (saida[0]?.papel === m.papel) saida[0] = { papel: m.papel, texto: `${m.texto}\n\n${saida[0].texto}` }
+    else saida.unshift({ ...m })
+  }
+  while (saida[0]?.papel === 'assistant') saida.shift()
+  return saida
+}
+
+export const POST = rota(async (req) => {
+  const p = await corpo(req, Pedido)
+  const config = await lerConfig()
+  const ia = await iaAtiva(config) // sem IA configurada, falha aqui, antes de gravar qualquer coisa
+  const banco = await db()
+  const fuso = fusoValido(p.fuso)
+
+  let conversaId = p.conversaId ?? ''
+  let titulo = ''
+  if (conversaId) {
+    const { rows } = await banco.query<{ titulo: string }>('select titulo from ovi_conversas where id=$1', [conversaId])
+    if (!rows[0]) throw new ErroOvi('nao_encontrado', 'Essa conversa não existe mais.', 404)
+    titulo = rows[0].titulo
+  } else {
+    conversaId = novoId()
+    const limpo = p.texto.replace(/\s+/g, ' ')
+    titulo = limpo.length > 48 ? `${limpo.slice(0, 47).trimEnd()}…` : limpo
+    await banco.query('insert into ovi_conversas (id, titulo) values ($1,$2)', [conversaId, titulo])
+  }
+  if (p.refazer) {
+    await banco.query(
+      `delete from ovi_mensagens where conversa_id=$1 and papel='assistant'
+       and ordem > (select max(ordem) from ovi_mensagens where conversa_id=$1 and papel='user')`, [conversaId])
+  } else {
+    await banco.query('insert into ovi_mensagens (id, conversa_id, papel, texto) values ($1,$2,$3,$4)', [novoId(), conversaId, 'user', p.texto])
+  }
+  await banco.query('update ovi_conversas set atualizado_em=now() where id=$1', [conversaId])
+
+  const parar = new AbortController()
+  req.signal.addEventListener('abort', () => parar.abort())
+  const cod = new TextEncoder()
+
+  const corrente = new ReadableStream<Uint8Array>({
+    async start(saida) {
+      const enviar = (e: EventoConversa) => {
+        try { saida.enqueue(cod.encode(JSON.stringify(e) + '\n')) } catch { /* navegador desconectou */ }
+      }
+      let resposta = ''
+      const acoes: AcaoFeita[] = []
+      const fontes: Fonte[] = []
+      const filtro = new FiltroFala()
+      const acharFonte = (url: string, tituloFonte: string) => {
+        if (!/^https?:\/\//.test(url) || fontes.some((f) => f.url === url)) return
+        fontes.push({ url, titulo: tituloFonte })
+        enviar({ t: 'fonte', url, titulo: tituloFonte })
+      }
+      const falar = ({ texto, humores }: ReturnType<FiltroFala['fechar']>) => {
+        humores.forEach((v) => enviar({ t: 'humor', v }))
+        if (texto) { resposta += texto; enviar({ t: 'texto', v: texto }) }
+      }
+      const gravar = async () => {
+        if (!resposta.trim() && !acoes.length) return ''
+        const id = novoId()
+        await banco.query(
+          `insert into ovi_mensagens (id, conversa_id, papel, texto, acoes, fontes) values ($1,$2,'assistant',$3,$4,$5)`,
+          [id, conversaId, resposta.trim() || '(sem texto)', JSON.stringify(acoes), JSON.stringify(fontes)])
+        return id
+      }
+
+      enviar({ t: 'inicio', conversaId, titulo })
+      try {
+        const nativa = ia.provedor === 'anthropic'
+        const lista = await ferramentasDisponiveis(nativa)
+        const podePesquisar = nativa || !!(await lerChave('tavily'))
+        const eventos = ia.ia.conversar({
+          modelo: ia.modelo, chave: ia.chave, baseUrl: ia.baseUrl,
+          sistemaFixo: promptFixo(config, p.porVoz, podePesquisar),
+          sistemaVariavel: memoriaNoPrompt(config, await listarMemorias(), fuso),
+          historico: await historico(conversaId),
+          ferramentas: lista,
+          sinal: parar.signal,
+          async executar(nome, entrada) {
+            const rotulo = rotuloDe(nome)
+            enviar({ t: 'acao', fase: 'inicio', nome, rotulo })
+            const r = await executar(lista, nome, entrada, { fuso, conversaId, aoAcharFonte: acharFonte })
+            acoes.push({ nome, rotulo, ok: !r.erro })
+            enviar({ t: 'acao', fase: 'fim', nome, rotulo, ok: !r.erro })
+            return r
+          },
+        })
+        for await (const e of eventos) {
+          if (e.tipo === 'texto') falar(filtro.empurrar(e.texto))
+          else if (e.tipo === 'fonte') acharFonte(e.url, e.titulo)
+          else {
+            const acao = { nome: 'pesquisar_na_internet', rotulo: rotuloDe('pesquisar_na_internet') }
+            acoes.push({ ...acao, ok: true })
+            enviar({ t: 'acao', fase: 'inicio', ...acao })
+          }
+        }
+        falar(filtro.fechar())
+        if (!resposta.trim() && !parar.signal.aborted) throw new ErroOvi('vazio', 'A IA não devolveu nenhum texto. Tente de novo.', 502)
+        enviar({ t: 'fim', mensagemId: await gravar() })
+      } catch (e) {
+        falar(filtro.fechar())
+        await gravar().catch((x) => console.error('[ovi] ao gravar', x))
+        if (!parar.signal.aborted) {
+          const erro = traduzirErro(e, ia.nome)
+          enviar({ t: 'erro', codigo: erro.codigo, mensagem: erro.message })
+        }
+      }
+      try { saida.close() } catch { /* já fechado */ }
+    },
+    cancel() { parar.abort() },
+  })
+  return new Response(corrente, {
+    headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store, no-transform', 'x-accel-buffering': 'no' },
+  })
+})

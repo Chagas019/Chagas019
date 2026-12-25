@@ -1,0 +1,33 @@
+name: OVI — testes
+
+on:
+  push:
+    paths: ['ovi/**', '.github/workflows/ovi.yml']
+  pull_request:
+    paths: ['ovi/**', '.github/workflows/ovi.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ovi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ovi/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - name: Sobe e responde
+        run: |
+          npm start & sleep 5
+          curl -sf localhost:3210/api/saude
+          curl -sf localhost:3210/ | grep -q '<title>OVI</title>'

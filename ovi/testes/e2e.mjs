@@ -1,0 +1,304 @@
+// Teste de ponta a ponta no navegador, contra um OVI ligado e com uma IA de verdade.
+//   OVI_URL=http://localhost:3210 node testes/e2e.mjs
+//   Voz pelo servidor: OVI_TESTE_VOZ=http://127.0.0.1:8090/v1 OVI_TESTE_WAV=fala.wav (o que o microfone "ouve")
+// ATENÇÃO: cria conversas, tarefas e memórias. Use uma pasta OVI_DADOS só para teste.
+import { mkdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
+
+const { chromium, devices } = createRequire(import.meta.url)('playwright')
+const URL_OVI = process.env.OVI_URL ?? 'http://localhost:3210'
+const { OVI_TESTE_VOZ: VOZ, OVI_TESTE_WAV: WAV } = process.env
+const ESPERA = 170_000
+const SO = process.argv.slice(2)
+mkdirSync('resultado', { recursive: true })
+
+let falhas = 0
+const conferir = (nome, ok, extra = '') => { if (!ok) falhas++; console.log(`${ok ? 'ok   ' : 'FALHA'} ${nome}${extra ? ` (${extra})` : ''}`) }
+const api = async (url, metodo = 'GET', corpo) => (await fetch(URL_OVI + url, { method: metodo, headers: { 'content-type': 'application/json' }, body: corpo && JSON.stringify(corpo) })).json()
+const ajustar = async (m) => { const { config } = await api('/api/config'); return api('/api/config', 'PUT', { config: { ...config, ...m, voz: { ...config.voz, ...m.voz } } }) }
+
+const navegador = await chromium.launch({
+  args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required', ...(WAV ? [`--use-file-for-fake-audio-capture=${WAV}%noloop`] : [])],
+})
+async function abrir(op = {}, preparo) {
+  const ctx = await navegador.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', permissions: ['microphone', 'clipboard-read', 'clipboard-write'], ...op })
+  const p = await ctx.newPage()
+  p.problemas = []
+  p.on('pageerror', (e) => p.problemas.push(e.message))
+  p.on('console', (m) => m.type() === 'error' && p.problemas.push(m.text()))
+  p.on('response', (r) => r.status() >= 400 && p.problemas.push(`${r.status()} ${r.url()}`))
+  // Anota todo estado por que os olhos passam.
+  await p.addInitScript(() => {
+    window.estados = []
+    new MutationObserver(() => {
+      const e = document.querySelector('[data-estado]')?.getAttribute('data-estado')
+      if (e && window.estados.at(-1) !== e) window.estados.push(e)
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-estado'] })
+  })
+  if (preparo) await p.addInitScript(preparo)
+  await p.goto(URL_OVI)
+  await p.waitForFunction(() => !document.querySelector('[aria-label="Falar"]')?.disabled)
+  return p
+}
+const enviar = async (p, t) => { await p.getByLabel('Mensagem', { exact: true }).fill(t); await p.getByRole('button', { name: 'Enviar', exact: true }).click() }
+const respondeu = (p, n = 1) => p.waitForFunction((x) => document.querySelectorAll('[aria-label="Copiar resposta"]').length >= x && !document.querySelector('[aria-label="Parar"]'), n, { timeout: ESPERA })
+const olhar = (p) => p.evaluate(() => ['esq', 'dir'].map((l) => document.querySelector(`[data-pupila=${l}]`).getAttribute('transform')).join('|'))
+
+const posicao = (p) => p.locator('.tela').getAttribute('data-pos')
+const verConversa = async (p) => { if ((await posicao(p)) !== '1') await p.getByRole('button', { name: 'Ver a conversa' }).click() }
+const atalho = async (p, nome) => {
+  if ((await posicao(p)) === '1') await p.getByRole('button', { name: 'Voltar aos olhos' }).click()
+  if ((await posicao(p)) !== '-1') await p.getByRole('button', { name: 'Atalhos', exact: true }).click()
+  await p.getByRole('button', { name: nome, exact: true }).click()
+}
+const arrastar = async (p, dy) => {
+  const r = await p.locator('.tela').boundingBox()
+  const x = r.x + r.width / 2, y = r.y + r.height / 2
+  await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x, y + dy, { steps: 8 }); await p.mouse.up()
+  await p.waitForTimeout(650)
+}
+
+const TESTES = {
+  async aparelho() {
+    const p = await abrir({ viewport: { width: 1100, height: 820 }, deviceScaleFactor: 2 })
+    await p.waitForTimeout(400)
+    await p.screenshot({ path: 'resultado/aparelho.png' })
+    await arrastar(p, 160)
+    conferir('arrastar para baixo abre a conversa', (await posicao(p)) === '1')
+    await p.getByRole('button', { name: 'Voltar aos olhos' }).click(); await p.waitForTimeout(650)
+    await arrastar(p, -160)
+    conferir('arrastar para cima abre os atalhos', (await posicao(p)) === '-1')
+    await p.waitForTimeout(500)
+    await p.screenshot({ path: 'resultado/atalhos.png' })
+    await arrastar(p, 160)
+    conferir('arrastar de volta fecha', (await posicao(p)) === '0')
+
+    const antes = (await api('/api/config')).config.voz.volume
+    await p.getByRole('button', { name: antes > 0.5 ? 'Diminuir volume' : 'Aumentar volume' }).click()
+    await p.waitForTimeout(300)
+    await p.screenshot({ path: 'resultado/volume.png' })
+    await p.waitForTimeout(700)
+    conferir('botão lateral muda e guarda o volume', Math.abs((await api('/api/config')).config.voz.volume - antes) > 0.05)
+    await ajustar({ voz: { volume: antes } })
+
+    await atalho(p, 'Spinner'); await p.waitForTimeout(400)
+    const r = await p.locator('.tela').boundingBox()
+    const cx = r.x + r.width / 2, cy = r.y + r.height / 2
+    await p.mouse.move(cx, cy - 90); await p.mouse.down(); await p.mouse.move(cx + 90, cy, { steps: 4 }); await p.mouse.up()
+    await p.waitForTimeout(250)
+    const giro = Math.abs(Number(await p.locator('[data-giro]').getAttribute('data-giro')))
+    await p.screenshot({ path: 'resultado/spinner.png' })
+    await p.waitForTimeout(1500)
+    const depois = Math.abs(Number(await p.locator('[data-giro]').getAttribute('data-giro')))
+    conferir('spinner gira no embalo e vai freando', giro > 100 && depois < giro && depois > 0, `${giro} > ${depois}`)
+    await p.getByRole('button', { name: 'Voltar aos olhos' }).click()
+
+    await atalho(p, 'Pinball'); await p.waitForTimeout(500)
+    const bola = async () => (await p.locator('canvas').getAttribute('data-bola')).split(',').map(Number)
+    let maior = 0, saiu = false, voltou = false
+    for (let i = 0; i < 4; i++) {
+      await p.keyboard.down('ArrowDown'); await p.waitForTimeout(450 + i * 90); await p.keyboard.up('ArrowDown')
+      for (let k = 0; k < 60; k++) {
+        const [x, y] = await bola()
+        if (x < 244) saiu = true
+        const l = y > 225 && x < 244
+        await p.keyboard[l ? 'down' : 'up']('ArrowLeft'); await p.keyboard[l ? 'down' : 'up']('ArrowRight')
+        maior = Math.max(maior, parseInt(await p.locator('canvas + span').innerText()))
+        if (i === 0 && k === 12) await p.screenshot({ path: 'resultado/pinball.png' })
+        if (saiu && x > 255 && y > 230) { voltou = true; break }
+        await p.waitForTimeout(110)
+      }
+    }
+    conferir('pinball lança, pontua e repõe a bola', saiu && maior > 0, `melhor ${maior}, bola reposta: ${voltou}`)
+    await p.keyboard.press('Escape')
+    conferir('Esc volta aos olhos', (await p.locator('canvas').count()) === 0 && (await posicao(p)) === '0')
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  async conversa() {
+    const p = await abrir()
+    await enviar(p, 'Responda só com o resultado: quanto é 7 vezes 8?')
+    await p.waitForTimeout(700)
+    await p.screenshot({ path: 'resultado/pensando.png' })
+    await respondeu(p)
+    const t = await p.locator('.prosa').last().innerText()
+    conferir('IA respondeu à pergunta', t.includes('56'), t.slice(0, 60))
+    conferir('marca de humor não aparece', !/\[(feliz|neutro|surpreso)\]/i.test(t))
+    const e = await p.evaluate(() => window.estados)
+    conferir('olhos pensaram e responderam', e.includes('pensando') && e.some((x) => x === 'respondendo' || x === 'feliz'), e.join(' > '))
+    await p.getByRole('button', { name: 'Copiar resposta' }).click()
+    conferir('copiar funciona', (await p.evaluate(() => navigator.clipboard.readText())).trim().includes('56'))
+    await enviar(p, 'Some 4 a esse resultado. Responda só com o número.')
+    await respondeu(p, 2)
+    conferir('resposta escrita abre os cartões', (await posicao(p)) === '1')
+    conferir('manteve o contexto', (await p.locator('.prosa').last().innerText()).includes('60'))
+    await p.screenshot({ path: 'resultado/conversa.png' })
+    await p.reload()
+    conferir('página nova começa vazia', (await p.locator('.prosa').count()) === 0)
+    await atalho(p, 'Conversas')
+    await p.getByRole('button', { name: /^Responda só com o resultado/ }).first().click()
+    await p.locator('.prosa').nth(1).waitFor()
+    conferir('histórico reabre a conversa inteira', (await p.locator('.prosa').count()) === 2)
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  async parar() {
+    const p = await abrir()
+    await enviar(p, 'Escreva uma história bem longa sobre um farol.')
+    await p.waitForFunction(() => document.querySelector('.prosa')?.textContent.length > 15, null, { timeout: ESPERA })
+    await p.getByRole('button', { name: 'Parar', exact: true }).click()
+    await p.waitForTimeout(400)
+    const a = await p.locator('.prosa').innerText()
+    await p.waitForTimeout(1500)
+    conferir('parar interrompe e mantém o texto', a.length > 10 && a === (await p.locator('.prosa').innerText()))
+    conferir('olhos voltam ao repouso', (await p.locator('[data-estado]').getAttribute('data-estado')) === 'inativo')
+  },
+  async olhos() {
+    const p = await abrir({ viewport: { width: 1200, height: 800 } })
+    await p.mouse.move(20, 400); await p.waitForTimeout(700)
+    const esquerda = await olhar(p)
+    await p.mouse.move(1180, 400); await p.waitForTimeout(700)
+    const direita = await olhar(p)
+    const x = (t) => parseFloat(t.split('(')[1])
+    conferir('pupilas seguem o ponteiro', x(esquerda) < -20 && x(direita) > 0, `${x(esquerda)} / ${x(direita)}`)
+    const piscou = await p.evaluate(() => new Promise((ok) => {
+      const l = document.querySelector('[data-palpebra=cima]'), fim = performance.now() + 9000
+      const f = () => (parseFloat(l.getAttribute('transform')?.split(' ')[1] ?? '0') > 350 ? ok(true) : performance.now() > fim ? ok(false) : requestAnimationFrame(f))
+      f()
+    }))
+    conferir('piscam sozinhos', piscou)
+    await ajustar({ animacoes: false })
+    const q = await abrir()
+    await q.waitForTimeout(500)
+    const a = await olhar(q); await q.mouse.move(5, 5); await q.waitForTimeout(600)
+    conferir('desligar animações deixa parados', a === (await olhar(q)))
+    await ajustar({ animacoes: true })
+  },
+  async telas() {
+    const p = await abrir()
+    await atalho(p, 'Agenda')
+    await p.getByLabel('Nova tarefa').fill('Tarefa do teste')
+    await p.getByRole('button', { name: 'Adicionar' }).click()
+    await p.getByRole('checkbox', { name: 'Tarefa do teste' }).check()
+    await p.waitForTimeout(400)
+    conferir('tarefa criada e concluída', (await api('/api/itens')).some((i) => i.titulo === 'Tarefa do teste' && i.concluido))
+    await p.getByRole('button', { name: 'Apagar Tarefa do teste' }).click()
+    await p.getByRole('checkbox', { name: 'Tarefa do teste' }).waitFor({ state: 'detached' })
+    await p.getByRole('button', { name: 'Fechar' }).click()
+
+    await atalho(p, 'Memória')
+    await p.getByLabel('Nova memória').fill('Memória do teste')
+    await p.getByRole('button', { name: 'Guardar' }).click()
+    await p.getByRole('button', { name: 'Editar: Memória do teste' }).click()
+    await p.getByLabel('Editar memória').fill('Memória editada')
+    await p.getByRole('button', { name: 'Salvar' }).click()
+    await p.getByText('Memória editada').waitFor()
+    await p.getByRole('button', { name: 'Apagar: Memória editada' }).click()
+    await p.getByText('Memória editada').waitFor({ state: 'detached' })
+    conferir('memória: criar, editar e apagar', true)
+    await p.getByRole('button', { name: 'Fechar' }).click()
+
+    await api('/api/itens', 'POST', { tipo: 'lembrete', titulo: 'Lembrete do teste', quando: new Date(Date.now() - 1000).toISOString() })
+    await p.reload()
+    await p.getByRole('alert').filter({ hasText: 'Lembrete do teste' }).waitFor()
+    await p.waitForTimeout(150)
+    conferir('lembrete toca e os olhos se surpreendem', (await p.evaluate(() => window.estados)).includes('surpreso'))
+    await p.getByRole('button', { name: 'Ok' }).click()
+    await p.waitForTimeout(400)
+    conferir('lembrete dispensado não volta', !(await api('/api/itens/vencidos')).some((i) => i.titulo === 'Lembrete do teste'))
+
+    await atalho(p, 'Ajustes')
+    await p.getByLabel('Humor').selectOption('serio')
+    await p.getByRole('button', { name: 'Fechar' }).click() // fecha antes do salvamento automático
+    await p.waitForTimeout(700)
+    conferir('ajuste salvo mesmo fechando rápido', (await api('/api/config')).config.personalidade.humor === 'serio')
+    await ajustar({ personalidade: { nome: 'OVI', humor: 'brincalhao', tamanho: 'medio', instrucoes: '' } })
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+  },
+  async celular() {
+    const p = await abrir({ ...devices['iPhone 13'] })
+    conferir('sem rolagem lateral', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0)
+    const pequenos = () => p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => { const r = b.getBoundingClientRect(); return !b.closest('[inert]') && r.width && (r.height < 40 || r.width < 40) }).map((b) => b.ariaLabel ?? b.innerText).join(', '))
+    const nosOlhos = await pequenos()
+    await p.screenshot({ path: 'resultado/celular.png' })
+    await p.getByRole('button', { name: 'Atalhos', exact: true }).tap()
+    await p.waitForTimeout(900)
+    const nosAtalhos = await pequenos()
+    conferir('botões com tamanho de dedo', !nosOlhos && !nosAtalhos, nosOlhos + nosAtalhos)
+    for (const t of ['Conversas', 'Agenda', 'Memória', 'Ajustes']) {
+      await atalho(p, t)
+      await p.waitForTimeout(450)
+      const { x, width } = await p.locator('dialog[open]').boundingBox()
+      conferir(`painel ${t} cabe na tela`, x >= 0 && x + width <= 391)
+      await p.getByRole('button', { name: 'Fechar' }).tap()
+      await p.waitForTimeout(350)
+    }
+  },
+  async semIa() {
+    const { config } = await api('/api/config')
+    await ajustar({ provedor: 'openrouter' })
+    const p = await abrir()
+    conferir('sem chave, convida a conectar', await p.getByRole('button', { name: 'Conectar uma IA' }).isVisible())
+    await enviar(p, 'oi')
+    await p.getByRole('alert').filter({ hasText: 'cérebro' }).waitFor()
+    conferir('sem chave, avisa em vez de inventar resposta', (await p.getByRole('button', { name: 'Abrir Ajustes' }).count()) === 1)
+    await ajustar({ provedor: config.provedor })
+  },
+  /** Reconhecimento do navegador: o serviço de fala é do Google/Apple, então aqui só ele é substituído. */
+  async vozNavegador() {
+    await ajustar({ voz: { ouvir: 'navegador', falar: 'navegador', conversaContinua: false } })
+    const p = await abrir({}, () => {
+      window.SpeechRecognition = window.webkitSpeechRecognition = class {
+        start() {
+          setTimeout(() => this.onresult({ results: [Object.assign([{ transcript: 'quanto é dois' }], { isFinal: false })] }), 500)
+          setTimeout(() => { this.onresult({ results: [Object.assign([{ transcript: 'quanto é dois mais dois' }], { isFinal: true })] }); this.onend() }, 1200)
+        }
+        stop() {} abort() {}
+      }
+      window.falou = []
+      speechSynthesis.speak = (u) => { if (u.text.trim()) window.falou.push(u.text); setTimeout(() => { u.onstart?.(); u.onend?.() }, 200) }
+    })
+    await p.getByRole('button', { name: 'Falar', exact: true }).click()
+    await p.getByText('quanto é dois', { exact: true }).waitFor()
+    await respondeu(p)
+    await p.waitForTimeout(800)
+    const falou = await p.evaluate(() => window.falou.join(' '))
+    conferir('fala reconhecida vira mensagem e a resposta vai para a voz', falou.length > 0, falou.slice(0, 60))
+    conferir('olhos ouviram e pensaram', await p.evaluate(() => ['ouvindo', 'pensando'].every((x) => window.estados.includes(x))))
+  },
+  /** Voz completa e real: microfone > gravação > transcrição > IA > áudio tocado. */
+  async vozServidor() {
+    if (!VOZ || !WAV) return console.log('pulei vozServidor: defina OVI_TESTE_VOZ e OVI_TESTE_WAV')
+    await ajustar({ voz: { ouvir: 'servidor', falar: 'servidor', provedor: 'personalizado', urlPersonalizada: VOZ, conversaContinua: false } })
+    const p = await abrir({}, () => {
+      window.tocou = 0
+      const original = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function () { if (this.src.startsWith('blob:')) { window.tocou++; this.addEventListener('ended', () => (window.terminou = (window.terminou ?? 0) + 1), { once: true }) } return original.call(this) }
+    })
+    await p.getByRole('button', { name: 'Falar', exact: true }).click()
+    await p.waitForTimeout(1200)
+    await p.screenshot({ path: 'resultado/ouvindo.png' })
+    await respondeu(p)
+    conferir('por voz, os olhos continuam na tela', (await posicao(p)) === '0')
+    const ouvido = await p.locator('ol > li').first().innerText()
+    conferir('áudio do microfone virou texto', ouvido.length > 3, ouvido)
+    await p.waitForFunction(() => window.terminou > 0 && window.terminou === window.tocou && !document.querySelector('[aria-label="Interromper a fala"]'), null, { timeout: 60_000 })
+    conferir('resposta falada tocou até o fim', true, `${await p.evaluate(() => window.tocou)} trechos`)
+    const e = await p.evaluate(() => window.estados)
+    conferir('olhos: ouvindo > pensando > respondendo', ['ouvindo', 'pensando', 'respondendo'].every((x) => e.includes(x)), e.join(' > '))
+    await verConversa(p)
+    await p.getByRole('button', { name: 'Ouvir resposta' }).first().click()
+    await p.getByRole('button', { name: 'Interromper a fala' }).click()
+    await p.waitForTimeout(300)
+    conferir('interromper a fala funciona', (await p.getByRole('button', { name: 'Interromper a fala' }).count()) === 0)
+    conferir('console e rede sem erros', !p.problemas.length, p.problemas.join('; '))
+    await ajustar({ voz: { ouvir: 'navegador', falar: 'navegador', conversaContinua: true } })
+  },
+}
+
+for (const [nome, teste] of Object.entries(TESTES)) {
+  if (SO.length && !SO.includes(nome)) continue
+  console.log(`\n# ${nome}`)
+  try { await teste() } catch (e) { conferir(nome, false, e.message.split('\n')[0]) }
+}
+await navegador.close()
+console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo certo.')
+process.exit(falhas ? 1 : 0)
