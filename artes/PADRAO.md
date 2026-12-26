@@ -2,7 +2,7 @@
 
 Vale a partir de 26/12/2026. Exemplo pronto: `sao-francisco-gotico/sao-francisco-movimento-verde-*.png`.
 
-## Carrossel de 5 telas (1080×1350)
+## Carrossel de 5 telas (proporção 4:5, sempre em 4K: 3072×3840)
 1. **Capa:** personagem de corpo inteiro, chão marcado, e o nome em curva, como rastro de um movimento da cena. As letras crescem e escurecem ao longo da curva, com linhas finas de velocidade.
 2. **Detalhe:** zoom num objeto da capa, com uma palavra escrita à mão nele (ex.: PAZ na pomba).
 3. **Frase:** versículo com referência e o personagem de perto.
