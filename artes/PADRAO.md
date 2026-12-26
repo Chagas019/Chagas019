@@ -13,5 +13,6 @@ Vale a partir de 26/12/2026. Exemplo pronto: `sao-francisco-gotico/sao-francisco
 - Fundo em degradê, mais escuro embaixo, com grão leve. Bege (`#e6dcc6` a `#8f7a69`) ou verde (`#127a76` a `#013433`).
 - Desenho com contorno preto grosso, cor chapada e sombra suave.
 - Fontes: Archivo Black (títulos), Source Serif itálica (frases), Covered By Your Grace (palavra à mão).
+- **Sempre** `chagas_criativo` escrito na roupa do personagem (bordado dourado na barra; nas telas de perto, na parte da roupa que aparece).
 - Logo pequeno embaixo. Sem círculo amarelo atrás do personagem.
 - Arte de outros perfis serve só de referência de estilo: não copiar desenho nem pose.
