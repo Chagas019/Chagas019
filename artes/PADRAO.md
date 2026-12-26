@@ -1,6 +1,6 @@
 # Padrão dos posts do Chagas Criativo
 
-Vale a partir de 26/12/2026. Exemplo pronto: `sao-francisco-gotico/sao-francisco-movimento-*.png`.
+Vale a partir de 26/12/2026. Exemplo pronto: `sao-francisco-gotico/sao-francisco-movimento-verde-*.png`.
 
 ## Carrossel de 5 telas (1080×1350)
 1. **Capa:** personagem de corpo inteiro, chão marcado, e o nome em curva, como rastro de um movimento da cena. As letras crescem e escurecem ao longo da curva, com linhas finas de velocidade.
@@ -10,7 +10,7 @@ Vale a partir de 26/12/2026. Exemplo pronto: `sao-francisco-gotico/sao-francisco
 5. **Siga Chagas Criativo:** celular com o perfil.
 
 ## Visual
-- Fundo em degradê, mais escuro embaixo, com grão leve. Bege (`#e6dcc6` a `#8f7a69`) ou verde (`#127a76` a `#013433`).
+- Fundo em degradê, mais escuro embaixo, com grão leve. **Cor padrão: verde** (`#127a76` a `#013433`). Bege só quando for pedido.
 - Desenho com contorno preto grosso, cor chapada e sombra suave.
 - Fontes: Archivo Black (títulos), Source Serif itálica (frases), Covered By Your Grace (palavra à mão).
 - **Sempre** `chagas_criativo` escrito na roupa do personagem (bordado dourado na barra; nas telas de perto, na parte da roupa que aparece).
