@@ -17,10 +17,10 @@ som=lambda cx,y,w:f'<path d="M{cx-w} {y-3}L{cx} {y-10}L{cx+w} {y+2}L{cx} {y+17}Z
 def ar(cx,y,k):x=cx-600*k;return im('caspi.png',x,y,1936*k,2680*k,H)+sig(x+222*k,y+1560*k,58*k,5)
 def ca(cx,y,h):
     k=h/5763;x=cx-1998*k*.468;return im('calu.png',x,y,1998*k,h,H)+sig(x+645*k,y+2350*k,76*k,-3)
-nome=TX('SANTO',188,392,292,704,ex='stroke="#fbeeec" stroke-width="1.6"')+TX('CARLO ACUTIS',192,428,26,0,'SS')
-C1=sv(nome+aur(533,322,92,4)+som(655,1176,400)+ar(540,298,.34))
+nome=TX('SÃO CARLO',188,170,142,704,ex='stroke="#fbeeec" stroke-width="1.6"')+TX('ACUTIS',188,392,248,704,ex='stroke="#fbeeec" stroke-width="1.6"')
+C1=sv('<g transform="translate(0 22)">'+nome+aur(533,322,92,4)+som(655,1176,400)+ar(540,298,.34)+'</g>')
 C2=sv(som(540,1112,300)+ca(532,212,915))
-lock='<g transform="translate(540 1318) scale(.2) translate(-540 -428)" opacity=".6">'+nome.replace('url(#g)','#fbeeec')+aur(533,352,92,6)+'</g>'
+lock='<g transform="translate(540 1312) scale(.24) translate(-540 -428)" opacity=".6">'+nome.replace('url(#g)','#fbeeec')+aur(533,352,92,6)+'</g>'
 asp='<g fill="#fff" opacity=".13"><path id="a" d="M30 566H76Q90 566 93 580L105 656Q109 690 92 686Q50 668 38 622L20 582Q16 566 30 566Z"/><use href="#a" x="76"/></g>'
 ig='<g transform="translate(540 1262)" fill="none" stroke="#f0b8b2" stroke-width="3"><rect x="-17" y="-17" width="34" height="34" rx="10"/><circle r="8"/><circle cx="9.5" cy="-9.5" r="1.2" fill="#f0b8b2"/></g>'
 frase=asp+TX('TODOS NASCEM',540,664,86,700,'OB','middle',ex='stroke="#fff" stroke-width=".8"')+f'<text x="540" y="748" font-family="OB" font-size="86" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs" fill="#fbeeec" stroke="#fbeeec" stroke-width=".8">COMO <tspan fill="#f58e86" stroke="#f58e86">ORIGINAIS,</tspan></text>'
@@ -28,9 +28,10 @@ P={1:C1+LG,2:C2+sv(lock),
 3:sv(frase+ig+TX('SIGA CHAGAS CRIATIVO',540,1310,17,0,'SS','middle','#f0b8b2','letter-spacing="1.5"'))+'<p class="t" style="top:764px;font-size:40px;line-height:46px">mas muitos morrem como <b>fotocópias.</b></p><p class="t" style="top:836px;font-size:23px;opacity:.7">São Carlo Acutis</p>',
 4:sv(TX('GOSTOU DA ARTE?',540,214,128,860,a='middle'))+'<p class="t" style="top:252px;font-size:45px;line-height:60px">Adquira <b>mais de 50 wallpapers</b><br>católicos para iPhone, celular,<br>tablet e computador.</p><img src="devcs.png" style="left:30px;top:512px;width:1020px;filter:drop-shadow(0 16px 18px #2a060499)"><div style="left:270px;top:1130px;width:540px;height:84px;border-radius:42px;background:#fbeeec;text-align:center;font:46px/84px OB;letter-spacing:1px;color:#841f1a">LINK NOS DESTAQUES</div>'+LG,
 5:'<p class="t" style="top:92px;font-size:46px;line-height:60px">Para <b>mais artes</b> como essa, siga</p>'+sv(TX('CHAGAS CRIATIVO',540,276,128,860,a='middle'))+'<img src="instahd.png" style="left:145px;top:400px;width:800px;filter:drop-shadow(0 18px 22px #2a060499);-webkit-mask:linear-gradient(#000 74%,#0000 90%)">'+LG}
+LOG=lambda y,w=110:f'<img src="lgw.svg" style="position:absolute;left:{540-w/2}px;top:{y}px;width:{w}px;opacity:.85">'
 def wl(n,W,H_,e,x,y,C):open(n+'.html','w').write(CS+f'<div class="p" style="width:{W}px;height:{H_}px"><div style="left:{x}px;top:{y}px;width:1080px;height:1350px;transform-origin:0 0;transform:scale({e})">{C}</div></div>')
-C3=sv(nome+aur(540,298,66,4)+som(540,1204,300)+ca(533,290,930))
-wl('w_p',1080,2340,1,0,620,C3);wl('w_t',1080,1538,1,0,70,C3);wl('w_l',1920,1200,.88,485,-40,C3);wl('ch1',1080,2340,1,0,640,C1);wl('ch2',1080,2340,1,0,640,C3)
+C3=sv('<g transform="translate(0 10)">'+nome+aur(540,298,66,4)+som(540,1204,300)+ca(533,290,930)+'</g>')
+wl('w_p',1080,2340,1,0,620,C3);wl('w_t',1080,1538,1,0,70,C3);wl('w_l',1920,1200,.88,485,0,C3);wl('ch1',1080,2340,1,0,640,C1);wl('ch2',1080,2340,1.1,-54,560,C3+LOG(1262))
 subprocess.run('cp dev.png dev_ant.png; node rs.js w_p,1080,2340,1 w_t,1080,1538,1 w_l,1920,1200,1 ch1,1080,2340,2 ch2,1080,2340,2 && python3 md.py >/dev/null 2>&1 && cp dev.png devcs.png; cp dev_ant.png dev.png',shell=True,check=True)
 for i in P:open(f'cs{i}.html','w').write(CS+f'<div class="p">{P[i]}</div>')
 for z in[subprocess.Popen(['node','g4k.js',f'cs{i}',f'cs{i}.png']) for i in P]:assert z.wait()==0
