@@ -19,7 +19,7 @@ def ar(cx,y,k):x=cx-600*k;return im('caspi.png',x,y,1936*k,2680*k,'filter="url(#
 def ca(cx,y,h):
     k=h/5763;x=cx-1998*k*.468;return im('calu.png',x,y,1998*k,h,'filter="url(#h)"')+sig(x+632*k,y+2350*k,82*k,-3)
 Z=1.85;CX,CY=-24,1350-500*Z
-C1=sv(E1+T('São Carlo',540,300,96)+T('Acu',352,500,190,'end',305)+T('Tis',592,500,196,'start',430)+im('cacarro.png',CX,CY,625*Z,500*Z,'filter="url(#h)"')+sig(CX+(408-195)*Z,CY+190*Z,17.5,5)+'<defs><linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a060b" stop-opacity="0"/><stop offset="1" stop-color="#2a0408" stop-opacity=".96"/></linearGradient></defs><rect x="-10" y="1150" width="1110" height="202" fill="url(#e)"/>')
+C1=sv(E1+T('São Carlo',500,300,96)+T('Acu',362,500,176,'end',325)+T('Tis',590,500,176,'start',345)+im('cacarro.png',CX,CY,625*Z,500*Z,'filter="url(#h)"')+sig(CX+(406-195)*Z,CY+191*Z,14.5,5)+'<defs><linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a060b" stop-opacity="0"/><stop offset="1" stop-color="#2a0408" stop-opacity=".96"/></linearGradient></defs><rect x="-10" y="1150" width="1110" height="202" fill="url(#e)"/>')
 C3=sv(E1+som(545,1204,330)+T('Um',540,196,84)+T('Herói',448,398,150,'end',400)+T('Real',622,398,150,'start',380)+ca(536,252,960))
 def tx(t,y,f,l):return f'<p class="t" style="left:0;top:{y}px;font-size:{f}px;line-height:{l}px">{t}</p>'
 P={1:C1+LG,2:sv(est([(60,60,1.2),(1020,60,1.2),(940,240,.9)])+im('caspi.png',-110,130,1936*.72,2680*.72,'filter="url(#h)"')+sig(38,1262,44,5)),
