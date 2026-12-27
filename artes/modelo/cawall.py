@@ -18,11 +18,11 @@ def wall(x,y,w,h,W,H,o,sx,sy,fs,topo=0,nm=None):
     c=cv2.resize(B[int(y*4):int((y+h)*4),int(x*4):int((x+w)*4)],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     if topo:c*=(1-topo*np.clip(1-np.arange(H)/(H*.34),0,1)**1.2)[:,None,None]
     cx,ny,L=nm;yy,xx=np.mgrid[:H,:W].astype(np.float32)
-    s_=np.exp(-((xx-cx*W)/(L*W*.75))**2-((yy-(ny*H+L*W*.1))/(L*W*.34))**2)[...,None];c*=1-.72*s_
+    s_=np.exp(-((xx-cx*W)/(L*W*.75))**2-((yy-(ny*H+L*W*.1))/(L*W*.34))**2)[...,None];c*=1-.66*s_
     t=nome(W,H,cx*W,ny*H,L*W);c=c*(1-t)+np.array([191,207,220])*t
     im=Image.new('L',(W,H));ImageDraw.Draw(im).text((sx*W,sy*H),'chagas_criativo',190,ImageFont.truetype('cg.ttf',fs),anchor='mm');m=np.array(im)[...,None]/255.
     c=c*(1-m)+np.array([224,235,241])*m
     g=cv2.GaussianBlur(np.random.default_rng(1).normal(0,1,(H,W)).astype(np.float32),(0,0),1.2);c=np.clip(c+(g/g.std()*1.8)[...,None],0,255).astype(np.uint8)
     cv2.imwrite(f'../carlo-carro-{o}.jpg',c,[1,95]);print(o,c.shape);return cv2.resize(c,(int(W*1000/H),1000),interpolation=3)
-R=[wall(150,0,725.5,1572,2160,4680,'celular',.5,.915,78,.45,(.5,.775,.74)),wall(0,0,1001,1334.6,2304,3072,'tablet',.5,.968,62,0,(.5,.835,.52)),wall(0,545,1001,563,3840,2160,'computador',.17,.64,60,0,(.17,.44,.26))]
+R=[wall(150,0,725.5,1572,2160,4680,'celular',.5,.915,78,.45,(.5,.262,.74)),wall(0,0,1001,1334.6,2304,3072,'tablet',.5,.968,62,0,(.5,.292,.54)),wall(0,545,1001,563,3840,2160,'computador',.9,.93,60,0,(.2,.2,.3))]
 cv2.imwrite('z.png',np.hstack(R))
