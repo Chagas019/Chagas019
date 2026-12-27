@@ -37,3 +37,18 @@ Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em 
 
 ## Modelo em código
 `modelo/estj_is.py` e `modelo/ora.py` têm textos e disposição; `nv.py` e `gz2.py` montam as telas; `g4k.js` exporta em 4K; `eg.py` põe o grão e salva; `cut.py`, `jn.py` e `jv.py` recortam, bordam o @ e ajustam a cor do personagem. São de referência: os caminhos de fontes e imagens precisam ser ajustados, e `md.py` depende da foto dos aparelhos, que não está aqui.
+
+## Pack novo de wallpapers (meta: cerca de 50 artes)
+
+- Toda arte aprovada vira wallpaper e entra no pack, sem precisar pedir. Teste ou arte com correção pendente não entra.
+- Três tamanhos: celular, tablet e notebook. Molde: `modelo/wpack.py` (uma linha nova por arte na lista `A`).
+- Desenho menor e afastado das bordas, topo livre para o relógio, nome em cima, `chagas_criativo` na roupa e logo Chagas Criativo embaixo.
+- A cada arte: refazer os zips e a prévia e informar a contagem.
+- Arte com personagem de terceiros ou pessoa viva sem autorização vai para os brindes, não para o pack pago.
+- As imagens do pack não vão para este repositório, que é público. Aqui ficam só os scripts.
+
+Já no pack (19): Guadalupe, Conceição, Aparecida, quadro de Aparecida, coroa, Santuário, São Bento, Santa Terezinha,
+São Francisco, São João Evangelista, São João na cruz, São Carlo, São Carlo na bandeira, Sagrada Família,
+Sagrada Família nos lírios, Papa Leão XIV, Ele está inclinado, Acólitos, Ser Pascom.
+
+Brindes (2): São Carlo de Homem-Aranha, Frei Gilson e Padre Edmilson.
