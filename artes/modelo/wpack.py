@@ -27,7 +27,6 @@ A={
 'sagrada-familia':(BEGE,OURO,[('Sagrada','CD'),('Família','CD')],'sfp_cut.png',1,(.5,.6,-72),'chao'),
 'quadro-de-aparecida':(VAP,CLARO,[('Nossa Senhora','CD'),('Aparecida','CD')],'quadro.png',0,None,''),
 'sagrada-familia-lirios':(None,AZ,[('Sagrada','BO'),('Família','BO')],'LIR',0,None,''),
-'sao-carlo-acutis-lirios':(None,AZ,[('SÃO CARLO','BO'),('ACUTIS','BO')],'LIR',0,None,''),
 'frei-gilson-e-padre-edmilson':('radial-gradient(ellipse 80% 70% at 50% 45%,#946a48,#7a5238 60%,#5f3f2a)',BR,None,'FREI',0,None,''),
 'acolitos':('linear-gradient(#efebdf,#ebe5d8 55%,#d9d1c4)',BR,None,'ACO',1,None,''),
 'ser-pascom':(ESC,CLARO,[('Ser Pascom','PI')],'mao.png',0,None,'canto'),
