@@ -31,7 +31,8 @@ P={1:C1+LG,2:C2+sv(lock),
 LOG=lambda y,w=110:f'<img src="lgw.svg" style="position:absolute;left:{540-w/2}px;top:{y}px;width:{w}px;opacity:.85">'
 def wl(n,W,H_,e,x,y,C):open(n+'.html','w').write(CS+f'<div class="p" style="width:{W}px;height:{H_}px"><div style="left:{x}px;top:{y}px;width:1080px;height:1350px;transform-origin:0 0;transform:scale({e})">{C}</div></div>')
 C3=sv('<g transform="translate(0 10)">'+nome+aur(540,298,66,4)+som(540,1204,300)+ca(533,290,930)+'</g>')
-wl('w_p',1080,2340,1,0,620,C3);wl('w_t',1080,1538,1,0,70,C3);wl('w_l',1920,1200,.88,485,0,C3);wl('ch1',1080,2340,1,0,640,C1);wl('ch2',1080,2340,1.1,-54,560,C3+LOG(1262))
+L=lambda W,y,w:f'</div><div style="left:0;top:0;width:{W}px"><img src="lgw.svg" style="position:absolute;left:{W/2-w/2}px;top:{y}px;width:{w}px;opacity:.85">'
+wl('w_p',1080,2340,1.15,-161,480,C1+L(1080,1915,150));wl('w_t',1080,1538,1.04,-94,70,C1+L(1080,1385,120));wl('w_l',1920,1200,.88,423,20,C1+L(1920,1092,96));wl('ch1',1080,2340,1,0,640,C1);wl('ch2',1080,2340,1.1,-54,560,C3+LOG(1262))
 subprocess.run('cp dev.png dev_ant.png; node rs.js w_p,1080,2340,1 w_t,1080,1538,1 w_l,1920,1200,1 ch1,1080,2340,2 ch2,1080,2340,2 && python3 md.py >/dev/null 2>&1 && cp dev.png devcs.png; cp dev_ant.png dev.png',shell=True,check=True)
 for i in P:open(f'cs{i}.html','w').write(CS+f'<div class="p">{P[i]}</div>')
 for z in[subprocess.Popen(['node','g4k.js',f'cs{i}',f'cs{i}.png']) for i in P]:assert z.wait()==0
