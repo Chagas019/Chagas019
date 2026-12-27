@@ -9,7 +9,7 @@ Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em 
 3. **História:** título e um parágrafo curto, com a referência bíblica ou a fonte. Só texto.
 4. e 5. **Contínuas:** o personagem inteiro na divisa das duas telas, raios dourados em volta com estrelinhas, texto à esquerda na 4 e à direita na 5. O corte não pode passar no rosto.
 6. **Oração** do santo, com "Amém!" e marca d'água ligada a ele.
-7. **Gostou da arte?** "Adquira mais de 50 wallpapers católicos para iPhone, celular, tablet e computador", a arte nos três aparelhos e "Link nos destaques".
+7. **Gostou da arte?** "Adquira mais de 50 wallpapers católicos para iPhone, celular, tablet e computador", **a própria arte do post** nos três aparelhos (nunca a de outro post) e "Link nos destaques".
 8. **Siga Chagas Criativo:** celular com o perfil.
 
 ## Letra
@@ -31,6 +31,8 @@ Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em 
 - Logo pequeno embaixo, no centro.
 - Sem círculo ou roda amarela atrás do personagem (só os raios finos das telas 4 e 5).
 - Fato e versículo sempre conferidos.
+- Toda arte nova, de qualquer estilo ou cor, já sai com as duas telas finais: "Gostou da arte?" e "Siga Chagas Criativo". Não precisa pedir.
+- Desenho vetorizado antes de exportar, para a borda ficar nítida em 4K (`modelo/fgvetor2.py`).
 
 ## Modelo em código
 `modelo/estj_is.py` e `modelo/ora.py` têm textos e disposição; `nv.py` e `gz2.py` montam as telas; `g4k.js` exporta em 4K; `eg.py` põe o grão e salva; `cut.py`, `jn.py` e `jv.py` recortam, bordam o @ e ajustam a cor do personagem. São de referência: os caminhos de fontes e imagens precisam ser ajustados, e `md.py` depende da foto dos aparelhos, que não está aqui.
