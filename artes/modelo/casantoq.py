@@ -10,3 +10,8 @@ r=[]
 for a,b in(('cq1','post-4k'),('cq2','story')):
     o=grao(cv2.imread(a+'.png'));cv2.imwrite(f'../qual-santo-{b}.jpg',o,[1,96]);print(o.shape);r.append(cv2.resize(o,(int(o.shape[1]*1100/o.shape[0]),1100),interpolation=3))
 cv2.imwrite('z.png',np.hstack(r))
+# story com espaco grande para a enquete
+open('cq3.html','w').write(CS+f'<div class="p" style="width:1080px;height:1920px"><div style="left:119px;top:112px;width:1080px;height:1350px;transform-origin:0 0;transform:scale(.78)">{sv(B)}</div><p class="t" style="top:916px;font-size:42px;line-height:54px">Vota <b>aqui embaixo</b></p><img src="lgw.svg" style="left:488px;top:1690px;width:104px;opacity:.8"></div>')
+subprocess.run(['node','rs.js','cq3,1080,1920,2'],check=True)
+o=grao(cv2.imread('cq3.png'));cv2.imwrite('../qual-santo-story-enquete.jpg',o,[1,96]);z=cv2.resize(o,(619,1100),interpolation=3)
+g=z.copy();cv2.rectangle(g,(90,int(1010*.573)),(529,int(1650*.573)),(255,255,255),2);cv2.imwrite('z.png',np.hstack([z,g]))
