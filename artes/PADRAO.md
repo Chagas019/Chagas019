@@ -31,6 +31,7 @@ Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em 
 - Logo pequeno embaixo, no centro.
 - Sem círculo ou roda amarela atrás do personagem (só os raios finos das telas 4 e 5).
 - Fato e versículo sempre conferidos.
+- Roupa: **acólito** é batina preta com sobrepeliz branca; **coroinha** é batina vermelha com sobrepeliz branca.
 - Toda arte nova, de qualquer estilo ou cor, já sai com as duas telas finais: "Gostou da arte?" e "Siga Chagas Criativo". Não precisa pedir.
 - Desenho vetorizado antes de exportar, para a borda ficar nítida em 4K (`modelo/fgvetor2.py`).
 
