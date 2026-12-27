@@ -59,6 +59,11 @@ P[2]=c2+santa(v,540-240*v,1186-594*v)
 P[3]=fundo('mo3.jpg')+svg(f'<path d="M140 -10H940L1000 1360H80Z" fill="url(#cr)" stroke="{K}" stroke-width="5"/>'+ondas((205,875),20,1330,8)+f'<path d="{zig(262,395,818,395,18,11)}" fill="none" stroke="#6b431b" stroke-width="6" stroke-linejoin="round"/><path d="{zig(262,905,818,905,18,11)}" fill="none" stroke="#6b431b" stroke-width="6" stroke-linejoin="round"/>')+G(T('Nossa Senhora',540,520,540,70,'middle')+T('Aparecida',540,632,600,122,'middle'))
 src=open('apm.py').read();k=src.index("3:G(T('Nossa Senhora'");a=src.index("+G(f'<p",k)+1;b=src.index("</svg>'}",a)+7
 P[3]+=eval(src[a:b])
+# capa com o cenario desenhado no Canva
+_a=cv2.imread('cn.png');_t=np.pad(_a[:190],((300,0),(0,0),(0,0)),mode='reflect')[:300]
+if not cv2.imwrite('cnb.jpg',np.vstack([_t,_a])[:2700],[1,96]):raise SystemExit('cnb')
+u=.93
+P[1]=fundo('cnb.jpg')+svg(f'<path d="M165 -10H915V232H165Z" fill="url(#cr)" stroke="{K}" stroke-width="7"/>'+ondas((205,875),14,190,7))+SB(1034,230)+santa(u,540-240*u,1040-594*u)+G(T('Nossa Senhora',540,104,440,52,'middle')+T('Aparecida',540,196,600,110,'middle'))+LG1
 for n,c in P.items():open(f'k{n}.html','w').write(CS+f'<div class="p">{c}</div>')
 q=[subprocess.Popen(['node','g4k.js',f'k{n}',f'k{n}.png']) for n in P]
 for x in q:assert x.wait()==0
