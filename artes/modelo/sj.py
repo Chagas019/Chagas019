@@ -3,6 +3,7 @@ from fontTools.ttLib import TTFont
 s=open('sn.py').read();exec(s[:s.index('def nome')]);LG='<img src="lgw.svg" style="left:490px;top:1262px;width:100px;filter:brightness(0);opacity:.75">'
 F=TTFont('ft2/cinzeldeco/package/files/cinzel-decorative-latin-700-normal.woff2');cm=F.getBestCmap();hm=F['hmtx'];U=F['head'].unitsPerEm
 wd=lambda t:sum(hm[cm[ord(c)]][0] for c in t)/U
+raio=lambda *a:''
 _n=[0]
 def T(t,x,y,w,fm,an='start',W=1080,H=1350):
     fs=min(fm,w/wd(t));_n[0]+=1;i=f'g{_n[0]}';print(t,round(fs))
@@ -12,7 +13,7 @@ CS=CS.replace('</style>','.t{font-family:IS;letter-spacing:.6px;color:#3d2c14;ma
 def p(x,y,fs,lh,t,ex=''):return f'<p class="t" style="left:{x}px;top:{y}px;font-size:{fs}px;line-height:{lh}px;{ex}">{t}</p>'
 cen='width:1080px;text-align:center'
 fim='<div style="left:0;top:1130px;width:1080px;height:220px;background:linear-gradient(#cdb99200,#c9b48c 62%,#c6b087)"></div>'
-import re;sol=re.sub(r'<path stroke="none"[^>]*>','',raio(540,-60,300,900,.22,72))
+sol=''
 k=.62;kk=.85;sx=1080-705*kk;y0=57-39*kk;B=lambda c:raio(c,420,370,498,.8,72)
 P={1:raio(540,560,190,430,.36)+T('São João',540,186,900,132,'middle')+T('Evangelista',540,330,900,132,'middle')+J(k,540-566*k,352-39*k)+LG+'<div style="left:792px;top:1262px;border:2px solid #7a4a14;border-radius:22px;font:25px/38px IS;letter-spacing:1px;color:#7a4a14;padding:0 18px">ARRASTE PRO LADO ›</div>',
 2:raio(-60,-60,300,1500,.25,72)+p(90,92,60,66,'Na hora mais difícil, quase<br>todos os amigos de Jesus')+T('Fugiram',86,372,900,160)+p(90,404,60,66,'mas <b>um deles</b> <u>ficou</u>.')+J(1.12,-206,-150,'-webkit-mask-image:linear-gradient(#0000 640px,#000 730px)')+fim+LG,
