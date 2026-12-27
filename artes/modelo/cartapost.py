@@ -1,0 +1,2 @@
+C=lambda n,l,t,w,r:f'<img src="ct{n}t.jpg" style="left:{l}px;top:{t}px;width:{w}px;transform:rotate({r}deg);border-radius:9px;box-shadow:0 2px 4px #0006,0 26px 50px #0009">'
+open('cp.html','w').write('<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:1080px;height:1350px;background:radial-gradient(ellipse 85% 65% at 50% 40%,#3d6f4c,#2b5439 60%,#1c3b28);overflow:hidden}img{position:absolute}</style>'+C(2,392,150,600,9)+C(1,120,170,680,-5)+'<img src="lgw.svg" style="left:485px;top:1232px;width:110px;opacity:.92">')
