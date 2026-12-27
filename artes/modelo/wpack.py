@@ -29,6 +29,7 @@ A={
 'sagrada-familia-lirios':(None,AZ,[('Sagrada','BO'),('Família','BO')],'LIR',0,None,''),
 'frei-gilson-e-padre-edmilson':('radial-gradient(ellipse 80% 70% at 50% 45%,#946a48,#7a5238 60%,#5f3f2a)',BR,None,'FREI',0,None,''),
 'acolitos':('linear-gradient(#efebdf,#ebe5d8 55%,#d9d1c4)',BR,None,'ACO',1,None,''),
+'acolitos-vela-e-turibulo':(ESC,CLARO,[('Acólitos','PI')],'act.png',0,(.235,.875,-90,.03),'vela'),
 'ser-pascom':(ESC,CLARO,[('Ser Pascom','PI')],'mao.png',0,None,'canto'),
 'sao-carlo-acutis-heroi':(VERM,BR,[('SÃO CARLO','OB'),('ACUTIS','OB')],'aranha_t.png',0,(.16,.6,5),'chao'),
 'sao-carlo-acutis':(VERM,BR,[('SÃO CARLO','OB'),('ACUTIS','OB')],'calu.png',0,(.45,.415,0,.02),'chao'),
@@ -110,11 +111,14 @@ def pag(n,t,CEN):
             if ex=='fio':b+=f'<svg style="left:0;top:0" width="{W}" height="{H}"><path d="M{W/2-w*.55} -5L{W/2} {fy+w*.03}L{W/2+w*.55} -5" fill="none" stroke="#3a2410" stroke-width="{w*.022}"/><path d="M{W/2-w*.55} -5L{W/2} {fy+w*.03}L{W/2+w*.55} -5" fill="none" stroke="#8a6231" stroke-width="{w*.011}"/></svg>'
             if ex=='fio':ty=fy+h+gap*1.3;fy0=fy;ty-=0
             else:ty=top
-            if ex=='chao':b+=f'<div style="left:{fx-w*.12:.1f}px;top:{fy+h-w*.045:.1f}px;width:{w*1.24:.1f}px;height:{w*.08:.1f}px;background:radial-gradient(closest-side,#0006,#0000)"></div>'
+            if ex in('chao','vela'):b+=f'<div style="left:{fx-w*.12:.1f}px;top:{fy+h-w*.045:.1f}px;width:{w*1.24:.1f}px;height:{w*.08:.1f}px;background:radial-gradient(closest-side,#0006,#0000)"></div>'
             if des=='BAN':
                 b+=f'<svg style="left:{fx:.1f}px;top:{fy:.1f}px" width="{w:.1f}" height="{h:.1f}" viewBox="0 0 820 547"><path fill="#1d6b45" d="M0 0H275V547H0Z"/><path fill="#fbeeec" d="M273 0H547V547H273Z"/><path fill="#cf3a3f" d="M546 0H820V547H546Z"/><svg x="273.3" width="273.4" height="547"><image href="retrato.png" x="-4" y="14" width="282" height="551"/></svg></svg>'
                 b+=f'<div style="left:{fx:.1f}px;width:{w:.1f}px;top:{fy+h+3:.1f}px;text-align:right;font:{w*.042:.1f}px CG;color:#fbeeec">chagas_criativo</div>'
             else:b+=f'<img src="{src}" style="left:{fx:.1f}px;top:{fy:.1f}px;width:{w:.1f}px;{"-webkit-mask-image:linear-gradient(#000 74%,#0000 99%)" if ex=="fade" else ""}">'
+            if ex=='vela':
+                u=h*.05;X=fx+w*.1995;Y=fy+h*.047      # chama acesa sobre o pavio
+                b+=f'<div style="left:{X-u*3.4:.1f}px;top:{Y-u*4:.1f}px;width:{u*6.8:.1f}px;height:{u*6.8:.1f}px;background:radial-gradient(closest-side,#ffcf6a88,#ffb84a33 45%,#0000)"></div><svg style="left:{X-u:.1f}px;top:{Y-u*1.5:.1f}px" width="{2*u:.1f}" height="{1.6*u:.1f}" viewBox="-50 -75 100 80"><path d="M0 -72C6 -50 19 -38 18 -19C17 -6 9 1 0 1C-9 1 -17 -6 -18 -19C-19 -34 -7 -44 0 -72Z" fill="#ffb02e" stroke="#4a2408" stroke-width="3"/><path d="M1 -48C5 -34 11 -27 10 -15C9 -6 5 -2 0 -2C-5 -2 -10 -7 -10 -15C-10 -25 -3 -32 1 -48Z" fill="#fff0b0"/><path d="M0 2V-9" stroke="#2a1608" stroke-width="3.5" stroke-linecap="round"/></svg>'
             if ex=='ass':b+=f'<div style="left:{fx:.1f}px;width:{w:.1f}px;top:{fy+h+2:.1f}px;text-align:right;font:{w*.05:.1f}px CG;color:#fff3b8">chagas_criativo</div>'
             if sg:
                 q=(sg+(None,None))[:5];f_=(q[3] or .03)*h;b+=f'<div style="left:{fx+q[0]*w:.1f}px;top:{fy+q[1]*h:.1f}px;transform:translate(-50%,-50%) rotate({q[2]}deg);font:{f_:.1f}px CG;letter-spacing:.02em;color:{q[4] or "#ecc98c"};white-space:nowrap">chagas_criativo</div>'

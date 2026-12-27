@@ -47,8 +47,8 @@ Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em 
 - Arte com personagem de terceiros ou pessoa viva sem autorização vai para os brindes, não para o pack pago.
 - As imagens do pack não vão para este repositório, que é público. Aqui ficam só os scripts.
 
-Já no pack (19): Guadalupe, Conceição, Aparecida, quadro de Aparecida, coroa, Santuário, São Bento, Santa Terezinha,
+Já no pack (20): Guadalupe, Conceição, Aparecida, quadro de Aparecida, coroa, Santuário, São Bento, Santa Terezinha,
 São Francisco, São João Evangelista, São João na cruz, São Carlo, São Carlo na bandeira, Sagrada Família,
-Sagrada Família nos lírios, Papa Leão XIV, Ele está inclinado, Acólitos, Ser Pascom.
+Sagrada Família nos lírios, Papa Leão XIV, Ele está inclinado, Acólitos (traço), Acólitos com vela e turíbulo, Ser Pascom.
 
 Brindes (2): São Carlo de Homem-Aranha, Frei Gilson e Padre Edmilson.
