@@ -3,7 +3,7 @@ s=open('sj.py').read();s=s[:s.index("sol=''")].replace("raio=lambda *a:''\n",'')
 exec(s)
 CS=CS.replace('radial-gradient(ellipse 90% 70% at 50% 34%,#fbf4e4,#fbf4e400),linear-gradient(#efe4cd,#dccaa8 60%,#c6b087)','radial-gradient(ellipse 80% 55% at 50% 38%,#b4605a88,#b4605a00),linear-gradient(#a95c59,#96443f 48%,#742c2b)')
 G=lambda h:h.replace('#b07a2c','#f6e4bb').replace('#7a4a14','#cfa765')
-R=lambda *a:raio(*a).replace('#b08d54','#e8b9a4')
+R=lambda *a:''
 LG=LG.replace('brightness(0);opacity:.75','brightness(0) sepia(1) invert(.82) saturate(1.6);opacity:.9')
 def disco(cx,cy,r):
     rd=random.Random(5);o=f'<svg style="left:0;top:0" width="1080" height="1350"><defs><filter id="d" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></defs><g filter="url(#d)" fill="none"><circle cx="{cx}" cy="{cy}" r="{r}" fill="#cdb176"/>'
