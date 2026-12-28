@@ -25,8 +25,11 @@ face=np.zeros((H,W),np.float32);cv2.ellipse(face,(int(W*.466),int(H*.115)),(int(
 lf=xdog(1.5,.30,12,8);ln=ln*(1-face)+(.45+.55*lf)*face
 c=cv2.morphologyEx(m,cv2.MORPH_GRADIENT,cv2.getStructuringElement(2,(9,9))).astype(np.float32);c=cv2.GaussianBlur(c,(0,0),1.5)
 r=s*ln[...,None]+np.float32([20,22,26])*(1-ln[...,None]);r=r*(1-c[...,None])+np.float32([18,19,22])*c[...,None]
-for x0,x1,y0,y1 in((1040,1115,1490,1575),(755,815,1235,1330)):
-    q=r[y0:y1,x0:x1];w=cv2.GaussianBlur(cv2.dilate((q.min(2)>150).astype(np.uint8),np.ones((7,7),np.uint8)).astype(np.float32),(0,0),1.2)[...,None];r[y0:y1,x0:x1]=q*(1-w)+np.float32([18,19,22])*w
+# vaozinhos claros (pulso e entre as pernas), marcados no zoom
+z=lambda X,Y:(((900+(X-1080)/2)*1080/3072-42)*2.16,((1650+Y/2)*1080/3072-52)*2.16)
+v=np.zeros((H,W),np.uint8)
+for p in([(1552,300),(1600,300),(1612,350),(1608,410),(1600,485),(1578,455),(1562,400)],[(2325,1005),(2390,1005),(2385,1055),(2368,1086),(2344,1086),(2330,1055)]):cv2.fillPoly(v,[np.int32([z(*q) for q in p])],1)
+v=cv2.GaussianBlur(v.astype(np.float32),(0,0),1.4)[...,None];r=r*(1-v)+np.float32([18,19,22])*v
 al=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3),np.uint8)).astype(np.float32),(0,0),1.2)
 cv2.imwrite('pg_f.png',np.dstack([r.clip(0,255),al*255]).astype(np.uint8))
 if __name__=='__main__':
