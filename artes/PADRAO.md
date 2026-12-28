@@ -11,6 +11,7 @@ Onde isto contradiz o resto do arquivo, vale esta parte.
 - **Fundo:** vermelho chapado `#aa3336` com riscos à mão em volta do centro: finos e claros perto da figura, largos e bem fracos até as bordas, com grão leve. Azul-marinho `#122646` e `#1c447d` de apoio.
 - **Letra:** Cinzel (peso 500), maiúsculas, creme `#fff6ec`, espaçada. Pode ir em arco, perto da figura.
 - **Assinatura:** `chagas_criativo` na cena e logo Chagas Criativo embaixo, no centro.
+- **Telas finais** (`modelo/ostfim.py`): "Gostou da arte?" com a arte do post nos três aparelhos, "Nova coleção, 21 wallpapers católicos" e "Link nos destaques"; depois "Siga Chagas Criativo".
 - **Pedido para gerar no Canva** (com a imagem `MAHfDWBK1Jg` de referência de estilo): "clean modern vector sticker illustration, smooth uniform bold black outlines, thinner inner lines, polished cel shading with soft gradients, warm light gold and honey tones with cream highlights and amber shadows, crisp details, no rough ink, no heavy black shadows, flat uniform red background, no text".
 
 ## Nova coleção no traço oficial (começou em 28/12/2026)
