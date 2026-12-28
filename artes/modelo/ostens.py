@@ -7,9 +7,12 @@ bg=np.median(a[:200,:400].reshape(-1,3),0).astype(np.float32);d=np.abs(a.astype(
 n,l,s,_=cv2.connectedComponentsWithStats((d<26).astype(np.uint8),connectivity=4);cen=l[int(446*q),int(540*q)]
 ext=np.zeros((H,W),np.uint8)
 for i in range(1,n):
-    if s[i,4]>250 and i!=cen:ext[l==i]=1
+    if s[i,4]<900 or i==cen:continue
+    k=l==i;yy,xx=np.where(k);r=np.hypot(xx/q-540,yy/q-446)
+    if s[i,4]>200000 or (np.median(d[k])<7 and d[k].mean()<8 and r.min()>112 and yy.max()/q<800):ext[k]=1
+ext=cv2.morphologyEx(ext,cv2.MORPH_OPEN,np.ones((7,7),np.uint8))
 near=cv2.dilate(ext,np.ones((13,13)))>0;t=np.clip((1-f.mean(2)/bg.mean())*2.2,0,1);al=np.where(near,t,1);al[(ext>0)&(d<9)]=0
-c=(f-bg*(1-al[...,None]))/np.maximum(al,.1)[...,None];im=np.dstack([c.clip(0,255)*al[...,None],al*255]).astype(np.float32)
+c=(f-bg*(1-al[...,None]))/np.maximum(al,.1)[...,None];c=np.where((near&(al<.97))[...,None],c*(al[...,None]**2)*.5,c);im=np.dstack([c.clip(0,255)*al[...,None],al*255]).astype(np.float32)
 # giro: destino -> origem
 CX,CY=540,446;K=1.05;ox,oy=548,612
 Y,X=np.mgrid[0:H,0:W].astype(np.float32)/q
