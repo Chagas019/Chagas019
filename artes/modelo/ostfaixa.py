@@ -9,7 +9,7 @@ CSS='<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:CG;src:u
 AB=f'<svg width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"><rect width="1080" height="1350" fill="{BG}"/>'
 # limpa restos do vermelho na borda do desenho
 d=cv2.imread('ost4_f.png',-1).astype(np.float32);al=np.clip((d[...,3]/255-.16)/.8,0,1);Rr,Gg,Bb=d[...,2],d[...,1],d[...,0]
-m=(Rr<190)&(Gg<Rr*.42)&(Bb<Rr*.6);m[:int(630*3072/1080),int(1000*3072/1080):]=0;m[:,int(985*3072/1080):]=0
+m=(Rr<135)&(Gg<Rr*.3)&(Gg-Bb<10);m[:int(630*3072/1080),int(1000*3072/1080):]=0;m[:,int(985*3072/1080):]=0
 d[m]*=np.array([.25,.25,.1,1],np.float32);d[...,3]=al*255;cv2.imwrite('ost5_f.png',d.clip(0,255).astype(np.uint8))
 K='stroke="#0b0708" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
 def banda(f,x0,x1,H,cor,sombras=(),ex=K):
