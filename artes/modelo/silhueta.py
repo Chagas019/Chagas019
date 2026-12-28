@@ -19,12 +19,12 @@ def tela(H,c):
 pil=lambda y,t:f'<rect x="215" y="{y}" width="650" height="84" rx="42" fill="#b3363a" stroke="#1c100d" stroke-width="5"/>'+T(t,y+55,37,'#fff6ec',1)
 lg=lambda y,w:f'<image href="lgw.svg" x="{540-w/2}" y="{y}" width="{w}" height="{w*.6}"/>'
 sg=lambda x,y,f:f'<text x="{x}" y="{y}" font-family="CG" font-size="{f}" fill="#fff6ec">chagas_criativo</text>'
-post=tela(1350,T('QUAL SANTO',142,104,E,3)+T('VOCÊS QUEREM VER',214,50,V,4)+T('AMANHÃ?',308,92,E,4)+fig(345,775)+sg(800,1108,27)+pil(1150,'ESCREVA NOS COMENTÁRIOS')+lg(1258,96))
-st=tela(1920,T('QUAL SANTO',302,112,E,3)+T('VOCÊS QUEREM VER',384,54,V,4)+T('AMANHÃ?',488,100,E,4)+fig(540,880)+sg(810,1406,29)+lg(1745,120))
+post=tela(1350,T('ADIVINHA',142,112,E,3)+T('A ARTE DE',216,56,V,8)+T('AMANHÃ?',308,92,E,4)+fig(345,775)+sg(800,1108,27)+pil(1150,'ESCREVA NOS COMENTÁRIOS')+lg(1258,96))
+st=tela(1920,T('ADIVINHA',302,120,E,3)+T('A ARTE DE',386,60,V,8)+T('AMANHÃ?',488,100,E,4)+fig(540,880)+sg(810,1406,29)+lg(1745,120))
 open('si_p.html','w').write(post);open('si_s.html','w').write(st)
 subprocess.run(['node','rs.js','si_p,1080,1350,2.8444445','si_s,1080,1920,2.6666667'],check=True)
 v=[]
-for k,w,hh,o in(('si_p',3072,3840,'santo-misterioso-francisco-post-4k'),('si_s',2880,5120,'santo-misterioso-francisco-stories')):
+for k,w,hh,o in(('si_p',3072,3840,'adivinha-a-arte-de-amanha-post-4k'),('si_s',2880,5120,'adivinha-a-arte-de-amanha-stories')):
     z=cv2.imread(k+'.png');z=cv2.resize(z,(w,hh),interpolation=3) if z.shape[:2]!=(hh,w) else z
     z=grao(z);cv2.imwrite(f'../{o}.jpg',z,[1,95]);v.append(cv2.resize(z,(int(1500*w/hh),1500),interpolation=3))
 cv2.imwrite('z.png',np.hstack(v))
