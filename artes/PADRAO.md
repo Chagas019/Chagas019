@@ -4,20 +4,21 @@ Vale a partir de 27/12/2026, para **todos os posts e todos os santos**.
 Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em código: `modelo/` (veja o fim).
 
 ## TRAÇO OFICIAL (aprovado em 28/12/2026) — usar sempre que pedir "meu traço"
-Referência: a arte do ostensório "Que 2027 seja inteiramente da Tua vontade, Jesus" (`modelo/ostens4.py`; desenho no Canva: `MAHfDWBK1Jg`).
+**Arte oficial de referência:** o ostensório no bege com a faixa "2027 totalmente da Tua vontade, Jesus" (`modelo/ostfaixa.py`; desenho no Canva: `MAHfDWBK1Jg`).
 Onde isto contradiz o resto do arquivo, vale esta parte.
 
 - **Desenho:** contorno preto grosso e uniforme, linhas internas mais finas, sombra em faixas com degradê suave, dourado claro e mel com brilho creme e sombra âmbar. Limpo, sem mancha de tinta nem sombra preta pesada. Sempre original, sem copiar arte de outro perfil.
-- **Fundo:** vermelho chapado `#aa3336` com riscos à mão em volta do centro: finos e claros perto da figura, largos e bem fracos até as bordas, com grão leve. Azul-marinho `#122646` e `#1c447d` de apoio.
-- **Letra:** Cinzel (peso 500), maiúsculas, creme `#fff6ec`, espaçada. Pode ir em arco, perto da figura.
+- **Fundo:** bege claro `#f3eedb` (oficial; o vermelho `#aa3336` é variação) com riscos à mão em volta do centro: finos e claros perto da figura, largos e bem fracos até as bordas, com grão leve. Azul-marinho `#122646` e `#1c447d` de apoio.
+- **Faixa:** vermelha `#b3363a`, avesso `#8b2327`, contorno preto, passando em volta da figura, com a frase em creme.
+- **Letra:** Cinzel, maiúsculas, espaçada: creme `#fff6ec` na faixa e no vermelho, marrom `#2b1512` no bege, destaque `#a5282d`. Texto corrido em EB Garamond.
 - **Assinatura:** `chagas_criativo` na cena e logo Chagas Criativo embaixo, no centro.
-- **Telas finais** (`modelo/ostfim.py`): "Gostou da arte?" com a arte do post nos três aparelhos, "Nova coleção, 21 wallpapers católicos" e "Link nos destaques"; depois "Siga Chagas Criativo".
+- **Telas finais** (`modelo/ostfimbege.py`): "Gostou da arte?" com a arte do post nos três aparelhos, "Nova coleção, 21 wallpapers católicos" e "Link nos destaques"; depois "Siga Chagas Criativo".
 - **Pedido para gerar no Canva** (com a imagem `MAHfDWBK1Jg` de referência de estilo): "clean modern vector sticker illustration, smooth uniform bold black outlines, thinner inner lines, polished cel shading with soft gradients, warm light gold and honey tones with cream highlights and amber shadows, crisp details, no rough ink, no heavy black shadows, flat uniform red background, no text".
 
 ## Nova coleção no traço oficial (começou em 28/12/2026)
-Separada da coleção de 21 que já está à venda. Cada arte aprovada neste traço entra direto, em celular, tablet e notebook, sem precisar pedir (`modelo/ostwp.py`).
+Separada da coleção de 21 que já está à venda. Cada arte aprovada neste traço entra direto, em celular, tablet e notebook, sem precisar pedir (`modelo/ostwpbege.py`).
 
-1. Ostensório, "Que 2027 seja inteiramente da Tua vontade, Jesus"
+1. Ostensório no bege com a faixa, "2027 totalmente da Tua vontade, Jesus" (a versão vermelha não entra)
 
 ## Carrossel de 8 telas (4:5, sempre em 4K: 3072×3840)
 1. **Capa:** o nome do santo em duas linhas no topo e o personagem inteiro no centro. "Arraste pro lado ›" embaixo, à direita.
