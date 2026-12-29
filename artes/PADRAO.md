@@ -15,6 +15,10 @@ Onde isto contradiz o resto do arquivo, vale esta parte.
 - **Telas finais** (`modelo/ostfimbege.py`): "Gostou da arte?" com a arte do post nos três aparelhos, "Nova coleção, 21 wallpapers católicos" e "Link nos destaques"; depois "Siga Chagas Criativo".
 - **Pedido para gerar no Canva** (com a imagem `MAHfDWBK1Jg` de referência de estilo): "clean modern vector sticker illustration, smooth uniform bold black outlines, thinner inner lines, polished cel shading with soft gradients, warm light gold and honey tones with cream highlights and amber shadows, crisp details, no rough ink, no heavy black shadows, flat uniform red background, no text".
 
+## PERSONAGENS (pedido em 29/12/2026) — vale para todas as artes
+Contorno preto bem grosso e liso, cor chapada, sombra em poucos blocos grandes e angulosos, cores suaves, rosto limpo, cabelo em mechas grandes e fundo escuro com símbolo grande bem fraco.
+Sem hachura, sem risquinho de gibi, sem enfeite miúdo. É referência de estilo: desenho e pose sempre originais. Onde contradiz o resto, vale esta parte.
+
 ## Nova coleção no traço oficial (começou em 28/12/2026)
 Separada da coleção de 21 que já está à venda. Cada arte aprovada neste traço entra direto, em celular, tablet e notebook, sem precisar pedir (`modelo/ostwpbege.py`).
 
