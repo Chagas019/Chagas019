@@ -1,0 +1,138 @@
+{
+ "saida": "O-Doador-Facebook.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 1.0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_sofia_fb.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.8,
+   "fim": 1.88,
+   "texto": "TIRA ESSE BALDE"
+  },
+  {
+   "ini": 1.88,
+   "fim": 2.2,
+   "texto": "DAQUI"
+  },
+  {
+   "ini": 2.24,
+   "fim": 2.8,
+   "texto": "SEU IMUNDO!"
+  },
+  {
+   "ini": 3.7,
+   "fim": 4.75,
+   "texto": "DESCULPA, SENHOR"
+  },
+  {
+   "ini": 5.0,
+   "fim": 6.06,
+   "texto": "GENTE COMO VOCÊ"
+  },
+  {
+   "ini": 6.06,
+   "fim": 7.25,
+   "texto": "ME DÁ NOJO"
+  },
+  {
+   "ini": 7.62,
+   "fim": 8.32,
+   "texto": "SUA FILHA"
+  },
+  {
+   "ini": 8.32,
+   "fim": 9.22,
+   "texto": "PRECISA DE SANGUE"
+  },
+  {
+   "ini": 9.28,
+   "fim": 9.8,
+   "texto": "AGORA!"
+  },
+  {
+   "ini": 10.4,
+   "fim": 11.4,
+   "texto": "USA O MEU!"
+  },
+  {
+   "ini": 11.6,
+   "fim": 12.28,
+   "texto": "POR FAVOR!"
+  },
+  {
+   "ini": 12.6,
+   "fim": 13.4,
+   "texto": "NÃO SERVE"
+  },
+  {
+   "ini": 13.8,
+   "fim": 14.85,
+   "texto": "É UM TIPO RARO"
+  },
+  {
+   "ini": 15.54,
+   "fim": 16.54,
+   "texto": "O MEU SERVE"
+  },
+  {
+   "ini": 23.04,
+   "fim": 23.99,
+   "texto": "PAPAI?"
+  },
+  {
+   "ini": 24.49,
+   "fim": 25.64,
+   "texto": "POR QUE"
+  },
+  {
+   "ini": 25.64,
+   "fim": 26.49,
+   "texto": "ME AJUDOU?"
+  },
+  {
+   "ini": 27.14,
+   "fim": 27.7,
+   "texto": "SANGUE"
+  },
+  {
+   "ini": 27.7,
+   "fim": 28.79,
+   "texto": "NÃO TEM PRECONCEITO"
+  },
+  {
+   "ini": 29.13,
+   "fim": 31.28,
+   "texto": "VOCÊ SALVARIA",
+   "y": 0.09,
+   "tamanho": 84
+  },
+  {
+   "ini": 29.13,
+   "fim": 31.28,
+   "texto": "A FILHA DELE?",
+   "y": 0.135,
+   "tamanho": 84
+  },
+  {
+   "ini": 29.13,
+   "fim": 31.28,
+   "texto": "COMENTA",
+   "y": 0.185,
+   "tamanho": 76
+  }
+ ]
+}

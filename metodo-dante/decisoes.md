@@ -11,3 +11,4 @@
 - 2026-12-30: ep04 "O Troco" (30 s) aprovado ("Pode começar a gerar"), 122 créditos: imagem 2 + 2 blocos de 60. Parado: saldo de 0,39, esperando a compra de créditos.
 - 2026-12-30: pediu algo mais impactante que "O Troco" (guardado como ep05). Proposto "O Doador" (30 s, 122 créditos); respondeu "fazer o que você achar melhor". Saldo de 0,39, esperando a compra de créditos.
 - 2026-12-30: "comprei, pode gerar O Doador": ep04 aprovado inteiro, 122 créditos (saldo 200,39).
+- 2026-12-30: ep04 montado em duas versões (Instagram com a bio, Facebook com a pergunta). Bloco B começa em 1,0 s porque o avental mudava de forma. Pergunta final sobre a Sofia sorrindo.
