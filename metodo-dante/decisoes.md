@@ -1,2 +1,3 @@
 - 2026-12-30: roteiro "O Retoque" (30 s, blocos A e B) aprovado com "Ok".
 - 2026-12-30: imagem do dono, iate e uniforme do Lucas aprovada, 2 créditos ("Ok"). Vídeo ainda NÃO aprovado.
+- 2026-12-30: geração do bloco A (15 s, 1080p, 60 créditos) aprovada com "Ok". Bloco B ainda NÃO aprovado.
