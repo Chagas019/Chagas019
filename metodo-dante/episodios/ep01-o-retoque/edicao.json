@@ -1,5 +1,5 @@
 {
- "saida": "O-Retoque-Lucas-v2.mp4",
+ "saida": "O-Retoque-Lucas-v3.mp4",
  "clipes": [
   {
    "arquivo": "bruto_A.mp4",
@@ -7,7 +7,12 @@
    "fim": null
   },
   {
-   "arquivo": "bruto_B_final.mp4",
+   "arquivo": "bruto_B.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_C.mp4",
    "ini": 0,
    "fim": null
   }
@@ -69,18 +74,19 @@
    "texto": "OS OUTROS?!"
   },
   {
-   "ini": 28.5,
-   "fim": 31.8,
-   "texto": "TEM UMA SURPRESA",
-   "y": 0.14,
-   "tamanho": 76
+   "ini": 30.54,
+   "fim": 31.38,
+   "texto": "TEM UMA SURPRESA"
   },
   {
-   "ini": 28.5,
-   "fim": 31.8,
-   "texto": "NO LINK DA BIO",
-   "y": 0.185,
-   "tamanho": 76
+   "ini": 31.38,
+   "fim": 31.86,
+   "texto": "PRA VOCÊ"
+  },
+  {
+   "ini": 31.86,
+   "fim": 33.0,
+   "texto": "NO LINK DA BIO!"
   }
  ]
 }

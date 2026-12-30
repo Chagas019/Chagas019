@@ -3,3 +3,4 @@
 - ep01 prancha (Lucas pintor, Otávio, iates, lata): 331a6d47-e4e0-407d-97db-f0fdf6d9a456
 - ep01 bloco A (vídeo): cfc36df1-13c2-4af1-9e3f-133c62d3640b
 - ep01 bloco B (vídeo): ef57277f-4086-44b4-a585-73b596d85213
+- ep01 cena C (vídeo): e86973db-7176-4fd5-b6b4-b51f898a30f0
