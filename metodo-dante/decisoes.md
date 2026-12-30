@@ -7,3 +7,4 @@
 - 2026-12-30: ep02 "O Pastel da Dona Zefa" (34 s) aprovado inteiro ("Faz o vídeo completo aí"), 138 créditos: imagem 2, bloco A 60, bloco B 60, cena C 16.
 - 2026-12-30: ep03 "A Bicicleta da Nina" (45 s) aprovado inteiro ("Pode gerar o vídeo completo"), 182 créditos: imagem 2 + 3 blocos de 60.
 - 2026-12-30: ep03, pediu para tirar a roupa do Brasil do Lucas (agora suéter verde-escuro, camiseta branca, calça bege, tênis cinza e bege) e tirar a fala "Quem cala, ajuda". Aprovou 32 créditos ("Ok") para gerar 3 cenas de novo, 8 s.
+- 2026-12-30: ep03, pediu para o Lucas falar no final que tem uma surpresa no link da bio. Feito sem custo, com a cena final do ep02 recortada e recolorida.
