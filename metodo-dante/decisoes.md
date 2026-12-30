@@ -8,3 +8,4 @@
 - 2026-12-30: ep03 "A Bicicleta da Nina" (45 s) aprovado inteiro ("Pode gerar o vídeo completo"), 182 créditos: imagem 2 + 3 blocos de 60.
 - 2026-12-30: ep03, pediu para tirar a roupa do Brasil do Lucas (agora suéter verde-escuro, camiseta branca, calça bege, tênis cinza e bege) e tirar a fala "Quem cala, ajuda". Aprovou 32 créditos ("Ok") para gerar 3 cenas de novo, 8 s.
 - 2026-12-30: ep03, pediu para o Lucas falar no final que tem uma surpresa no link da bio. Feito sem custo, com a cena final do ep02 recortada e recolorida.
+- 2026-12-30: ep04 "O Troco" (30 s) aprovado ("Pode começar a gerar"), 122 créditos: imagem 2 + 2 blocos de 60. Parado: saldo de 0,39, esperando a compra de créditos.

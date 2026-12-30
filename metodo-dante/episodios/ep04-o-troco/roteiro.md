@@ -1,4 +1,4 @@
-# O Troco · 30 s · 2 blocos · 12 planos (RASCUNHO, ainda não aprovado)
+# O Troco · 30 s · 2 blocos · 12 planos (aprovado em 2026-12-30)
 Foco: Facebook e Instagram. Lucas de suéter verde-escuro, sem roupa do Brasil.
 A1 0-3 Caixa do mercado: seu Antônio conta moedas, fila atrás. Cliente: "Anda logo, vovô! Tem fila!"
 A2 3-5,5 Moça do caixa, com pena: "Faltam dois reais, senhor."
