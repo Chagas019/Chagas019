@@ -1,0 +1,3 @@
+- Lucas, corpo inteiro + close (lucas_brasil_ref.jpg): ead9a1e7-3cd4-4215-b847-ab677ade1112
+- Lucas sem boné: 3085d77d-feee-431c-861a-e7d0978d7cc3
+- ep01 prancha (Lucas pintor, Otávio, iates, lata): 331a6d47-e4e0-407d-97db-f0fdf6d9a456
