@@ -230,15 +230,19 @@
   {
    "ini": 40.64,
    "fim": 41.26,
-   "texto": "PRA VOCÊ"
+   "texto": "PRA VOCÊ",
+   "y": 0.14,
+   "tamanho": 84
   },
   {
    "ini": 41.4,
    "fim": 42.49,
-   "texto": "NO LINK DA BIO"
+   "texto": "NO LINK DA BIO",
+   "y": 0.14,
+   "tamanho": 84
   },
   {
-   "ini": 41.54,
+   "ini": 42.510000000000005,
    "fim": 43.45,
    "texto": "CLICA NA BIO",
    "y": 0.14,
