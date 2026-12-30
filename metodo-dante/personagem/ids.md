@@ -12,3 +12,5 @@
 - ep03 bloco A (vídeo): 3d10ddf3-fa6f-40e7-aef8-4b75a3fb449d
 - ep03 bloco B (vídeo): 3e5551e2-452d-412f-aa86-040c91bf91d9
 - ep03 bloco C (vídeo): 6dea6f96-c488-4843-9fc7-c2bf51a5c279
+- ep03 foto da roupa nova do Lucas: c02daa9f-a8af-44ff-a18a-2f42b8254798
+- ep03 bloco D (3 cenas com a roupa nova): b2d58631-919b-471f-9661-035f07f7d657
