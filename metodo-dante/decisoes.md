@@ -3,3 +3,4 @@
 - 2026-12-30: geração do bloco A (15 s, 1080p, 60 créditos) aprovada com "Ok". Bloco B ainda NÃO aprovado.
 - 2026-12-30: "Gera todos e me manda o vídeo pronto": bloco B (60 créditos) e montagem final aprovados.
 - 2026-12-30: chamada do final trocada, a pedido, para "Tem uma surpresa no link da bio" (sem custo).
+- 2026-12-30: cena extra de 4 s aprovada ("Sim"), 16 créditos: Lucas fala "Tem uma surpresa pra você no link da bio!".
