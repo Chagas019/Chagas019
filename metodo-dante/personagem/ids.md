@@ -14,3 +14,4 @@
 - ep03 bloco C (vídeo): 6dea6f96-c488-4843-9fc7-c2bf51a5c279
 - ep03 foto da roupa nova do Lucas: c02daa9f-a8af-44ff-a18a-2f42b8254798
 - ep03 bloco D (3 cenas com a roupa nova): b2d58631-919b-471f-9661-035f07f7d657
+- ep04 prancha (Lucas suéter+avental, Henrique, Dra. Marina, Sofia, balde, esfregão): bdc50145-d4fa-4c2a-97d0-32b6467e8d56
