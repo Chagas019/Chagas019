@@ -9,3 +9,4 @@
 - 2026-12-30: ep03, pediu para tirar a roupa do Brasil do Lucas (agora suéter verde-escuro, camiseta branca, calça bege, tênis cinza e bege) e tirar a fala "Quem cala, ajuda". Aprovou 32 créditos ("Ok") para gerar 3 cenas de novo, 8 s.
 - 2026-12-30: ep03, pediu para o Lucas falar no final que tem uma surpresa no link da bio. Feito sem custo, com a cena final do ep02 recortada e recolorida.
 - 2026-12-30: ep04 "O Troco" (30 s) aprovado ("Pode começar a gerar"), 122 créditos: imagem 2 + 2 blocos de 60. Parado: saldo de 0,39, esperando a compra de créditos.
+- 2026-12-30: pediu algo mais impactante que "O Troco" (guardado como ep05). Proposto "O Doador" (30 s, 122 créditos); respondeu "fazer o que você achar melhor". Saldo de 0,39, esperando a compra de créditos.
