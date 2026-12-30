@@ -1,0 +1,122 @@
+{
+ "saida": "O-Pastel-da-Dona-Zefa.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_C.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 1.4,
+   "fim": 2.3,
+   "texto": "UM PASTEL"
+  },
+  {
+   "ini": 2.3,
+   "fim": 2.8,
+   "texto": "POR FAVOR!"
+  },
+  {
+   "ini": 3.45,
+   "fim": 4.22,
+   "texto": "DOIS REAIS"
+  },
+  {
+   "ini": 4.22,
+   "fim": 4.78,
+   "texto": "MEU FILHO"
+  },
+  {
+   "ini": 5.85,
+   "fim": 6.45,
+   "texto": "DOIS?"
+  },
+  {
+   "ini": 6.55,
+   "fim": 7.38,
+   "texto": "ISSO VALE VINTE!"
+  },
+  {
+   "ini": 8.25,
+   "fim": 8.88,
+   "texto": "PENA QUE NINGUÉM"
+  },
+  {
+   "ini": 8.88,
+   "fim": 9.65,
+   "texto": "VEM MAIS"
+  },
+  {
+   "ini": 11.1,
+   "fim": 11.68,
+   "texto": "ENTÃO A SENHORA"
+  },
+  {
+   "ini": 11.68,
+   "fim": 12.33,
+   "texto": "VAI TER UMA LOJA"
+  },
+  {
+   "ini": 18.35,
+   "fim": 19.08,
+   "texto": "MELHOR PASTEL"
+  },
+  {
+   "ini": 19.08,
+   "fim": 19.86,
+   "texto": "DO BRASIL!"
+  },
+  {
+   "ini": 21.15,
+   "fim": 21.5,
+   "texto": "UM"
+  },
+  {
+   "ini": 21.5,
+   "fim": 21.98,
+   "texto": "POR FAVOR"
+  },
+  {
+   "ini": 22.85,
+   "fim": 24.3,
+   "texto": "MEU MENINO!"
+  },
+  {
+   "ini": 25.0,
+   "fim": 25.62,
+   "texto": "PRA VOCÊ"
+  },
+  {
+   "ini": 25.62,
+   "fim": 26.75,
+   "texto": "É DE GRAÇA"
+  },
+  {
+   "ini": 30.4,
+   "fim": 31.16,
+   "texto": "TEM UMA SURPRESA"
+  },
+  {
+   "ini": 31.16,
+   "fim": 31.75,
+   "texto": "PRA VOCÊ"
+  },
+  {
+   "ini": 31.75,
+   "fim": 32.95,
+   "texto": "NO LINK DA BIO!"
+  }
+ ]
+}

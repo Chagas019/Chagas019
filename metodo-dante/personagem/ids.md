@@ -5,3 +5,6 @@
 - ep01 bloco B (vídeo): ef57277f-4086-44b4-a585-73b596d85213
 - ep01 cena C (vídeo): e86973db-7176-4fd5-b6b4-b51f898a30f0
 - ep02 prancha (Lucas jaqueta jeans, Dona Zefa, Bia, barraca, loja): 6e10df14-d924-48d4-a577-1db253b3ceed
+- ep02 bloco A (vídeo): 069b256f-09eb-48dd-ae7e-686be1e5054c
+- ep02 bloco B (vídeo): c023f1de-5ba9-46cb-8f84-f3749ce64ca8
+- ep02 cena C (vídeo): da6a03bf-d46b-427b-9f7c-6987f33c1070
