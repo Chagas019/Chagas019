@@ -5,3 +5,4 @@
 - 2026-12-30: chamada do final trocada, a pedido, para "Tem uma surpresa no link da bio" (sem custo).
 - 2026-12-30: cena extra de 4 s aprovada ("Sim"), 16 créditos: Lucas fala "Tem uma surpresa pra você no link da bio!".
 - 2026-12-30: ep02 "O Pastel da Dona Zefa" (34 s) aprovado inteiro ("Faz o vídeo completo aí"), 138 créditos: imagem 2, bloco A 60, bloco B 60, cena C 16.
+- 2026-12-30: ep03 "A Bicicleta da Nina" (45 s) aprovado inteiro ("Pode gerar o vídeo completo"), 182 créditos: imagem 2 + 3 blocos de 60.

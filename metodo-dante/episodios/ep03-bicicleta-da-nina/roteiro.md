@@ -1,0 +1,20 @@
+# A Bicicleta da Nina · 45 s · 3 blocos · 18 planos
+A1 Valdir barra pai e filha: "Parado aí! Essa bicicleta é de quem?"
+A2 Seu Jorge: "É da minha filha. Eu paguei."
+A3 Valdir: "Nota falsa eu conheço."
+A4 Nina: "Pai, por que só a gente?"
+A5 Todos olham, ninguém ajuda.
+A6 Dona Helena: "Moço, olha a minha bolsa."
+B1 Dona Helena: "Esse lenço, eu não paguei."
+B2 Dona Helena: "Passei e ganhei bom-dia."
+B3 Valdir: "É... é o padrão."
+B4 Lucas: "Padrão? O nome disso é racismo."
+B5 Valdir: "E você, quem é, moleque?"
+B6 Carla: "Ele é o dono da loja."
+C1 Lucas: "O crachá."
+C2 Lucas: "Desculpa, Nina. Aqui é seu lugar também."
+C3 Seu Jorge: "Ela só queria pedalar."
+C4 Lucas: "Então a rua é toda dela."
+C5 Nina pedala, rindo.
+C6 Lucas: "Quem cala, ajuda."
+Texto final: "Você teria falado? Comenta."
