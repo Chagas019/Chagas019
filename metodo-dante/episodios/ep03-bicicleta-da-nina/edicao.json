@@ -1,0 +1,196 @@
+{
+ "saida": "A-Bicicleta-da-Nina.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_C_final.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 1.05,
+   "fim": 1.7,
+   "texto": "PARADO AÍ!"
+  },
+  {
+   "ini": 2.0,
+   "fim": 2.6,
+   "texto": "ESSA BICICLETA"
+  },
+  {
+   "ini": 2.6,
+   "fim": 3.0,
+   "texto": "É DE QUEM?"
+  },
+  {
+   "ini": 3.65,
+   "fim": 4.45,
+   "texto": "É DA MINHA FILHA"
+  },
+  {
+   "ini": 4.75,
+   "fim": 5.35,
+   "texto": "EU PAGUEI"
+  },
+  {
+   "ini": 6.3,
+   "fim": 7.05,
+   "texto": "NOTA FALSA"
+  },
+  {
+   "ini": 7.05,
+   "fim": 7.7,
+   "texto": "EU CONHEÇO"
+  },
+  {
+   "ini": 8.2,
+   "fim": 8.8,
+   "texto": "PAI"
+  },
+  {
+   "ini": 8.95,
+   "fim": 9.95,
+   "texto": "POR QUE SÓ A GENTE?"
+  },
+  {
+   "ini": 13.1,
+   "fim": 13.75,
+   "texto": "MOÇO"
+  },
+  {
+   "ini": 13.9,
+   "fim": 14.95,
+   "texto": "OLHA A MINHA BOLSA"
+  },
+  {
+   "ini": 16.64,
+   "fim": 17.29,
+   "texto": "ESSE LENÇO"
+  },
+  {
+   "ini": 17.29,
+   "fim": 17.94,
+   "texto": "EU NÃO PAGUEI"
+  },
+  {
+   "ini": 18.59,
+   "fim": 19.29,
+   "texto": "PASSEI"
+  },
+  {
+   "ini": 19.29,
+   "fim": 20.24,
+   "texto": "E GANHEI BOM-DIA"
+  },
+  {
+   "ini": 21.34,
+   "fim": 22.46,
+   "texto": "É... É O PADRÃO"
+  },
+  {
+   "ini": 23.14,
+   "fim": 23.79,
+   "texto": "PADRÃO?"
+  },
+  {
+   "ini": 24.04,
+   "fim": 24.54,
+   "texto": "O NOME DISSO"
+  },
+  {
+   "ini": 24.54,
+   "fim": 25.06,
+   "texto": "É RACISMO"
+  },
+  {
+   "ini": 25.94,
+   "fim": 26.54,
+   "texto": "E VOCÊ"
+  },
+  {
+   "ini": 26.54,
+   "fim": 27.34,
+   "texto": "QUEM É, MOLEQUE?"
+  },
+  {
+   "ini": 28.09,
+   "fim": 29.44,
+   "texto": "ELE É O DONO DA LOJA"
+  },
+  {
+   "ini": 30.38,
+   "fim": 31.18,
+   "texto": "O CRACHÁ"
+  },
+  {
+   "ini": 33.03,
+   "fim": 33.83,
+   "texto": "DESCULPA, NINA"
+  },
+  {
+   "ini": 34.36,
+   "fim": 34.78,
+   "texto": "AQUI É"
+  },
+  {
+   "ini": 34.78,
+   "fim": 35.48,
+   "texto": "SEU LUGAR TAMBÉM"
+  },
+  {
+   "ini": 36.58,
+   "fim": 37.0,
+   "texto": "ELA SÓ"
+  },
+  {
+   "ini": 37.0,
+   "fim": 37.88,
+   "texto": "QUERIA PEDALAR"
+  },
+  {
+   "ini": 39.13,
+   "fim": 39.63,
+   "texto": "ENTÃO A RUA"
+  },
+  {
+   "ini": 39.63,
+   "fim": 40.53,
+   "texto": "É TODA DELA"
+  },
+  {
+   "ini": 43.38,
+   "fim": 44.13,
+   "texto": "QUEM CALA"
+  },
+  {
+   "ini": 44.2,
+   "fim": 44.88,
+   "texto": "AJUDA"
+  },
+  {
+   "ini": 44.28,
+   "fim": 46.7,
+   "texto": "VOCÊ TERIA FALADO?",
+   "y": 0.14,
+   "tamanho": 76
+  },
+  {
+   "ini": 44.28,
+   "fim": 46.7,
+   "texto": "COMENTA",
+   "y": 0.185,
+   "tamanho": 76
+  }
+ ]
+}

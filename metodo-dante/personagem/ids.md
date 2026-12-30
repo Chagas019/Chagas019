@@ -9,3 +9,6 @@
 - ep02 bloco B (vídeo): c023f1de-5ba9-46cb-8f84-f3749ce64ca8
 - ep02 cena C (vídeo): da6a03bf-d46b-427b-9f7c-6987f33c1070
 - ep03 prancha (Seu Jorge, Nina, Valdir, Dona Helena, Carla, bicicleta, lenço): 9ff522f7-6e7c-487c-ad02-80d36113e4e6
+- ep03 bloco A (vídeo): 3d10ddf3-fa6f-40e7-aef8-4b75a3fb449d
+- ep03 bloco B (vídeo): 3e5551e2-452d-412f-aa86-040c91bf91d9
+- ep03 bloco C (vídeo): 6dea6f96-c488-4843-9fc7-c2bf51a5c279
