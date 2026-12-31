@@ -1,0 +1,68 @@
+{
+ "saida": "Nao-Passa-Gratis.mp4",
+ "clipes": [
+  {
+   "arquivo": "base.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0,
+   "fim": 1.5,
+   "texto": "NÃO PASSA!",
+   "y": 0.1,
+   "tamanho": 150
+  },
+  {
+   "ini": 1.5,
+   "fim": 2.38,
+   "texto": "VOCÊ ME AJUDA A CHEGAR",
+   "y": 0.78,
+   "tamanho": 66
+  },
+  {
+   "ini": 2.38,
+   "fim": 3.75,
+   "texto": "EM 500",
+   "y": 0.74,
+   "tamanho": 150
+  },
+  {
+   "ini": 2.38,
+   "fim": 3.75,
+   "texto": "SEGUIDORES?",
+   "y": 0.82,
+   "tamanho": 110
+  },
+  {
+   "ini": 3.85,
+   "fim": 4.67,
+   "texto": "COMPARTILHA",
+   "y": 0.78,
+   "tamanho": 80
+  },
+  {
+   "ini": 3.75,
+   "fim": 6.04,
+   "texto": "SEGUE AQUI",
+   "y": 0.09,
+   "tamanho": 150
+  },
+  {
+   "ini": 6.04,
+   "fim": 6.92,
+   "texto": "OBRIGADO!",
+   "y": 0.78,
+   "tamanho": 80
+  },
+  {
+   "ini": 6.04,
+   "fim": 6.92,
+   "texto": "META: 500",
+   "y": 0.055,
+   "tamanho": 120
+  }
+ ]
+}

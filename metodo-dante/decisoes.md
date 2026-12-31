@@ -21,3 +21,4 @@
 - 2026-12-31: ep08: "ficou muito cortado, queria uma história um pouco mais completa". Aprovado ("Pode gerar.") 48 créditos para 3 cenas novas e versão de 42 s.
 - Preferência: histórias mais completas, com cenas de 4 a 5 s; evitar 10 cenas de 3 s seguidas.
 - 2026-12-31: ep08 versão completa (42 s) entregue. Ordem final: C3 (quase desiste) antes de B1 (TODO DIA).
+- 2026-12-31: ep09 "Não Passa!": pediu algo rápido e grátis para chegar a 500 seguidores no Facebook. Entregue versão de 7 s só com edição (0 créditos). A versão nova de 15 s (cerca de 60 créditos) não foi aprovada.
