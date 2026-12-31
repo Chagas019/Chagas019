@@ -1,0 +1,82 @@
+{
+ "saida": "Nao-Me-Passa.mp4",
+ "clipes": [
+  {
+   "arquivo": "base_N.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.45,
+   "fim": 1.3,
+   "texto": "EI!",
+   "y": 0.86,
+   "tamanho": 80
+  },
+  {
+   "ini": 1.46,
+   "fim": 2.6,
+   "texto": "NÃO PASSA NÃO!",
+   "y": 0.86,
+   "tamanho": 70
+  },
+  {
+   "ini": 2.85,
+   "fim": 3.3,
+   "texto": "PRECISO DE",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 3.3,
+   "fim": 4.2,
+   "texto": "500 SEGUIDORES",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 4.2,
+   "fim": 4.8,
+   "texto": "AQUI",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 4.88,
+   "fim": 5.9,
+   "texto": "ME AJUDA?",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 6.45,
+   "fim": 7.55,
+   "texto": "CLICA EM SEGUIR!",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 0,
+   "fim": 2.6,
+   "texto": "NÃO PASSA!",
+   "y": 0.065,
+   "tamanho": 140
+  },
+  {
+   "ini": 2.85,
+   "fim": 6.1,
+   "texto": "META: 500",
+   "y": 0.09,
+   "tamanho": 130
+  },
+  {
+   "ini": 6.3,
+   "fim": 8.0,
+   "texto": "SEGUE AQUI",
+   "y": 0.09,
+   "tamanho": 140
+  }
+ ]
+}
