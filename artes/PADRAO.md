@@ -4,6 +4,24 @@ Vale a partir de 27/12/2026, para **todos os posts e todos os santos**.
 Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em código: `modelo/` (veja o fim).
 
 ## TRAÇO OFICIAL ATUAL (aprovado em 31/12/2026): vale para TODOS os desenhos
+**Arte oficial de referência:** Santa Maria, Mãe de Deus, de corpo inteiro com o Menino no colo (desenho no Canva: `MAHfVNRbgiE`).
+Substitui todos os traços anteriores. Onde contradiz o resto do arquivo, vale esta parte.
+
+- **Contorno:** preto e bem grosso por fora, com linhas internas mais finas que afinam na ponta.
+- **Detalhe:** dobras angulares e marcadas, sombra chapada em 3 tons, sem degradê pintado. Rosto bonito e sereno, anatomia correta.
+- **Cor:** tom vintage. Rosa-seco, creme, azul-petróleo, ocre e bordado cobre.
+- **Personagem:** de corpo inteiro, em pé, com os pés aparecendo e uma sombra oval escura no chão.
+- **Fundo:** liso, preto `#0b0909` (oval `#1f1a19`) ou marrom-vinho `#301a17` (oval `#1a0c0a`). Sem raios, sem riscos, sem vitral.
+- **Letra:** título em gótico, Manufacturing Consent, grande e atrás da cabeça, em degradê de `#fbe9da` a `#d9a58a`. Texto em Besley itálico 400, 32 a 38 px em 1080, `#e6bfa8`, alinhado à esquerda.
+- **Carrossel:** a figura atravessa de uma tela para a outra (2 para 3, 4 para 5), sem cortar rosto na divisa. Um close da figura na tela 3.
+- **Camisetas:** na cor do fundo do post, com a estampa da capa.
+- **Aparelhos no fundo preto:** luz bem suave atrás, para não sumirem.
+- **Marca:** `chagas_criativo` escrito à mão dentro da roupa; logo branco pequeno embaixo, no centro.
+- **Sempre original:** referência de outro perfil é só para o estilo. Nunca copiar desenho, texto ou logo.
+- **Pedido para gerar no Canva** (com `MAHfVNRbgiE` de referência de estilo): "Full body illustration of [SANTO], standing, feet visible. Very thick bold black outer outline, thinner tapered inner ink lines, sharp angular folds, flat three-tone cel shading, realistic beautiful face, correct anatomy. Muted vintage palette: dusty rose, cream, petrol blue, ochre, copper embroidery. Whole figure inside the frame with empty margins. Plain flat solid green background, no glow, no rays, no shadow, no text." O verde é só para recortar.
+- **Modelo em código:** `modelo/gotico/` (`smcute.py` recorta, `figt.py` engrossa o contorno e ajusta a cor, `hgt.py` monta as telas; usa partes de `hge.py` e `hgr.py`).
+
+## Traço das mãos com o 27 (31/12/2026), substituído no mesmo dia
 **Arte oficial de referência:** as mãos chagadas de Jesus oferecendo o 27 dourado (desenho no Canva: `MAHfUplo5dI`).
 Substitui os traços anteriores. Onde contradiz o resto do arquivo, vale esta parte.
 
