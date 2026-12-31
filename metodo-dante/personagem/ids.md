@@ -27,3 +27,4 @@
 - ep08 prancha: c934019a-2a8a-4f53-86b9-57878687783e
 - ep08 bloco A: a376cf00-790a-4406-9c93-222f4cc7a63d
 - ep08 bloco B: ab0ab229-dd13-4fb5-91a2-f5daded09433
+- ep08 bloco C (3 cenas novas, 12 s): 60331d15-659e-4b65-ad79-f8bbe58beff4

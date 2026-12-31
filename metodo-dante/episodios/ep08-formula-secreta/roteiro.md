@@ -12,3 +12,8 @@ B
 9 9-11 Antônio abraça o Lucas: "Obrigado, Lucas!"
 10 11-15 Lucas: "Quer aprender a ganhar dinheiro na internet, igual ele? Link na bio!"
 Post: "Riram do senhorzinho da paçoca... olha ele agora 🥹"
+## Versão completa, 42 s (bloco C, 12 s: 5 + 4 + 3)
+Ordem: A1 A2 | C1 | A3 A4 A5 | C2 | B1 | C3 | B2 B3 B4 B5
+C1 Clara: "Pai, vou trancar a faculdade." Antônio: "Não vai, filha. Eu dou um jeito."
+C2 Antônio: "Não entendo nada disso, Lucas." Lucas: "Eu te ensino."
+C3 Antônio: "Não posso desistir. É por ela."

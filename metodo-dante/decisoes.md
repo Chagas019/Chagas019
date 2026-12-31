@@ -18,3 +18,5 @@
 - 2026-12-31: ep07 entregue; sombra suave atrás da legenda quando a camisa é branca.
 - 2026-12-31: ep08 "A Fórmula Secreta" (30 s, 122 créditos, saldo 172,89): "Pode gerar. Gera o vídeo completo e me manda." Vale para os 2 blocos. Ideia do usuário; "O Primeiro Dia" foi recusado.
 - 2026-12-31: ep08 entregue; texto do pendrive escrito na edição.
+- 2026-12-31: ep08: "ficou muito cortado, queria uma história um pouco mais completa". Aprovado ("Pode gerar.") 48 créditos para 3 cenas novas e versão de 42 s.
+- Preferência: histórias mais completas, com cenas de 4 a 5 s; evitar 10 cenas de 3 s seguidas.
