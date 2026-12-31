@@ -1,0 +1,89 @@
+{
+ "saida": "Nao-Passa-v2.mp4",
+ "clipes": [
+  {
+   "arquivo": "base2.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.25,
+   "fim": 0.91,
+   "texto": "VOCÊ ME AJUDA",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 0.91,
+   "fim": 2.2,
+   "texto": "A CHEGAR EM 10 MIL?",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 2.75,
+   "fim": 3.45,
+   "texto": "COMPARTILHA",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 3.61,
+   "fim": 4.25,
+   "texto": "E COMENTA 2027",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 5.7,
+   "fim": 6.27,
+   "texto": "QUE EU TE MANDO",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 6.27,
+   "fim": 6.93,
+   "texto": "O PASSO A PASSO",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 6.93,
+   "fim": 7.85,
+   "texto": "COMPLETO!",
+   "y": 0.78,
+   "tamanho": 62
+  },
+  {
+   "ini": 0.0,
+   "fim": 1.0,
+   "texto": "NÃO PASSA!",
+   "y": 0.055,
+   "tamanho": 130
+  },
+  {
+   "ini": 1.05,
+   "fim": 2.25,
+   "texto": "PRIMEIRO: 500 AQUI",
+   "y": 0.055,
+   "tamanho": 92
+  },
+  {
+   "ini": 2.35,
+   "fim": 5.15,
+   "texto": "SEGUE AQUI",
+   "y": 0.09,
+   "tamanho": 140
+  },
+  {
+   "ini": 5.2,
+   "fim": 7.97,
+   "texto": "FALTA VOCÊ!",
+   "y": 0.09,
+   "tamanho": 130
+  }
+ ]
+}
