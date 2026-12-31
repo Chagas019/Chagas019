@@ -1,0 +1,27 @@
+- 2026-12-30: roteiro "O Retoque" (30 s, blocos A e B) aprovado com "Ok".
+- 2026-12-30: imagem do dono, iate e uniforme do Lucas aprovada, 2 créditos ("Ok"). Vídeo ainda NÃO aprovado.
+- 2026-12-30: geração do bloco A (15 s, 1080p, 60 créditos) aprovada com "Ok". Bloco B ainda NÃO aprovado.
+- 2026-12-30: "Gera todos e me manda o vídeo pronto": bloco B (60 créditos) e montagem final aprovados.
+- 2026-12-30: chamada do final trocada, a pedido, para "Tem uma surpresa no link da bio" (sem custo).
+- 2026-12-30: cena extra de 4 s aprovada ("Sim"), 16 créditos: Lucas fala "Tem uma surpresa pra você no link da bio!".
+- 2026-12-30: ep02 "O Pastel da Dona Zefa" (34 s) aprovado inteiro ("Faz o vídeo completo aí"), 138 créditos: imagem 2, bloco A 60, bloco B 60, cena C 16.
+- 2026-12-30: ep03 "A Bicicleta da Nina" (45 s) aprovado inteiro ("Pode gerar o vídeo completo"), 182 créditos: imagem 2 + 3 blocos de 60.
+- 2026-12-30: ep03, pediu para tirar a roupa do Brasil do Lucas (agora suéter verde-escuro, camiseta branca, calça bege, tênis cinza e bege) e tirar a fala "Quem cala, ajuda". Aprovou 32 créditos ("Ok") para gerar 3 cenas de novo, 8 s.
+- 2026-12-30: ep03, pediu para o Lucas falar no final que tem uma surpresa no link da bio. Feito sem custo, com a cena final do ep02 recortada e recolorida.
+- 2026-12-30: ep04 "O Troco" (30 s) aprovado ("Pode começar a gerar"), 122 créditos: imagem 2 + 2 blocos de 60. Parado: saldo de 0,39, esperando a compra de créditos.
+- 2026-12-30: pediu algo mais impactante que "O Troco" (guardado como ep05). Proposto "O Doador" (30 s, 122 créditos); respondeu "fazer o que você achar melhor". Saldo de 0,39, esperando a compra de créditos.
+- 2026-12-30: "comprei, pode gerar O Doador": ep04 aprovado inteiro, 122 créditos (saldo 200,39).
+- 2026-12-30: ep04 montado em duas versões (Instagram com a bio, Facebook com a pergunta). Bloco B começa em 1,0 s porque o avental mudava de forma. Pergunta final sobre a Sofia sorrindo.
+- 2026-12-31: ep06 "A Âncora" (45 s, 182 créditos, saldo 216,89): "Ok" e "Gera o vídeo completo e me manda ele já feito". Chamada final pedida: comenta 2027, passo a passo, com desconto.
+- 2026-12-31: ep06 montado em duas versões; a do Facebook leva a pergunta "Qual é a sua âncora?".
+- 2026-12-31: ep07 "2K de Gratidão" (15 s, 62 créditos, saldo 234,89): "Gera tudo e me manda o vídeo completo". Comentário com 2027 (o 2017 do pedido foi lido como 2027, avisado na proposta).
+- 2026-12-31: ep07 entregue; sombra suave atrás da legenda quando a camisa é branca.
+- 2026-12-31: ep08 "A Fórmula Secreta" (30 s, 122 créditos, saldo 172,89): "Pode gerar. Gera o vídeo completo e me manda." Vale para os 2 blocos. Ideia do usuário; "O Primeiro Dia" foi recusado.
+- 2026-12-31: ep08 entregue; texto do pendrive escrito na edição.
+- 2026-12-31: ep08: "ficou muito cortado, queria uma história um pouco mais completa". Aprovado ("Pode gerar.") 48 créditos para 3 cenas novas e versão de 42 s.
+- Preferência: histórias mais completas, com cenas de 4 a 5 s; evitar 10 cenas de 3 s seguidas.
+- 2026-12-31: ep08 versão completa (42 s) entregue. Ordem final: C3 (quase desiste) antes de B1 (TODO DIA).
+- 2026-12-31: ep09 "Não Passa!": pediu algo rápido e grátis para chegar a 500 seguidores no Facebook. Entregue versão de 7 s só com edição (0 créditos). A versão nova de 15 s (cerca de 60 créditos) não foi aprovada.
+- 2026-12-31: ep09: "ficou meio cortado"; sem créditos para comprar agora. Refeito de graça (v2, 8 s) com falas inteiras. Preferência: nunca picotar falas de vídeos diferentes.
+- 2026-12-31: ep09 versão nova, 8 s sem cortes em 720p, 16 créditos (saldo 17,89 com o presente de 15): "Blz".
+- 2026-12-31: ep09 "Não Me Passa!" entregue (Nao-Me-Passa.mp4, 8 s, sem cortes). Saldo: 1,89.

@@ -1,0 +1,31 @@
+- Lucas, corpo inteiro + close (lucas_brasil_ref.jpg): ead9a1e7-3cd4-4215-b847-ab677ade1112
+- Lucas sem boné: 3085d77d-feee-431c-861a-e7d0978d7cc3
+- ep01 prancha (Lucas pintor, Otávio, iates, lata): 331a6d47-e4e0-407d-97db-f0fdf6d9a456
+- ep01 bloco A (vídeo): cfc36df1-13c2-4af1-9e3f-133c62d3640b
+- ep01 bloco B (vídeo): ef57277f-4086-44b4-a585-73b596d85213
+- ep01 cena C (vídeo): e86973db-7176-4fd5-b6b4-b51f898a30f0
+- ep02 prancha (Lucas jaqueta jeans, Dona Zefa, Bia, barraca, loja): 6e10df14-d924-48d4-a577-1db253b3ceed
+- ep02 bloco A (vídeo): 069b256f-09eb-48dd-ae7e-686be1e5054c
+- ep02 bloco B (vídeo): c023f1de-5ba9-46cb-8f84-f3749ce64ca8
+- ep02 cena C (vídeo): da6a03bf-d46b-427b-9f7c-6987f33c1070
+- ep03 prancha (Seu Jorge, Nina, Valdir, Dona Helena, Carla, bicicleta, lenço): 9ff522f7-6e7c-487c-ad02-80d36113e4e6
+- ep03 bloco A (vídeo): 3d10ddf3-fa6f-40e7-aef8-4b75a3fb449d
+- ep03 bloco B (vídeo): 3e5551e2-452d-412f-aa86-040c91bf91d9
+- ep03 bloco C (vídeo): 6dea6f96-c488-4843-9fc7-c2bf51a5c279
+- ep03 foto da roupa nova do Lucas: c02daa9f-a8af-44ff-a18a-2f42b8254798
+- ep03 bloco D (3 cenas com a roupa nova): b2d58631-919b-471f-9661-035f07f7d657
+- ep04 prancha (Lucas suéter+avental, Henrique, Dra. Marina, Sofia, balde, esfregão): bdc50145-d4fa-4c2a-97d0-32b6467e8d56
+- ep04 bloco A (vídeo): 14fb7190-8824-402c-ba2e-a568da97cb08
+- ep04 bloco B (vídeo): 82d3d578-fb6b-4264-99d9-3ca509e2b674
+- ep06 prancha (Lucas, Caio, Jesus, Raul, Bianca, âncora): f61acb3c-7f3e-4b41-ab58-50d7d8e28d96
+- ep06 bloco A (vídeo): 5c425fe8-afbc-4ae4-b40a-74d4b3967637
+- ep06 bloco B (vídeo): b4cd2e2b-2626-4e14-9922-291b45469eac
+- ep06 bloco C (vídeo): 175838bb-1ba9-4a01-94e5-1ab5aa97d13b
+- ep07 prancha (Lucas de branco, Réveillon): a6de91bd-1816-4aef-a186-6b97a8f2c1a6
+- ep07 prancha limpa (usar esta): 6b0fdf20-c1c8-4596-8151-639dce4bcd6f
+- ep07 vídeo: 6c663e41-eb6c-4ad7-895c-3ed11afcc7a5
+- ep08 prancha: c934019a-2a8a-4f53-86b9-57878687783e
+- ep08 bloco A: a376cf00-790a-4406-9c93-222f4cc7a63d
+- ep08 bloco B: ab0ab229-dd13-4fb5-91a2-f5daded09433
+- ep08 bloco C (3 cenas novas, 12 s): 60331d15-659e-4b65-ad79-f8bbe58beff4
+- ep09 vídeo novo (8 s, 720p): 61c2e9b6-d395-45ec-8cd9-cd09ad38916b

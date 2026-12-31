@@ -1,0 +1,252 @@
+{
+ "saida": "A-Bicicleta-da-Nina-v3.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A.mp4",
+   "ini": 0.0,
+   "fim": 10.375
+  },
+  {
+   "arquivo": "bruto_A.mp4",
+   "ini": 12.4167,
+   "fim": 15.0417
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 0.0,
+   "fim": 7.4583
+  },
+  {
+   "arquivo": "bruto_v2_racismo.mp4",
+   "ini": 0.0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 10.0417,
+   "fim": 15.0417
+  },
+  {
+   "arquivo": "bruto_v2_cracha.mp4",
+   "ini": 0.0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_v2_desculpa.mp4",
+   "ini": 0.0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_C.mp4",
+   "ini": 5.5417,
+   "fim": 8.0
+  },
+  {
+   "arquivo": "bruto_D.mp4",
+   "ini": 5.7083,
+   "fim": 8.0417
+  },
+  {
+   "arquivo": "bruto_v3_final.mp4",
+   "ini": 0.0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_v3_bio.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 1.05,
+   "fim": 1.7,
+   "texto": "PARADO AÍ!"
+  },
+  {
+   "ini": 2.0,
+   "fim": 2.6,
+   "texto": "ESSA BICICLETA"
+  },
+  {
+   "ini": 2.6,
+   "fim": 3.0,
+   "texto": "É DE QUEM?"
+  },
+  {
+   "ini": 3.65,
+   "fim": 4.45,
+   "texto": "É DA MINHA FILHA"
+  },
+  {
+   "ini": 4.75,
+   "fim": 5.35,
+   "texto": "EU PAGUEI"
+  },
+  {
+   "ini": 6.3,
+   "fim": 7.05,
+   "texto": "NOTA FALSA"
+  },
+  {
+   "ini": 7.05,
+   "fim": 7.7,
+   "texto": "EU CONHEÇO"
+  },
+  {
+   "ini": 8.2,
+   "fim": 8.8,
+   "texto": "PAI"
+  },
+  {
+   "ini": 8.95,
+   "fim": 9.95,
+   "texto": "POR QUE SÓ A GENTE?"
+  },
+  {
+   "ini": 11.06,
+   "fim": 11.71,
+   "texto": "MOÇO"
+  },
+  {
+   "ini": 11.86,
+   "fim": 12.91,
+   "texto": "OLHA A MINHA BOLSA"
+  },
+  {
+   "ini": 14.6,
+   "fim": 15.25,
+   "texto": "ESSE LENÇO"
+  },
+  {
+   "ini": 15.25,
+   "fim": 15.9,
+   "texto": "EU NÃO PAGUEI"
+  },
+  {
+   "ini": 16.55,
+   "fim": 17.25,
+   "texto": "PASSEI"
+  },
+  {
+   "ini": 17.25,
+   "fim": 18.2,
+   "texto": "E GANHEI BOM-DIA"
+  },
+  {
+   "ini": 19.3,
+   "fim": 20.42,
+   "texto": "É... É O PADRÃO"
+  },
+  {
+   "ini": 20.91,
+   "fim": 21.56,
+   "texto": "PADRÃO?"
+  },
+  {
+   "ini": 21.88,
+   "fim": 22.36,
+   "texto": "O NOME DISSO"
+  },
+  {
+   "ini": 22.36,
+   "fim": 23.08,
+   "texto": "É RACISMO"
+  },
+  {
+   "ini": 23.98,
+   "fim": 24.58,
+   "texto": "E VOCÊ"
+  },
+  {
+   "ini": 24.58,
+   "fim": 25.38,
+   "texto": "QUEM É, MOLEQUE?"
+  },
+  {
+   "ini": 26.13,
+   "fim": 27.48,
+   "texto": "ELE É O DONO DA LOJA"
+  },
+  {
+   "ini": 28.43,
+   "fim": 29.23,
+   "texto": "O CRACHÁ"
+  },
+  {
+   "ini": 30.16,
+   "fim": 30.96,
+   "texto": "DESCULPA, NINA"
+  },
+  {
+   "ini": 31.48,
+   "fim": 31.8,
+   "texto": "AQUI É"
+  },
+  {
+   "ini": 31.8,
+   "fim": 32.41,
+   "texto": "SEU LUGAR TAMBÉM"
+  },
+  {
+   "ini": 33.42,
+   "fim": 33.84,
+   "texto": "ELA SÓ"
+  },
+  {
+   "ini": 33.84,
+   "fim": 34.72,
+   "texto": "QUERIA PEDALAR"
+  },
+  {
+   "ini": 35.41,
+   "fim": 35.93,
+   "texto": "ENTÃO A RUA"
+  },
+  {
+   "ini": 35.93,
+   "fim": 36.81,
+   "texto": "É TODA DELA"
+  },
+  {
+   "ini": 37.6,
+   "fim": 39.7,
+   "texto": "VOCÊ TERIA FALADO?",
+   "y": 0.12,
+   "tamanho": 76
+  },
+  {
+   "ini": 37.6,
+   "fim": 39.7,
+   "texto": "COMENTA",
+   "y": 0.165,
+   "tamanho": 76
+  },
+  {
+   "ini": 39.86,
+   "fim": 40.64,
+   "texto": "TEM UMA SURPRESA"
+  },
+  {
+   "ini": 40.64,
+   "fim": 41.26,
+   "texto": "PRA VOCÊ",
+   "y": 0.14,
+   "tamanho": 84
+  },
+  {
+   "ini": 41.4,
+   "fim": 42.49,
+   "texto": "NO LINK DA BIO",
+   "y": 0.14,
+   "tamanho": 84
+  },
+  {
+   "ini": 42.510000000000005,
+   "fim": 43.45,
+   "texto": "CLICA NA BIO",
+   "y": 0.14,
+   "tamanho": 84
+  }
+ ]
+}

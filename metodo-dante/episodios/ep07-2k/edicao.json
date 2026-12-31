@@ -1,0 +1,92 @@
+{
+ "saida": "2K-de-Gratidao.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A_sombra.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.2,
+   "fim": 0.94,
+   "texto": "CHEGAMOS A"
+  },
+  {
+   "ini": 0.94,
+   "fim": 2.75,
+   "texto": "2 MIL SEGUIDORES!"
+  },
+  {
+   "ini": 2.95,
+   "fim": 3.75,
+   "texto": "OBRIGADO!"
+  },
+  {
+   "ini": 4.0,
+   "fim": 4.66,
+   "texto": "VOCÊ ME AJUDA"
+  },
+  {
+   "ini": 4.66,
+   "fim": 5.8,
+   "texto": "A CHEGAR EM 10 MIL?"
+  },
+  {
+   "ini": 6.5,
+   "fim": 7.2,
+   "texto": "COMPARTILHA"
+  },
+  {
+   "ini": 9.45,
+   "fim": 10.02,
+   "texto": "QUE EU TE MANDO"
+  },
+  {
+   "ini": 10.02,
+   "fim": 10.68,
+   "texto": "O PASSO A PASSO"
+  },
+  {
+   "ini": 10.68,
+   "fim": 11.6,
+   "texto": "COMPLETO!"
+  },
+  {
+   "ini": 0.2,
+   "fim": 2.75,
+   "texto": "2K",
+   "y": 0.09,
+   "tamanho": 190
+  },
+  {
+   "ini": 4.0,
+   "fim": 5.95,
+   "texto": "META: 10K",
+   "y": 0.055,
+   "tamanho": 110
+  },
+  {
+   "ini": 7.25,
+   "fim": 11.65,
+   "texto": "COMENTA 2027",
+   "y": 0.09,
+   "tamanho": 116
+  },
+  {
+   "ini": 12.0,
+   "fim": 14.98,
+   "texto": "FELIZ",
+   "y": 0.1,
+   "tamanho": 170
+  },
+  {
+   "ini": 12.0,
+   "fim": 14.98,
+   "texto": "2027",
+   "y": 0.2,
+   "tamanho": 230
+  }
+ ]
+}
