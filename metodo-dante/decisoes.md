@@ -12,3 +12,4 @@
 - 2026-12-30: pediu algo mais impactante que "O Troco" (guardado como ep05). Proposto "O Doador" (30 s, 122 créditos); respondeu "fazer o que você achar melhor". Saldo de 0,39, esperando a compra de créditos.
 - 2026-12-30: "comprei, pode gerar O Doador": ep04 aprovado inteiro, 122 créditos (saldo 200,39).
 - 2026-12-30: ep04 montado em duas versões (Instagram com a bio, Facebook com a pergunta). Bloco B começa em 1,0 s porque o avental mudava de forma. Pergunta final sobre a Sofia sorrindo.
+- 2026-12-31: ep06 "A Âncora" (45 s, 182 créditos, saldo 216,89): "Ok" e "Gera o vídeo completo e me manda ele já feito". Chamada final pedida: comenta 2027, passo a passo, com desconto.

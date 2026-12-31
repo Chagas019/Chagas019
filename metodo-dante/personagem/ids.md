@@ -17,3 +17,4 @@
 - ep04 prancha (Lucas suéter+avental, Henrique, Dra. Marina, Sofia, balde, esfregão): bdc50145-d4fa-4c2a-97d0-32b6467e8d56
 - ep04 bloco A (vídeo): 14fb7190-8824-402c-ba2e-a568da97cb08
 - ep04 bloco B (vídeo): 82d3d578-fb6b-4264-99d9-3ca509e2b674
+- ep06 prancha (Lucas, Caio, Jesus, Raul, Bianca, âncora): f61acb3c-7f3e-4b41-ab58-50d7d8e28d96
