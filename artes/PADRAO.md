@@ -3,7 +3,21 @@
 Vale a partir de 27/12/2026, para **todos os posts e todos os santos**.
 Exemplo pronto: `sao-joao-movimento/sao-joao-cruz-verde-4k-1..8.jpg`. Modelo em código: `modelo/` (veja o fim).
 
-## TRAÇO OFICIAL (aprovado em 28/12/2026) — usar sempre que pedir "meu traço"
+## TRAÇO OFICIAL ATUAL (aprovado em 31/12/2026): vale para TODOS os desenhos
+**Arte oficial de referência:** as mãos chagadas de Jesus oferecendo o 27 dourado (desenho no Canva: `MAHfUplo5dI`).
+Substitui os traços anteriores. Onde contradiz o resto do arquivo, vale esta parte.
+
+- **Contorno:** preto, fino e delicado. Nunca grosso, nunca com cara de adesivo.
+- **Detalhe:** linhas internas bem finas, dobras e vincos leves, poucas hachuras paralelas e sombra suave.
+- **Cor:** apagada, pouco saturada. Pele rosada natural, dourado fosco `#d9bd7a` com lateral `#7d6338`, tecido cru.
+- **Tamanho:** desenho pequeno, cerca de metade da largura da tela, no centro, com bastante espaço vazio em volta.
+- **Fundo:** degradê liso, de `#f2efe5` em cima até `#cfc3b4` embaixo. Sem raios, sem riscos, sem brilho.
+- **Letra:** pequena e leve. Título em Cinzel 500, cerca de 50 px em 1080, com fio dourado fino; texto em EB Garamond, 34 a 38 px. Marrom `#33251a`, destaque `#9c1f1f`.
+- **Marca:** `chagas_criativo` pequeno dentro do desenho; logo pequeno embaixo, no centro (azul no fundo claro, branco no escuro).
+- **Sempre original:** referência de outro perfil é só para o estilo. Mudar pose, composição e texto.
+- **Pedido para gerar no Canva:** "Refined digital comic illustration with thin, delicate, clean black ink outlines. [CENA]. Realistic and elegant with correct anatomy, fine creases, natural muted colors, soft subtle shading, a few very fine parallel hatching lines. Muted, desaturated palette. Centered and small, about 60 percent of the width, lots of empty space around. Plain flat solid light blue background, no glow, no rays, no shadow on the background, no text." O azul-claro é só para recortar.
+
+## Traço anterior (28/12/2026), substituído em 31/12/2026
 **Arte oficial de referência:** o ostensório no bege com a faixa "2027 totalmente da Tua vontade, Jesus" (`modelo/ostfaixa.py`; desenho no Canva: `MAHfDWBK1Jg`).
 Onde isto contradiz o resto do arquivo, vale esta parte.
 
@@ -15,7 +29,7 @@ Onde isto contradiz o resto do arquivo, vale esta parte.
 - **Telas finais** (`modelo/ostfimbege.py`): "Gostou da arte?" com a arte do post nos três aparelhos, "Nova coleção, 21 wallpapers católicos" e "Link nos destaques"; depois "Siga Chagas Criativo".
 - **Pedido para gerar no Canva** (com a imagem `MAHfDWBK1Jg` de referência de estilo): "clean modern vector sticker illustration, smooth uniform bold black outlines, thinner inner lines, polished cel shading with soft gradients, warm light gold and honey tones with cream highlights and amber shadows, crisp details, no rough ink, no heavy black shadows, flat uniform red background, no text".
 
-## PERSONAGENS (pedido em 29/12/2026) — vale para todas as artes
+## Personagens, traço anterior (29/12/2026), substituído em 31/12/2026
 Contorno preto bem grosso e liso, cor chapada, sombra em poucos blocos grandes e angulosos, cores suaves, rosto limpo, cabelo em mechas grandes e fundo escuro com símbolo grande bem fraco.
 Sem hachura, sem risquinho de gibi, sem enfeite miúdo. É referência de estilo: desenho e pose sempre originais. Onde contradiz o resto, vale esta parte.
 
