@@ -1,0 +1,158 @@
+{
+ "saida": "A-Formula-Secreta.mp4",
+ "clipes": [
+  {
+   "arquivo": "bruto_A_pendrive.mp4",
+   "ini": 0,
+   "fim": null
+  },
+  {
+   "arquivo": "bruto_B.mp4",
+   "ini": 0,
+   "fim": null
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.25,
+   "fim": 1.15,
+   "texto": "PAÇOCA!"
+  },
+  {
+   "ini": 1.3,
+   "fim": 2.04,
+   "texto": "É PRA FACULDADE"
+  },
+  {
+   "ini": 2.04,
+   "fim": 2.98,
+   "texto": "DA MINHA FILHA!"
+  },
+  {
+   "ini": 3.8,
+   "fim": 4.7,
+   "texto": "NESSA IDADE?"
+  },
+  {
+   "ini": 4.9,
+   "fim": 5.46,
+   "texto": "DESISTE"
+  },
+  {
+   "ini": 5.5,
+   "fim": 5.98,
+   "texto": "VELHO!"
+  },
+  {
+   "ini": 6.7,
+   "fim": 7.5,
+   "texto": "SEU ANTÔNIO"
+  },
+  {
+   "ini": 7.65,
+   "fim": 8.8,
+   "texto": "ISSO AQUI É SEU"
+  },
+  {
+   "ini": 9.45,
+   "fim": 10.8,
+   "texto": "FÓRMULA SECRETA?"
+  },
+  {
+   "ini": 11.0,
+   "fim": 11.92,
+   "texto": "O QUE É ISSO?"
+  },
+  {
+   "ini": 12.65,
+   "fim": 13.85,
+   "texto": "ESTUDA TODO DIA"
+  },
+  {
+   "ini": 14.03,
+   "fim": 14.98,
+   "texto": "O SENHOR CONSEGUE!"
+  },
+  {
+   "ini": 18.79,
+   "fim": 19.44,
+   "texto": "FILHA"
+  },
+  {
+   "ini": 19.52,
+   "fim": 20.24,
+   "texto": "DEU CERTO!"
+  },
+  {
+   "ini": 20.32,
+   "fim": 21.08,
+   "texto": "EU CONSEGUI!"
+  },
+  {
+   "ini": 21.64,
+   "fim": 22.24,
+   "texto": "PAI"
+  },
+  {
+   "ini": 22.44,
+   "fim": 23.84,
+   "texto": "VOCÊ PAGOU TUDO!"
+  },
+  {
+   "ini": 24.44,
+   "fim": 25.24,
+   "texto": "OBRIGADO"
+  },
+  {
+   "ini": 25.28,
+   "fim": 25.99,
+   "texto": "LUCAS!"
+  },
+  {
+   "ini": 26.2,
+   "fim": 26.79,
+   "texto": "QUER APRENDER"
+  },
+  {
+   "ini": 26.79,
+   "fim": 27.34,
+   "texto": "A GANHAR DINHEIRO"
+  },
+  {
+   "ini": 27.34,
+   "fim": 28.09,
+   "texto": "NA INTERNET"
+  },
+  {
+   "ini": 28.14,
+   "fim": 28.89,
+   "texto": "IGUAL ELE?"
+  },
+  {
+   "ini": 28.99,
+   "fim": 30.02,
+   "texto": "LINK NA BIO!"
+  },
+  {
+   "ini": 15.19,
+   "fim": 17.99,
+   "texto": "TODO DIA",
+   "y": 0.14,
+   "tamanho": 110
+  },
+  {
+   "ini": 21.24,
+   "fim": 23.99,
+   "texto": "ANOS DEPOIS",
+   "y": 0.065,
+   "tamanho": 100
+  },
+  {
+   "ini": 26.34,
+   "fim": 30.02,
+   "texto": "LINK NA BIO",
+   "y": 0.095,
+   "tamanho": 116
+  }
+ ]
+}
