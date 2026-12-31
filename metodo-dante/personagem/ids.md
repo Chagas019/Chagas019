@@ -18,3 +18,6 @@
 - ep04 bloco A (vídeo): 14fb7190-8824-402c-ba2e-a568da97cb08
 - ep04 bloco B (vídeo): 82d3d578-fb6b-4264-99d9-3ca509e2b674
 - ep06 prancha (Lucas, Caio, Jesus, Raul, Bianca, âncora): f61acb3c-7f3e-4b41-ab58-50d7d8e28d96
+- ep06 bloco A (vídeo): 5c425fe8-afbc-4ae4-b40a-74d4b3967637
+- ep06 bloco B (vídeo): b4cd2e2b-2626-4e14-9922-291b45469eac
+- ep06 bloco C (vídeo): 175838bb-1ba9-4a01-94e5-1ab5aa97d13b
