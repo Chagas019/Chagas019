@@ -21,3 +21,6 @@
 - ep06 bloco A (vídeo): 5c425fe8-afbc-4ae4-b40a-74d4b3967637
 - ep06 bloco B (vídeo): b4cd2e2b-2626-4e14-9922-291b45469eac
 - ep06 bloco C (vídeo): 175838bb-1ba9-4a01-94e5-1ab5aa97d13b
+- ep07 prancha (Lucas de branco, Réveillon): a6de91bd-1816-4aef-a186-6b97a8f2c1a6
+- ep07 prancha limpa (usar esta): 6b0fdf20-c1c8-4596-8151-639dce4bcd6f
+- ep07 vídeo: 6c663e41-eb6c-4ad7-895c-3ed11afcc7a5
