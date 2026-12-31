@@ -15,3 +15,4 @@
 - 2026-12-31: ep06 "A Âncora" (45 s, 182 créditos, saldo 216,89): "Ok" e "Gera o vídeo completo e me manda ele já feito". Chamada final pedida: comenta 2027, passo a passo, com desconto.
 - 2026-12-31: ep06 montado em duas versões; a do Facebook leva a pergunta "Qual é a sua âncora?".
 - 2026-12-31: ep07 "2K de Gratidão" (15 s, 62 créditos, saldo 234,89): "Gera tudo e me manda o vídeo completo". Comentário com 2027 (o 2017 do pedido foi lido como 2027, avisado na proposta).
+- 2026-12-31: ep07 entregue; sombra suave atrás da legenda quando a camisa é branca.
