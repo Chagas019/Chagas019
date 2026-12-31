@@ -24,3 +24,6 @@
 - ep07 prancha (Lucas de branco, Réveillon): a6de91bd-1816-4aef-a186-6b97a8f2c1a6
 - ep07 prancha limpa (usar esta): 6b0fdf20-c1c8-4596-8151-639dce4bcd6f
 - ep07 vídeo: 6c663e41-eb6c-4ad7-895c-3ed11afcc7a5
+- ep08 prancha: c934019a-2a8a-4f53-86b9-57878687783e
+- ep08 bloco A: 7963d69c-a48d-4512-91a0-6044baac9105
+- ep08 bloco B: ab0ab229-dd13-4fb5-91a2-f5daded09433
